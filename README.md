@@ -20,8 +20,8 @@ The remake is in development, version 0.9. What already works:
   in-engine cutscenes and videos;
 - network co-op: a host and clients over UDP, LAN game search. There is no split screen.
 
-Full acceptance of the campaign is not finished yet: the transitions through all missions are still
-being checked ([stage 6](docs/plans/stage-6-game.md)).
+The whole campaign has been played through from start to finish in network co-op. Only minor visual
+bugs are left.
 
 Bugs of the original are fixed, while odd but consistent behaviour is kept as intended (rule `Р15` in
 the [decisions](docs/decisions.md#выбрано-пользователем)). All deliberate differences are collected in
