@@ -57,7 +57,7 @@
 
 ## Ремейк и ошибки оригинала (только специфичное)
 
-- **Ремейк структурно не готов (ожидаемо).** Поиск по `src/` кода Vulture не дал; есть только enum `Wraith = 75` ([AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs)) и маппинг `WRAITH => 7` ([AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs)). Ядро Wraith и его бой план относит к 5.8 ([stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md)). Наличие enum/map ≠ parity. Статический вывод.
+- **Ремейк структурно не готов (ожидаемо).** Поиск по `src/` кода Vulture не дал; есть только enum `Wraith = 75` ([AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs)) и маппинг `WRAITH => 7` ([AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs)). Ядро Wraith и его бой план относит к 5.8 (план 5.5). Наличие enum/map ≠ parity. Статический вывод.
 - **L1 без эффектов смерти и `hidewhendead`.** Подтверждено данными; у sibling `Ai_DragonBat_L1` эти ключи есть. Баг копипасты или замысел («обычный» стервятник оставляет труп, астральный — нет) — не установлено; вердикт по Р15 не принят.
 - **`ai_type Vulture` у базы — мёртвое значение, но база жива как родитель.** В отличие от `Ai_DragonBat` (наследников нет), `Ai_Vulture` реально питает 4 шаблона (Vulture L0/L1, DragonBat L0/L1): скорости 7, физика, команда, веса. Исправлять нечего; фиксируется как факт.
 - Общие Р15 (выбор оружия, DETECTED, Explore-токены) — см. [nightcrawler.md](nightcrawler.md); здесь не перепроверялись.

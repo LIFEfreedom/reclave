@@ -198,5 +198,5 @@ NPC_AI нет — это управление игроком, автономно
   [RpgObjects.cs](../../src/Reclave.Game.Server/Rpg/RpgObjects.cs),
   [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs),
   [AnimationList.cs](../../src/Reclave.Formats/Animations/AnimationList.cs);
-  планы [stage-5-4](../../docs/plans/stage-5-4-ai-core.md),
-  [stage-5-5](../../docs/plans/stage-5-5-ai-combat-script.md).
+  планы 5.4,
+  5.5.

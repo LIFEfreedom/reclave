@@ -491,16 +491,17 @@ public partial class RuleTests
         Assert.Empty(offenders);
         // ReviewV4 I4-1b: the scan must actually see targets - an empty scan would pass
         // vacuously, and README plus tools scripts are in scope.
-        Assert.True(scanned >= 4000, $"Only {scanned} link targets scanned.");
+        Assert.True(scanned >= 3300, $"Only {scanned} link targets scanned.");
         // ReviewV5 I5-2 (filed under ReviewV4 #244): the floor counts targets actually
         // verified against the tracked set, not merely found - a broken matcher that
         // exempts everything must turn this red.
         // ReviewV6 I6-6: floors per link kind, near the measured counts - a matcher that
         // goes empty for one kind (BarePath) or a scan that skips a tree (analysis/)
         // falls under its floor instead of passing on the other kind's count. Measured
-        // 2026-10-28: 4137 file-relative and 448 root-relative verified.
-        Assert.True(verifiedFile >= 3700, $"Only {verifiedFile} file-relative link targets verified.");
-        Assert.True(verifiedRoot >= 400, $"Only {verifiedRoot} root-relative link targets verified.");
+        // 2026-12-09, after the plans and reviews left the repository:
+        // 3633 scanned, 2710 file-relative and 343 root-relative verified.
+        Assert.True(verifiedFile >= 2400, $"Only {verifiedFile} file-relative link targets verified.");
+        Assert.True(verifiedRoot >= 300, $"Only {verifiedRoot} root-relative link targets verified.");
         // ReviewV5 I5-3 (filed under ReviewV4 #244): the root README itself is scanned,
         // not just any README under analysis/.
         Assert.Contains(Path.Combine(root, "README.md"), LiveTextFiles(root));
@@ -542,8 +543,10 @@ public partial class RuleTests
             Assert.True(CheckTarget(directory, sub, "sub/owner.md", "..", offenders, tracked));
             Assert.Single(offenders);
             // ReviewV6 I6-7 + ReviewV7 I7-7: the ignored dump extensions are scratch wherever they sit.
-            Assert.True(IsIgnoredScratch("analysis/ida/Enclave.exe.asm"));
-            Assert.False(IsIgnoredScratch("analysis/" + "ida/v6-missing" + ".idc"));
+            Assert.True(IsIgnoredScratch("analysis/names/Enclave.exe.asm"));
+            Assert.False(IsIgnoredScratch("analysis/" + "names/v6-missing" + ".idc"));
+            Assert.True(IsIgnoredScratch("analysis/ida/enclave_exe_names.idc"));
+            Assert.False(IsIgnoredScratch("docs/" + "plans/stage-4-network" + ".md"));
             File.WriteAllText(Path.Combine(directory, "untracked.md"), "x");
             Assert.True(CheckTarget(directory, directory, "owner.md", "untracked.md", offenders, tracked));
             Assert.Equal(2, offenders.Count);
@@ -574,12 +577,16 @@ public partial class RuleTests
         finally { Directory.Delete(directory, true); }
     }
 
-    // Scratch the repository never tracks: frozen work snapshots, IDA dumps and local build
-    // output, in repository-relative form with forward slashes.
+    // Folders the repository never tracks (.gitignore): frozen work snapshots and the IDA dump folder.
+    // The local plans and reviews are ignored too, but live files may not point into them.
+    private static readonly string[] ScratchFolders = ["analysis/work", "analysis/ida"];
+
+    // Scratch the repository never tracks: the folders above, IDA dumps and local build output,
+    // in repository-relative form with forward slashes.
     internal static bool IsIgnoredScratch(string relative)
     {
         var path = relative.Replace(Path.DirectorySeparatorChar, '/');
-        if (path is "analysis/work" || path.StartsWith("analysis/work/", StringComparison.Ordinal)) { return true; }
+        if (ScratchFolders.Any(folder => path == folder || path.StartsWith(folder + "/", StringComparison.Ordinal))) { return true; }
         if (path.Split('/').Any(part => part is "bin" or "obj")) { return true; }
         // ReviewV6 I6-7 + ReviewV7 I7-7: the dump extensions .gitignore names are
         // scratch wherever they sit; a tracked .idc or .md is a real target.

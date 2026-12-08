@@ -359,7 +359,7 @@ public sealed partial class GameObject : ServerObject<GameState>
 
     // 0x14: NAME and MODEL as the client sent them; a MODEL that is no player's character — a
     // template Player_… of a playable class — gets the default one: a client could otherwise put
-    // anything in the world (docs/plans/stage-4-network.md, step 5).
+    // anything in the world (the stage 4 network plan, step 5).
     private void Update(int client)
     {
         if (_records.TryGetValue(client, out var record) && World.PlayerOf(client) is { } player)

@@ -131,7 +131,7 @@ sight², hearing², 1024²)`).
   и маппинг `WRAITH => 7`
   ([AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs)).
   Ядра Wraith/Dragon/Durzu и их бой план относит к 5.8
-  ([stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md#33-34,76)).
+  (план 5.5).
   `SphereDamage` в ремейке уже читает `HITRADIUS` ([rpg.md](../../analysis/gameplay/rpg.md)) —
   для этого юнита эквивалентно оригиналу (8). Наличие enum/map ≠ parity.
 - **Незадействованный базовый шаблон.** `Ai_DragonBat` (скорость 10, диалог,

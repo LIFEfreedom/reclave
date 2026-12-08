@@ -12,7 +12,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// What the server gives the client's effects (docs/plans/stage-5-7-client-effects.md, step 2):
+/// What the server gives the client's effects (the stage 5.7 client effects plan, step 2):
 /// ClientDebris '@' from a blow on the world or a burst arrow — not without a contact, a surface, or
 /// on the sky, nor on a character —, 'A' from a shield's block; the opacity byte of 0x1018; the
 /// camera's shake with its start tick, its text and default forms and the original's merging; the

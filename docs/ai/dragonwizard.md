@@ -80,7 +80,7 @@
 - Мир: `Sbz1/Worlds/The_Guardian.XW` — эмиттеры `wiz01_01–04`, пути `spa`, `spawnc`, `ep_start_event1–4`, `wizef01–04`, триггер `player_safe1`.
 - Код: [GameClasses.dll.c](../../analysis/work/ida/GameClasses.dll.c) — `GC:0x10065E20` (эмиттер `OnMessage`), `GC:0x10065A10` (спавн); слоты — [vtables](../../analysis/work/ida/GameClasses.dll.vtables.tsv), `OnMessage` = слот 25 ([objects.md](../../analysis/gameplay/objects.md)).
 - Механика: [nightcrawler.md](nightcrawler.md) (ядро), [wizard.md](wizard.md) (бой/числа), [dragon.md](dragon.md) (сцена Guardian), [ai.md](../../analysis/gameplay/ai.md) (`0x110` IMPULSE), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (пуск путей).
-- Ремейк: обработчики событий в [AiCore.Events.cs](../../src/Reclave.Game.Server/AI/AiCore.Events.cs), смерти в [AiCore.cs](../../src/Reclave.Game.Server/AI/AiCore.cs), спавна в [Emitters.cs](../../src/Reclave.Game.Server/Emitters.cs); границы — [stage-5-4](../../docs/plans/stage-5-4-ai-core.md), [stage-5-5](../../docs/plans/stage-5-5-ai-combat-script.md).
+- Ремейк: обработчики событий в [AiCore.Events.cs](../../src/Reclave.Game.Server/AI/AiCore.Events.cs), смерти в [AiCore.cs](../../src/Reclave.Game.Server/AI/AiCore.cs), спавна в [Emitters.cs](../../src/Reclave.Game.Server/Emitters.cs); границы — план 5.4, план 5.5.
 
 ## Статус проверки
 

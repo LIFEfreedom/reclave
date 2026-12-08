@@ -232,5 +232,5 @@
 - Ремейк: [AI](../../src/Reclave.Game.Server/AI/) (`AiWeaponRules.cs`,
   `AiCore.Combat.cs`, `AiCore.Impulses.cs`, `AiCore.Events.cs`),
   [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs);
-  границы: [stage-5-4-ai-core.md](../../docs/plans/stage-5-4-ai-core.md),
-  [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md).
+  границы: план 5.4,
+  план 5.5.

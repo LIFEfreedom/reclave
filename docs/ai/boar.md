@@ -211,7 +211,7 @@ player- и Challenge-вариантов нет: поиск `(?i)boar` по вс�
   (Mount `0x100F`/`0x1020`), [AiConfiguration](../../src/Reclave.Game.Server/AI/AiConfiguration.cs),
   [AiCombatRules](../../src/Reclave.Game.Server/AI/AiCombatRules.cs),
   [AiCore.Combat](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs); границы:
-  [stage-5-4-ai-core](../../docs/plans/stage-5-4-ai-core.md),
-  [stage-5-5-ai-combat-script](../../docs/plans/stage-5-5-ai-combat-script.md).
+  план 5.4,
+  план 5.5.
 
 Полные имена назначенных вариантов этого разбора: `template_boar`, `Ai_Boar`, `Ai_Boar_L0`, `Ai_Boar_L1`, `Ai_Boar_L2`, `Ai_Boar_L3`.

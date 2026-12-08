@@ -232,7 +232,7 @@ HP 30, оружие 10, `skill_unarmed 0.5`. Скорости 5/4 — самые
 - **HITRADUIS (ошибка, чинится Р15).** Код читает `HITRADUIS`, данные
   пишут `HITRADIUS` → бокс кулака всегда 8 (`GC:0x100C5670`). Прямое
   влияние: `weapon_unarmed_big` (`BigCrawler`) с радиусом 25 бьёт как
-  8. Ремейк читает `HITRADIUS` (план `stage-5-1-rpg-melee.md`, п.2) →
+  8. Ремейк читает `HITRADIUS` (план 5.1, п.2) →
   `BigCrawler` станет заметно опаснее. Подтверждено данными+кодом.
 - **Токен Explore (ошибка, чинится Р15).** Оригинал отпускает токен
   погони при смене/создании маршрута Explore («Поведения 8»). Ползун —
@@ -316,6 +316,6 @@ HP 30, оружие 10, `skill_unarmed 0.5`. Скорости 5/4 — самые
   `Sbz1/Anim/Anim_Wolfrider.xrg`.
 - Ремейк: [AiCore.Behaviours.cs](../../src/Reclave.Game.Server/AI/AiCore.Behaviours.cs),
   `AiCombatRules.cs`, `AiCore.Combat.cs`; решения Р15:
-  [stage-5-1-rpg-melee.md](../../docs/plans/stage-5-1-rpg-melee.md),
-  [stage-5-4-ai-core.md](../../docs/plans/stage-5-4-ai-core.md),
-  [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md).
+  план 5.1,
+  план 5.4,
+  план 5.5.

@@ -12,7 +12,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// The UDP transport (docs/plans/stage-4-network.md, step 2) on the loopback address, ports chosen by
+/// The UDP transport (the stage 4 network plan, step 2) on the loopback address, ports chosen by
 /// the system: messages of any size come whole and in order both ways; a full reliable queue refuses
 /// and takes again once it drains; a close reaches the other side, after what was sent before it; a
 /// peer that dies without a word times out; a peer without the key, or a message over the limit,

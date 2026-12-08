@@ -94,7 +94,7 @@ class CompareTests(unittest.TestCase):
 
     def test_r15_needs_real_row_and_undefined_needs_perturbation(self):
         case=dict(signature='s');entry=dict(signature='s',category='r15',reason='Тест проверки ссылки',evidence=['test'])
-        entry['r15Row']=dict(path='docs/plans/ai-full-frame-parity.md',quote='Отличие на месте без строки — не `Р15`')
+        entry['r15Row']=dict(path='docs/decisions.md',quote='Отличие на месте без строки — не `Р15`')
         with self.assertRaises(ValueError):compare.classify(case,[entry])
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
             path=Path(directory)/'row.md';quote='| R15-test-1 | GC:10000000 | Исправление тестовой строки | Ожидаемый исход |'

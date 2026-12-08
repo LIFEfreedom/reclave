@@ -5,7 +5,7 @@ namespace Reclave.Engine.Server;
 
 /// <summary>
 /// What the server takes from a client (docs/architecture.md §Сервер, «Ввод от клиентов»;
-/// docs/plans/stage-4-network.md, step 5): the sizes of its messages, how often it may talk, the shape
+/// the stage 4 network plan, step 5): the sizes of its messages, how often it may talk, the shape
 /// of its control records and the values of its variables. A message that breaks a size or a shape is
 /// a protocol error and closes that session alone — the server and the other clients go on; what is
 /// only too often, or a cheat without leave, is dropped with a word to the client.

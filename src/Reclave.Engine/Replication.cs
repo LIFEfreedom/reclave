@@ -78,7 +78,7 @@ public static class Replication
 }
 
 /// <summary>
-/// A digest of what a client holds after an update (xdfdump net-check, docs/plans/stage-4-network.md
+/// A digest of what a client holds after an update (xdfdump net-check, the stage 4 network plan
 /// step 9): FNV-1a 64 over every copy in index order — index, generation, class number, the core's
 /// and the class state's bytes — and over the update's sounds, net messages and messages to client
 /// classes as the wire carries them. The server computes the same over its mirror of the client: equal digests mean the client

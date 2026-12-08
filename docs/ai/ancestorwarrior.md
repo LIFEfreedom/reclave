@@ -403,7 +403,7 @@ HP 10 у bsup_e2, SKILL 5 у bsup_e1 [П].
   [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs) (Р15),
   [RpgObjects.cs](../../src/Reclave.Game.Server/Rpg/RpgObjects.cs) (scutum-маппинг),
   [AiCore.Voice.cs](../../src/Reclave.Game.Server/AI/AiCore.Voice.cs) (таунт).
-  Границы: docs/plans/stage-5-4-ai-core.md, stage-5-5-ai-combat-script.md.
+  Границы: планы 5.4 и 5.5.
 
 ## Статус
 

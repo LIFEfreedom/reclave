@@ -10,7 +10,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// #31: the windowed screenshot bench of the picture (docs/plans/issue-31-picture.md). Without the
+/// #31: the windowed screenshot bench of the picture (the #31 picture plan). Without the
 /// environment it only checks how it picks spots; with <c>RECLAVE_PICTURE_BENCH</c> (output folder) and
 /// <c>RECLAVE_SBZ1</c> (the install's Sbz1) it scans the install's worlds for the eye under water, in a
 /// depthfog medium (lava), BSP objects with LIGHTINGMODE 2 and the first player start of levels with a

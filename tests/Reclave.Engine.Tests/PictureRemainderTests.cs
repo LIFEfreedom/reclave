@@ -8,7 +8,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// #31, what batch AD left (docs/plans/issue-31-picture.md): the lights of a BSP model drawn without
+/// #31, what batch AD left (the #31 picture plan): the lights of a BSP model drawn without
 /// lightmaps (MXR.dll 1006B690, 100DA320, 100DB510, 100E8A80, RndrD3D8 10026280 and D3D\vp.xrg),
 /// XR_FOGCULLOFFSET (GameClasses.dll 1002C1B0, MXR.dll 100C9530) and the surface versions of the
 /// original's best D3D8 path (MXR.dll 1007DDD0, RndrD3D8 1002C650/1002C9E0).

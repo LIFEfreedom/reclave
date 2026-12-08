@@ -3,7 +3,7 @@
 Ремейк, 2026-10-07: стадии Special и вселение реализованы. Исходный
 Underworld_II прошёл стадийную проверку Copying_ep → новое тело копии →
 ON_DIE/поражение; попадания и спавн подаются явно. Команды120 и боевые режимы
-ещё не перенесены. [Отчёт и граница проверки](../plans/stage-5-8-preparation.md#zurana-стадии-и-вселение).
+ещё не перенесены. Отчёт и граница проверки.
 
 Босс светлой миссии `l_m11` (`Underworld_II`): демоница Зурана. CHARACTER `Zurana`
 (копия — `Daemoncopy`), модели `players\Zurana\Zurana` и `players\Zurana\ZuranaMagic`,
@@ -253,7 +253,7 @@ HP 3000, те же таблицы урона (переписаны), `FLAGS NonP
   Engage `GC:0x1007A9A0` (только grep +20/+48/+28).
 - Ремейк: [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs)
   (enum 76), [WorldVisibility.cs](../../src/Reclave.Engine/WorldVisibility.cs)
-  (чужая карта), [stage-5-5](../../docs/plans/stage-5-5-ai-combat-script.md) (боссы — 5.8).
+  (чужая карта), план 5.5 (боссы — 5.8).
 
 Самостоятельно проверено: оба шаблона и наследование, census, Steam-щит/диалог/
 миссия/Survival/Challengе-отсутствие, импульс 120 и режимы, стадии урона, слоты

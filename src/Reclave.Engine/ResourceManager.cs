@@ -203,7 +203,7 @@ public sealed class ResourceManager
 
     /// <summary>
     /// The files the shared code of both sides reads for resources 1 … <paramref name="count"/> − 1
-    /// (Precache, protocol 6; docs/plans/stage-4-network.md, fork 4): the world files of BSP and XWD
+    /// (Precache, protocol 6; the stage 4 network plan, fork 4): the world files of BSP and XWD
     /// resources — prefabs, paths —, Models\*.xmd, Anim\*.xsa, and Anim\*.xrg of an animation list
     /// with its bases; each once, in the order the resources first name them. Sounds, textures,
     /// dialogues and templates are left out: the language changes some of them, and the shared code

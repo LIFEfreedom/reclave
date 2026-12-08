@@ -6,7 +6,7 @@ using Reclave.Rendering;
 namespace Reclave.Desktop;
 
 /// <summary>
-/// Frame times of the host (docs/plans/stage-5-7-client-effects.md, step 4): the wall time between
+/// Frame times of the host (the stage 5.7 client effects plan, step 4): the wall time between
 /// frames, the CPU time of the frame's update and of its drawing, the time procedural models took to
 /// build their geometry, the device's draw calls, and what the scene drew — models, procedural models,
 /// particles, batches. The title shows the last second; with --measure the host records a stretch of

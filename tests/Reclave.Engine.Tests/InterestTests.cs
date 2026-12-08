@@ -8,7 +8,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// The interest by the PVS (docs/plans/stage-4-network.md, step 7) in the corridor of
+/// The interest by the PVS (the stage 4 network plan, step 7) in the corridor of
 /// <see cref="TestBsp.Corridor"/> — leaves A | B | C along x, A sees B, C sees B: an object in a room
 /// the eye does not see is not sent; one that comes into view arrives whole; one that leaves stays 20
 /// ticks, updated, and then goes; a box across a portal is in both leaves, a box in a wall everywhere;

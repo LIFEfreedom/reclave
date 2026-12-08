@@ -12,7 +12,7 @@ namespace Reclave.Engine.Tests;
 
 /// <summary>
 /// What the server takes from clients (docs/architecture.md §Сервер, «Ввод от клиентов»;
-/// docs/plans/stage-4-network.md, step 5): garbage closes only the session that sent it; control
+/// the stage 4 network plan, step 5): garbage closes only the session that sent it; control
 /// records of the wrong shape close it, repeats and cheats without leave go; variables are cleaned,
 /// limited in number and cost credit, and MODEL is a player's character or the default one; chat
 /// reaches everyone with only what prints, and a flood is cut; rcon needs the server's password; a

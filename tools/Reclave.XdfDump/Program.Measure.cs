@@ -16,7 +16,7 @@ using Reclave.Diagnostics;
 namespace Reclave.XdfDump;
 
 /// <summary>
-/// The measurements of stage 4 (docs/plans/stage-4-network.md, step 10): a server in real time with
+/// The measurements of stage 4 (the stage 4 network plan, step 10): a server in real time with
 /// joined clients over UDP and a spoiled link — LAN, a city, far —, each walking its character; per
 /// world the load and the bytes a second a client gets, also by kind (#22: records of the core, of the
 /// class state, whole and deleted, sounds, messages, the registry, the rest); over the run what the

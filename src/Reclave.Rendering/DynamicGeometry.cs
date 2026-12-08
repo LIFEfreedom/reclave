@@ -137,7 +137,7 @@ public enum SpriteFlags
 }
 
 /// <summary>
-/// The frame's procedural geometry, built on the CPU without a device (docs/plans/stage-5-7-client-effects.md, step 4):
+/// The frame's procedural geometry, built on the CPU without a device (the stage 5.7 client effects plan, step 4):
 /// models open a batch with its material and priority, add vertices and indices, and close it. The
 /// arrays are kept from frame to frame, so a frame allocates nothing once they have grown. Indices are
 /// 16-bit and numbered from their batch's first vertex; a batch that would pass 65 536 vertices goes on

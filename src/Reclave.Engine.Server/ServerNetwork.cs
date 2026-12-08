@@ -44,7 +44,7 @@ public sealed record ServerNetworkOptions
 
     /// <summary>
     /// How long a world change waits for the clients still loading after the first one loaded, before
-    /// the world goes on without them (docs/plans/stage-4-network.md, fork 1).
+    /// the world goes on without them (the stage 4 network plan, fork 1).
     /// </summary>
     public TimeSpan LoadingWait { get; init; } = TimeSpan.FromSeconds(30);
 

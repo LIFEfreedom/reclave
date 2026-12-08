@@ -225,8 +225,8 @@ Berserker 7, Passive 1 (`hunted1_ch`), явный Normal 1,
   `Sbz1/Models/Players/Engineer/`.
 - Ремейк: [AiWeaponRules](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs),
   [AiWeapon](../../src/Reclave.Game.Server/AI/AiWeapon.cs);
-  границы: [5-4](../../docs/plans/stage-5-4-ai-core.md),
-  [5-5](../../docs/plans/stage-5-5-ai-combat-script.md).
+  границы: 5-4,
+  5-5.
 
 Легенда: «подтверждено» — данные/функция/бинарь;
 «вывод» — следствие без прямого теста; «не установлено» —

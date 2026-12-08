@@ -226,8 +226,8 @@ L3 chaos, Ghost round, Ch_L3 round (статы — в `RpgItems.xrg`, копий
   `Sbz1/Anim/Anim_Bombardier.xrg`, `Sbz1/Dialogues/Dlg_Bombardier.xrg`.
 - Ремейк: [AI](../../src/Reclave.Game.Server/AI/) (`AiCore.*`,
   совпадений Bombardier — 0); границы:
-  [stage-5-4](../../docs/plans/stage-5-4-ai-core.md),
-  [stage-5-5](../../docs/plans/stage-5-5-ai-combat-script.md).
+  план 5.4,
+  план 5.5.
 
 Полные имена назначенных вариантов этого разбора: `Ai_Bombardier`, `Ai_Bombardier_L0`, `Ai_Bombardier_L1`, `Ai_Bombardier_L2`, `Ai_Bombardier_L3`, `Ai_Bombardier_Act`, `Ai_Bombardier_Ghost`, `Ai_special_Bombardier_Torch`.
 

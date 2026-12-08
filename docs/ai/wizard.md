@@ -96,7 +96,7 @@
 - Механика: [nightcrawler.md](nightcrawler.md) (общее ядро), [ai.md](../../analysis/gameplay/ai.md) (useflags, MagicStaff, щит), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (блок, импульсы 0/1/5/15/16/29), [character.md](../../analysis/gameplay/character.md) (спавн/смерть), [rpg.md](../../analysis/gameplay/rpg.md) (посохи), [objects.md](../../analysis/gameplay/objects.md) (`0x30`/`0x100B`/`0x100C`).
 - Точечно проверено в [ida](../../analysis/work/ida/): `GC:0x10152EE0` case 4109 (`0x100D`, иммунитет) и case 4153 (`0x1039`, призрак); остальное — из разборов `analysis/gameplay/`.
 - Оригинал (не копировать): `Sbz1/Models/Players/Wizard/` (4 `.xmd`), `Sbz1/Anim/Anim_Wizard.xrg`, `Sbz1/Dialogues/Dlg_Wizard.xrg`.
-- Ремейк: [AiCore.Combat.cs](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs), [AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs), [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs); границы: [stage-5-4-ai-core.md](../../docs/plans/stage-5-4-ai-core.md), [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md).
+- Ремейк: [AiCore.Combat.cs](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs), [AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs), [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs); границы: план 5.4, план 5.5.
 
 ## Дополнение: динамические волны Survival
 

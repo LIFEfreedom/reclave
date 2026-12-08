@@ -67,7 +67,7 @@
 
 Статический вывод, рантайм не запускался; наличие функции ≠ parity.
 
-- **Ремейк структурно готов, кода юнита нет.** Поиск `Boarrider` по `src/` — 0; в планах stage-5-4/5-5 не упоминается. Поведение задаётся данными через `AiCore.Behaviours/Combat/Impulses/Scripts/Voice/Weapons`. Проверка на юните не проводилась.
+- **Ремейк структурно готов, кода юнита нет.** Поиск `Boarrider` по `src/` — 0; в планах 5.4/5.5 не упоминается. Поведение задаётся данными через `AiCore.Behaviours/Combat/Impulses/Scripts/Voice/Weapons`. Проверка на юните не проводилась.
 - **Слияние `rpgobject` (нужно решение парсера).** От него зависят HP живых инстансов и скилл кинжала L0–L3. Подтверждено данными; правило не установлено.
 - **Опечатка данных (подтверждена):** `template_boarrider` → `protection_factor_cloth`: `Magic+Summon=0.2. Slash+...` — точка вместо запятой. Влияет на базовые инстансы и player-вариант; эффект в оригинале не установлен. Не чинить молча.
 - **Общие баги с точечным эффектом:** усечение `BLOCK_STUNATTACKERDURATION` касается L3 (единственный со щитом); усечение комбо-множителей и `HITRADIUS` эффекта не дают (множители закомментированы, ключей радиуса нет); `PROTECTION_FACTOR_OTHER` эффекта не даёт (DF other=0).
@@ -90,7 +90,7 @@
 - Расстановки: [boarrider.json](../../analysis/work/muse-units/worlds/boarrider.json) (2 мира, 2 инстанса); слияние: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`/`Worlds`; покрытие: [world-summary.json](../../analysis/work/muse-units/world-summary.json) (148 миров).
 - Механика (без точечной перепроверки): [nightcrawler.md](nightcrawler.md) (ядро Character, восприятие, токены, личности, урон), [dragon.md](dragon.md) (оговорка о слиянии rpgobject), [ai.md](../../analysis/gameplay/ai.md) (дальности MELEE_AXE/DAGGER, щит, события), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульсы, Patrol/Lead/Survive), [character.md](../../analysis/gameplay/character.md) (пауза, смерть), [rpg.md](../../analysis/gameplay/rpg.md) (комбо, стан, Р15), [objects.md](../../analysis/gameplay/objects.md) (`0x100C` — реплика, `0x30` — снос), [sounds.md](../../analysis/gameplay/sounds.md) (реплики ИИ).
 - Оригинал (установленная игра): `Sbz1/Models/Players/Boarrider/` (`BoarRider*.xmd`, `Boar*.xmd`), `Sbz1/Anim/Anim_Boarrider.xrg`, `Sbz1/Dialogues/Dlg_Boarrider.xrg` (строки 100/102/111/130/148 сверены).
-- Ремейк: [AI/](../../src/Reclave.Game.Server/AI/) (`AiCore.Behaviours.cs`, `AiCore.Combat.cs`, `AiCore.Impulses.cs`, `AiCore.Weapons.cs` и др.); границы: [stage-5-4-ai-core.md](../../docs/plans/stage-5-4-ai-core.md), [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md).
+- Ремейк: [AI/](../../src/Reclave.Game.Server/AI/) (`AiCore.Behaviours.cs`, `AiCore.Combat.cs`, `AiCore.Impulses.cs`, `AiCore.Weapons.cs` и др.); границы: план 5.4, план 5.5.
 
 Полные имена назначенных вариантов этого разбора: `Ai_Boarrider`, `Ai_Boarrider_L0`, `Ai_Boarrider_L1`, `Ai_Boarrider_L2`, `Ai_Boarrider_L3`.
 

@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $play = Join-Path $PSScriptRoot 'stage59-play.ps1'
 if (!$Desktop) { $Desktop = Join-Path $PSScriptRoot '../analysis/work/stage59/acceptance/native-game/reclave.exe' }
-if (!(Test-Path -LiteralPath $Desktop -PathType Leaf)) { throw 'Пакет UDP не собран. См. docs/plans/stage-5-9-udp.md, раздел «Запуск», либо задайте -Desktop <exe>.' }
+if (!(Test-Path -LiteralPath $Desktop -PathType Leaf)) { throw 'Пакет UDP не собран; соберите его или задайте -Desktop <exe>.' }
 $endpoint = "127.0.0.1:$Port"
 if (!(Test-Path -LiteralPath $Game -PathType Container)) { throw "Каталог игры не найден: $Game. Укажите -Game <каталог>." }
 $Game = (Resolve-Path -LiteralPath $Game).Path
@@ -156,4 +156,4 @@ finally {
     $summary['EndedUtc'] = [DateTimeOffset]::UtcNow.ToString('o')
     $summary | ConvertTo-Json | Set-Content -LiteralPath "$root/udp.json" -Encoding utf8
 }
-Write-Output "Сессия завершена; результат маршрута запишите в docs/plans/stage-5-9-udp.md: $root"
+Write-Output "Сессия завершена; результат маршрута: $root"

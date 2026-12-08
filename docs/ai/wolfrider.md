@@ -109,7 +109,7 @@
 - Расстановки: [wolfrider.json](../../analysis/work/muse-units/worlds/wolfrider.json) (10 миров, 127 инстансов); слияние: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`; покрытие: [world-summary.json](../../analysis/work/muse-units/world-summary.json).
 - Механика (без точечной перепроверки): [nightcrawler.md](nightcrawler.md) (ядро, восприятие, токены, личности, урон), [boarrider.md](boarrider.md) (зеркальный юнит, слияние), [ai.md](../../analysis/gameplay/ai.md) (дальности, оружие), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульсы, приказы), [objects.md](../../analysis/gameplay/objects.md) (коды `0x30/0x31/0x100B/0x100C/0x110/0x111`), [character.md](../../analysis/gameplay/character.md) (`0x100D`, смерть), [game.md](../../analysis/gameplay/game.md) (Survival).
 - Оригинал (установленная игра): `Sbz1/Models/Players/wolfrider/` (`WolfRider*.xmd`, `Wolf*.xmd`), `Sbz1/Anim/Anim_Wolfrider.xrg`, `Sbz1/Dialogues/Dlg_Wolfrider.xrg` (25–30, 40–41, 60–66, 100–112, 120–141 сверены).
-- Ремейк: [AI/](../../src/Reclave.Game.Server/AI/); границы: [stage-5-4-ai-core.md](../../docs/plans/stage-5-4-ai-core.md), [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md).
+- Ремейк: [AI/](../../src/Reclave.Game.Server/AI/); границы: план 5.4, план 5.5.
 
 Полные имена назначенных вариантов: Ai_Wolfrider, Ai_Wolfrider_L0, Ai_Wolfrider_L1, Ai_Wolfrider_L2, Ai_Wolfrider_L3.
 

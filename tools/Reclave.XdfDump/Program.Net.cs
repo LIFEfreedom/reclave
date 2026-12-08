@@ -20,7 +20,7 @@ using Reclave.Transport.LiteNetLib;
 namespace Reclave.XdfDump;
 
 /// <summary>
-/// The chain over UDP between processes (docs/plans/stage-4-network.md, step 9): this process is a
+/// The chain over UDP between processes (the stage 4 network plan, step 9): this process is a
 /// host — a server and its own client through the in-memory queue — that listens on the loopback
 /// address and starts N copies of itself as <c>net-join</c> clients. Every world goes in one session,
 /// through world changes. The server writes the digest of what each client will hold after each

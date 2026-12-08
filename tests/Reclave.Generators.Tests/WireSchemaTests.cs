@@ -7,7 +7,7 @@ using Xunit;
 namespace Reclave.Generators.Tests;
 
 /// <summary>
-/// The schema hash (docs/plans/stage-4-network.md, step 1): the same sources give the same hash in
+/// The schema hash (the stage 4 network plan, step 1): the same sources give the same hash in
 /// any order; a [Replicated] field moved, renamed or retyped, or a number of its enum, changes it,
 /// and so does any token of a [WireFormat] declaration — comments and spacing do not; a referenced
 /// assembly's hash folds into the one above it, and an assembly without a schema adds nothing.

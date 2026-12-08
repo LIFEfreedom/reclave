@@ -1,8 +1,9 @@
 # Enclave.exe: карта
 
 Адреса — виртуальные (imagebase `0x400000`). Полная таблица имён с основаниями:
-[names/enclave_exe.tsv](names/enclave_exe.tsv). IDC-скрипт для IDA:
-[ida/enclave_exe_names.idc](ida/enclave_exe_names.idc).
+[names/enclave_exe.tsv](names/enclave_exe.tsv). IDC-скрипт для IDA строится из неё локально:
+`python analysis/tools/mkidc.py analysis/names/enclave_exe.tsv > analysis/ida/enclave_exe_names.idc`
+(каталог `analysis/ida/` в репозиторий не входит).
 
 ## Модули Steam-версии
 

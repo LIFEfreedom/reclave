@@ -10,7 +10,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// Test blind spot С12 (docs/plans/test-blind-spots.md): collision with curved brushes on synthetic
+/// Test blind spot С12 (the test blind-spot list): collision with curved brushes on synthetic
 /// patches, as analysis/engine/collision.md §Кривые браши describes the engine (MXR.dll 10054B70 grid,
 /// 1005E150 line, 100CE2E0 sphere, 100CFF10 box).
 /// </summary>

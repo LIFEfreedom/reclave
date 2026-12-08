@@ -12,7 +12,7 @@ using Xunit;
 namespace Reclave.Engine.Tests;
 
 /// <summary>
-/// Players at one start (#7; docs/plans/stage-4-network.md, step 8): every one stands, the first on
+/// Players at one start (#7; the stage 4 network plan, step 8): every one stands, the first on
 /// the start, the others at the first places around it they could walk to with a floor under them,
 /// none inside another and none in noclip; a player with no such place waits for one, invisible and
 /// without a box, and stands when one frees; a respawn comes next to a teammate who stands on the start.

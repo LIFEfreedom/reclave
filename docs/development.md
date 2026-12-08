@@ -56,7 +56,7 @@
   ([analysis/README.md](../analysis/README.md)).
 - `docs/` — решения по ремейку: [план архитектуры](architecture.md) — слои сервера, клиента,
   протокола и транспорта, очередь в памяти, физика, персонажи, ИИ и звук;
-  [итог этапа 5](history.md#итог-этапа-5) содержит результаты и ограничения сдачи; меню, кампания Light/Dark, сохранения и музыка — [этап 6](plans/stage-6-game.md), полная приёмка ещё открыта.
+  [итог этапа 5](history.md#итог-этапа-5) содержит результаты и ограничения сдачи; меню, кампания Light/Dark, сохранения и музыка — этап 6, полная приёмка ещё открыта.
 
 ## Запуск
 
@@ -79,7 +79,7 @@ F3 — предсказание, F5/F6/F7 — лайтмапы, небо и ту
 
 Для записываемой ручной проверки отдельной миссии есть
 [запускатель 5.9.8](../tools/stage59-play.ps1); сборка пакета, журналы и маршруты —
-в [ручном отчёте](plans/stage-5-9-manual.md).
+в ручном отчёте.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-play.ps1 -World Celadia_Village_L
@@ -151,7 +151,7 @@ dotnet run --project src/Reclave.Server -- --world Csd01 --host 28000 --name "LA
 
 Для локальной проверки шага 5.9.9 [запускатель](../tools/stage59-udp.ps1) открывает две копии
 одной Native AOT сборки: хост и UDP-клиент. Сборка пакета, маршруты и журналы описаны
-в [проверке UDP](plans/stage-5-9-udp.md).
+в проверке UDP.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-udp.ps1 -World Deserted_Temple
@@ -193,10 +193,10 @@ HUD, реплики/челюсть, камеры роликов и эффект�
 dotnet run --project tools/Reclave.XdfDump -- ai-check "C:\Program Files (x86)\Steam\steamapps\common\Enclave\Sbz1" --vectors analysis/work/ai/golden-stage55 --motion --combat --scripts
 ~~~
 
-Ограничения и фактическая проверка — в [отчёте 5.5](plans/stage-5-5-verification.md);
+Ограничения и фактическая проверка — в отчёте 5.5;
 этап принят пользователем после проверки Celadia_Village_L 2026-10-04.
 Мелкие недочёты и остальные ручные проверки перенесены;
-[маршрут запуска](plans/stage-5-5-manual.md) сохранён.
+маршрут запуска сохранён.
 Исследовательский корпус, ресурсы и логи остаются локальными.
 
 Проверка навигационных таблиц всех миров и сверка с локальным исследовательским корпусом
@@ -215,7 +215,7 @@ dotnet run --project tools/Reclave.XdfDump -- nav-check "C:\Program Files (x86)\
 У запроса одно активное следование: `New` и повторный `Follow` очищают прежнее.
 Отзыв места отменяет ленивый поиск; следование может возобновить его после выдачи места.
 Сетки `0x100` распознаются, но поиск по ним не исполняется.
-Подробности и результаты — в [плане 5.3](plans/stage-5-3-navigation.md).
+Подробности и результаты — в плане 5.3.
 
 Проверка цепочки сервер → очередь → клиент на всех мирах установки:
 
@@ -236,7 +236,7 @@ dotnet run --project tools/Reclave.XdfDump -- net-check "C:\Program Files (x86)\
 ```
 
 Покрытие Engine.Tests и Formats.Tests (coverlet) с таблицей по сборкам в `TestResults/coverage/summary.md`;
-CI делает то же отдельным шагом. База и слепые зоны — в [отдельном документе](plans/test-blind-spots.md):
+CI делает то же отдельным шагом. База и слепые зоны — в отдельном документе:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/coverage.ps1 -NoBuild

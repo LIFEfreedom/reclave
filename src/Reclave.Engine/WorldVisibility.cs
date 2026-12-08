@@ -6,7 +6,7 @@ namespace Reclave.Engine;
 
 /// <summary>
 /// What the portal leaves of a world see of each other (analysis/engine/visibility.md;
-/// docs/plans/stage-4-network.md, step 7): the leaf of a point and the leaves of a box as the
+/// the stage 4 network plan, step 7): the leaf of a point and the leaves of a box as the
 /// engine's scene graph finds them, and the PVS rows, each decoded once. The server's interest uses
 /// it; the client's culling can later. A leaf always sees itself — four rows of the game are shorter
 /// than their leaf count, and the original filled their tail with the previous row's bits, so the last

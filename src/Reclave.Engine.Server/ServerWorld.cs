@@ -334,7 +334,7 @@ public sealed class ServerWorld
 
     /// <summary>
     /// The clients loaded the world: the pause the world change set ends (GameWorld.dll 100B4BE0 — the
-    /// original's first client; the network decides when, docs/plans/stage-4-network.md, fork 1); the
+    /// original's first client; the network decides when, the stage 4 network plan, fork 1); the
     /// host's own pause stays.
     /// </summary>
     public void ClientLoaded() => PausedForLoading = false;
@@ -708,7 +708,7 @@ public sealed class ServerWorld
     /// registered under <paramref name="className"/> after the update's object messages. The original
     /// sent it to every client in the game; here only a client whose interest sees the point gets it —
     /// a cube of ±8 round it, as the scene graph links an object there (the remake's choice, for
-    /// bandwidth: docs/plans/stage-5-7-preparation.md). At most <see cref="ClassMessage.MaxBytes"/>.
+    /// bandwidth: the stage 5.7 preparation plan). At most <see cref="ClassMessage.MaxBytes"/>.
     /// </summary>
     public void SendClassMessage(string className, Vector3 point, ReadOnlySpan<byte> data)
     {

@@ -1,7 +1,7 @@
 ﻿<##
 Запуск ручного маршрута 5.9.8. Без -World выводит перечень миров.
 Пример: powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-play.ps1 -World Iellon_Dungeon
-Результат прохождения записывается человеком в docs/plans/stage-5-9-manual.md.
+Результат прохождения записывает человек.
 ##>
 #Requires -Version 5.1
 [CmdletBinding()]
@@ -39,7 +39,7 @@ if (!$World) {
 }
 if (!$Desktop) { $Desktop = Join-Path $PSScriptRoot '../analysis/work/stage59/acceptance/native-game/reclave.exe' }
 if (!(Test-Path -LiteralPath $Desktop -PathType Leaf)) {
-    throw 'Пакет игры не собран. См. docs/plans/stage-5-9-manual.md, раздел «Запуск»; либо задайте -Desktop <exe>.'
+    throw 'Пакет игры не собран; соберите его или задайте -Desktop <exe>.'
 }
 $desktopPath = (Resolve-Path -LiteralPath $Desktop).Path
 if (!(Test-Path -LiteralPath $Game -PathType Container)) { throw "Каталог игры не найден: $Game. Укажите -Game <каталог>." }
@@ -104,7 +104,7 @@ $metadata = [ordered]@{
 }
 $metadata | ConvertTo-Json | Set-Content -LiteralPath "$sessionDirectory/session.json" -Encoding utf8
 Write-Output "Предварительная сессия: $sessionDirectory"
-Write-Output 'После игры запишите маршрут, конец и непроверенные пункты; точки ИИ №59 — docs/plans/ai-full-frame-manual-solo.md.'
+Write-Output 'После игры запишите маршрут, конец и непроверенные пункты, а также точки ИИ №59.'
 
 # Windows CRT: удваиваем слеши перед кавычкой и перед закрывающей кавычкой.
 # Arguments доступен и в Windows PowerShell 5.1 (.NET Framework).

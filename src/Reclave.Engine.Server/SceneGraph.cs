@@ -185,7 +185,7 @@ internal sealed class SceneGraph
 }
 
 /// <summary>
-/// What one client is to get (docs/plans/stage-4-network.md, step 7): the objects the PVS of its
+/// What one client is to get (the stage 4 network plan, step 7): the objects the PVS of its
 /// player's eye sees (the answer to 0x20), everything linked everywhere or INVISIBLE (fork 8), its
 /// own object and the game object, and the parents of all of these (a child never goes before its
 /// parent) and what their copies need (<see cref="ServerObject.ClientNeeds"/>: the targets of a path

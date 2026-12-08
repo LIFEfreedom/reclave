@@ -21,6 +21,10 @@ __pycache__/
 *.i64
 *.idb
 analysis/work/
+analysis/ida/
+docs/review/
+docs/plans/
+docs/archive/plans/
 
 # original game files and saves: the remake reads them from the user's install
 *.xrg

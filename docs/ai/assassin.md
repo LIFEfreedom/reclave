@@ -100,7 +100,7 @@
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, точность, выбор оружия, команды), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Survive/Hold/Patrol/Engage, личности, импульсы), [rpg.md](../../analysis/gameplay/rpg.md) (лук/арбалет, расход, ближний бой), [character.md](../../analysis/gameplay/character.md) (появление/смерть), [sounds.md](../../analysis/gameplay/sounds.md) (реплики 60–66); рельсы дракона — `dragon.md` (неприменимо, у ассасина нет особых ядер).
 - Функции: `GC:0x100A2C40` команды, `GC:0x10093140` рейтинг ближнего, `GC:0x10096870` баллистика, `GC:0x10090B80` точность, `GC:0x100922D0` смена оружия, `GC:0x100AD750` импульсы, `GC:0x101462A0` появление, `GC:0x1014FC80` смерть, `GC:0x100D3390` урон, `GW:0x100B68E0` создание. Слияние блоков: `MSystem:0x100A9230`.
 - Оригинал (не копировать): `Sbz1/Models/Players/assassin/`, `Sbz1/Anim/Anim_Assassin.xrg`, `Sbz1/Dialogues/Dlg_Assassin.xrg`.
-- Ремейк: [AiCore.Combat.cs](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs), `AiWeapon.cs`, `AiWeaponRules.cs`, `AiCore.Weapons.cs`, `AiConfiguration.cs`; [TemplateLibrary.cs](../../src/Reclave.Formats/Registry/TemplateLibrary.cs); решения: [architecture.md](../../docs/architecture.md) (Р15, п. 6), [stage-5-4-ai-core.md](../../docs/plans/stage-5-4-ai-core.md), [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md).
+- Ремейк: [AiCore.Combat.cs](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs), `AiWeapon.cs`, `AiWeaponRules.cs`, `AiCore.Weapons.cs`, `AiConfiguration.cs`; [TemplateLibrary.cs](../../src/Reclave.Formats/Registry/TemplateLibrary.cs); решения: [architecture.md](../../docs/architecture.md) (Р15, п. 6), план 5.4, план 5.5.
 
 ## Дополнение: динамические волны Survival
 

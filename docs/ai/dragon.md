@@ -372,7 +372,7 @@ wait/standfast/flank` нет — default 10; `ai_tauntchance` — default 20. П
   [AiDragonRules.cs](../../src/Reclave.Game.Server/AI/AiDragonRules.cs),
   [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs) (id 79, `AI_IMMORTAL`),
   [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs) (кламп бессмертия),
-  [stage-5-5-ai-combat-script.md](../../docs/plans/stage-5-5-ai-combat-script.md) (боссы отложены на 5.8).
+  план 5.5 (боссы отложены на 5.8).
 
 Легенда: «подтверждено» — оригинальная функция/данные/бинарь мира; «вывод» — следствие из кода
 без прямого теста; «не установлено» — проверить не удалось. Длинный декомпиляторный код не

@@ -671,7 +671,7 @@ public sealed partial class CharacterObject
             _placeOrigin = World.WorldMatrix(Index).Translation;
             if (!PlacePlayer(side, type))
             {
-                // Its own state, not noclip (docs/plans/stage-4-network.md, fork 6): invisible, without
+                // Its own state, not noclip (the stage 4 network plan, fork 6): invisible, without
                 // a box, its records doing nothing, until a place frees.
                 World.Log?.Invoke($"No place for player {State.PlayerNumber} near {_placeOrigin}: it waits for one.");
                 _waitingForPlace = true;
@@ -813,7 +813,7 @@ public sealed partial class CharacterObject
         }
     }
 
-    // A player (#7; docs/plans/stage-4-network.md, step 8): its own place if its box fits there, else
+    // A player (#7; the stage 4 network plan, step 8): its own place if its box fits there, else
     // the first of the places around it (as an NPC's) that it could have walked to — nothing solid
     // between the start and the place at half its height — and where something holds it up within
     // MaxDrop below its feet, and its box fits. Other characters do not block the way, only the place.

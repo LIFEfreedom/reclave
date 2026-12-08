@@ -242,7 +242,7 @@ ancient`; `Hold`, `MAXDISTANCE 1`, `SIGHT 1`, `HEARING 1`, `FOV 1`;
 - Миры: [ancestorhead.json](../../analysis/work/muse-units/worlds/ancestorhead.json),
   [coop_objects.json](../../analysis/work/coop_objects.json) (`ancestors.XW` 200/206/
   207/210/230/233/236/246/471–474/552–553; `Ark_Moor_D.XW`
-  535–537/544/573–574/602), [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (`Templates`, `Worlds[].Ai`), stage-5.5
+  535–537/544/573–574/602), [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (`Templates`, `Worlds[].Ai`), план 5.5
   [stage55-census-managed-delivery.json](../../analysis/work/ai/stage55/stage55-census-managed-delivery.json) (`Commands`: импульсы 30/5/29 к `AHead`).
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, восприятие,
   команды, активация), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md)
