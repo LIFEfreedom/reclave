@@ -1,0 +1,701 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entries": [
+    "100A2C40",
+    "100A7340",
+    "1009EE90",
+    "100AD750",
+    "100A9400",
+    "100A32E0",
+    "10089DB0",
+    "100A8900"
+  ],
+  "enemy": {
+    "value": 1,
+    "unchangedKnowledge": true
+  },
+  "missingKnowledge": {
+    "result": -1,
+    "unchangedKnowledge": true
+  },
+  "allyRegistration": {
+    "result": -1,
+    "unchangedKnowledge": true
+  },
+  "followSignals": {
+    "near": 1,
+    "far": 0
+  },
+  "followOrders": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "inactiveScriptPriority": 0,
+  "pauseAfterFollow": {
+    "activation": 0,
+    "follow": 0,
+    "orders": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pathState": 3,
+    "soundFree": false
+  },
+  "stickySpotsUs": [
+    {
+      "flags": 132,
+      "checked": 128,
+      "value": true,
+      "resultFlags": 132,
+      "resultChecked": 132
+    },
+    {
+      "flags": 4,
+      "checked": 128,
+      "value": false,
+      "resultFlags": 0,
+      "resultChecked": 132
+    }
+  ],
+  "negativeFriend": {
+    "value": false,
+    "flags": 0,
+    "checked": 0
+  },
+  "hostileLookup": {
+    "value": false,
+    "flags": 128,
+    "checked": 156
+  },
+  "alert": {
+    "flags": 136,
+    "checked": 136
+  },
+  "scriptOnly": {
+    "entry": "100A6480",
+    "frame": [
+      1,
+      28,
+      2,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "knowledge": []
+  },
+  "underAttack": {
+    "entry": "100A4C90",
+    "berserker": "1009D530",
+    "rows": [
+      {
+        "injured": false,
+        "flags": 0,
+        "checked": 0,
+        "result": false
+      },
+      {
+        "injured": false,
+        "flags": 16,
+        "checked": 0,
+        "result": false
+      },
+      {
+        "injured": false,
+        "flags": 16,
+        "checked": 16,
+        "result": true
+      },
+      {
+        "injured": false,
+        "flags": 0,
+        "checked": 16,
+        "result": false
+      },
+      {
+        "injured": true,
+        "flags": 0,
+        "checked": 0,
+        "result": true
+      }
+    ]
+  },
+  "personalityAcrossBehaviour": {
+    "entry": "100AC7F0",
+    "substituted": [
+      "server.FindName: fixture-enemy=7"
+    ],
+    "before": [
+      17,
+      31,
+      52
+    ],
+    "after": [
+      17,
+      31,
+      52
+    ]
+  },
+  "meleeScan": {
+    "entry": "100A0E10",
+    "substituted": [
+      "per-entry MeleeThreat: false, capture ordinal"
+    ],
+    "rows": [
+      {
+        "known": 0,
+        "queries": [],
+        "result": false
+      },
+      {
+        "known": 1,
+        "queries": [
+          0
+        ],
+        "result": false
+      },
+      {
+        "known": 2,
+        "queries": [
+          0,
+          1
+        ],
+        "result": false
+      }
+    ]
+  },
+  "noiseAcrossBehaviour": {
+    "entry": "100AC7F0",
+    "before": {
+      "turning": true,
+      "investigating": true,
+      "point": [
+        17.0,
+        31.0,
+        52.0
+      ],
+      "timer": 19
+    },
+    "after": {
+      "turning": true,
+      "investigating": true,
+      "point": [
+        17.0,
+        31.0,
+        52.0
+      ],
+      "timer": 19
+    }
+  },
+  "patrolPublishedLook": {
+    "npc": 564,
+    "entry": "100A3510",
+    "point": [
+      572.3125,
+      918.14208984375,
+      -12.999000549316406
+    ],
+    "position": [
+      571.3125,
+      918.14208984375,
+      -56.999000549316406
+    ],
+    "eyeOffset": [
+      0.0,
+      0.0,
+      44.0
+    ],
+    "look": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "behaviourEntry": "1007E970",
+    "journalSha256": "a9e7f07a3b3707b5195d742fe39f2bdb8813bf0d13fc80ac1a466420c44667f7",
+    "tick": 2
+  },
+  "flankKeepsGoal": {
+    "entry": "100A5830",
+    "substituted": [
+      "personality.CanAttack/CanBlock: false",
+      "FreeCombatPoint: invalid",
+      "MoveTowards: capture"
+    ],
+    "goal": [
+      1.0,
+      0.0,
+      80.0
+    ],
+    "calls": [
+      {
+        "point": [
+          1.0,
+          0.0,
+          80.0
+        ],
+        "speed": 4.0
+      }
+    ]
+  },
+  "flankDirection": {
+    "entry": "100A5830",
+    "substituted": [
+      "personality.CanAttack/CanBlock: false",
+      "FreeCombatPoint: capture heading",
+      "MoveTowards: capture"
+    ],
+    "rows": [
+      {
+        "bodyHeading": 0.0,
+        "heading": 0.25
+      },
+      {
+        "bodyHeading": 1.0,
+        "heading": 0.25
+      },
+      {
+        "bodyHeading": -1.0,
+        "heading": 0.25
+      }
+    ]
+  },
+  "rootChangePath": {
+    "entry": "100AC7F0",
+    "substituted": [
+      "FindName PATH: fixture target7"
+    ],
+    "rows": [
+      {
+        "pathStarted": false,
+        "messages": []
+      },
+      {
+        "pathStarted": true,
+        "messages": []
+      }
+    ]
+  },
+  "flankChargeFallback": {
+    "entry": "100A5830",
+    "substituted": [
+      "personality.CanAttack/CanBlock: false",
+      "FreeCombatPoint invalid, Evade false",
+      "movement capture"
+    ],
+    "calls": [
+      "canAttack",
+      "canAttack"
+    ]
+  },
+  "bypassDirection": {
+    "entry": "100AA300",
+    "substituted": [
+      "FreeCombatPoint captures heading, fixed point",
+      "stuck query false",
+      "MoveTowards capture"
+    ],
+    "heading": -0.21933043003082275,
+    "draws": [
+      {
+        "site": "100AA405",
+        "raw": 18467
+      },
+      {
+        "site": "100AA441",
+        "raw": 6334
+      }
+    ]
+  },
+  "retreatWithoutNavigation": {
+    "entry": "100A4D20",
+    "substituted": [
+      "MeleeThreat true"
+    ],
+    "result": false,
+    "moveFree": true,
+    "draws": []
+  },
+  "freePointNavigation": {
+    "entry": "100A45C0",
+    "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+    "boundaries": "Snap identity and navigation Straight true; no body collision override is used by this native function",
+    "position": [
+      0,
+      0,
+      82
+    ],
+    "radius": 33,
+    "point": [
+      33.0,
+      0.0,
+      82.0
+    ],
+    "calls": [
+      "snap",
+      "snap",
+      "straight"
+    ]
+  },
+  "battleIntensity": {
+    "entry": "100A7CB0",
+    "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+    "rows": [
+      {
+        "flags": 0,
+        "result": 0
+      },
+      {
+        "flags": 2,
+        "result": 0
+      },
+      {
+        "flags": 4,
+        "result": 1
+      }
+    ]
+  },
+  "freePointSnappedStart": {
+    "entry": "100A45C0",
+    "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+    "boundaries": "Snap returns cell centers on the floor at84; navigation Straight true; no body collision override is used by this native function",
+    "position": [
+      0,
+      0,
+      70
+    ],
+    "radius": 33,
+    "point": [
+      36.0,
+      4.0,
+      84.0
+    ],
+    "calls": [
+      "snap",
+      "snap",
+      {
+        "straightStart": [
+          4.0,
+          4.0,
+          84.0
+        ]
+      }
+    ]
+  },
+  "patrolCatchUp": {
+    "entry": "1007E970",
+    "source": "analysis\\work\\ai-corrections\\evidence-cf38\\managed\\temple-motion-p1-shadow-0.jsonl",
+    "sourceSha256": "69eeb994fcf0e5bc873002b35abf45c7886514428c9c44d030f39ad2f3cdc763",
+    "npc": 564,
+    "rows": [
+      {
+        "tick": 112,
+        "pathState": -6,
+        "look": [
+          {
+            "npc": 564,
+            "entry": "100A3510",
+            "point": [
+              611.9279174804688,
+              917.700927734375,
+              -12.748920440673828
+            ],
+            "position": [
+              610.9732055664062,
+              917.9984130859375,
+              -56.74892044067383
+            ],
+            "eyeOffset": [
+              0.0,
+              0.0,
+              44.0
+            ],
+            "look": [
+              0.0,
+              0.0,
+              0.0403900146484375
+            ]
+          }
+        ],
+        "frame": "ARwCBgEAAAAAAPcBAwYBAMsAYgAAAAEEAQAAAAAA"
+      },
+      {
+        "tick": 113,
+        "pathState": 3,
+        "look": [
+          {
+            "npc": 564,
+            "entry": "100A3510",
+            "point": [
+              616.701904296875,
+              918.1309204101562,
+              -12.346683502197266
+            ],
+            "position": [
+              615.7631225585938,
+              918.4754028320312,
+              -56.346683502197266
+            ],
+            "eyeOffset": [
+              0.0,
+              0.0,
+              44.0
+            ],
+            "look": [
+              0.0,
+              0.0,
+              0.048065185546875
+            ]
+          }
+        ],
+        "frame": "ARwCBgEAAAAAAAYCAwYBAMUAbAAAAAEEAQAAAAAA"
+      },
+      {
+        "tick": 114,
+        "pathState": 3,
+        "look": [
+          {
+            "npc": 564,
+            "entry": "100A3510",
+            "point": [
+              621.4929809570312,
+              918.6842041015625,
+              -11.925613403320312
+            ],
+            "position": [
+              620.5728149414062,
+              919.0758056640625,
+              -55.92561340332031
+            ],
+            "eyeOffset": [
+              0.0,
+              0.0,
+              44.0
+            ],
+            "look": [
+              0.0,
+              0.0,
+              0.975921630859375
+            ]
+          }
+        ],
+        "frame": "ARwCBgEAAAAAAI8WAwYBAL4AdgAAAAEEAQAAAAAA"
+      },
+      {
+        "tick": 115,
+        "pathState": 3,
+        "look": [
+          {
+            "npc": 564,
+            "entry": "100A3510",
+            "point": [
+              626.3115234375,
+              919.422119140625,
+              -11.484489440917969
+            ],
+            "position": [
+              625.391357421875,
+              919.813720703125,
+              -55.48448944091797
+            ],
+            "eyeOffset": [
+              0.0,
+              0.0,
+              44.0
+            ],
+            "look": [
+              0.0,
+              0.0,
+              0.9752655029296875
+            ]
+          }
+        ],
+        "frame": "ARwCBgEAAAAAALoWAwYBAAAAAAAAAAEEAQAAAAAA"
+      }
+    ]
+  },
+  "patrolCatchDispatch": {
+    "entry": "1007E970",
+    "boundaries": "Existing CWO path; Look captured, MoveTo returnsfalse; native behaviour executes its own branch and retains catch state",
+    "calls": [
+      {
+        "call": "look",
+        "point": [
+          1.0,
+          0.0,
+          144.0
+        ]
+      },
+      {
+        "call": "move",
+        "point": [
+          100.0,
+          100.0,
+          80.0
+        ],
+        "partial": 0
+      }
+    ],
+    "catching": true
+  },
+  "followCatchThresholds": {
+    "entry": "1009F9A0",
+    "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+    "boundaries": "Existing path CWO; Snap returns invalid and records its arguments; Look/MoveTowards/Idle are terminal captures",
+    "rows": [
+      {
+        "catchingBefore": false,
+        "distance": 32,
+        "catchPoint": 100,
+        "catchingAfter": false,
+        "snaps": []
+      },
+      {
+        "catchingBefore": false,
+        "distance": 33,
+        "catchPoint": 100,
+        "catchingAfter": true,
+        "snaps": [
+          {
+            "horizontal": 10,
+            "vertical": 2
+          },
+          {
+            "horizontal": 20,
+            "vertical": 3
+          }
+        ]
+      },
+      {
+        "catchingBefore": true,
+        "distance": 16,
+        "catchPoint": 100,
+        "catchingAfter": true,
+        "snaps": []
+      },
+      {
+        "catchingBefore": true,
+        "distance": 15,
+        "catchPoint": 100,
+        "catchingAfter": false,
+        "snaps": []
+      },
+      {
+        "catchingBefore": true,
+        "distance": 40,
+        "catchPoint": 0,
+        "catchingAfter": true,
+        "snaps": [
+          {
+            "horizontal": 10,
+            "vertical": 2
+          },
+          {
+            "horizontal": 20,
+            "vertical": 3
+          }
+        ]
+      },
+      {
+        "catchingBefore": true,
+        "distance": 40,
+        "catchPoint": 16,
+        "catchingAfter": true,
+        "snaps": []
+      }
+    ]
+  },
+  "freePointSearchSide": {
+    "entry": "100A45C0",
+    "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+    "boundaries": "Snap identity; first navigation Straight refuses, second accepts",
+    "rows": [
+      {
+        "raw": 41,
+        "point": [
+          3.918869928272537e-15,
+          -64.0,
+          82.0
+        ],
+        "candidates": [
+          [
+            64.0,
+            0.0,
+            82.0
+          ],
+          [
+            3.918869928272537e-15,
+            -64.0,
+            82.0
+          ]
+        ]
+      },
+      {
+        "raw": 32694,
+        "point": [
+          3.918869928272537e-15,
+          64.0,
+          82.0
+        ],
+        "candidates": [
+          [
+            64.0,
+            0.0,
+            82.0
+          ],
+          [
+            3.918869928272537e-15,
+            64.0,
+            82.0
+          ]
+        ]
+      }
+    ]
+  },
+  "stationaryMovementHistory": {
+    "entry": "100B4740",
+    "boundaries": "Action returns without MoveTowards; remaining Refresh executes unmodified",
+    "previousSpeed": -1.0,
+    "previousCoefficient": -1.0
+  },
+  "busyMovementHistory": {
+    "entry": "100A3650",
+    "previousSpeed": 4.0,
+    "previousCoefficient": 1.1999999284744263,
+    "move": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

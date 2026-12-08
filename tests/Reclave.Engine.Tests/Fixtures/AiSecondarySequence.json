@@ -1,0 +1,42 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "init": "10095530",
+  "refresh": "100955F0",
+  "beforeClass": 1,
+  "afterClass": 1,
+  "equipped": -1,
+  "selected": -1,
+  "decision": {
+    "skill": 40,
+    "tick": 9,
+    "result": 4,
+    "blocking": false,
+    "movement": 0,
+    "facing": 1,
+    "draws": [
+      {
+        "site": "1007B0D0",
+        "raw": 11478
+      },
+      {
+        "site": "1009CA6B",
+        "raw": 29358
+      },
+      {
+        "site": "1007B14D",
+        "raw": 26962
+      },
+      {
+        "site": "1007B231",
+        "raw": 24464
+      }
+    ]
+  },
+  "reservation": {
+    "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+    "entry": "1008BF70",
+    "getter": "1008CB40",
+    "occupied": true,
+    "action": 0
+  }
+}

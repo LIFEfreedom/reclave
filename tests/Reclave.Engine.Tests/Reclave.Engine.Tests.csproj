@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsAotCompatible>false</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Fixtures\AiScriptActivation.json" LogicalName="AiScriptActivation.json" />
+    <EmbeddedResource Include="Fixtures\AiPersonalityTiming.json" LogicalName="AiPersonalityTiming.json" />
+    <EmbeddedResource Include="Fixtures\AiCoreContracts.json" LogicalName="AiCoreContracts.json" />
+    <EmbeddedResource Include="Fixtures\AiNoiseSequence.json" LogicalName="AiNoiseSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiLookSequence.json" LogicalName="AiLookSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiScriptRelease.json" LogicalName="AiScriptRelease.json" />
+    <EmbeddedResource Include="Fixtures\AiMeleeSequence.json" LogicalName="AiMeleeSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiPassiveSequence.json" LogicalName="AiPassiveSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiHearingSequence.json" LogicalName="AiHearingSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiStartupSequence.json" LogicalName="AiStartupSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiPerceptionSequence.json" LogicalName="AiPerceptionSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiTargetSequence.json" LogicalName="AiTargetSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiAimSequence.json" LogicalName="AiAimSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiPursuitSequence.json" LogicalName="AiPursuitSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiControlSequence.json" LogicalName="AiControlSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiSecondarySequence.json" LogicalName="AiSecondarySequence.json" />
+    <EmbeddedResource Include="Fixtures\AiArrivalSequence.json" LogicalName="AiArrivalSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiVoiceSequence.json" LogicalName="AiVoiceSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiRegistrationSequence.json" LogicalName="AiRegistrationSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiDamageSequence.json" LogicalName="AiDamageSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiChargeSequence.json" LogicalName="AiChargeSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiWraithIdleSequence.json" LogicalName="AiWraithIdleSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiWraithSpottedSequence.json" LogicalName="AiWraithSpottedSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiDodgeSequence.json" LogicalName="AiDodgeSequence.json" />
+    <EmbeddedResource Include="Fixtures\AiEvadeSequence.json" LogicalName="AiEvadeSequence.json" />
+    <EmbeddedResource Include="Fixtures\CombatEffects.json" LogicalName="CombatEffects.json" />
+    <EmbeddedResource Include="Fixtures\OriginalBlink.json" LogicalName="OriginalBlink.json" />
+    <EmbeddedResource Include="Fixtures\OriginalFlyerPose.json" LogicalName="OriginalFlyerPose.json" />
+    <EmbeddedResource Include="Fixtures\BrightnessRamp.json" LogicalName="BrightnessRamp.json" />
+    <EmbeddedResource Include="Fixtures\LodCamera.json" LogicalName="LodCamera.json" />
+    <EmbeddedResource Include="Fixtures\GuiModelView.json" LogicalName="GuiModelView.json" />
+    <EmbeddedResource Include="Fixtures\Flare.json" LogicalName="Flare.json" />
+    <EmbeddedResource Include="Fixtures\FlareCamera.json" LogicalName="FlareCamera.json" />
+    <EmbeddedResource Include="Fixtures\Wraith.json" LogicalName="Wraith.json" />
+    <EmbeddedResource Include="Fixtures\WraithAttack.json" LogicalName="WraithAttack.json" />
+    <EmbeddedResource Include="Fixtures\Flyer.json" LogicalName="Flyer.json" />
+    <EmbeddedResource Include="Fixtures\Dragon.json" LogicalName="Dragon.json" />
+    <EmbeddedResource Include="Fixtures\Durzu.json" LogicalName="Durzu.json" />
+    <EmbeddedResource Include="Fixtures\Vatar.json" LogicalName="Vatar.json" />
+    <EmbeddedResource Include="Fixtures\Zurana.json" LogicalName="Zurana.json" />
+    <EmbeddedResource Include="Fixtures\ZuranaBehaviour.json" LogicalName="ZuranaBehaviour.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Reclave.Diagnostics\Reclave.Diagnostics.csproj" />
+    <ProjectReference Include="..\Reclave.TestKit\Reclave.TestKit.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Reclave.Game.Server\Reclave.Game.Server.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Game.Client\Reclave.Game.Client.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Audio\Reclave.Audio.csproj" />
+    <!-- Procedural model geometry is built on the CPU and tested without a device. -->
+    <ProjectReference Include="..\..\src\Reclave.Rendering\Reclave.Rendering.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Transport\Reclave.Transport.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Transport.LiteNetLib\Reclave.Transport.LiteNetLib.csproj" />
+    <!-- DesktopGame is internal; the layer rules pin the host's references too. -->
+    <ProjectReference Include="..\..\src\Reclave.Desktop\Reclave.Desktop.csproj" />
+    <!-- The dedicated server (#25) runs in-process against real UDP clients. -->
+    <ProjectReference Include="..\..\src\Reclave.Server\Reclave.Server.csproj" />
+    <!-- ViewerCli is internal too: the viewer's console dispatch is tested like the game's. -->
+    <ProjectReference Include="..\..\tools\Reclave.LevelViewer\Reclave.LevelViewer.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Generators\Reclave.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

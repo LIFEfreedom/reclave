@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path=".gitattributes" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Reclave.Engine.Tests/Reclave.Engine.Tests.csproj" />
+    <Project Path="tests/Reclave.Formats.Tests/Reclave.Formats.Tests.csproj" />
+    <Project Path="tests/Reclave.Generators.Tests/Reclave.Generators.Tests.csproj" />
+    <Project Path="tests/Reclave.TestKit/Reclave.TestKit.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Reclave.LevelViewer/Reclave.LevelViewer.csproj" />
+    <Project Path="tools/Reclave.XdfDump/Reclave.XdfDump.csproj" />
+  </Folder>
+  <Project Path="src/Reclave.Audio/Reclave.Audio.csproj" />
+  <Project Path="src/Reclave.Desktop/Reclave.Desktop.csproj" />
+  <Project Path="src/Reclave.Diagnostics/Reclave.Diagnostics.csproj" />
+  <Project Path="src/Reclave.Engine/Reclave.Engine.csproj" />
+  <Project Path="src/Reclave.Engine.Client/Reclave.Engine.Client.csproj" />
+  <Project Path="src/Reclave.Engine.Server/Reclave.Engine.Server.csproj" />
+  <Project Path="src/Reclave.Formats/Reclave.Formats.csproj" />
+  <Project Path="src/Reclave.Game/Reclave.Game.csproj" />
+  <Project Path="src/Reclave.Game.Client/Reclave.Game.Client.csproj" />
+  <Project Path="src/Reclave.Game.Server/Reclave.Game.Server.csproj" />
+  <Project Path="src/Reclave.Generators/Reclave.Generators.csproj" />
+  <Project Path="src/Reclave.Media/Reclave.Media.csproj" />
+  <Project Path="src/Reclave.Protocol/Reclave.Protocol.csproj" />
+  <Project Path="src/Reclave.Rendering/Reclave.Rendering.csproj" />
+  <Project Path="src/Reclave.Server/Reclave.Server.csproj" />
+  <Project Path="src/Reclave.Transport/Reclave.Transport.csproj" />
+  <Project Path="src/Reclave.Transport.LiteNetLib/Reclave.Transport.LiteNetLib.csproj" />
+</Solution>

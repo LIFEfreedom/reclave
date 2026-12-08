@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+    <!-- Product video decoding next to the video headers: BinkInfo lives in Formats.Videos. -->
+    <ProjectReference Include="..\Reclave.Formats\Reclave.Formats.csproj" />
+  </ItemGroup>
+</Project>

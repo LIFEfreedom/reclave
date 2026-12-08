@@ -1,0 +1,15 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100B4740",
+  "journalSha256": "486dea92cb63637db697aeebf9a1f64a6495859fdcbf50c46aa81b11d0c9eb74",
+  "rows": [
+    {
+      "tick": 10,
+      "source": 737,
+      "targets": [
+        1002,
+        564
+      ]
+    }
+  ]
+}

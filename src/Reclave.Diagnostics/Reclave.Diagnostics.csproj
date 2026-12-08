@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Диагностические стенды и разборы: наблюдают обе стороны, как хост, но без MonoGame. -->
+    <ProjectReference Include="..\Reclave.Engine\Reclave.Engine.csproj" />
+    <ProjectReference Include="..\Reclave.Engine.Server\Reclave.Engine.Server.csproj" />
+    <ProjectReference Include="..\Reclave.Engine.Client\Reclave.Engine.Client.csproj" />
+    <ProjectReference Include="..\Reclave.Formats\Reclave.Formats.csproj" />
+    <ProjectReference Include="..\Reclave.Game\Reclave.Game.csproj" />
+    <ProjectReference Include="..\Reclave.Game.Server\Reclave.Game.Server.csproj" />
+    <ProjectReference Include="..\Reclave.Game.Client\Reclave.Game.Client.csproj" />
+    <ProjectReference Include="..\Reclave.Protocol\Reclave.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="reclave" />
+    <InternalsVisibleTo Include="xdfdump" />
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+  </ItemGroup>
+</Project>

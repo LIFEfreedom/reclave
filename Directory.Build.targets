@@ -1,0 +1,28 @@
+<Project>
+  <!-- Единое место для съёма publish-свойств со ссылок на анализаторы Generators (раньше дубль в 7 csproj).
+       Покрыты обе формы относительных путей (src/* и tests/*); проект на другой глубине — дописать сюда. -->
+  <ItemGroup>
+    <ProjectReference Update="..\Reclave.Generators\Reclave.Generators.csproj;..\..\src\Reclave.Generators\Reclave.Generators.csproj"
+                      GlobalPropertiesToRemove="PublishAot;PublishTrimmed;PublishSingleFile;PublishReadyToRun;RuntimeIdentifier;RuntimeIdentifiers;SelfContained" />
+  </ItemGroup>
+  <!-- SDK записывает SourceRevisionId в InformationalVersion; отдельно отмечаем локальные изменения. -->
+  <Target Name="MeasurementWorkingTree" BeforeTargets="GetAssemblyAttributes"
+          Condition="'$(MSBuildProjectName)' == 'Reclave.Desktop' Or '$(MSBuildProjectName)' == 'Reclave.XdfDump'">
+    <Exec Command="git --no-optional-locks status --porcelain --untracked-files=normal -- src tools" WorkingDirectory="$(MSBuildThisFileDirectory)"
+          ConsoleToMSBuild="true" StandardOutputImportance="Low" ContinueOnError="true" IgnoreExitCode="true">
+      <Output TaskParameter="ConsoleOutput" ItemName="MeasurementChanges" />
+      <Output TaskParameter="ExitCode" PropertyName="MeasurementExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <MeasurementTree>clean</MeasurementTree>
+      <MeasurementTree Condition="'@(MeasurementChanges)' != ''">dirty</MeasurementTree>
+      <MeasurementTree Condition="'$(MeasurementExitCode)' != '0'">unknown</MeasurementTree>
+    </PropertyGroup>
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>WorkingTree</_Parameter1>
+        <_Parameter2>$(MeasurementTree)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+</Project>

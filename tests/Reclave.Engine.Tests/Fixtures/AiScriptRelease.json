@@ -1,0 +1,110 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "sourceSha256": "aeb1e38e4c1469c0cbb4ac5630967f7c3ab71cc718a17d9cbddfc3e7b70c57a4",
+  "source": {
+    "world": "Celadia_Village_L",
+    "scenario": "celadia-patrol-spotted",
+    "npc": 405
+  },
+  "rows": [
+    {
+      "worldTick": 4,
+      "ai_tick": 3,
+      "activation": 0,
+      "scripted": 1,
+      "combat": -1,
+      "target": null,
+      "knowledge": [
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 239,
+          "flags": 0,
+          "mask": 130
+        },
+        {
+          "pending": 2,
+          "pval": 1,
+          "period": 4,
+          "index": 544,
+          "flags": 129,
+          "mask": 131
+        }
+      ],
+      "commands": []
+    },
+    {
+      "worldTick": 5,
+      "ai_tick": 4,
+      "activation": 2,
+      "scripted": 0,
+      "combat": 72,
+      "target": 544,
+      "knowledge": [
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 239,
+          "flags": 0,
+          "mask": 146
+        },
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 544,
+          "flags": 135,
+          "mask": 158
+        }
+      ],
+      "commands": [
+        {
+          "kind": "message",
+          "source": 405,
+          "target": 405,
+          "code": 273,
+          "param0": 0,
+          "param1": 544
+        }
+      ]
+    },
+    {
+      "worldTick": 6,
+      "ai_tick": 5,
+      "activation": 2,
+      "scripted": 0,
+      "combat": 72,
+      "target": 544,
+      "knowledge": [
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 239,
+          "flags": 0,
+          "mask": 146
+        },
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 544,
+          "flags": 135,
+          "mask": 150
+        }
+      ],
+      "commands": []
+    }
+  ],
+  "absoluteHeading": {
+    "entry": "1009F170",
+    "lookEntry": "1008CB70",
+    "bodyBefore": 0.02,
+    "yawDelta": 0.000338708,
+    "bodyAfter": 0.02032470703125,
+    "absolute": 0.02033870667219162,
+    "heading": 0.02033870667219162
+  }
+}

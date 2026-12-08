@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Настройки сбора покрытия coverlet.collector для Engine.Tests и Formats.Tests.
+  Запуск: tests/coverage.ps1 (локально и в CI). Меряются сборки src/* (Desktop собирается в reclave.dll),
+  тестовые помощники не считаются.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Include>[Reclave.*]*,[reclave]*</Include>
+          <Exclude>[Reclave.TestKit]*,[*.Tests]*</Exclude>
+          <ExcludeByAttribute>GeneratedCodeAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

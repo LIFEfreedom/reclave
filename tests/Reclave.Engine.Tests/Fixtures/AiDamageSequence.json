@@ -1,0 +1,82 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100AC1B0",
+  "substituted": [
+    "100A6390: diagnostic text output"
+  ],
+  "rows": [
+    {
+      "cached": false,
+      "awareness": 0.0,
+      "draws": [
+        {
+          "site": "100A6A4E",
+          "raw": 18467
+        }
+      ],
+      "flags": 152,
+      "checked": 152,
+      "noise": [
+        48.0,
+        0.0,
+        0.0
+      ],
+      "remaining": 20,
+      "seen": true,
+      "noiseVoice": true,
+      "messages": [
+        66
+      ]
+    },
+    {
+      "cached": false,
+      "awareness": 1000.0,
+      "draws": [
+        {
+          "site": "100A6A4E",
+          "raw": 18467
+        },
+        {
+          "site": "100A6A4E",
+          "raw": 6334
+        }
+      ],
+      "flags": 152,
+      "checked": 152,
+      "noise": [
+        48.0,
+        0.0,
+        0.0
+      ],
+      "remaining": 16,
+      "seen": true,
+      "noiseVoice": true,
+      "messages": [
+        66
+      ]
+    },
+    {
+      "cached": true,
+      "awareness": 1000.0,
+      "draws": [
+        {
+          "site": "100A6A4E",
+          "raw": 18467
+        }
+      ],
+      "flags": 152,
+      "checked": 152,
+      "noise": [
+        48.0,
+        0.0,
+        0.0
+      ],
+      "remaining": 20,
+      "seen": true,
+      "noiseVoice": true,
+      "messages": [
+        66
+      ]
+    }
+  ]
+}

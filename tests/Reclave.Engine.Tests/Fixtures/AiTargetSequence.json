@@ -1,0 +1,126 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "1007A130",
+  "before": {
+    "target": 0,
+    "pathState": 3,
+    "goal": [
+      123.0,
+      456.0,
+      789.0
+    ]
+  },
+  "after": {
+    "target": 7,
+    "pathState": 3,
+    "goal": [
+      3.4028234663852886e+38,
+      3.4028234663852886e+38,
+      3.4028234663852886e+38
+    ]
+  },
+  "forcedPerception": {
+    "entry": "1007A130",
+    "substituted": [
+      "diagnostic text output"
+    ],
+    "rows": [
+      {
+        "spotted": false,
+        "result": false,
+        "target": 7,
+        "forced": 7
+      },
+      {
+        "spotted": true,
+        "result": true,
+        "target": 7,
+        "forced": 7
+      }
+    ]
+  },
+  "assignedRetarget": {
+    "entry": "1007A130",
+    "nearestEntry": "10079FD0",
+    "boundaries": "Weapon usable true, InRange false; two original CWO objects; diagnostic text discarded",
+    "rows": [
+      {
+        "call": 1,
+        "target": 7,
+        "updates": 1,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 2,
+        "target": 7,
+        "updates": 2,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 3,
+        "target": 7,
+        "updates": 3,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 4,
+        "target": 7,
+        "updates": 4,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 5,
+        "target": 7,
+        "updates": 5,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 6,
+        "target": 7,
+        "updates": 6,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 7,
+        "target": 7,
+        "updates": 7,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 8,
+        "target": 7,
+        "updates": 8,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 9,
+        "target": 7,
+        "updates": 9,
+        "selected": 7,
+        "forced": 0
+      },
+      {
+        "call": 10,
+        "target": 8,
+        "updates": 10,
+        "selected": 8,
+        "forced": 0
+      },
+      {
+        "call": 11,
+        "target": 8,
+        "updates": 11,
+        "selected": 8,
+        "forced": 0
+      }
+    ]
+  }
+}

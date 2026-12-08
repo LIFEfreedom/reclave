@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- Общие помощники тестов: построители синтетических файлов форматов. В поставку не входит. -->
+    <ProjectReference Include="..\..\src\Reclave.Formats\Reclave.Formats.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+    <InternalsVisibleTo Include="Reclave.Formats.Tests" />
+  </ItemGroup>
+</Project>

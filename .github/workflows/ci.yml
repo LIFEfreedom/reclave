@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # RuleTests run git show on the commit named in .git-blame-ignore-revs.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # MonoGame calls `dotnet mgcb` from .config/dotnet-tools.json; a clean runner has not restored it.
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Build
+        run: dotnet build Reclave.slnx -c Release
+
+      - name: Test
+        run: dotnet test Reclave.slnx -c Release --no-build
+        env:
+          # The runner has no sound device; OpenAL Soft's null backend lets SoundEffect open one.
+          # Quoted: bare null is a YAML null, not the backend name.
+          ALSOFT_DRIVERS: "null"
+
+      # A second, instrumented run of Engine.Tests and Formats.Tests (coverlet). It does not gate the
+      # build - the plain run above does: instrumentation breaks allocation counts and RuleTests' IL
+      # scan, so the summary only lists the tests that fail under it. The script fails if a run left
+      # no coverage or test report.
+      - name: Coverage
+        shell: pwsh
+        run: ./tests/coverage.ps1 -NoBuild
+        env:
+          ALSOFT_DRIVERS: "null"
+
+      - name: Keep the coverage report
+        # The report is a convenience; a full Actions artifact quota must not fail the build.
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          # The trx logger keeps a second copy of each report under In/; one is enough.
+          path: |
+            TestResults/coverage/
+            !TestResults/coverage/**/In/**
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: NativeAOT publish
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      # ReviewV9 I9-4: any trim/AOT warning but MonoGame's two rollups fails the publish.
+      - name: Publish Desktop
+        shell: pwsh
+        run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish
+
+      # A NativeAOT build can fail at start-up (trimming, reflection) though every test passes
+      # under the JIT. reclave.exe is a GUI-subsystem exe: Start-Process -Wait gives its exit code.
+      - name: Start the published exe
+        shell: pwsh
+        run: |
+          $env:RECLAVE_NO_MESSAGEBOX = '1'
+          $help = Join-Path $env:RUNNER_TEMP 'reclave-help.txt'
+          $run = Start-Process -FilePath publish/reclave.exe -ArgumentList '--help' -Wait -PassThru -NoNewWindow -RedirectStandardOutput $help
+          if ($run.ExitCode -ne 0) { throw "reclave.exe --help exited with $($run.ExitCode)" }
+          Get-Content $help -TotalCount 1
+
+      # The dedicated server (#25): its own NativeAOT exe, a console one, without MonoGame.
+      - name: Publish the dedicated server
+        shell: pwsh
+        run: ./.github/publish-checked.ps1 src/Reclave.Server publish-server
+
+      - name: Start the published server
+        shell: pwsh
+        run: |
+          $usage = & publish-server/reclave-server.exe --help
+          if ($LASTEXITCODE -ne 0) { throw "reclave-server.exe --help exited with $LASTEXITCODE" }
+          $usage | Select-Object -First 1
+          # No install on the runner: the server must say so and fail with 1, not crash.
+          & publish-server/reclave-server.exe --game $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 1) { throw "reclave-server.exe without an install exited with $LASTEXITCODE" }
+          if (Get-ChildItem publish-server -Filter 'MonoGame*') { throw 'MonoGame in the server output' }
+          # The step's exit code is the last native one, the expected 1 above.
+          exit 0

@@ -1,0 +1,91 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100AA810",
+  "rows": [
+    {
+      "x": 0.0,
+      "result": true,
+      "calls": [
+        {
+          "point": [
+            -33.0,
+            0.0,
+            80.0
+          ],
+          "speed": 5.0
+        }
+      ]
+    },
+    {
+      "x": 1000.0,
+      "result": true,
+      "calls": [
+        {
+          "point": [
+            967.0,
+            0.0,
+            80.0
+          ],
+          "speed": 8.0
+        }
+      ]
+    }
+  ],
+  "quantizedHeading": {
+    "entry": "100AA810",
+    "substituted": [
+      "100A45C0: free-space point projection from captured native float heading; no obstacles"
+    ],
+    "origin": [
+      -638.5836791992188,
+      94.25114440917969,
+      80.0
+    ],
+    "enemy": [
+      -708.0,
+      94.00000762939453,
+      80.0
+    ],
+    "bodyHeading": 0.450653076171875,
+    "look": [
+      0.0,
+      -0.11854179948568344,
+      0.048770591616630554
+    ],
+    "requests": [
+      {
+        "heading": -0.000589283590670675,
+        "radius": 33.0,
+        "point": [
+          -605.5839233398438,
+          94.37332916259766,
+          80.0
+        ]
+      }
+    ],
+    "move": [
+      -0.6249992847442627,
+      -5.991510988678783e-05,
+      0.0
+    ],
+    "ratio": -9.58642855268289e-05
+  },
+  "strictGate": {
+    "entry": "100AA810",
+    "boundaries": "AnyMeleeThreat=false; per-target Threat returns true only for mode1; ATTACKING cached true; ShouldBlock false; FreeCombatPoint and MoveTowards capture",
+    "modes": [
+      2
+    ],
+    "result": true,
+    "randomSites": [
+      [
+        "100A9D2F",
+        41
+      ],
+      [
+        "100AB593",
+        18467
+      ]
+    ]
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "fpcw": "0x27F",
+  "rows": [
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 0,
+      "draws": 1,
+      "patience": 25
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 1,
+      "draws": 1,
+      "patience": 25
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 100,
+      "draws": 1,
+      "patience": 25
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 431,
+      "draws": 1,
+      "patience": 25
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 6553,
+      "draws": 1,
+      "patience": 40
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 16383,
+      "draws": 1,
+      "patience": 62
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 16384,
+      "draws": 1,
+      "patience": 63
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 21845,
+      "draws": 1,
+      "patience": 75
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 30000,
+      "draws": 1,
+      "patience": 94
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 32766,
+      "draws": 1,
+      "patience": 100
+    },
+    {
+      "personality": "Normal",
+      "entry": "1009CDE0",
+      "raw": 32767,
+      "draws": 1,
+      "patience": 100
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 0,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 1,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 100,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 431,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 6553,
+      "draws": 1,
+      "patience": 15
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 16383,
+      "draws": 1,
+      "patience": 37
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 16384,
+      "draws": 1,
+      "patience": 38
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 21845,
+      "draws": 1,
+      "patience": 50
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 30000,
+      "draws": 1,
+      "patience": 69
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 32766,
+      "draws": 1,
+      "patience": 75
+    },
+    {
+      "personality": "Coward",
+      "entry": "1009D1B0",
+      "raw": 32767,
+      "draws": 1,
+      "patience": 75
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 0,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 1,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 100,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 431,
+      "draws": 1,
+      "patience": 0
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 6553,
+      "draws": 1,
+      "patience": 9
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 16383,
+      "draws": 1,
+      "patience": 24
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 16384,
+      "draws": 1,
+      "patience": 25
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 21845,
+      "draws": 1,
+      "patience": 33
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 30000,
+      "draws": 1,
+      "patience": 45
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 32766,
+      "draws": 1,
+      "patience": 49
+    },
+    {
+      "personality": "Berserker",
+      "entry": "1009D390",
+      "raw": 32767,
+      "draws": 1,
+      "patience": 49
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 0,
+      "draws": 1,
+      "patience": 50
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 1,
+      "draws": 1,
+      "patience": 50
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 100,
+      "draws": 1,
+      "patience": 50
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 431,
+      "draws": 1,
+      "patience": 50
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 6553,
+      "draws": 1,
+      "patience": 60
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 16383,
+      "draws": 1,
+      "patience": 75
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 16384,
+      "draws": 1,
+      "patience": 75
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 21845,
+      "draws": 1,
+      "patience": 84
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 30000,
+      "draws": 1,
+      "patience": 96
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 32766,
+      "draws": 1,
+      "patience": 100
+    },
+    {
+      "personality": "Sneaker",
+      "entry": "1009D5E0",
+      "raw": 32767,
+      "draws": 1,
+      "patience": 100
+    },
+    {
+      "personality": "Passive",
+      "entry": "1009D960",
+      "raw": 0,
+      "draws": 0,
+      "patience": 100
+    }
+  ]
+}

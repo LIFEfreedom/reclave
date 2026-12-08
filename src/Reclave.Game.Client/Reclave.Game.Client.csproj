@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+    <ProjectReference Include="..\Reclave.Game\Reclave.Game.csproj" />
+    <ProjectReference Include="..\Reclave.Engine.Client\Reclave.Engine.Client.csproj" />
+    <!-- The schema hash (WireSchema) of the wire formats here. Publish properties must not reach the netstandard2.0 build. -->
+    <ProjectReference Include="..\Reclave.Generators\Reclave.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

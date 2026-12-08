@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="4.14.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <PackageVersion Include="LiteNetLib" Version="2.1.4" />
+    <PackageVersion Include="MonoGame.Content.Builder.Task" Version="3.8.6.1" />
+    <PackageVersion Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
+    <PackageVersion Include="NVorbis" Version="0.10.4" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <!-- Только для тестов: сбор покрытия (MIT). В поставку не входит, поэтому не в THIRD-PARTY-NOTICES. -->
+    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+  </ItemGroup>
+</Project>

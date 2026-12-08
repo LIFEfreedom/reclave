@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Reclave.Formats\Reclave.Formats.csproj" />
+    <ProjectReference Include="..\Reclave.Protocol\Reclave.Protocol.csproj" />
+    <!-- The delta codecs of [Replicated] structs. Publish properties must not reach the netstandard2.0 build. -->
+    <ProjectReference Include="..\Reclave.Generators\Reclave.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- An object's local matrix, parent and physics state are set only by the engine: the physics
+         here and the server's world. The tests build cores by hand. -->
+    <InternalsVisibleTo Include="Reclave.Engine.Server" />
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+  </ItemGroup>
+</Project>

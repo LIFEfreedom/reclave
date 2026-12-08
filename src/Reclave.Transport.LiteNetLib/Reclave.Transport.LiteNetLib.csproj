@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UDP, reliable and ordered, on its own thread (docs/architecture.md §Транспорт); MIT, no dependencies. -->
+    <PackageReference Include="LiteNetLib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Reclave.Transport\Reclave.Transport.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The tests leave a peer without a word, as a dead process would. -->
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+  </ItemGroup>
+</Project>

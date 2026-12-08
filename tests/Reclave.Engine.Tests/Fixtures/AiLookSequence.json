@@ -1,0 +1,231 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entries": [
+    "100A6850",
+    "100A6660",
+    "100A0F40",
+    "100A3510",
+    "100A1480",
+    "1009F9A0"
+  ],
+  "noiseTurns": [
+    {
+      "reasoning": 50,
+      "draws": [
+        0
+      ],
+      "point": [
+        100,
+        0,
+        0
+      ],
+      "heading": 0.49900001287460327,
+      "remaining": 15
+    },
+    {
+      "reasoning": 50,
+      "draws": [
+        0
+      ],
+      "point": [
+        0,
+        100,
+        0
+      ],
+      "heading": -0.49900001287460327,
+      "remaining": 15
+    },
+    {
+      "reasoning": 50,
+      "draws": [
+        0
+      ],
+      "point": [
+        0,
+        -100,
+        0
+      ],
+      "heading": 0.49900001287460327,
+      "remaining": 15
+    },
+    {
+      "reasoning": 0,
+      "draws": [
+        32767,
+        0,
+        32767
+      ],
+      "point": [
+        100,
+        0,
+        0
+      ],
+      "heading": -0.5,
+      "remaining": 15
+    },
+    {
+      "reasoning": 0,
+      "draws": [
+        32767,
+        32767,
+        0
+      ],
+      "point": [
+        100,
+        0,
+        0
+      ],
+      "heading": 0.25,
+      "remaining": 15
+    }
+  ],
+  "samePitch": [
+    {
+      "requested": 0.1,
+      "nativeGoal": 0.10000000149011612,
+      "remaining": 15
+    },
+    {
+      "requested": 0.2,
+      "nativeGoal": 0.10000000149011612,
+      "remaining": 14
+    }
+  ],
+  "idle": {
+    "raw": 4915,
+    "draws": [
+      4915
+    ],
+    "lookFree": true
+  },
+  "followLook": {
+    "position": [
+      -228.0,
+      168.0,
+      54.0
+    ],
+    "eye": [
+      0.0,
+      0.0,
+      50.0
+    ],
+    "look": [
+      0.0,
+      0.0,
+      0.2500000596046448
+    ],
+    "point": [
+      -227.8589630126953,
+      167.00999450683594,
+      104.0
+    ],
+    "axis": [
+      0.14104348,
+      -0.99000347,
+      0.0
+    ],
+    "frame": {
+      "lookUnits": [
+        0,
+        0,
+        -1475
+      ],
+      "moveUnits": null,
+      "buttons": 0,
+      "commands": [],
+      "raw": [
+        1,
+        18,
+        2,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        250,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "catchWithoutNavigation": {
+    "draws": [
+      16384
+    ],
+    "lookFree": true
+  },
+  "blockedLook": [
+    {
+      "tick": 0,
+      "refresh": true,
+      "remaining": 15,
+      "lookUnits": [
+        0,
+        0,
+        409
+      ]
+    },
+    {
+      "tick": 1,
+      "refresh": false,
+      "remaining": 15,
+      "lookUnits": [
+        0,
+        0,
+        409
+      ]
+    },
+    {
+      "tick": 10,
+      "refresh": true,
+      "remaining": 14,
+      "lookUnits": [
+        0,
+        0,
+        436
+      ]
+    }
+  ],
+  "repeatedNoiseTurn": [
+    {
+      "refresh": true,
+      "draws": [
+        0
+      ],
+      "remaining": 15,
+      "heading": 0.49900001287460327
+    },
+    {
+      "refresh": true,
+      "draws": [],
+      "remaining": 14,
+      "heading": 0.49900001287460327
+    },
+    {
+      "refresh": false,
+      "draws": [],
+      "remaining": 14,
+      "heading": 0.49900001287460327
+    }
+  ],
+  "zeroCommand": {
+    "sourceSha256": "3257304f1a23a5de1ae3cd3635bbd87b0e7d28606f915ab97aca0e4b39ee23f8",
+    "tick": 21,
+    "npc": 564,
+    "units": [
+      0,
+      0,
+      0
+    ],
+    "frame": "ARwCBgEAAAAAAAAAAwYBAAAAAAAAAAEEAQAAAAAA"
+  }
+}

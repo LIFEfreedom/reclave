@@ -1,0 +1,51 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "1007A9A0",
+  "rows": [
+    {
+      "distance": 150.0,
+      "cost": 10,
+      "maneuver": 0,
+      "draws": [
+        {
+          "site": "1009D9CD",
+          "raw": 11478
+        },
+        {
+          "site": "100A52CC",
+          "raw": 29358
+        }
+      ]
+    },
+    {
+      "distance": 300.0,
+      "cost": 1,
+      "maneuver": 0,
+      "draws": [
+        {
+          "site": "1009D9CD",
+          "raw": 11478
+        },
+        {
+          "site": "100A52CC",
+          "raw": 29358
+        }
+      ]
+    }
+  ],
+  "switch": {
+    "tick": 5,
+    "maneuver": 0,
+    "remaining": 92,
+    "draws": [
+      {
+        "site": "1007B3DC",
+        "raw": 11478
+      },
+      {
+        "site": "1007B40B",
+        "raw": 29358
+      }
+    ]
+  }
+}

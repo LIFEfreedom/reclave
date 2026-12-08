@@ -1,0 +1,50 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100A2880",
+  "rows": [
+    {
+      "wall": false,
+      "value": true,
+      "draw": 10000,
+      "query": {
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "end": [
+          100.0,
+          0.0,
+          0.0
+        ],
+        "objects": 0,
+        "intersections": 1,
+        "medium": 3,
+        "exclude": 0
+      },
+      "unchangedKnowledge": true
+    },
+    {
+      "wall": true,
+      "value": false,
+      "draw": 10000,
+      "query": {
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "end": [
+          100.0,
+          0.0,
+          0.0
+        ],
+        "objects": 0,
+        "intersections": 1,
+        "medium": 3,
+        "exclude": 0
+      },
+      "unchangedKnowledge": true
+    }
+  ]
+}

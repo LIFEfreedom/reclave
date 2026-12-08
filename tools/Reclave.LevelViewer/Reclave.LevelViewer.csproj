@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>levelviewer</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The layer shader and the drawing of surfaces, BSP models and the sky; its Content comes along. -->
+    <ProjectReference Include="..\..\src\Reclave.Rendering\Reclave.Rendering.csproj" />
+    <!-- The characters' animation and pose, the game's own. -->
+    <ProjectReference Include="..\..\src\Reclave.Game\Reclave.Game.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+  </ItemGroup>
+</Project>

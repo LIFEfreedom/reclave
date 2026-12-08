@@ -1,0 +1,4 @@
+# Whole-file line-ending rewrites only; blame skips them (ReviewV6 #282, ReviewV7 I7-1).
+# Mixed commits keep their authorship - use git blame -w for those.
+# Activate with: git config blame.ignoreRevsFile .git-blame-ignore-revs
+02fe8462633249cc2d1d055fa9077b8bf82743ed

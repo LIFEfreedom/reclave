@@ -1,0 +1,320 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "1007A9A0",
+  "debugBoundary": "100A6390",
+  "rows": [
+    {
+      "skill": 40,
+      "tick": 4,
+      "maneuver": 0,
+      "remaining": 60,
+      "result": 0,
+      "resultRemaining": 59,
+      "pause": -1,
+      "movement": 0,
+      "facing": 0,
+      "cost": 1,
+      "draws": []
+    },
+    {
+      "skill": 40,
+      "tick": 9,
+      "maneuver": 0,
+      "remaining": 59,
+      "result": 4,
+      "resultRemaining": 175,
+      "pause": -1,
+      "movement": 0,
+      "facing": 1,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007B0D0",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B14D",
+          "raw": 26962
+        }
+      ]
+    },
+    {
+      "skill": 40,
+      "tick": 10,
+      "maneuver": 0,
+      "remaining": 58,
+      "result": 0,
+      "resultRemaining": 57,
+      "pause": -1,
+      "movement": 0,
+      "facing": 0,
+      "cost": 1,
+      "draws": []
+    },
+    {
+      "skill": 50,
+      "tick": 1,
+      "maneuver": 0,
+      "remaining": 60,
+      "result": 0,
+      "resultRemaining": 59,
+      "pause": -1,
+      "movement": 0,
+      "facing": 0,
+      "cost": 1,
+      "draws": []
+    },
+    {
+      "skill": 50,
+      "tick": 6,
+      "maneuver": 0,
+      "remaining": 59,
+      "result": 4,
+      "resultRemaining": 175,
+      "pause": -1,
+      "movement": 0,
+      "facing": 1,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007B0D0",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B14D",
+          "raw": 26962
+        }
+      ]
+    },
+    {
+      "skill": 0,
+      "tick": 25,
+      "maneuver": 0,
+      "remaining": 60,
+      "result": 4,
+      "resultRemaining": 175,
+      "pause": -1,
+      "movement": 0,
+      "facing": 0,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007B0D0",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B14D",
+          "raw": 26962
+        }
+      ]
+    },
+    {
+      "skill": 0,
+      "tick": 50,
+      "maneuver": 1,
+      "remaining": 60,
+      "result": 4,
+      "resultRemaining": 175,
+      "pause": 6,
+      "movement": 0,
+      "facing": 0,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007B0D0",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B14D",
+          "raw": 26962
+        },
+        {
+          "site": "1007B186",
+          "raw": 24464
+        }
+      ]
+    },
+    {
+      "skill": 0,
+      "tick": 1,
+      "maneuver": 0,
+      "remaining": -1,
+      "result": 1,
+      "resultRemaining": 48,
+      "pause": -1,
+      "movement": 0,
+      "facing": 0,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007AF6D",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        }
+      ]
+    },
+    {
+      "skill": 0,
+      "tick": 1,
+      "maneuver": 1,
+      "remaining": -1,
+      "result": 4,
+      "resultRemaining": 48,
+      "pause": 7,
+      "movement": 0,
+      "facing": 0,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007AF6D",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B03E",
+          "raw": 26962
+        }
+      ]
+    },
+    {
+      "skill": 0,
+      "tick": 1,
+      "maneuver": 4,
+      "remaining": -1,
+      "result": 1,
+      "resultRemaining": 48,
+      "pause": 7,
+      "movement": 0,
+      "facing": 0,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007AF6D",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B03E",
+          "raw": 26962
+        }
+      ]
+    },
+    {
+      "skill": 100,
+      "tick": 1,
+      "maneuver": 0,
+      "remaining": 60,
+      "result": 4,
+      "resultRemaining": 175,
+      "pause": -1,
+      "movement": 0,
+      "facing": 1,
+      "cost": 10,
+      "draws": [
+        {
+          "site": "1007B0D0",
+          "raw": 11478
+        },
+        {
+          "site": "1009CA6B",
+          "raw": 29358
+        },
+        {
+          "site": "1007B14D",
+          "raw": 26962
+        }
+      ]
+    }
+  ],
+  "weaponTick": {
+    "entry": "100907B0",
+    "wait": 6,
+    "itemFree": true,
+    "counter": 1
+  },
+  "analysis": {
+    "entry": "1007A5C0",
+    "rows": [
+      {
+        "heading": 0,
+        "blocking": false,
+        "checkedBefore": 128,
+        "checkedAfter": 128,
+        "movement": 0,
+        "facing": 1
+      },
+      {
+        "heading": 0.25,
+        "blocking": true,
+        "checkedBefore": 255,
+        "checkedAfter": 255,
+        "movement": 0,
+        "facing": 2
+      }
+    ]
+  },
+  "centers": {
+    "entry": "10093140",
+    "positionDistance": 60.9,
+    "ownHeight": 28,
+    "skill": 0,
+    "rows": [
+      {
+        "targetHeight": 28,
+        "rating": 100,
+        "draws": []
+      },
+      {
+        "targetHeight": 32,
+        "rating": 0,
+        "draws": [
+          [
+            "100931B6",
+            11478
+          ]
+        ]
+      }
+    ]
+  },
+  "riposteDispatch": {
+    "entry": "100A5CC0",
+    "journalSha256": "aaba7b767d71bc3228bc958d437f21b1219999473638d23fb2732525299dac46",
+    "world": "Deserted_Temple",
+    "scenario": "temple-combat",
+    "players": 1,
+    "npc": 564,
+    "tick": 207,
+    "phase": 0,
+    "draws": [
+      "AiCore.Engage.7",
+      "AiCombatRules.Choose",
+      "AiCore.Engage.9",
+      "Rpg.MeleeAttack"
+    ]
+  }
+}

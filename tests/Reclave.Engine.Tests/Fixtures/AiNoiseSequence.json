@@ -1,0 +1,84 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100A69F0",
+  "reaction": 4,
+  "rows": [
+    {
+      "turning": false,
+      "investigating": false,
+      "point": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "draws": [
+        18467
+      ],
+      "timer": 20,
+      "noise": [
+        100.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "turning": false,
+      "investigating": false,
+      "point": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "draws": [
+        6334
+      ],
+      "timer": 16,
+      "noise": [
+        100.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "turning": true,
+      "investigating": false,
+      "point": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "draws": [],
+      "timer": 16,
+      "noise": [
+        100.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "turning": false,
+      "investigating": true,
+      "point": [
+        200.0,
+        0.0,
+        0.0
+      ],
+      "draws": [],
+      "timer": 16,
+      "noise": [
+        100.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "countdown": {
+    "draw": 19169,
+    "before": 20,
+    "aiTick": 100,
+    "after": 19,
+    "messages": [
+      61
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entries": [
+    "100AD070",
+    "1009EC00",
+    "1009EE90"
+  ],
+  "windows": {
+    "startup-pause": {
+      "source": {
+        "world": "Celadia_Village_L",
+        "scenario": "celadia-smith-trigger",
+        "npc": 349,
+        "journalSha256": "e4ddb2831d4fc84c243c153bd1a239ffc90dac77390c499a8b141e97fb22081f"
+      },
+      "keys": {
+        "AI_ONSTART_PAUSE": "1"
+      },
+      "rows": [
+        {
+          "tick": 1,
+          "activation": 0,
+          "aiTick": 1,
+          "scripted": true
+        },
+        {
+          "tick": 2,
+          "activation": 0,
+          "aiTick": 2,
+          "scripted": true
+        },
+        {
+          "tick": 3,
+          "activation": 0,
+          "aiTick": 3,
+          "scripted": true
+        },
+        {
+          "tick": 4,
+          "activation": 0,
+          "aiTick": 4,
+          "scripted": true
+        },
+        {
+          "tick": 5,
+          "activation": 0,
+          "aiTick": 5,
+          "scripted": true
+        },
+        {
+          "tick": 6,
+          "activation": 0,
+          "aiTick": 6,
+          "scripted": true
+        },
+        {
+          "tick": 7,
+          "activation": 0,
+          "aiTick": 7,
+          "scripted": true
+        },
+        {
+          "tick": 8,
+          "activation": 0,
+          "aiTick": 8,
+          "scripted": true
+        },
+        {
+          "tick": 9,
+          "activation": 0,
+          "aiTick": 9,
+          "scripted": true
+        },
+        {
+          "tick": 10,
+          "activation": 0,
+          "aiTick": 10,
+          "scripted": true
+        },
+        {
+          "tick": 11,
+          "activation": 0,
+          "aiTick": 11,
+          "scripted": true
+        },
+        {
+          "tick": 12,
+          "activation": 2,
+          "aiTick": 12,
+          "scripted": false,
+          "beforeImpulse": 0
+        }
+      ]
+    },
+    "impulse-pause": {
+      "source": {
+        "world": "Celadia_Village_L",
+        "scenario": "celadia-wolf-injury",
+        "npc": 352,
+        "journalSha256": "2c88c7e33d72e4fa4bea1b78c867a419e2e0c26e3ddf59ae6a4b755f33062f19"
+      },
+      "keys": {
+        "AI_IMPULSE0": "2"
+      },
+      "rows": [
+        {
+          "tick": 1,
+          "activation": 0,
+          "aiTick": 1,
+          "scripted": true
+        },
+        {
+          "tick": 2,
+          "activation": 0,
+          "aiTick": 2,
+          "scripted": true
+        },
+        {
+          "tick": 3,
+          "activation": 0,
+          "aiTick": 3,
+          "scripted": true
+        },
+        {
+          "tick": 4,
+          "activation": 0,
+          "aiTick": 4,
+          "scripted": true
+        },
+        {
+          "tick": 5,
+          "activation": 0,
+          "aiTick": 5,
+          "scripted": true
+        }
+      ]
+    },
+    "external-follow": {
+      "source": {
+        "world": "Celadia_Village_L",
+        "scenario": "celadia-patrol-spotted",
+        "npc": 405,
+        "journalSha256": "1c0f10680e623fdae3a0b415cec41223747358351c1500d75420b7627a894218"
+      },
+      "keys": {},
+      "rows": [
+        {
+          "tick": 1,
+          "activation": 0,
+          "aiTick": 0,
+          "afterImpulse": 1
+        },
+        {
+          "tick": 2,
+          "activation": 0,
+          "aiTick": 1
+        }
+      ]
+    },
+    "startup-aggressive": {
+      "source": {
+        "world": "Celadia_Village_L",
+        "scenario": "celadia-cinematic",
+        "npc": 239,
+        "journalSha256": "36505518536c5238e470201cbca0dc2126a69149842a5b0482e87e70c0ff88a4"
+      },
+      "keys": {
+        "AI_IMPULSE0": "2",
+        "AI_ONSTART_AGGRESSIVE": "1",
+        "AI_USEFLAGS": "alwaysaggressive"
+      },
+      "rows": [
+        {
+          "tick": 1,
+          "activation": 0,
+          "aiTick": 1,
+          "scripted": true
+        },
+        {
+          "tick": 2,
+          "activation": 0,
+          "aiTick": 2,
+          "scripted": true
+        },
+        {
+          "tick": 3,
+          "activation": 0,
+          "aiTick": 3,
+          "scripted": true
+        },
+        {
+          "tick": 4,
+          "activation": 0,
+          "aiTick": 4,
+          "scripted": true
+        },
+        {
+          "tick": 5,
+          "activation": 0,
+          "aiTick": 5,
+          "scripted": true
+        }
+      ]
+    }
+  },
+  "animationReplacement": {
+    "entry": "1009F0E0",
+    "before": 99,
+    "after": -1,
+    "directCalls": [
+      0,
+      0
+    ]
+  },
+  "busyAnimationFrame": {
+    "journalSha256": "750be011bc6ce4898e39d82a6d5b5751d64a75fddc98929a7d94dce314429fb3",
+    "npc": 352,
+    "tick": 6,
+    "frame": "ARIDBgEAAAAAAAAAAQQBAAAAAAA="
+  },
+  "emptyScriptFrame": {
+    "journalSha256": "139dcacfa2e70e729657babdca4c52afafea08caa518ca32a298e29810d8157e",
+    "world": "Deserted_Temple",
+    "scenario": "temple-motion",
+    "players": 2,
+    "npc": 737,
+    "tick": 2,
+    "frame": "AQgBBAEAAAAAAA==",
+    "scripted": 1,
+    "controlMessages": 1
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100A5F30",
+  "substituted": [
+    "CanBlock: false",
+    "personality.CanAttack: true",
+    "Attack/Evade/Idle: capture"
+  ],
+  "rows": [
+    {
+      "skill": 0,
+      "calls": [
+        "block",
+        "evade"
+      ],
+      "remaining": 18,
+      "draws": [
+        {
+          "site": "100A5FC0",
+          "raw": 11478
+        },
+        {
+          "site": "100A6064",
+          "raw": 29358
+        }
+      ]
+    },
+    {
+      "skill": 100,
+      "calls": [
+        "block",
+        "canAttack",
+        "attack",
+        "evade"
+      ],
+      "remaining": 63,
+      "draws": [
+        {
+          "site": "100A5FC0",
+          "raw": 11478
+        },
+        {
+          "site": "100A6064",
+          "raw": 29358
+        }
+      ]
+    }
+  ],
+  "flankDispatch": {
+    "entry": "100A5F30",
+    "phase": 1,
+    "timerBefore": 3,
+    "timerAfter": 2,
+    "calls": [
+      "canAttack",
+      "attack",
+      "move"
+    ],
+    "substituted": [
+      "personality.CanAttack true",
+      "Attack/MoveTowards capture"
+    ]
+  }
+}

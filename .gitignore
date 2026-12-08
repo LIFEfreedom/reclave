@@ -1,0 +1,35 @@
+# build output
+bin/
+obj/
+TestResults/
+artifacts/
+*.user
+.vs/
+.idea/
+__pycache__/
+*.pyc
+
+# derived from the original game: never publish
+*.asm
+*.dll.c
+*.exe.c
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.i64
+*.idb
+analysis/work/
+
+# original game files and saves: the remake reads them from the user's install
+*.xrg
+*.xtc
+*.xwc
+*.xw
+*.xmd
+*.xsa
+*.xfc
+*.xdf
+*.bik
+/original_hud.jpg

@@ -1,0 +1,30 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "10085C60",
+  "substituted": [
+    "Awareness: false"
+  ],
+  "rows": [
+    {
+      "flags": 128,
+      "checked": 144,
+      "result": false,
+      "afterFlags": 128,
+      "afterChecked": 146
+    },
+    {
+      "flags": 16,
+      "checked": 144,
+      "result": true,
+      "afterFlags": 18,
+      "afterChecked": 146
+    },
+    {
+      "flags": 0,
+      "checked": 128,
+      "result": false,
+      "afterFlags": 0,
+      "afterChecked": 146
+    }
+  ]
+}

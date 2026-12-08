@@ -1,0 +1,60 @@
+[
+  {
+    "signature": "cb8730404a4a136e16317eee3658ce1cde71dc8a4b1a24b4515ed8b97d0cb565",
+    "id": "P56-01",
+    "category": "representation",
+    "reason": "Сравниваются кэши приоритета: оригинал хранит -1 до первого запроса, ремейк заполняет кэш на первом Refresh. Это не доказательство равенства результатов будущего запроса; остальные отличия такта сохранены.",
+    "evidence": [
+      "GC:100A9800/100A9EAF: начальный кэш core+1128 = -1",
+      "GC:100A7340: значение вычисляется по запросу",
+      "src/Reclave.Game.Server/AI/AiCore.cs: firstRefresh/UpdatePriority"
+    ]
+  },
+  {
+    "signature": "35665898b9de1b20d61bef3ae19a778b2bdb5240988a8facf03e9757b4cfa764",
+    "id": "P56-01",
+    "category": "representation",
+    "reason": "Сравниваются кэши приоритета: оригинал хранит -1 до первого запроса, ремейк заполняет кэш на первом Refresh. Это не доказательство равенства результатов будущего запроса; остальные отличия такта сохранены.",
+    "evidence": [
+      "GC:100A9800/100A9EAF: начальный кэш core+1128 = -1",
+      "GC:100A7340: значение вычисляется по запросу",
+      "src/Reclave.Game.Server/AI/AiCore.cs: firstRefresh/UpdatePriority"
+    ]
+  },
+  {
+    "signature": "19e660f3cc015d784d82ec9ce2b77aa37d45f084312be43340499e5270314a23",
+    "id": "D56-01",
+    "category": "remake-defect",
+    "reason": "PauseScript ремейка дополнительно вызывает Wake(2). Исходный импульс2 очищает блок и ставит паузу без смены активации; оригинал допускает исполнение занятого сценария при активации0. Отдельной строки Р15 для дополнительного Wake нет. Исправление относится к №58.",
+    "evidence": [
+      "GC:100AD750 case2 →1009F170/1009EC00: без вызова активации",
+      "GC:100AD070: ScriptBusy допускает полный такт без изменения core+2392",
+      "src/Reclave.Game.Server/AI/AiCore.Scripts.cs: PauseScript → Wake",
+      "src/Reclave.Game.Server/AI/AiCore.cs: Wake не уменьшает Activation; одинаковые исходные AI_IMPULSE0=2"
+    ]
+  },
+  {
+    "signature": "46b95c8d699e7a5a39d87dc36211fc883b390211fe5cd0320fbec6f1b4162d2c",
+    "id": "D56-01",
+    "category": "remake-defect",
+    "reason": "PauseScript ремейка дополнительно вызывает Wake(2). Исходный импульс2 очищает блок и ставит паузу без смены активации; оригинал допускает исполнение занятого сценария при активации0. Отдельной строки Р15 для дополнительного Wake нет. Исправление относится к №58.",
+    "evidence": [
+      "GC:100AD750 case2 →1009F170/1009EC00: без вызова активации",
+      "GC:100AD070: ScriptBusy допускает полный такт без изменения core+2392",
+      "src/Reclave.Game.Server/AI/AiCore.Scripts.cs: PauseScript → Wake",
+      "src/Reclave.Game.Server/AI/AiCore.cs: Wake не уменьшает Activation; одинаковые исходные AI_IMPULSE0=2"
+    ]
+  },
+  {
+    "signature": "d71c6df27647a283599d52333e3f3e2c60363132f67b38d5b4dae371a0222712",
+    "id": "D56-02",
+    "category": "remake-defect",
+    "reason": "StartScriptFollow ремейка дополнительно вызывает Wake(2) при внешнем импульсе1 от ORCPAT. Исходный импульс1 вызывает1009EE90 без смены активации. В итоговом состоянии первого такта обе стороны ещё имеют aiTick0; одинаковый импульс доставлен после прохода NPC, активация отличается0→2. Отдельной строки Р15 нет; исправление относится к №58.",
+    "evidence": [
+      "GC:100AD750 case1 →1009EE90: без вызова активации",
+      "GC:100AD070: ScriptBusy разрешает такт при активации0",
+      "src/Reclave.Game.Server/AI/AiCore.Scripts.cs: StartScriptFollow → Wake",
+      "original.external: такт1/target405/impulse1/sender406, вход100AFF00 исполнен один раз"
+    ]
+  }
+]

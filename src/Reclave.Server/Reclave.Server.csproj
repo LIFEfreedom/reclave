@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The dedicated server (#25): a console host with no window, graphics or sound. -->
+    <OutputType>Exe</OutputType>
+    <AssemblyName>reclave-server</AssemblyName>
+    <RootNamespace>Reclave.Server</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Reclave.Game.Server\Reclave.Game.Server.csproj" />
+    <ProjectReference Include="..\Reclave.Transport.LiteNetLib\Reclave.Transport.LiteNetLib.csproj" />
+    <!-- Only for the client side's schema hash (Game.Client.WireSchema.Hash, a constant the compiler
+         copies in): clients say SchemaHash.Combine(server, client) in Hello, as the game's host does.
+         Nothing of the client runs here: Game.Client stays out of the output (Private=false), and
+         Engine.Client, which comes along with it, is never loaded; MonoGame is not in the graph. -->
+    <ProjectReference Include="..\Reclave.Game.Client\Reclave.Game.Client.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+  </ItemGroup>
+</Project>

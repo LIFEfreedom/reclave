@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>reclave</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Повторная JIT-компиляция даёт выбросы кадра в managed Release; Native AOT не затронут. -->
+    <TieredCompilation Condition="'$(Configuration)' == 'Release'">false</TieredCompilation>
+    <!-- ReviewV4 I4-4: IL2104/IL3053 are MonoGame.Framework rollups (precompiled package, rooted
+         below) that publish cannot avoid - per-package NoWarn does not reach ILLink/ILC, so a
+         failing publish proved it. A global NoWarn would also hide rollups of our own assemblies,
+         voiding the clean-publish claim; the codes stay warnings instead, and anything naming
+         our assemblies in the publish log is ours to fix. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053</WarningsNotAsErrors>
+    <!-- Печать из docs/images: emblem-small.svg для 16–32 px, emblem.svg для 40–256 px. -->
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Иконку окна MonoGame берёт из ресурса Icon.bmp (32 бита, альфа по маске BITMAPV4). -->
+    <EmbeddedResource Include="Icon.bmp" LogicalName="Icon.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Reclave.Diagnostics\Reclave.Diagnostics.csproj" />
+    <ProjectReference Include="..\Reclave.Game.Server\Reclave.Game.Server.csproj" />
+    <ProjectReference Include="..\Reclave.Game.Client\Reclave.Game.Client.csproj" />
+    <ProjectReference Include="..\Reclave.Formats\Reclave.Formats.csproj" />
+    <ProjectReference Include="..\Reclave.Media\Reclave.Media.csproj" />
+    <ProjectReference Include="..\Reclave.Rendering\Reclave.Rendering.csproj" />
+    <ProjectReference Include="..\Reclave.Audio\Reclave.Audio.csproj" />
+    <ProjectReference Include="..\Reclave.Transport.LiteNetLib\Reclave.Transport.LiteNetLib.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- MonoGame finds its content readers (EffectReader for Layer.xnb) by the name in the .xnb header. -->
+    <TrimmerRootAssembly Include="MonoGame.Framework" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Reclave.Engine.Tests" />
+  </ItemGroup>
+</Project>

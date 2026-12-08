@@ -1,0 +1,93 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "idleEntry": "1008C9B0",
+  "periodEntry": "1008C140",
+  "minimum": 2,
+  "maximum": 4,
+  "rows": [
+    {
+      "remaining": 3,
+      "messages": [],
+      "draws": [
+        {
+          "site": "1008CA2E",
+          "raw": 18467
+        }
+      ]
+    },
+    {
+      "remaining": 2,
+      "messages": [],
+      "draws": []
+    },
+    {
+      "remaining": 1,
+      "messages": [],
+      "draws": []
+    },
+    {
+      "remaining": 0,
+      "messages": [],
+      "draws": []
+    },
+    {
+      "remaining": 2,
+      "messages": [
+        60
+      ],
+      "draws": [
+        {
+          "site": "1008C9D3",
+          "raw": 6334
+        }
+      ]
+    },
+    {
+      "remaining": 2,
+      "messages": [],
+      "draws": []
+    }
+  ],
+  "cooldown": [
+    {
+      "remaining": 0,
+      "free": false
+    },
+    {
+      "remaining": 0,
+      "free": true
+    }
+  ],
+  "battle": {
+    "entry": "1007A9A0",
+    "boundaries": "Strict melee threat false, weapon rating0, Pursue returns true; sound messages captured; debug text omitted",
+    "rows": [
+      {
+        "maneuver": 0,
+        "distance": 200,
+        "los": true,
+        "sounds": []
+      },
+      {
+        "maneuver": 1,
+        "distance": 200,
+        "los": true,
+        "sounds": []
+      },
+      {
+        "maneuver": 0,
+        "distance": 400,
+        "los": false,
+        "sounds": []
+      },
+      {
+        "maneuver": 0,
+        "distance": 400,
+        "los": true,
+        "sounds": [
+          63
+        ]
+      }
+    ]
+  }
+}

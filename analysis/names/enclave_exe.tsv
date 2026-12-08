@@ -1,0 +1,103 @@
+addr	name	conf	evidence
+40DEC0	Win32_Main	high	called from WinMain; strings Win32_Main + MMain_Win32.cpp; mutex EnclaveOnlyOneInstance
+415DDA	MRTC_GetObjectManager	high	env var MRTC_ObjectManagerGlobalAllocator:%x, mutex MRTC_ObjectManagerProcessMutex:%x
+40E880	MRTC_RuntimeClass_Register	medium	called by every static class initializer 475E90..476270 with (name, size, ?, createfn)
+41CA1A	MRTC_CClassRegistry__LoadClassLibrary	high	string MRTC_CClassRegistry::LoadClassLibrary
+41CE1A	MRTC_CClassRegistry__UnloadClassLibrary	high	string MRTC_CClassRegistry::UnloadClassLibrary
+41D15A	MRTC_ObjectManager__CreateObject	high	vtable MRTC_ObjectManager slot 1; string MRTC_ObjectManager::CreateObject
+41499A	MRTC_ObjectManager__CreateObjectRaw	medium	vtable slot 2; Win32_Main uses it for CSystemWin32
+41D33A	MRTC_ObjectManager__RegisterObject	high	vtable slot 5 (+14h); Win32_Main registers SYSTEM through it
+41D50A	MRTC_ObjectManager__UnregisterObject	high	vtable slot 6; string MRTC_ObjectManager::UnregisterObject
+4129BA	MRTC_ObjectManager__GetRegisteredObject	high	vtable slot 8 (+20h); lookups of SYSTEM, SYSTEM.EXCEPTIONLOG
+41D86A	MRTC_SafeCreateObject	high	string MRTC_SafeCreateObject
+40D5B0	CXRealityApp__CreateInstance	high	create callback passed by the CXRealityApp class registration 475E90
+4091D0	CXRealityApp__CXRealityApp	high	sets ??_7CXRealityApp; called from CreateInstance
+4092E0	CXRealityApp__dtor	medium	sets ??_7CXRealityApp; releases SYSTEM.SOUND, SYSTEM.LOG
+40AFA0	CXRealityApp__Create	high	vtable slot 9; CApplication::Create, Software\Starbreeze\Enclave, CON_*, DEFAULTGAMEPATH, P3.xrg, MINIFONT2.XFC, sound
+407DC0	CXRealityApp__OnRefresh	medium	vtable slot 12; CConsole::ProcessKey/ExecuteScripts, game-context refresh
+409A70	CXRealityApp__OnRender	medium	vtable slot 15; strings OnRender, vid_overbright, FPS overlay, CAPTURE.XSC
+4084F0	CXRealityApp__Register	high	vtable slot 6; CParser::RegCommand option_* and xr_worldrender
+408440	CXRealityApp__Option_SetDefault	high	console command option_setdefault
+404E60	CXRealityApp__Option_SetDefaultBinding	high	console command option_setdefaultbinding; default key table
+4067B0	CXRealityApp__Option_Update	high	console command option_update; applies SND_*, GAME_BLOOD, KB_*, MOUSESENS
+4047C0	CXRealityApp__Option_Save	high	console command option_save
+409680	CXRealityApp__CreateGameContext	medium	constructs CGameContextP3; DEFAULTGAMEPATH/DEFAULTGAME; -MAP -> map, -DEMO -> play
+402D50	CGameContextP3__CGameContextP3	high	sets ??_7CGameContextP3; calls CGameContext ctor
+403CD0	CGameContextP3__Register	high	RegCommand quickchallenge, timeleap, initcampaign
+4035D0	CGameContextP3__Con_QuickChallenge	high	console command quickchallenge
+403C30	CGameContextP3__Con_TimeLeap	high	console command timeleap
+403800	CGameContextP3__Con_InitCampaign	high	console command initcampaign; setgameclass campaign, QUICKCHALLENGE
+403AC0	CGameContextP3__Refresh	medium	overrides CGameContext vtable slot 24; end-credits light/dark menus
+403730	CGameContextP3__ExecuteCommand	high	overrides vtable slot 9; handles command code 9, else calls 439665
+404010	CGameContextP3__scalar_dtor	medium	CGameContextP3 vtable slot 2
+4393B5	CGameContext__CGameContext	high	sets ??_7CGameContext; called from CGameContextP3 ctor
+43D2D5	CGameContext__dtor	high	sets ??_7CGameContext; called from both scalar-deleting dtors
+43CC95	CGameContext__Register	high	RegCommand map, changemap, savegame, loadgame, connect, demo...
+439665	CGameContext__ExecuteCommand	high	vtable slot 9; string ExecuteCommand
+43CF45	CGameContext__Create	high	vtable slot 11; NET_DEVICE 28000, "Failed to initialize game"
+4399C5	CGameContext__SetGame	high	strings (CGameContext::SetGame) Loading game/DLL; SERVERCLASS, CLIENTCLASS, CLIENTGAMECLASS
+43A335	CGameContext__LoadGameRegistry	medium	vtable slot 13; .xrg/.cfg/User.cfg, GAMENAME, WORLDPATH, CACHEPATH; "No game-registry"
+43A6C5	CGameContext__CreateStringTables	high	string CreateStringTables; STRINGTABLES, .XCR
+4358F5	CGameContext__CreateWorldData	high	vtable slot 12; RESOURCECLASS, "Creating resource-manager"
+43B365	CGameContext__InitLocalGame	medium	vtable slot 15; InitLocalGame..., CreateLocalClient...
+43AE35	CGameContext__InitServer	high	string InitServer; CNetworkCore, UDP listen
+43AB75	CGameContext__ChangeWorld	high	string ChangeWorld; WORLDS\ + name + .XW
+43B435	CGameContext__SafeSetGame	high	string SafeSetGame
+43B6A5	CGameContext__Refresh	high	vtable slot 24; string Refresh; demo timing, server timeout
+435F75	CGameContext__SimulateServer	medium	called from Refresh; SimulateAhead diagnostics, server tick time from vtable +278h
+438895	CGameContext__CreateLocalClient	high	string CreateLocalClient
+435A45	CGameContext__CreateClientGame	medium	"Unable to create client-game '%s', GUI unavailable."
+43D6F5	CGameContext__Connect	high	string Connect; :28000
+437CC5	CGameContext__PlayDemo	high	string PlayDemo
+438025	CGameContext__Capture	high	(CGameContext::Capture) Video aborted.
+435485	CGameContext__Con_Record	high	console command record; Demos\*.XDM
+435665	CGameContext__Con_SaveGame	high	console command savegame
+43CA45	CGameContext__Con_LoadGame	high	console command loadgame
+43C705	CGameContext__Con_Map	high	console command map
+43C775	CGameContext__Con_ChangeMap	high	console command changemap
+4086D0	CRC_ConsoleRender__Render	medium	vtable CRC_ConsoleRender slot 8; CONSOLE_BG, CONSOLE_*BORDER
+428BD0	CRC_Font__GetCharDesc	high	string GetCharDesc
+429430	CRC_Font__ReadFromXFC	high	string ReadFromXFC; CHARDESC, ORIGINALSIZE
+4299B0	CRC_Font__ReadFromScript	high	string ReadFromScript
+42ACE0	CRC_Font__ReadFromScriptWin32	high	string ReadFromScriptWin32
+42C000	CRC_Font__WriteXFC	medium	writes IMAGELIST, CHARDESC, ORIGINALSIZE, TEXTURENAME
+427D00	CRC_Viewport__Register	medium	RegCommand vp_fov, vp_zoom, vp_aspectratio, vp_frontplane, vp_backplane
+424B40	CRegistryNavigator__Register	medium	RegCommand rcd, rdir, rdump, rset, regset
+423790	CAviFile__Create	high	(CAviFile::Create)
+423A20	CAviFile__Close	high	(CAviFile::Close)
+423BC0	CAviFile__AddFrame	high	string AddFrame
+425C00	CCaptureBuffer__Write	medium	CAPTURE3, HEAP, OPCODES
+425E00	CCaptureBuffer__Read	high	string Read; Invalid capture-file
+4265B0	CRenderContextCapture__BeginScene	high	string BeginScene; No capture buffer
+420EC0	Win32_RegisterClass	high	string Win32_RegisterClass
+421260	CWin32_Window__Create	medium	Unable to create window. | Create
+4213A0	CWin32_Dialog__Create	medium	Unable to create dialog. | Create
+422310	Win32_ReadRegKey	high	string ReadRegKey
+422C20	Win32_WriteRegKey	high	string WriteRegKey
+4449A0	CWObject__OnEvalKey	high	vtable CWObject slot 16; keys NAME, ORIGIN, ANGLES, TARGETNAME, PHYSPRIM*, ...
+440090	CWObject__OnSpawnWorld	high	(CWObject::OnSpawnWorld)
+440470	UnpackDeltaRegistry	high	(::UnpackDeltaRegistry)
+442B10	CWO_PhysicsState__AddPhysicsPrim	high	CWO_PhysicsState::AddPhysicsPrim
+444590	CWObject__Phys_AddPrimitive	medium	string Phys_AddPrimitive; parses PHYSPRIM key
+44BAB0	CXR_BlockNav_BitPlaneContainer__Read	high	CXR_BlockNav_BitPlaneContainer::Read
+44BDB0	CXR_BlockNav_Tile__Read	high	CXR_BlockNav_Tile::Read
+44BF40	CXR_BlockNav_TileTile__Read	high	CXR_BlockNav_TileTile::Read
+44C250	CXR_BlockNav_Grid__ReadGridDesc	medium	CXR_BlockNav_Grid::Read version check; called only from 44C490
+44C490	CXR_BlockNav_Grid__Read	high	vtable slot 10; GRIDDESC, CODEBOOK, COMPRESSEDBITPLANES, BITPLANEINDICES, TILES, TILETILES
+44D970	CXR_BlockNav_Grid__Write	medium	writes the same six entries
+452110	CXR_LightGridPoint__Read	high	CXR_LightGridPoint::Read
+4522E0	CXR_LightGridPoint__Write	high	CXR_LightGridPoint::Write
+456F40	CXR_MediumDesc__ParseKey	medium	MEDIUM_FLAGS names solid/physsolid/glass/liquid/fog/sky/navigation, MEDIUM_* keys
+4574A0	CXR_MediumDesc__Read	high	CXR_MediumDesc::Read
+459E90	CXR_VertexBuffer__Render	high	CXR_VertexBuffer::Render
+459FF0	CXR_VertexBuffer__BuildVertexUsage	high	CXR_VertexBuffer::BuildVertexUsage
+427DD0	CRC_FontChar__Read_v0	high	CHARDESC version 0 record reader (32 bytes: 2 int16, 3 vec2, 2 int16)
+427EC0	CRC_FontChar__Read_v200	high	CHARDESC version 0x200 record reader (34 bytes, adds the UTF-16 code at +0x20)
+428B10	CRC_Font__BuildCharHash	high	after ReadFromXFC: clears CRC_CharHash, 256 buckets, inserts every char under its code (+20h)
+42CFA0	TVector2f__Read	medium	reads two 4-byte values; used for UV and size fields of font chars
+447250	TVector3f__Read	medium	reads three 4-byte values; GRIDDESC world origin
+44DE20	TVector3i__Read	medium	reads three 4-byte values; GRIDDESC sizes in blocks and cells
+44CEA0	CXR_BlockNav__DecompressTile	high	string DecompressTile
+44B020	CXR_BlockNav_BitPlane__CompressOcttree_r	high	string CXR_BlockNav_BitPlane::CompressOcttree_r
+44B370	CXR_BlockNav_BitPlane__CompressBintree_r	medium	string CompressBintree_r next to CompressOcttree_r
+4349B5	CGameContext__GetFirstClient	medium	vector lookup used by SimulateServer for the local client (+31Ch, +304h calls)

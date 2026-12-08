@@ -1,0 +1,6695 @@
+{
+  "version": 1,
+  "bundle": "round130",
+  "method": "Unchanged ai_corpus_report.trajectory; events use window ticks; position hash covers all300 samples",
+  "runs": [
+    {
+      "backend": "managed",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 1,
+      "lead": false,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/celadia-cinematic-p1-shadow-0.jsonl",
+      "journalSha256": "87bbbbb2092390f6fc57b25400f5d85f3ad884cfb37bb052b1b923acdb177e67",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 261,
+        "firstAttackCommand": 261,
+        "attackEdges": 2,
+        "firstMove16": 14,
+        "distance": 516.6782749071859,
+        "trajectorySha256": "51a9446a8cab5efa0bf99a66ba40eb1c7fcc43cd912f52dd3fd0735e6b1ea71f",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -153.48343,
+              84.749664,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -110.23228,
+              77.04471,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -45.71529,
+              68.9429,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              18.802439,
+              60.846874,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              69.45081,
+              54.49151,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              74.34348,
+              53.87757,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              94.145096,
+              51.392857,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              94.27719,
+              51.37628,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              103.701706,
+              50.193687,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              123.70966,
+              47.68309,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              134.35474,
+              46.265194,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              124.96728,
+              46.636097,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              98.81473,
+              49.262554,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 261
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 1,
+      "lead": true,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 289,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/celadia-cinematic-p1-lead-0.jsonl",
+      "journalSha256": "2989e1f3942fe3ad5b0ecee38a5aabfa45782f02b3139849bdf81eefb134fe69",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 261,
+        "firstAttackCommand": 261,
+        "attackEdges": 2,
+        "firstMove16": 14,
+        "distance": 511.8863132209222,
+        "trajectorySha256": "1234bab7c98b7dd37a283fb84ab8fb4732cba866a05dce6504a43e4318924e5b",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -149.71658,
+              81.76973,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -85.19941,
+              73.7174,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -20.676222,
+              65.66503,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              43.84754,
+              57.617245,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              70.231636,
+              54.32711,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              73.59513,
+              53.907696,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              93.398384,
+              51.438213,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              93.529854,
+              51.421825,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              102.95526,
+              50.246468,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              122.96512,
+              47.75122,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              134.39438,
+              46.32598,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              125.02783,
+              46.724686,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              98.88221,
+              49.418827,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 261
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 2,
+      "lead": false,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/celadia-cinematic-p2-shadow-0.jsonl",
+      "journalSha256": "3650db53f21a6a01f0bf49c516184b2652207141af1d866001891c6194265fad",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 100,
+        "firstAttackCommand": 100,
+        "attackEdges": 8,
+        "firstMove16": 14,
+        "distance": 559.3296582988287,
+        "trajectorySha256": "a87855602c068961d7660f9f9a32bbe46411dbb40726fa569906a0dfb1cd5fbe",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -149.84698,
+              82.95727,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -84.84797,
+              81.40484,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -19.842775,
+              79.85424,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              45.162563,
+              78.30837,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              71.743484,
+              77.67624,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              75.133644,
+              77.5956,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              95.08463,
+              77.12115,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              95.21747,
+              77.11799,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              95.21955,
+              77.11794,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              95.2208,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              104.71592,
+              76.892105,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              94.76358,
+              77.12879,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              81.04007,
+              77.45518,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              80.95902,
+              77.457085,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              71.207405,
+              78.95112,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 100
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 2,
+      "lead": true,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 289,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/celadia-cinematic-p2-lead-0.jsonl",
+      "journalSha256": "45ba64dafef14da2484d6cba8e53e3671ccd6296bfc2bb4ac644d8a5e063f290",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 100,
+        "firstAttackCommand": 100,
+        "attackEdges": 8,
+        "firstMove16": 14,
+        "distance": 559.3296582988287,
+        "trajectorySha256": "a87855602c068961d7660f9f9a32bbe46411dbb40726fa569906a0dfb1cd5fbe",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -149.84698,
+              82.95727,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -84.84797,
+              81.40484,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -19.842775,
+              79.85424,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              45.162563,
+              78.30837,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              71.743484,
+              77.67624,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              75.133644,
+              77.5956,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              95.08463,
+              77.12115,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              95.21747,
+              77.11799,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              95.21955,
+              77.11794,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              95.2208,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              104.71592,
+              76.892105,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              94.76358,
+              77.12879,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              81.04007,
+              77.45518,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              80.95902,
+              77.457085,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              71.207405,
+              78.95112,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 100
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 1,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-chase-p1-shadow-0.jsonl",
+      "journalSha256": "090eb2ababcaf85d01663d3253fbf2d8aaada9ba206af8b514031c1d64b0e1ed",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 34,
+        "firstAttackCommand": 34,
+        "attackEdges": 5,
+        "firstMove16": 8,
+        "distance": 244.5037312343963,
+        "trajectorySha256": "8489d8151b1f3d3f66b05f278612091a2c9a044385e3db53355c0aec893ae13d",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.998463
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              599.0672,
+              889.7182,
+              -60.52891
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              651.17084,
+              877.0038,
+              -59.738956
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              699.4447,
+              877.0008,
+              -56.617252
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              703.30774,
+              876.0125,
+              -56.521305
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              703.195,
+              875.6918,
+              -56.574383
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              703.1944,
+              875.6901,
+              -56.57466
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              642.30176,
+              889.8494,
+              -58.50833
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              614.8766,
+              883.53314,
+              -60.99466
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              614.64307,
+              883.4662,
+              -60.999615
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              614.64246,
+              883.466,
+              -60.99963
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              614.64185,
+              883.4658,
+              -60.99964
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              614.64185,
+              883.4658,
+              -60.99964
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              614.64185,
+              883.4658,
+              -60.99964
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              614.64185,
+              883.4658,
+              -60.99964
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              614.64185,
+              883.4658,
+              -60.99964
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              614.6413,
+              883.46564,
+              -60.999653
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              614.6413,
+              883.46564,
+              -60.999653
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              614.6413,
+              883.46564,
+              -60.999653
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              614.6413,
+              883.46564,
+              -60.999653
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              614.6408,
+              883.4655,
+              -60.999664
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              614.6408,
+              883.4655,
+              -60.999664
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              614.6408,
+              883.4655,
+              -60.999664
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              614.6408,
+              883.4655,
+              -60.999664
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              614.6403,
+              883.4654,
+              -60.999676
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 140
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 1,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 300,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-chase-p1-lead-0.jsonl",
+      "journalSha256": "47a89377f27629f5177b76ad0a966909f28a40b5d27ac493c946a2bb288846d0",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 91,
+        "firstAttackCommand": 91,
+        "attackEdges": 4,
+        "firstMove16": null,
+        "distance": 5.727177050300904,
+        "trajectorySha256": "78dfb5165f041b9116707c0e5a55c499c8f0b6dbffb2e47b653de7d7665b86b5",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.999
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              575.71466,
+              916.94684,
+              -58.325092
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 91
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 2,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-chase-p2-shadow-0.jsonl",
+      "journalSha256": "504b196aac5e711e6dd01aae6736b458a05534ba3ef315b7e5616ba2062ef147",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 34,
+        "firstAttackCommand": 34,
+        "attackEdges": 7,
+        "firstMove16": 8,
+        "distance": 334.00818005111705,
+        "trajectorySha256": "87a5a5b7ea4d1d9ae2da371acc698aeced02cb4098166f06f6fff9e8077d04e4",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.998463
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              599.0672,
+              889.7182,
+              -60.52891
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              651.17084,
+              877.0038,
+              -59.738956
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              699.4447,
+              877.0008,
+              -56.617252
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              703.30774,
+              876.0125,
+              -56.521305
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              703.195,
+              875.6918,
+              -56.574383
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              662.65894,
+              924.2085,
+              -52.205242
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              603.27893,
+              949.6093,
+              -52.80945
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              568.89795,
+              952.5842,
+              -54.793392
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              557.0034,
+              946.99194,
+              -55.44004
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              552.1863,
+              944.5276,
+              -55.45279
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              552.16003,
+              944.5141,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              552.16003,
+              944.5141,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              552.16003,
+              944.5141,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              552.16003,
+              944.5141,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              552.16003,
+              944.5141,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              552.16003,
+              944.5141,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              552.1595,
+              944.5138,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              552.1595,
+              944.5138,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              552.1595,
+              944.5138,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              552.159,
+              944.51355,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              552.159,
+              944.51355,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              552.159,
+              944.51355,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              552.1585,
+              944.5133,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              552.1585,
+              944.5133,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              552.1585,
+              944.5133,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              552.1581,
+              944.51306,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              552.1581,
+              944.51306,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              552.1581,
+              944.51306,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              552.1581,
+              944.51306,
+              -55.452854
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              552.1581,
+              944.51306,
+              -55.452854
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 287
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 2,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 300,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-chase-p2-lead-0.jsonl",
+      "journalSha256": "ec83cde91cad7a1b98907c6f29551acf035d2da8b54824fea46359c3ac17f071",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 90,
+        "firstAttackCommand": 90,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 5.727694603196743,
+        "trajectorySha256": "1911be8dfd7982bed8acbfcc169e7c0b79907543b7abaa3ba4275847fe83ec4e",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.999
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              575.71466,
+              916.94684,
+              -58.325092
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 90
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 1,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-encounter-p1-shadow-0.jsonl",
+      "journalSha256": "3d3bea81325a8fcbd692248ba1a562583476f40fe914c7827008722b4093ecba",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.080939311224843,
+        "trajectorySha256": "0848a11d9c540477a1dc58144629d39351cad1bdbac00002827f65f84a42b0c5",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8027,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 1,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 291,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-encounter-p1-lead-0.jsonl",
+      "journalSha256": "499040942ed377cd1d4eae5ac5f9af4f76b1cead6ea9fedf73411e584a7e1ab8",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.080939311224843,
+        "trajectorySha256": "0848a11d9c540477a1dc58144629d39351cad1bdbac00002827f65f84a42b0c5",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8027,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 2,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-encounter-p2-shadow-0.jsonl",
+      "journalSha256": "de584cfc7546ba874429518d311b75d36fce12d9afef0aa60cc23009a326dd49",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.080939311224843,
+        "trajectorySha256": "0848a11d9c540477a1dc58144629d39351cad1bdbac00002827f65f84a42b0c5",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8027,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "managed",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 2,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 291,
+      "journal": "analysis/work/ai-corrections/evidence-round130/managed/temple-encounter-p2-lead-0.jsonl",
+      "journalSha256": "1932757aed2b764f37ddbb61018230af10300c2ce6000e131d60570d884687ff",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.080939311224843,
+        "trajectorySha256": "0848a11d9c540477a1dc58144629d39351cad1bdbac00002827f65f84a42b0c5",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8027,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.8061,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.80634,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8066,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.8068,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.80707,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.80725,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 1,
+      "lead": false,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/celadia-cinematic-p1-shadow-0.jsonl",
+      "journalSha256": "9b86438a77caf740825704929a0cb998b5ab7d093bfa58705974ea38c99e0859",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 261,
+        "firstAttackCommand": 261,
+        "attackEdges": 2,
+        "firstMove16": 14,
+        "distance": 516.6782551593535,
+        "trajectorySha256": "b17b5992076a214c12bfa65359000aebffb49e496f2f4b216e06cbe3e6d72429",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -153.48343,
+              84.749664,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -110.23228,
+              77.04471,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -45.71529,
+              68.9429,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              18.802439,
+              60.846874,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              69.45081,
+              54.49151,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              74.34348,
+              53.87757,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              94.145096,
+              51.392857,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              94.27719,
+              51.37628,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              94.27926,
+              51.37602,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              103.701706,
+              50.193687,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              123.70966,
+              47.68309,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              134.35472,
+              46.265194,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              124.96726,
+              46.636097,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              98.81471,
+              49.262554,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 261
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 1,
+      "lead": true,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 289,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/celadia-cinematic-p1-lead-0.jsonl",
+      "journalSha256": "7822a71631e4d95824852451bd9d17ba193be7ecae8c80206fdde32d224ee410",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 261,
+        "firstAttackCommand": 261,
+        "attackEdges": 2,
+        "firstMove16": 14,
+        "distance": 511.8863132209222,
+        "trajectorySha256": "1234bab7c98b7dd37a283fb84ab8fb4732cba866a05dce6504a43e4318924e5b",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -149.71658,
+              81.76973,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -85.19941,
+              73.7174,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -20.676222,
+              65.66503,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              43.84754,
+              57.617245,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              70.231636,
+              54.32711,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              73.59513,
+              53.907696,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              93.398384,
+              51.438213,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              93.529854,
+              51.421825,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              93.53192,
+              51.421566,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              102.95526,
+              50.246468,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              122.96512,
+              47.75122,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              134.39438,
+              46.32598,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              125.02783,
+              46.724686,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              98.88221,
+              49.418827,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 261
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 2,
+      "lead": false,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/celadia-cinematic-p2-shadow-0.jsonl",
+      "journalSha256": "1c1a16a4cb39cbd022bb2e99c9e8c5a09f0e3b5ee7d31f7cebca71cbe724df2e",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 100,
+        "firstAttackCommand": 100,
+        "attackEdges": 8,
+        "firstMove16": 14,
+        "distance": 559.3296582988287,
+        "trajectorySha256": "a87855602c068961d7660f9f9a32bbe46411dbb40726fa569906a0dfb1cd5fbe",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -149.84698,
+              82.95727,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -84.84797,
+              81.40484,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -19.842775,
+              79.85424,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              45.162563,
+              78.30837,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              71.743484,
+              77.67624,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              75.133644,
+              77.5956,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              95.08463,
+              77.12115,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              95.21747,
+              77.11799,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              95.21955,
+              77.11794,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              95.2208,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              104.71592,
+              76.892105,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              94.76358,
+              77.12879,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              81.04007,
+              77.45518,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              80.95902,
+              77.457085,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              71.207405,
+              78.95112,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 100
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Celadia_Village_L",
+      "scenario": "celadia-cinematic",
+      "players": 2,
+      "lead": true,
+      "actor": 273,
+      "firstWorldTick": 251,
+      "worldTicks": 300,
+      "originalFramesApplied": 289,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/celadia-cinematic-p2-lead-0.jsonl",
+      "journalSha256": "7ce7d14f2a11095fc0279348a6423b7a57c9ac0a7373636ce37684b38519ef7c",
+      "metrics": {
+        "actor": 273,
+        "firstReaction": 32,
+        "firstAttack": 100,
+        "firstAttackCommand": 100,
+        "attackEdges": 8,
+        "firstMove16": 14,
+        "distance": 559.3296582988287,
+        "trajectorySha256": "a87855602c068961d7660f9f9a32bbe46411dbb40726fa569906a0dfb1cd5fbe",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              -228,
+              168,
+              52
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              -228,
+              168,
+              54
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              -217.52797,
+              104.24979,
+              32.011063
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              -154.18361,
+              84.5182,
+              32.011063
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              -149.84698,
+              82.95727,
+              32.011063
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              -84.84797,
+              81.40484,
+              32.011063
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              -19.842775,
+              79.85424,
+              32.011063
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              45.162563,
+              78.30837,
+              32.011063
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              71.743484,
+              77.67624,
+              32.011063
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              75.133644,
+              77.5956,
+              32.011063
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              95.08463,
+              77.12115,
+              32.011063
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              95.21747,
+              77.11799,
+              32.011063
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              95.21955,
+              77.11794,
+              32.011063
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              95.2202,
+              77.11793,
+              32.011063
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              95.2208,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              95.22081,
+              77.11791,
+              32.011063
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              95.221375,
+              77.1179,
+              32.011063
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              95.2219,
+              77.11788,
+              32.011063
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              95.22239,
+              77.11787,
+              32.011063
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              104.71592,
+              76.892105,
+              32.011063
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              94.76358,
+              77.12879,
+              32.011063
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              81.04007,
+              77.45518,
+              32.011063
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              80.95902,
+              77.457085,
+              32.011063
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              71.207405,
+              78.95112,
+              32.011063
+            ]
+          }
+        ],
+        "nativeFirstReaction": 32,
+        "nativeFirstAttackCommand": 100
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 1,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-chase-p1-shadow-0.jsonl",
+      "journalSha256": "202322088817a2a499b8d27e980462ba31296612919499de63076565bba059e0",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 34,
+        "firstAttackCommand": 34,
+        "attackEdges": 5,
+        "firstMove16": 8,
+        "distance": 244.4759992593907,
+        "trajectorySha256": "d45a0a055b2c7a0e99dc4dd62075ea732f28d41ca92da492d12482349170f62d",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.998463
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              599.06726,
+              889.7184,
+              -60.5289
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              651.1661,
+              877.0038,
+              -59.73929
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              699.4381,
+              877.0008,
+              -56.617657
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              703.30133,
+              876.0126,
+              -56.52171
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              703.1886,
+              875.69183,
+              -56.574787
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              703.188,
+              875.6902,
+              -56.575066
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              642.3192,
+              889.85956,
+              -58.50564
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              614.8954,
+              883.5241,
+              -60.995316
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              614.66174,
+              883.45715,
+              -61.00027
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              614.66113,
+              883.457,
+              -61.000286
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              614.6605,
+              883.4568,
+              -61.000298
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              614.6605,
+              883.4568,
+              -61.000298
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              614.6605,
+              883.4568,
+              -61.000298
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              614.6605,
+              883.4568,
+              -61.000298
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              614.6605,
+              883.4568,
+              -61.000298
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              614.66,
+              883.4566,
+              -61.00031
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              614.66,
+              883.4566,
+              -61.00031
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              614.66,
+              883.4566,
+              -61.00031
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              614.66,
+              883.4566,
+              -61.00031
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              614.6595,
+              883.4565,
+              -61.00032
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              614.6595,
+              883.4565,
+              -61.00032
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              614.6595,
+              883.4565,
+              -61.00032
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              614.6595,
+              883.4565,
+              -61.00032
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              614.659,
+              883.45636,
+              -61.00033
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 140
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 1,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 300,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-chase-p1-lead-0.jsonl",
+      "journalSha256": "fbe2e3228bd55e4ab9ab753bafef6f1654113014a26c73fe048b8ba2d4247f88",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 91,
+        "firstAttackCommand": 91,
+        "attackEdges": 4,
+        "firstMove16": null,
+        "distance": 5.727177050300904,
+        "trajectorySha256": "78dfb5165f041b9116707c0e5a55c499c8f0b6dbffb2e47b653de7d7665b86b5",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.999
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              575.71466,
+              916.94684,
+              -58.325092
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 91
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 2,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-chase-p2-shadow-0.jsonl",
+      "journalSha256": "ee362b720dc3f92cae65fb2f1004b2707c2cd5d343f92860a80a274fb8f386bc",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 34,
+        "firstAttackCommand": 34,
+        "attackEdges": 7,
+        "firstMove16": 8,
+        "distance": 333.99849563063356,
+        "trajectorySha256": "f6b1a8a82c0249f233b5995cbd70dbf18e48681531bf5cb49812308a72eb7937",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.998463
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              599.06726,
+              889.7184,
+              -60.5289
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              651.1661,
+              877.0038,
+              -59.73929
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              699.4381,
+              877.0008,
+              -56.617657
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              703.30133,
+              876.0126,
+              -56.52171
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              703.1886,
+              875.69183,
+              -56.574787
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              662.6493,
+              924.2059,
+              -52.206276
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              603.2677,
+              949.604,
+              -52.81098
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              568.88654,
+              952.57837,
+              -54.795025
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              556.9924,
+              946.9861,
+              -55.440075
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              552.17523,
+              944.5217,
+              -55.452824
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              552.149,
+              944.50824,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              552.149,
+              944.50824,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              552.149,
+              944.50824,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              552.149,
+              944.50824,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              552.149,
+              944.50824,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              552.149,
+              944.50824,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              552.14844,
+              944.50793,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              552.14844,
+              944.50793,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              552.14844,
+              944.50793,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              552.14795,
+              944.5077,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              552.14795,
+              944.5077,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              552.14795,
+              944.5077,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              552.14746,
+              944.50745,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              552.14746,
+              944.50745,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              552.14746,
+              944.50745,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              552.14703,
+              944.5072,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              552.14703,
+              944.5072,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              552.14703,
+              944.5072,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              552.14703,
+              944.5072,
+              -55.45289
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              552.14703,
+              944.5072,
+              -55.45289
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 287
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-chase",
+      "players": 2,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 300,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-chase-p2-lead-0.jsonl",
+      "journalSha256": "89993705c9c5c7b301f7bf261c11cdad2187949257b4b6fca1cc5506abe0c549",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 6,
+        "firstAttack": 90,
+        "firstAttackCommand": 90,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 5.727694603196743,
+        "trajectorySha256": "1911be8dfd7982bed8acbfcc169e7c0b79907543b7abaa3ba4275847fe83ec4e",
+        "pathStates": [
+          -6,
+          3
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56.999
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              575.71466,
+              916.94684,
+              -58.325092
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              575.8217,
+              916.9209,
+              -58.330788
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              575.82245,
+              916.9207,
+              -58.330826
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              575.8231,
+              916.92053,
+              -58.33086
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              575.8237,
+              916.9204,
+              -58.330894
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              575.8243,
+              916.9203,
+              -58.330925
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              575.8248,
+              916.92017,
+              -58.330956
+            ]
+          }
+        ],
+        "nativeFirstReaction": 6,
+        "nativeFirstAttackCommand": 90
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 1,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-encounter-p1-shadow-0.jsonl",
+      "journalSha256": "6264fcec950f984c0ed9771898504365732f3f9abb64cc1e6358813bfc60ec53",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.0809214174666666,
+        "trajectorySha256": "89bee6188b92b90850129bb91dedb8f4e1adffea83f7e8be30fa7f44aaa8e255",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8026,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 1,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 291,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-encounter-p1-lead-0.jsonl",
+      "journalSha256": "7ab083d37113e84c57fb9697a0d58f35b44aeedfe6ade9189dc06b57c83df043",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.0809214174666666,
+        "trajectorySha256": "89bee6188b92b90850129bb91dedb8f4e1adffea83f7e8be30fa7f44aaa8e255",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8026,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 2,
+      "lead": false,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 0,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-encounter-p2-shadow-0.jsonl",
+      "journalSha256": "67268302cf6ecb5c79199998ac715a98f34be74715218d54fcb36f16e166f256",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.0809214174666666,
+        "trajectorySha256": "89bee6188b92b90850129bb91dedb8f4e1adffea83f7e8be30fa7f44aaa8e255",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8026,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    },
+    {
+      "backend": "native",
+      "world": "Deserted_Temple",
+      "scenario": "temple-encounter",
+      "players": 2,
+      "lead": true,
+      "actor": 564,
+      "firstWorldTick": 1,
+      "worldTicks": 300,
+      "originalFramesApplied": 291,
+      "journal": "analysis/work/ai-corrections/evidence-round130/native/temple-encounter-p2-lead-0.jsonl",
+      "journalSha256": "5e160765e010ca0267128c7dd94b1ff36faacabef6e2f02102a6b513e63bc8ec",
+      "metrics": {
+        "actor": 564,
+        "firstReaction": 10,
+        "firstAttack": 55,
+        "firstAttackCommand": 55,
+        "attackEdges": 5,
+        "firstMove16": null,
+        "distance": 3.0809214174666666,
+        "trajectorySha256": "89bee6188b92b90850129bb91dedb8f4e1adffea83f7e8be30fa7f44aaa8e255",
+        "pathStates": [
+          -6
+        ],
+        "samples": [
+          {
+            "tick": 1,
+            "position": [
+              571.3125,
+              918.1421,
+              -56
+            ]
+          },
+          {
+            "tick": 11,
+            "position": [
+              571.3834,
+              917.9931,
+              -58.07634
+            ]
+          },
+          {
+            "tick": 21,
+            "position": [
+              571.8026,
+              917.1119,
+              -58.174957
+            ]
+          },
+          {
+            "tick": 31,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 41,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 51,
+            "position": [
+              571.806,
+              917.1046,
+              -58.17561
+            ]
+          },
+          {
+            "tick": 61,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 71,
+            "position": [
+              571.8063,
+              917.10406,
+              -58.175663
+            ]
+          },
+          {
+            "tick": 81,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 91,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 101,
+            "position": [
+              571.8065,
+              917.1035,
+              -58.175713
+            ]
+          },
+          {
+            "tick": 111,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 121,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 131,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 141,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 151,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 161,
+            "position": [
+              571.80676,
+              917.103,
+              -58.17576
+            ]
+          },
+          {
+            "tick": 171,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 181,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 191,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 201,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 211,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 221,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 231,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 241,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 251,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 261,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 271,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 281,
+            "position": [
+              571.807,
+              917.10254,
+              -58.1758
+            ]
+          },
+          {
+            "tick": 291,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          },
+          {
+            "tick": 300,
+            "position": [
+              571.8072,
+              917.1021,
+              -58.17584
+            ]
+          }
+        ],
+        "nativeFirstReaction": 10,
+        "nativeFirstAttackCommand": 55
+      }
+    }
+  ]
+}

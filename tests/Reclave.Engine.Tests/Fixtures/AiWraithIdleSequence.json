@@ -1,0 +1,106 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "journalSha256": "a363544dbc8052077add7a74f9fb780fbcd58a56509b6e72927ad7097ccd2971",
+  "npc": 966,
+  "tick": 10,
+  "draws": [
+    {
+      "rule": "AiCore.WraithIdle.1",
+      "site": "10075884",
+      "raw": 17345
+    },
+    {
+      "rule": "AiCore.WraithRandomPoint.1",
+      "site": "10085EBF",
+      "raw": 32597
+    },
+    {
+      "rule": "AiCore.WraithRandomPoint.2",
+      "site": "10085EE6",
+      "raw": 27231
+    },
+    {
+      "rule": "AiCore.WraithRandomPoint.3",
+      "site": "10085F0D",
+      "raw": 4801
+    },
+    {
+      "rule": "AiCore.IdleVoice.1",
+      "site": "1008CA2E",
+      "raw": 1009
+    }
+  ],
+  "flightFrame": {
+    "journalSha256": "b92d36067594b5afd9111d6fe6b667bb6eeffd3336dd0cbc73a70e0878a88a58",
+    "npc": 966,
+    "tick": 10,
+    "moveRecords": 0,
+    "frame": "ARICBgEAAACSAVYHAQQBAAAAAAA="
+  },
+  "bodyQuery": {
+    "entry": "100A08C0",
+    "substituted": [
+      "grid parameter capture; BoxFree true"
+    ],
+    "calls": [
+      {
+        "width": 8,
+        "height": 8
+      }
+    ],
+    "result": true
+  },
+  "idleRadius": {
+    "entry": "10075570",
+    "substituted": [
+      "RandomPoint: capture radius, fixed result"
+    ],
+    "speed": 7.0,
+    "draws": [
+      [
+        "10075884",
+        2598
+      ]
+    ],
+    "radius": 40.55009460449219
+  },
+  "deadCore": {
+    "entries": [
+      "100A7760",
+      "100B4740"
+    ],
+    "ownerDead": true,
+    "validStorage": true,
+    "validAlive": false,
+    "result": 0,
+    "actions": 0,
+    "before": {
+      "aiTick": 17,
+      "activation": 2,
+      "knowledge": [
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 7,
+          "flags": 132,
+          "mask": 132
+        }
+      ]
+    },
+    "after": {
+      "aiTick": 17,
+      "activation": 2,
+      "knowledge": [
+        {
+          "pending": 0,
+          "pval": 0,
+          "period": 0,
+          "index": 7,
+          "flags": 132,
+          "mask": 132
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100AB7D0",
+  "substituted": [
+    "personality.CanAttack: true",
+    "Attack/MoveTowards/MoveTo/LookAt/Idle: capture boundary without effects"
+  ],
+  "rows": [
+    {
+      "distance": 47.999000549316406,
+      "wait": 0,
+      "phase": 1,
+      "remaining": 6,
+      "draws": [
+        {
+          "site": "100AB88E",
+          "raw": 11478
+        }
+      ]
+    },
+    {
+      "distance": 48.0,
+      "wait": 0,
+      "phase": 0,
+      "remaining": -1,
+      "draws": []
+    },
+    {
+      "distance": 48.000999450683594,
+      "wait": 0,
+      "phase": 0,
+      "remaining": -1,
+      "draws": []
+    }
+  ],
+  "minimumWithoutTarget": {
+    "distance": 56,
+    "wait": 10,
+    "calls": [
+      {
+        "kind": "look",
+        "speed": null
+      },
+      {
+        "kind": "move",
+        "speed": 1.0
+      }
+    ]
+  }
+}

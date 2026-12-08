@@ -1,0 +1,57 @@
+name: Linux
+
+# The game ships for Windows, but the solution and its tests must also build and pass on Linux
+# (RuleTests ask MSBuild itself, OS checks in the tests). Wine is needed only for MonoGame's effect
+# compiler, and setting it up takes minutes, so this runs weekly and by hand, not on every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  test:
+    name: Build and test on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # RuleTests run git show on the commit named in .git-blame-ignore-revs.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # MonoGame compiles .fx effects with the DirectX compiler, which runs under Wine on Linux.
+      # ReviewV9 muse-6: the setup script has no version in its URL, so it runs only as read on
+      # 2026-11-27; a changed script fails here and is read again before its new hash goes in.
+      - name: Set up Wine for the effect compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wine64 p7zip-full
+          curl -fsSL https://monogame.net/downloads/net8_mgfxc_wine_setup.sh -o "$RUNNER_TEMP/mgfxc_wine_setup.sh"
+          echo "eb12e211de95b2ba71b5bfbc2a0ed187dad515336e52e5b253b2b2209cf27ecd  $RUNNER_TEMP/mgfxc_wine_setup.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/mgfxc_wine_setup.sh"
+          echo "MGFXC_WINE_PATH=$HOME/.winemonogame" >> "$GITHUB_ENV"
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Build
+        run: dotnet build Reclave.slnx -c Release
+
+      - name: Test
+        run: dotnet test Reclave.slnx -c Release --no-build
+        env:
+          # The runner has no sound device; OpenAL Soft's null backend lets SoundEffect open one.
+          # Quoted: bare null is a YAML null, not the backend name.
+          ALSOFT_DRIVERS: "null"

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Reclave</title>
+  <circle cx="64" cy="64" r="63" fill="#14161b"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#d9a441" stroke-width="11"/>
+  <path d="M48,96 V32 H75 L86,48 L75,64 H48 M63,64 L86,96" fill="none" stroke="#e8e2d0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

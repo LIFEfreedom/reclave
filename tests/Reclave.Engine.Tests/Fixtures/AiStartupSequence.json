@@ -1,0 +1,113 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "allied": {
+    "file": "analysis\\work\\ai-corrections\\evidence\\managed\\celadia-smith-trigger-p1-shadow-0.jsonl",
+    "sourceSha256": "48c18200645bca0e63663134a7b03177e7829a9463c34ae9e668d340ffac48e9",
+    "rows": [
+      {
+        "tick": 9,
+        "knowledge": [
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 349,
+            "flags": 0,
+            "mask": 130
+          },
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 405,
+            "flags": 0,
+            "mask": 130
+          },
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 544,
+            "flags": 0,
+            "mask": 0
+          }
+        ]
+      },
+      {
+        "tick": 10,
+        "knowledge": [
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 349,
+            "flags": 0,
+            "mask": 130
+          },
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 405,
+            "flags": 0,
+            "mask": 130
+          },
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 544,
+            "flags": 0,
+            "mask": 0
+          }
+        ]
+      },
+      {
+        "tick": 11,
+        "knowledge": [
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 349,
+            "flags": 0,
+            "mask": 130
+          },
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 405,
+            "flags": 0,
+            "mask": 130
+          },
+          {
+            "pending": 0,
+            "pval": 0,
+            "period": 0,
+            "index": 544,
+            "flags": 0,
+            "mask": 0
+          }
+        ]
+      }
+    ]
+  },
+  "inactive": {
+    "sourceSha256": "88cd3eefb22aff3c2a84003e7906a0d05a3c2615a95e6448bad2a919d468811f",
+    "rows": [
+      {
+        "npc": 564,
+        "configured": 65,
+        "instance": 64,
+        "aiTick": 0
+      },
+      {
+        "npc": 737,
+        "configured": 69,
+        "instance": 64,
+        "aiTick": 0
+      }
+    ]
+  }
+}

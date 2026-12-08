@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>xdfdump</AssemblyName>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Reclave.Audio\Reclave.Audio.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Formats\Reclave.Formats.csproj" />
+    <!-- chain-check: the server and the client of the runtime over the in-memory queue. -->
+    <ProjectReference Include="..\..\src\Reclave.Game.Server\Reclave.Game.Server.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Game.Client\Reclave.Game.Client.csproj" />
+    <!-- net-check: clients in other processes over UDP. -->
+    <ProjectReference Include="..\..\src\Reclave.Transport.LiteNetLib\Reclave.Transport.LiteNetLib.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Reclave.Diagnostics\Reclave.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\src\Reclave.Media\Reclave.Media.csproj" />
+  </ItemGroup>
+</Project>

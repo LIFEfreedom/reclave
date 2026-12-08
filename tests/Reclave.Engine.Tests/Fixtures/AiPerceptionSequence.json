@@ -1,0 +1,103 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "seen": [
+    {
+      "busy": false,
+      "spotted": false,
+      "seen": true,
+      "pending": 2,
+      "period": 4,
+      "messages": [
+        66
+      ]
+    },
+    {
+      "busy": true,
+      "spotted": false,
+      "seen": true,
+      "pending": 2,
+      "period": 4,
+      "messages": []
+    }
+  ],
+  "inactiveAttack": {
+    "value": false,
+    "flags": 0,
+    "checked": 16
+  },
+  "threats": [
+    {
+      "distance": 48.0,
+      "heading": 0.0,
+      "strict": true,
+      "melee": false,
+      "ranged": false
+    },
+    {
+      "distance": 48.0,
+      "heading": 0.5,
+      "strict": true,
+      "melee": true,
+      "ranged": false
+    },
+    {
+      "distance": 300.0,
+      "heading": 0.5,
+      "strict": false,
+      "melee": false,
+      "ranged": false
+    }
+  ],
+  "wait": {
+    "tick": 10,
+    "distance": 200,
+    "chance": 20,
+    "draws": [
+      {
+        "site": "100A627D",
+        "raw": 18467
+      }
+    ]
+  },
+  "nearVoice": {
+    "distance": 150,
+    "messages": [
+      66
+    ]
+  },
+  "farRetry": {
+    "distance": 300,
+    "first": [],
+    "afterRelease": [
+      62
+    ]
+  },
+  "attackClass": {
+    "entry": "100A8B40",
+    "distance": 200,
+    "heading": 0.5,
+    "wait": 10,
+    "rows": [
+      {
+        "melee": false,
+        "noViewModel": false,
+        "result": true
+      },
+      {
+        "melee": false,
+        "noViewModel": true,
+        "result": true
+      },
+      {
+        "melee": true,
+        "noViewModel": false,
+        "result": false
+      },
+      {
+        "melee": true,
+        "noViewModel": true,
+        "result": false
+      }
+    ]
+  }
+}

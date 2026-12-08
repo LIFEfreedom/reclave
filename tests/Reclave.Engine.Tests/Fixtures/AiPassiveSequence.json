@@ -1,0 +1,39 @@
+{
+  "moduleSha256": "8680d4d412a76608f426b42d89702a3043938d68354fba24f0c33fd3cbffc46a",
+  "entry": "100B4740",
+  "passive": true,
+  "initialTick": 95,
+  "initialChecked": 2,
+  "rows": [
+    {
+      "tick": 96,
+      "flags": 0,
+      "checked": 2
+    },
+    {
+      "tick": 97,
+      "flags": 0,
+      "checked": 2
+    },
+    {
+      "tick": 98,
+      "flags": 0,
+      "checked": 2
+    },
+    {
+      "tick": 99,
+      "flags": 0,
+      "checked": 2
+    },
+    {
+      "tick": 100,
+      "flags": 0,
+      "checked": 0
+    },
+    {
+      "tick": 101,
+      "flags": 0,
+      "checked": 0
+    }
+  ]
+}
