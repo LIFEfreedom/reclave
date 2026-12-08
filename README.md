@@ -6,13 +6,9 @@
 установленной копии оригинала и без неё не запускается.
 
 [![Discord](https://img.shields.io/badge/discord-Reclave-blue?logo=discord&logoColor=white&style=flat)](https://discord.gg/B6Wb83Ta7Y)
-
-<!-- TODO: включить бейджи, когда появится первый релиз, а репозиторий станет публичным
-(бейджи GitHub и shields.io не видят приватные репозитории).
 [![Сборка](https://github.com/LIFEfreedom/reclave/actions/workflows/ci.yml/badge.svg)](https://github.com/LIFEfreedom/reclave/actions/workflows/ci.yml)
 [![Лицензия](https://img.shields.io/github/license/LIFEfreedom/reclave)](https://github.com/LIFEfreedom/reclave/blob/master/LICENSE)
 [![Релизы](https://img.shields.io/github/downloads/LIFEfreedom/reclave/total?label=releases)](https://github.com/LIFEfreedom/reclave/releases)
--->
 
 ## Состояние
 
@@ -45,10 +41,9 @@
 
 ## Скачать
 
-Готовых сборок пока нет. Сборку для Windows (x64) CI соберёт по тегу версии и выложит в
-[Releases](https://github.com/LIFEfreedom/reclave/releases): архив с `reclave.exe`, его библиотеками,
-`ffmpeg.exe` и лицензиями. Выделенный сервер в архив не входит: он собирается из исходников (ниже). Распакуйте его в любую папку. До первого
-выпуска — сборка из исходников.
+Сборка для Windows (x64) лежит в [Releases](https://github.com/LIFEfreedom/reclave/releases): архив
+с `reclave.exe`, его библиотеками, `ffmpeg.exe` и лицензиями. Распакуйте его в любую папку и
+запустите `reclave.exe`. Выделенный сервер в архив не входит: он собирается из исходников (ниже).
 
 ## Сборка и запуск
 

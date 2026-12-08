@@ -1166,18 +1166,21 @@ public partial class RuleTests
     {
         // ReviewV7 I7-1: a rev in .git-blame-ignore-revs must change nothing but
         // line endings - 0071f58 and 9f6ad6e carried real code and blame silently
-        // handed it to other commits. Verified with git's own -w numstat.
+        // handed it to other commits. Verified with git's own -w numstat. The history
+        // was squashed for the public release, so the file may list no rev at all.
         var root = RepositoryRoot();
-        var lines = File.ReadAllLines(Path.Combine(root, ".git-blame-ignore-revs"))
-            .Where(line => line.Length > 0 && !line.StartsWith('#')).ToList();
-        var rev = Assert.Single(lines);
-        var start = new ProcessStartInfo("git", $"show --numstat -w --format= {rev}")
-        { WorkingDirectory = root, RedirectStandardOutput = true, RedirectStandardError = true };
-        using var process = Process.Start(start)!;
-        var output = process.StandardOutput.ReadToEnd();
-        process.WaitForExit();
-        Assert.Equal(0, process.ExitCode);
-        Assert.DoesNotContain(output.Split('\n'), line => line.Contains('\t'));
+        var revs = File.ReadAllLines(Path.Combine(root, ".git-blame-ignore-revs"))
+            .Where(line => line.Length > 0 && !line.StartsWith('#'));
+        foreach (var rev in revs)
+        {
+            var start = new ProcessStartInfo("git", $"show --numstat -w --format= {rev}")
+            { WorkingDirectory = root, RedirectStandardOutput = true, RedirectStandardError = true };
+            using var process = Process.Start(start)!;
+            var output = process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            Assert.Equal(0, process.ExitCode);
+            Assert.DoesNotContain(output.Split('\n'), line => line.Contains('\t'));
+        }
     }
 
     [Fact]
