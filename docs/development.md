@@ -247,10 +247,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/coverage.ps1 -NoBuild
 1. Поднимите `<Version>` в [Directory.Build.props](../Directory.Build.props) и закоммитьте.
 2. Поставьте на этот коммит тег `v<версия>` (например, `v0.9.5`) и отправьте его: `git push origin v0.9.5`.
 3. Workflow [Release](../.github/workflows/release.yml) проверит, что тег совпадает с `<Version>`,
-   соберёт решение, прогонит тесты, опубликует `Reclave.Desktop` и `Reclave.Server` через NativeAOT и
-   создаст черновик релиза с архивом `reclave-v<версия>-win-x64.zip`: `reclave.exe`,
-   `reclave-server.exe`, `openal.dll`, `SDL2.dll`, `Content`, `LICENSE`, `README.md` и уведомления о
-   сторонних лицензиях.
+   соберёт решение, прогонит тесты, опубликует `Reclave.Desktop` через NativeAOT и
+   создаст черновик релиза с архивом `reclave-v<версия>-win-x64.zip`: `reclave.exe`, `openal.dll`,
+   `SDL2.dll`, `ffmpeg.exe`, `Content`, `LICENSE`, `README.md` и уведомления о сторонних лицензиях.
+   Выделенный сервер `reclave-server` в архив не входит; CI по-прежнему собирает и проверяет его.
 4. Проверьте черновик на GitHub и опубликуйте его.
 
 Тот же workflow можно запустить вручную (Actions → Release → Run workflow): архив тогда остаётся

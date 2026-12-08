@@ -87,10 +87,6 @@ jobs:
         shell: pwsh
         run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish
 
-      - name: Publish the dedicated server
-        shell: pwsh
-        run: ./.github/publish-checked.ps1 src/Reclave.Server publish-server
-
       - uses: actions/download-artifact@v8
         with:
           name: ffmpeg-win-x64
@@ -104,12 +100,6 @@ jobs:
           $stage = Join-Path $env:RUNNER_TEMP $env:NAME
           New-Item -ItemType Directory $stage | Out-Null
           Copy-Item publish/reclave.exe, publish/openal.dll, publish/SDL2.dll -Destination $stage
-          # The dedicated server (#25) is one NativeAOT exe; its runtime notices are the same as the game's.
-          Copy-Item publish-server/reclave-server.exe -Destination $stage
-          # ReviewV9 I9-2: capture first; Select-Object -First stops the pipeline and the exe with it (exit -1).
-          $usage = & (Join-Path $stage 'reclave-server.exe') --help
-          if ($LASTEXITCODE -ne 0) { throw "reclave-server.exe --help exited with $LASTEXITCODE" }
-          $usage | Select-Object -First 1
           # The host finds ffmpeg.exe next to reclave.exe; its source archive goes to the release beside the zip.
           Copy-Item ffmpeg-out/ffmpeg.exe, ffmpeg-out/ffmpeg-LICENSE.txt, ffmpeg-out/ffmpeg-README.txt -Destination $stage
           $ffmpeg = & (Join-Path $stage 'ffmpeg.exe') -hide_banner -version
