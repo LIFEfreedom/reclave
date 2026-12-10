@@ -200,41 +200,29 @@ public sealed class ElectricModel : ProceduralModel
             _seed = seed + 2;
         }
 
-        // 100F88E0: the point at t along −X, the distance r from the axis at the angle (turns) about it.
-        private void Add(float t, float r, float angle, float w, float alpha)
+        // 100F88E0: one point of the strip. The bolt runs along −X from 0 to its length, t is the part of it
+        // passed; the point stands off that axis by `distance` at `angle` turns about it, counted from Z
+        // towards Y. `distance` is a part of the length too. The strip is widest in the middle of the bolt
+        // and 0.4 of that at its ends; `swell`, the noise of the width, changes it and moves the texture.
+        private void Add(float t, float distance, float angle, float swell, float alpha)
         {
             if (_count >= _points.Length)
             {
                 return;
             }
 
-            var theta = angle * (double)6.2831855f;
-            var sin = Math.Sin(theta);
-            var cos = Math.Cos(theta);
-            var l = _length;
+            var radians = angle * (double)MathF.Tau;
+            var sideways = (float)Math.Sin(radians) * distance;
+            var upwards = (float)Math.Cos(radians) * distance;
+            var position = new Vector3(-t * _length, sideways * _length, upwards * _length);
 
-            // The axes −X, Z and Y (+156, +168, +180) with their zeros, as the original sums them.
-            var v14 = (float)(sin * 0.0);
-            var v16 = (float)(sin * 1.0);
-            var v8 = sin * 0.0;
-            var v19 = (float)(cos * 0.0);
-            var v20 = (float)(cos * 1.0);
-            var v22 = (float)((cos * 0.0) + v14);
-            var v24 = (float)(v19 + (double)v16);
-            var v25 = (float)(v24 * (double)r);
-            var v26 = (float)((v20 + v8) * r);
-            var v10 = v22 * (double)r * l;
-            var v28 = (float)(v26 * (double)l);
-            var v21 = (float)(t * 0.0);
-            var v23 = (float)(t * -1.0 * l);
-            var v27 = (float)(v21 * (double)l);
-            var x = (float)(v23 + v10);
-            var y = (float)((t * 0.0 * l) + (v25 * (double)l));
-            var z = (float)(v27 + (double)v28);
+            var taper = (Math.Sin(t * Math.PI) * 0.6f) + 0.4f;
+            var swelling = ((swell + 1.0) * swell * 0.2f) + 0.6f;
+            var width = (float)(taper * swelling * _width);
+            var texture = 2 * swell * swell;
+
             var color = _rgb | ((uint)X87.Truncate(_alpha * (double)alpha) << 24);
-            var width = (float)(((Math.Sin(t * Math.PI) * 0.6000000238418579) + 0.4000000059604645) * (((w + 1.0) * w * 0.2f) + 0.60000002f) * _width);
-            var v = (float)(w * (double)w * 0.5 * 4);
-            _points[_count++] = new StripPoint(new Vector3(x, y, z), color, width, v, 0);
+            _points[_count++] = new StripPoint(position, color, width, texture, 0);
             _room--;
         }
 
