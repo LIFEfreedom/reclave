@@ -1,4 +1,5 @@
 using System.Numerics;
+using Reclave.Formats.DataFiles;
 
 namespace Reclave.Formats.Registry;
 
@@ -46,13 +47,13 @@ public sealed class TemplateLibrary
     /// </remarks>
     public static TemplateLibrary Load(string sbz1Directory, string block = "templates", Action<string>? log = null)
     {
-        var registry = Path.Combine(sbz1Directory, "registry");
-        var server = RegistryText.Load(Path.Combine(registry, "Sv.xrg"));
+        var registry = DataPath.Find(sbz1Directory, "registry") ?? Path.Combine(sbz1Directory, "registry");
+        var server = RegistryText.Load(DataPath.Find(registry, "Sv.xrg") ?? Path.Combine(registry, "Sv.xrg"));
         var templates = new Dictionary<string, RegistryNode>(StringComparer.OrdinalIgnoreCase);
         var failures = new List<string>();
         foreach (var include in server.Find(block)?.FindAll("include") ?? [])
         {
-            var path = Path.Combine(registry, include.Value);
+            var path = DataPath.Find(registry, include.Value) ?? Path.Combine(registry, include.Value);
             if (!File.Exists(path))
             {
                 var line = $"Template include skipped, no such file: {path}";

@@ -1,6 +1,3 @@
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-
 namespace Reclave.Rendering;
 
 /// <summary>
@@ -9,7 +6,7 @@ namespace Reclave.Rendering;
 /// a <c>PreferMultiSampling</c> request still left framebuffer 0 without samples, 3.8.5+ retries until
 /// it has 16.
 /// </summary>
-internal static unsafe partial class WindowFramebuffer
+internal static unsafe class WindowFramebuffer
 {
     private const uint FramebufferBinding = 0x8CA6;
     private const uint Framebuffer = 0x8D40;
@@ -20,8 +17,8 @@ internal static unsafe partial class WindowFramebuffer
     {
         try
         {
-            var get = (delegate* unmanaged<uint, int*, void>)GetProcAddress("glGetIntegerv");
-            var bind = (delegate* unmanaged<uint, uint, void>)GetProcAddress("glBindFramebuffer");
+            var get = (delegate* unmanaged<uint, int*, void>)SdlLibrary.GetProcAddress("glGetIntegerv");
+            var bind = (delegate* unmanaged<uint, uint, void>)SdlLibrary.GetProcAddress("glBindFramebuffer");
             if (get is null || bind is null) { return null; }
             int bound, samples;
             get(FramebufferBinding, &bound);
@@ -39,9 +36,4 @@ internal static unsafe partial class WindowFramebuffer
             return null;
         }
     }
-
-    [LibraryImport("SDL2", EntryPoint = "SDL_GL_GetProcAddress", StringMarshalling = StringMarshalling.Utf8)]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
-    private static partial nint GetProcAddress(string name);
 }

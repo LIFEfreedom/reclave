@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Reclave.Engine;
 using Reclave.Engine.Server;
+using Reclave.Formats.DataFiles;
 using Reclave.Game.Server;
 using Reclave.Server;
 
@@ -34,12 +35,12 @@ if (game is null)
         Console.Error.WriteLine("game data: rejected " + line);
     }
 
-    Console.Error.WriteLine("No Enclave install found. Point to its folder (the one containing Sbz1): reclave-server --game \"D:\\Games\\Enclave\" or set RECLAVE_GAME.");
+    Console.Error.WriteLine("No Enclave install found. Point to its folder (the one containing Sbz1): reclave-server --game <Enclave folder> or set RECLAVE_GAME.");
     return 1;
 }
 
 Console.WriteLine("game data: " + game);
-var files = new ResourceManager(Path.Combine(game, "Sbz1")) { Log = Console.WriteLine };
+var files = new ResourceManager(DataPath.Find(game, "Sbz1")!) { Log = Console.WriteLine };
 if (!files.HasWorld(options.World))
 {
     Console.Error.WriteLine($"No world '{options.World}' under {Path.Combine(game, "Sbz1", "Worlds")}.");

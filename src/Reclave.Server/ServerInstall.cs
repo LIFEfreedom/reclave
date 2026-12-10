@@ -1,3 +1,6 @@
+using Reclave.Engine;
+using Reclave.Formats.DataFiles;
+
 namespace Reclave.Server;
 
 /// <summary>
@@ -39,10 +42,10 @@ internal static class ServerInstall
         if (!Directory.Exists(directory)) { return ["<directory>"]; }
         try
         {
-            var sbz1 = Path.Combine(directory, "Sbz1");
+            var sbz1 = DataPath.Find(directory, "Sbz1") ?? Path.Combine(directory, "Sbz1");
             var missing = new List<string>();
-            if (!Directory.Exists(Path.Combine(sbz1, "Worlds"))) { missing.Add(Path.Combine("Sbz1", "Worlds")); }
-            if (!File.Exists(Path.Combine(sbz1, "registry", "Sv.xrg"))) { missing.Add(Path.Combine("Sbz1", "registry", "Sv.xrg")); }
+            if (!Directory.Exists(DataPath.Find(sbz1, "Worlds"))) { missing.Add(Path.Combine("Sbz1", "Worlds")); }
+            if (!File.Exists(DataPath.Find(sbz1, @"registry\Sv.xrg"))) { missing.Add(Path.Combine("Sbz1", "registry", "Sv.xrg")); }
             return missing;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -59,8 +62,7 @@ internal static class ServerInstall
     }
 
     // The file the game (Desktop's GameLocator) writes the install it found into.
-    private static string SavedPathFile() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Reclave", "game-path.txt");
+    private static string SavedPathFile() => Path.Combine(UserDirectory.Root, "game-path.txt");
 
     private static string? ReadSaved(string? savedPathFile)
     {

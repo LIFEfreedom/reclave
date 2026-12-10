@@ -1,5 +1,10 @@
 using Reclave.Desktop;
 using Reclave.Engine;
+using Reclave.Formats.DataFiles;
+using Reclave.Rendering;
+
+// Our SDL2 imports have to find MonoGame's copy; its file has another name outside Windows.
+SdlLibrary.Register(typeof(DisplayModes).Assembly);
 
 AppDomain.CurrentDomain.UnhandledException += (_, e) =>
 {
@@ -20,7 +25,7 @@ if (DesktopCli.TryAnswer(args, new DesktopCli.ConsoleHost(), out var exitCode, o
 // ReviewV6 #286 (D6-10, D6-11): the log starts with the game, not with the CLI
 // branches above - ten --help runs used to evict every game log from the rotation,
 // and a redirected --help file opened with the two log header lines.
-HostLog.Begin(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Reclave", "logs"));
+HostLog.Begin(Path.Combine(UserDirectory.Root, "logs"));
 
 // The remake runs only on an original install: every resource is read from there.
 var gameDirectory = GameLocator.Find(options.GameDirectory);
@@ -28,16 +33,16 @@ if (gameDirectory is null)
 {
     return Fail("No Enclave install found." + Environment.NewLine
         + "Reclave needs the original Enclave (Steam or GOG). It searched RECLAVE_GAME, the saved and current folders, Steam (including extra libraries) and GOG; the log above names what each candidate misses." + Environment.NewLine
-        + "Install the game, or point to its folder (the one containing Sbz1): reclave --game \"D:\\Games\\Enclave\" or set RECLAVE_GAME.");
+        + "Install the game, or point to its folder (the one containing Sbz1): reclave --game <Enclave folder> or set RECLAVE_GAME.");
 }
 if (!GameLocator.IsInstall(gameDirectory))
 {
     return Fail($"No Enclave install at '{gameDirectory}' (expected Sbz1\\CompiledTextures.xtc, Sbz1\\Waves_*.xwc and Sbz1\\Worlds). Use --game.");
 }
 options.GameDirectory = gameDirectory;
-var sbz1 = Path.Combine(gameDirectory, "Sbz1");
-
-var worldsDirectory = Path.Combine(sbz1, "Worlds");
+// IsInstall found both, in whatever case the install names them.
+var sbz1 = DataPath.Find(gameDirectory, "Sbz1")!;
+var worldsDirectory = DataPath.Find(sbz1, "Worlds")!;
 var files = new ResourceManager(sbz1);
 Reclave.Game.CampaignProgress? campaign;
 try { campaign = options.OpenCampaign(files); }
@@ -52,7 +57,7 @@ if (start is null)
 }
 
 // В цикл входят только корневые уровни; явный старт может быть префабом.
-var worlds = Directory.EnumerateFiles(worldsDirectory, "*.xw", SearchOption.TopDirectoryOnly)
+var worlds = DataPath.EnumerateFiles(worldsDirectory, "*.xw")
     .Select(path => Path.ChangeExtension(Path.GetRelativePath(worldsDirectory, path), null)!)
     .Order(StringComparer.OrdinalIgnoreCase)
     .ToList();

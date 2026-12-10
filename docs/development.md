@@ -38,8 +38,8 @@
   - `Audio` — звук клиента: `SoundSystem` поверх форматов и клиента движка;
   - `Diagnostics` — измерения без MonoGame: наблюдают обе стороны, как хост;
   - `Media` — видео (Bink): оболочки декодирования поверх FFmpeg; минимальную LGPL-сборку
-    FFmpeg только для Bink делает `tools/ffmpeg/build-minimal.sh` (Ubuntu или Docker, кросс-сборка
-    под win-x64), её же собирает и кладёт в архив workflow выпуска;
+    FFmpeg только для Bink делает `tools/ffmpeg/build-minimal.sh` (Ubuntu или Docker; win-x64
+    кросс-сборкой или linux-x64), её же собирает и кладёт в архивы workflow выпуска;
 - `tools/Reclave.LevelViewer` — просмотрщик уровней: читает файлы напрямую и
   показывает то же, что клиент, а персонажей — с анимацией и скиннингом игры, с оружием в руках.
 - `tools/Reclave.XdfDump` — консольные проверки и выгрузки форматов;
@@ -248,10 +248,36 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/coverage.ps1 -NoBuild
 2. Поставьте на этот коммит тег `v<версия>` (например, `v0.9.5`) и отправьте его: `git push origin v0.9.5`.
 3. Workflow [Release](../.github/workflows/release.yml) проверит, что тег совпадает с `<Version>`,
    соберёт решение, прогонит тесты, опубликует `Reclave.Desktop` через NativeAOT и
-   создаст черновик релиза с архивом `reclave-v<версия>-win-x64.zip`: `reclave.exe`, `openal.dll`,
-   `SDL2.dll`, `ffmpeg.exe`, `Content`, `LICENSE`, `README.md` и уведомления о сторонних лицензиях.
-   Выделенный сервер `reclave-server` в архив не входит; CI по-прежнему собирает и проверяет его.
+   создаст черновик релиза с двумя архивами. В `reclave-v<версия>-win-x64.zip` лежат `reclave.exe`,
+   `openal.dll`, `SDL2.dll`, `ffmpeg.exe`, `Content`, `LICENSE`, `README.md` и уведомления о сторонних
+   лицензиях; в `reclave-v<версия>-linux-x64.tar.gz` — то же для Linux (`reclave`, `libopenal.so`,
+   `libSDL2-2.0.so.0`, `ffmpeg`). Выделенный сервер `reclave-server` в архивы не входит; CI по-прежнему
+   собирает и проверяет его.
 4. Проверьте черновик на GitHub и опубликуйте его.
 
-Тот же workflow можно запустить вручную (Actions → Release → Run workflow): архив тогда остаётся
-артефактом запуска на 7 дней, релиз не создаётся.
+Тот же workflow можно запустить вручную (Actions → Release → Run workflow): архивы тогда остаются
+артефактами запуска на 7 дней, релиз не создаётся.
+
+### Сборка под Linux
+
+NativeAOT собирает программу только под ту систему, на которой запущен, поэтому архив для Linux делает
+своя задача на Ubuntu 22.04: программа требует glibc не старше той, с которой собрана. Нужны .NET SDK,
+`clang` и `zlib1g-dev`:
+
+```bash
+dotnet publish src/Reclave.Desktop -c Release -r linux-x64
+```
+
+Шейдер `Layer.fx` компилирует DirectX-компилятор MonoGame: в Linux ему нужен Wine (его ставит workflow
+[Linux](../.github/workflows/linux.yml)). Готовый `Layer.xnb` для всех систем один, поэтому выпуск берёт
+его из сборки Windows, а сборка в Linux идёт с `-p:EnableMGCBItems=false`; файл кладётся в `Content`
+рядом с программой.
+
+Чем Linux отличается для кода:
+
+- имена файлов оригинала различаются регистром (`Csd01.xw`, `Vatar.XW`): пути внутри установки ищут
+  `DataPath` и `ResourceManager.FindFile`, а не `Path.Combine` и маски `Directory.EnumerateFiles`;
+- SDL2 называется иначе, чем в Windows: свои импорты `SDL2` работают после `SdlLibrary.Register`,
+  функции OpenGL берутся через `SdlLibrary.GetProcAddress`;
+- настройки, сохранения и журналы лежат в `~/.local/share/Reclave` (`UserDirectory`);
+- окна с текстом ошибки нет: он остаётся в терминале и в журнале.

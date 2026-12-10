@@ -97,7 +97,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ====================================================================================================
-SDL2 2.32.10 (SDL2.dll, shipped with MonoGame.Framework.DesktopGL 3.8.6.1 via MonoGame.Library.SDL 2.32.10.2)
+SDL2 2.32.10 (SDL2.dll, on Linux libSDL2-2.0.so.0, shipped with MonoGame.Framework.DesktopGL 3.8.6.1 via MonoGame.Library.SDL 2.32.10.2)
 License: zlib License
 Project: https://github.com/libsdl-org/SDL
 ====================================================================================================
@@ -121,7 +121,7 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ====================================================================================================
-OpenAL Soft 1.24.3 (openal.dll, shipped with MonoGame.Framework.DesktopGL 3.8.6.1 via MonoGame.Library.OpenAL 1.24.3.4; build: https://github.com/MonoGame/MonoGame.Library.OpenAL)
+OpenAL Soft 1.24.3 (openal.dll, on Linux libopenal.so, shipped with MonoGame.Framework.DesktopGL 3.8.6.1 via MonoGame.Library.OpenAL 1.24.3.4; build: https://github.com/MonoGame/MonoGame.Library.OpenAL)
 License: GNU Library General Public License, version 2 or later; parts under the BSD 3-Clause license and the PFFFT license, both quoted after the LGPL text. openal.dll is a separate dynamic library; you may replace it with your own build of OpenAL Soft. Source code: https://github.com/kcat/openal-soft/tree/1.24.3
 Project: https://github.com/kcat/openal-soft
 ====================================================================================================
@@ -700,7 +700,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================
-FFmpeg 9.1 (ffmpeg.exe, minimal build: Bink demuxer and decoders only)
+FFmpeg 9.1 (ffmpeg.exe, on Linux ffmpeg, minimal build: Bink demuxer and decoders only)
 License: GNU Lesser General Public License, version 2.1 or later; the full text ships in release archives as ffmpeg-LICENSE.txt. ffmpeg.exe is a separate program that Reclave runs as a child process; you may replace it with your own build of FFmpeg. The source archive it was built from (ffmpeg-9.1.tar.xz) is published with each release; the build steps are tools/ffmpeg/build-minimal.sh, and ffmpeg-README.txt in the archive lists the exact configure line.
 Project: https://ffmpeg.org/
 ====================================================================================================
@@ -710,7 +710,7 @@ Lesser General Public License as published by the Free Software Foundation; eith
 of the License, or (at your option) any later version.
 
 ====================================================================================================
-.NET runtime (compiled into reclave.exe by NativeAOT)
+.NET runtime (compiled into reclave.exe, on Linux reclave, by NativeAOT)
 License: MIT License; the runtime's own third-party notices ship in release archives as DOTNET-THIRD-PARTY-NOTICES.txt
 Project: https://github.com/dotnet/runtime
 ====================================================================================================

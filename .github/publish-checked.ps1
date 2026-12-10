@@ -3,10 +3,17 @@
 # naming our own code passed the publish as one too. CONTRIBUTING: new code gives no trim/AOT warnings.
 param(
     [Parameter(Mandatory)][string]$Project,
-    [Parameter(Mandatory)][string]$Output
+    [Parameter(Mandatory)][string]$Output,
+    [string]$Rid = 'win-x64',
+    # Leaves the content (Layer.xnb) out: MonoGame's effect compiler needs Windows or Wine, and the
+    # built file is the same for every system, so a release job without them takes it from another one.
+    [switch]$NoContent
 )
 
-$log = & dotnet publish $Project -c Release -r win-x64 -o $Output 2>&1 | ForEach-Object { "$_" }
+$properties = @()
+if ($NoContent) { $properties = '-p:EnableMGCBItems=false', '-p:AutoRestoreMGCBTool=false' }
+
+$log = & dotnet publish $Project -c Release -r $Rid -o $Output @properties 2>&1 | ForEach-Object { "$_" }
 $code = $LASTEXITCODE
 $log | ForEach-Object { Write-Host $_ }
 if ($code -ne 0) { exit $code }

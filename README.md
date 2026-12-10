@@ -33,18 +33,21 @@ If something works differently than in the original, [open an issue](https://git
 
 - A purchased PC copy of Enclave. The remake is checked against the Steam version; the GOG and disc
   versions have not been checked yet.
-- Windows x64. Other systems have not been tested yet.
+- Windows x64, or Linux x64 with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, SteamOS 3). The Linux
+  build is new and has been tried only without a real graphics card and sound so far. macOS has not
+  been tested yet.
 - FFmpeg for the videos (Bink). The release archive already has it next to the program: a minimal
   build for Bink only. When built from source, the remake looks for it next to the program, in `PATH`
-  or in Program Files; otherwise `--ffmpeg` sets the path. The minimal build is made by
+  or, on Windows, in Program Files; otherwise `--ffmpeg` sets the path. The minimal build is made by
   [tools/ffmpeg/build-minimal.sh](tools/ffmpeg/build-minimal.sh).
 - To build from source: the .NET 11 SDK (the version is pinned in [global.json](global.json)).
 
 ## Download
 
-The Windows (x64) build is in [Releases](https://github.com/LIFEfreedom/reclave/releases): an archive
-with `reclave.exe`, its libraries, `ffmpeg.exe` and the licenses. Unpack it into any folder and run
-`reclave.exe`. The dedicated server is not in the archive: build it from source (below).
+The Windows and Linux (x64) builds are in [Releases](https://github.com/LIFEfreedom/reclave/releases):
+an archive with the program, its libraries, FFmpeg and the licenses. Unpack it into any folder and run
+`reclave.exe` on Windows or `./reclave` on Linux. The dedicated server is not in the archives: build it
+from source (below).
 
 ## Build and run
 
@@ -56,8 +59,9 @@ dotnet run --project src/Reclave.Desktop
 ```
 
 The original install is found automatically: the `RECLAVE_GAME` variable, the program's folder, the
-Steam and GOG registries and the registry keys of the disc install. If it is not found, pass
-`--game <Enclave folder>`. Without flags the main menu opens; `--help` lists all options.
+Steam and GOG registries and the registry keys of the disc install; on Linux, the Steam libraries and
+the usual GOG and Heroic folders. If it is not found, pass `--game <Enclave folder>`, the one with
+`Sbz1` in it. Without flags the main menu opens; `--help` lists all options.
 
 Network play: the host starts a game, the others connect by address. Everyone needs the same build of
 the remake and the same files of the original; the host listens on UDP port 28000. Network play is

@@ -250,7 +250,7 @@ public sealed class SoundCatalog
     {
         var containers = new List<WaveContainer>();
         var failures = new List<string>();
-        foreach (var path in Directory.EnumerateFiles(directory, "*.xwc", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in DataPath.EnumerateFiles(directory, "*.xwc", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             try
             {

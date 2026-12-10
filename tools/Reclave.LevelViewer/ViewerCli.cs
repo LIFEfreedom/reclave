@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Reclave.Formats.DataFiles;
 
 namespace Reclave.LevelViewer;
 
@@ -74,7 +75,7 @@ internal static class ViewerCli
 
         var start = File.Exists(options.World)
             ? Path.GetFullPath(options.World)
-            : Directory.EnumerateFiles(worldsDirectory, "*.xw", SearchOption.AllDirectories)
+            : DataPath.EnumerateFiles(worldsDirectory, "*.xw", recursive: true)
                 .Order(StringComparer.OrdinalIgnoreCase)
                 .FirstOrDefault(path => string.Equals(Path.GetFileNameWithoutExtension(path), options.World, StringComparison.OrdinalIgnoreCase));
         if (start is null)
@@ -84,7 +85,7 @@ internal static class ViewerCli
         }
 
         // Явно открытый ресурс не добавляется в список уровней для переключения.
-        var worlds = Directory.EnumerateFiles(worldsDirectory, "*.xw", SearchOption.TopDirectoryOnly)
+        var worlds = DataPath.EnumerateFiles(worldsDirectory, "*.xw")
             .Order(StringComparer.OrdinalIgnoreCase)
             .ToList();
         launch = new Launch(options.WithWorld(start), worlds);

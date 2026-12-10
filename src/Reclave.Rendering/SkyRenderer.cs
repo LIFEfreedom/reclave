@@ -1,3 +1,4 @@
+using Reclave.Formats.DataFiles;
 using Reclave.Formats.Skies;
 using Reclave.Formats.Surfaces;
 using Microsoft.Xna.Framework;
@@ -40,7 +41,7 @@ public sealed class SkyRenderer
         }
 
         var file = Directory.EnumerateFiles(skiesDirectory, skyName + ".xrg")
-            .FirstOrDefault() ?? Directory.EnumerateFiles(skiesDirectory, "*.xrg")
+            .FirstOrDefault() ?? DataPath.EnumerateFiles(skiesDirectory, "*.xrg")
             .FirstOrDefault(path => string.Equals(Path.GetFileNameWithoutExtension(path), skyName, StringComparison.OrdinalIgnoreCase));
         if (file is null)
         {
@@ -49,13 +50,12 @@ public sealed class SkyRenderer
 
         // The engine loads Surf_<sky>.xtx (MXR.dll 10037810); the other sky files fill any gaps.
         var surfaces = new SurfaceContainer();
-        var own = Path.Combine(skiesDirectory, "Surf_" + Path.GetFileNameWithoutExtension(file) + ".xtx");
-        if (File.Exists(own))
+        if (DataPath.Find(skiesDirectory, "Surf_" + Path.GetFileNameWithoutExtension(file) + ".xtx") is { } own)
         {
             surfaces.Add(SurfaceText.Load(own));
         }
 
-        foreach (var path in Directory.EnumerateFiles(skiesDirectory, "*.xtx"))
+        foreach (var path in DataPath.EnumerateFiles(skiesDirectory, "*.xtx"))
         {
             surfaces.Add(SurfaceText.Load(path));
         }

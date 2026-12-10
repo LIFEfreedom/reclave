@@ -90,6 +90,68 @@ public sealed class GameLocatorTests
     }
 
     [Fact]
+    public void InstallCheckIgnoresTheCaseOfNames()
+    {
+        var root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "reclave-case-" + Guid.NewGuid().ToString("N")));
+        try
+        {
+            var sbz1 = Directory.CreateDirectory(Path.Combine(root.FullName, "SBZ1"));
+            File.WriteAllText(Path.Combine(sbz1.FullName, "compiledtextures.XTC"), "");
+            Directory.CreateDirectory(Path.Combine(sbz1.FullName, "worlds"));
+            File.WriteAllText(Path.Combine(sbz1.FullName, "waves_0.XWC"), "");
+            Assert.Equal([], GameLocator.MissingPieces(root.FullName));
+        }
+        finally { root.Delete(recursive: true); }
+    }
+
+    [Fact]
+    public void LinuxSteamRootsCoverEveryPackage()
+    {
+        var home = Path.Combine(Path.GetTempPath(), "home");
+        Assert.Equal(
+            [
+                Path.Combine(home, ".steam", "steam"),
+                Path.Combine(home, ".local", "share", "Steam"),
+                Path.Combine(home, ".var", "app", "com.valvesoftware.Steam", ".local", "share", "Steam"),
+                Path.Combine(home, "snap", "steam", "common", ".local", "share", "Steam"),
+            ],
+            GameLocator.LinuxSteamRoots(home));
+        // No home directory: relative guesses would search the current folder.
+        Assert.Empty(GameLocator.LinuxSteamRoots(""));
+    }
+
+    [Fact]
+    public void AnInstallInsideAWinePrefixIsFound()
+    {
+        var root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "reclave-wine-" + Guid.NewGuid().ToString("N")));
+        try
+        {
+            Assert.Empty(GameLocator.NestedInstalls(Path.Combine(root.FullName, "missing")));
+            Assert.Empty(GameLocator.NestedInstalls(root.FullName));
+            var nested = MakeInstall(root, Path.Combine("prefix", "drive_c", "Games", "Enclave"));
+            Assert.Equal([nested], GameLocator.NestedInstalls(root.FullName));
+            // The folder itself is a candidate of its own already.
+            Assert.Empty(GameLocator.NestedInstalls(nested));
+            if (OperatingSystem.IsWindows()) { return; }
+            // Wine links drive Z to the root of the disk: the search must not follow links.
+            var outside = Directory.CreateDirectory(Path.Combine(root.FullName, "outside"));
+            MakeInstall(outside, "Enclave");
+            var game = Directory.CreateDirectory(Path.Combine(root.FullName, "game"));
+            Directory.CreateSymbolicLink(Path.Combine(game.FullName, "z:"), outside.FullName);
+            Assert.Empty(GameLocator.NestedInstalls(game.FullName));
+        }
+        finally { root.Delete(recursive: true); }
+    }
+
+    [Fact]
+    public void TheUserDirectoryIsNeverRelative()
+    {
+        // A missing ~/.local/share gives an empty path by default: the logs and the saves went to the current folder.
+        Assert.True(Path.IsPathFullyQualified(UserDirectory.Root));
+        Assert.Equal("Reclave", Path.GetFileName(UserDirectory.Root));
+    }
+
+    [Fact]
     public void MissingPiecesNameWhatAnInstallLacks()
     {
         Assert.Equal(["<directory>"], GameLocator.MissingPieces(@"X:\no\such\place"));

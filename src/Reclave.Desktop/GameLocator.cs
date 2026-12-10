@@ -1,4 +1,6 @@
 using Microsoft.Win32;
+using Reclave.Engine;
+using Reclave.Formats.DataFiles;
 
 namespace Reclave.Desktop;
 
@@ -6,7 +8,8 @@ namespace Reclave.Desktop;
 /// Finds the original Enclave install the way OpenNox finds Nox (opennox/libs datapath):
 /// an explicit path first, then the environment, the path saved by the last find, the
 /// current and binary directories, the Steam and GOG registries with their library lists,
-/// the registry keys of the disc install, and static install guesses. A candidate counts only when it holds the game's data
+/// the registry keys of the disc install, and static install guesses; Linux has no registry, so there
+/// it is Steam's usual folders and the guesses. A candidate counts only when it holds the game's data
 /// (see <see cref="IsInstall"/>); the first one that does wins, is logged and is saved
 /// for the next runs. Every rejected candidate is logged with what it misses, so a
 /// broken install can be told from a missing one in the log.
@@ -60,11 +63,11 @@ internal static class GameLocator
         if (string.IsNullOrWhiteSpace(directory) || !Directory.Exists(directory)) { return ["<directory>"]; }
         try
         {
-            var sbz1 = Path.Combine(directory, "Sbz1");
+            var sbz1 = DataPath.Find(directory, "Sbz1") ?? Path.Combine(directory, "Sbz1");
             var missing = new List<string>();
-            if (!File.Exists(Path.Combine(sbz1, "CompiledTextures.xtc"))) { missing.Add(@"Sbz1\CompiledTextures.xtc"); }
-            if (!Directory.Exists(Path.Combine(sbz1, "Worlds"))) { missing.Add(@"Sbz1\Worlds"); }
-            if (!Directory.Exists(sbz1) || !Directory.EnumerateFiles(sbz1, "Waves_*.xwc").Any()) { missing.Add(@"Sbz1\Waves_*.xwc"); }
+            if (!File.Exists(DataPath.Find(sbz1, "CompiledTextures.xtc"))) { missing.Add(@"Sbz1\CompiledTextures.xtc"); }
+            if (!Directory.Exists(DataPath.Find(sbz1, "Worlds"))) { missing.Add(@"Sbz1\Worlds"); }
+            if (!Directory.Exists(sbz1) || !DataPath.EnumerateFiles(sbz1, "Waves_*.xwc").Any()) { missing.Add(@"Sbz1\Waves_*.xwc"); }
             return missing;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -103,8 +106,7 @@ internal static class GameLocator
         foreach (var candidate in StaticCandidates()) { yield return candidate; }
     }
 
-    private static string SavedPathFile() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Reclave", "game-path.txt");
+    private static string SavedPathFile() => Path.Combine(UserDirectory.Root, "game-path.txt");
 
     private static string? ReadSaved(string savedPathFile)
     {
@@ -132,14 +134,19 @@ internal static class GameLocator
         }
     }
 
-    // Steam roots from the registry, each with every library of its libraryfolders.vdf.
+    // Steam roots, each with every library of its libraryfolders.vdf.
     private static IEnumerable<string> SteamCandidates()
     {
         foreach (var root in SteamRoots())
         {
             foreach (var library in SteamLibraries(root))
             {
-                foreach (var candidate in SteamLibraryCandidates(library)) { yield return candidate; }
+                foreach (var candidate in SteamLibraryCandidates(library))
+                {
+                    yield return candidate;
+                    if (OperatingSystem.IsWindows()) { continue; }
+                    foreach (var nested in NestedInstalls(candidate)) { yield return nested; }
+                }
             }
         }
     }
@@ -151,10 +158,52 @@ internal static class GameLocator
             yield return RegistryValue(RegistryHive.CurrentUser, @"Software\Valve\Steam", "SteamPath") ?? "";
             yield return RegistryValue(RegistryHive.LocalMachine, @"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath") ?? "";
             yield return RegistryValue(RegistryHive.LocalMachine, @"SOFTWARE\Valve\Steam", "InstallPath") ?? "";
+            yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam");
+            yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Steam");
         }
+        else if (OperatingSystem.IsLinux())
+        {
+            foreach (var root in LinuxSteamRoots(HomeDirectory())) { yield return root; }
+        }
+    }
 
-        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam");
-        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Steam");
+    private static string HomeDirectory() => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+    /// <summary>Where Steam lives on Linux: the link it keeps to its folder, that folder, then the Flatpak and Snap packages.</summary>
+    internal static IEnumerable<string> LinuxSteamRoots(string home)
+    {
+        if (home.Length == 0) { yield break; }
+        yield return Path.Combine(home, ".steam", "steam");
+        yield return Path.Combine(home, ".local", "share", "Steam");
+        yield return Path.Combine(home, ".var", "app", "com.valvesoftware.Steam", ".local", "share", "Steam");
+        yield return Path.Combine(home, "snap", "steam", "common", ".local", "share", "Steam");
+    }
+
+    /// <summary>
+    /// The folders holding Sbz1 somewhere below a Steam game folder. Steam's Linux build of Enclave is
+    /// the Windows game inside a Wine wrapper, so its data may lie deeper than the folder itself. Links
+    /// are not followed: a Wine prefix links its drive Z to the whole disk.
+    /// </summary>
+    internal static IReadOnlyList<string> NestedInstalls(string directory)
+    {
+        if (!Directory.Exists(directory)) { return []; }
+        try
+        {
+            return Directory.EnumerateDirectories(directory, "Sbz1", new EnumerationOptions
+                {
+                    MatchCasing = MatchCasing.CaseInsensitive,
+                    RecurseSubdirectories = true,
+                    MaxRecursionDepth = 8,
+                    AttributesToSkip = FileAttributes.ReparsePoint,
+                })
+                .Select(sbz1 => Path.GetDirectoryName(sbz1)!)
+                .Where(install => !string.Equals(install, directory, StringComparison.Ordinal))
+                .Order(StringComparer.Ordinal).ToList();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
     }
 
     /// <summary>The libraries of one Steam root: the root itself, then libraryfolders.vdf.</summary>
@@ -221,6 +270,18 @@ internal static class GameLocator
 
     private static IEnumerable<string> StaticCandidates()
     {
+        if (!OperatingSystem.IsWindows())
+        {
+            // GOG's own installers and the Heroic launcher.
+            if (HomeDirectory() is { Length: > 0 } home)
+            {
+                yield return Path.Combine(home, "GOG Games", InstallDirectoryName);
+                yield return Path.Combine(home, "Games", "Heroic", InstallDirectoryName);
+            }
+
+            yield break;
+        }
+
         foreach (var drive in DriveInfo.GetDrives())
         {
             if (drive.DriveType != DriveType.Fixed) { continue; }

@@ -32,8 +32,7 @@ public sealed class AiWorld
     private AiWorld(ServerWorld world)
     {
         _world = world;
-        var registry = Path.Combine(world.Files.Sbz1Directory, "registry", "Sv.xrg");
-        if (File.Exists(registry))
+        if (world.Files.FindFile(@"registry\Sv.xrg") is { } registry)
         {
             foreach (var key in RegistryText.Load(registry).Children) { Configure(key.Key, key.Value); }
         }

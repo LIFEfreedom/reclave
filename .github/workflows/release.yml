@@ -1,15 +1,15 @@
 name: Release
 
-# A tag v<Version> builds, tests and packages the Windows build and opens a DRAFT release with it;
-# the owner reviews the draft and publishes it. A manual run does the same up to the archive and
-# keeps it as a workflow artifact, without a release.
+# A tag v<Version> builds, tests and packages the Windows and Linux builds and opens a DRAFT release
+# with them; the owner reviews the draft and publishes it. A manual run does the same up to the
+# archives and keeps them as workflow artifacts, without a release.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   DOTNET_NOLOGO: true
@@ -17,11 +17,21 @@ env:
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
 
 jobs:
-  # Bink videos need FFmpeg. The archive ships a minimal LGPL build (Bink demuxer and decoders only,
-  # ~4 MB instead of a ~220 MB full build), cross-compiled from the pinned, hash-checked source.
+  # Bink videos need FFmpeg. The archives ship a minimal LGPL build (Bink demuxer and decoders only,
+  # ~4 MB instead of a ~220 MB full build), compiled from the pinned, hash-checked source.
   ffmpeg:
-    name: Minimal FFmpeg
-    runs-on: ubuntu-latest
+    name: Minimal FFmpeg (${{ matrix.target }})
+    strategy:
+      matrix:
+        include:
+          - target: win-x64
+            runner: ubuntu-latest
+            packages: mingw-w64
+          # The oldest image there is: a program needs at least the glibc it was linked with.
+          - target: linux-x64
+            runner: ubuntu-22.04
+            packages: ''
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -29,20 +39,22 @@ jobs:
       - name: Build
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc mingw-w64 nasm make xz-utils curl ca-certificates
-          bash tools/ffmpeg/build-minimal.sh ffmpeg-out
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc nasm make xz-utils curl ca-certificates ${{ matrix.packages }}
+          bash tools/ffmpeg/build-minimal.sh ffmpeg-out ${{ matrix.target }}
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ffmpeg-win-x64
+          name: ffmpeg-${{ matrix.target }}
           path: ffmpeg-out
           retention-days: 1
 
-  release:
-    name: Build and package
+  windows:
+    name: Windows x64
     needs: ffmpeg
     runs-on: windows-latest
     timeout-minutes: 45
+    outputs:
+      label: ${{ steps.name.outputs.label }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -70,6 +82,7 @@ jobs:
           } else {
             $label = "v$version-$($env:GITHUB_SHA.Substring(0, 7))"
           }
+          "label=$label" >> $env:GITHUB_OUTPUT
           "name=reclave-$label-win-x64" >> $env:GITHUB_OUTPUT
 
       - name: Build
@@ -100,7 +113,7 @@ jobs:
           $stage = Join-Path $env:RUNNER_TEMP $env:NAME
           New-Item -ItemType Directory $stage | Out-Null
           Copy-Item publish/reclave.exe, publish/openal.dll, publish/SDL2.dll -Destination $stage
-          # The host finds ffmpeg.exe next to reclave.exe; its source archive goes to the release beside the zip.
+          # The host finds ffmpeg.exe next to reclave.exe; its source archive goes to the release beside the archives.
           Copy-Item ffmpeg-out/ffmpeg.exe, ffmpeg-out/ffmpeg-LICENSE.txt, ffmpeg-out/ffmpeg-README.txt -Destination $stage
           $ffmpeg = & (Join-Path $stage 'ffmpeg.exe') -hide_banner -version
           if ($LASTEXITCODE -ne 0) { throw "ffmpeg.exe -version exited with $LASTEXITCODE" }
@@ -124,21 +137,95 @@ jobs:
           Get-ChildItem -Recurse $stage | Select-Object FullName, Length | Format-Table -AutoSize
 
       - name: Keep the archive
-        if: github.ref_type != 'tag'
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.name.outputs.name }}
           path: ${{ steps.name.outputs.name }}.zip
           retention-days: 7
 
-      - name: Draft the release
-        if: github.ref_type == 'tag'
+      # The effect is compiled with DirectX's compiler, here natively; the Linux job takes the result.
+      - name: Keep the content for the Linux build
+        uses: actions/upload-artifact@v7
+        with:
+          name: content
+          path: publish/Content
+          if-no-files-found: error
+          retention-days: 1
+
+  linux:
+    name: Linux x64
+    needs: [ffmpeg, windows]
+    # The oldest image there is: the program needs at least the glibc it was linked with, and MonoGame's
+    # own libraries ask for 2.34 already. The weekly Linux workflow runs the tests.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Install the NativeAOT toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq clang zlib1g-dev binutils
+
+      - name: Publish Desktop
         shell: pwsh
+        run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish -Rid linux-x64 -NoContent
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: content
+          path: content
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ffmpeg-linux-x64
+          path: ffmpeg-out
+
+      - name: Package
+        env:
+          NAME: reclave-${{ needs.windows.outputs.label }}-linux-x64
+        run: |
+          bash .github/package-linux.sh "$RUNNER_TEMP/$NAME" publish content ffmpeg-out
+          tar -C "$RUNNER_TEMP" -czf "$NAME.tar.gz" "$NAME"
+
+      - name: Keep the archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: reclave-${{ needs.windows.outputs.label }}-linux-x64
+          path: reclave-${{ needs.windows.outputs.label }}-linux-x64.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: Draft the release
+    if: github.ref_type == 'tag'
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: reclave-*
+          merge-multiple: true
+          path: out
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ffmpeg-win-x64
+          path: ffmpeg-out
+
+      - name: Draft the release
         env:
           GH_TOKEN: ${{ github.token }}
-          NAME: ${{ steps.name.outputs.name }}
-        # LGPL: the FFmpeg source the bundled ffmpeg.exe was built from is published with it.
+          GH_REPO: ${{ github.repository }}
+        # LGPL: the FFmpeg source the bundled programs were built from is published with them.
         run: |
-          $source = Get-ChildItem ffmpeg-out/ffmpeg-*.tar.xz | Select-Object -First 1
-          if ($null -eq $source) { throw 'The FFmpeg source archive was not found' }
-          gh release create $env:GITHUB_REF_NAME "$env:NAME.zip" $source.FullName --draft --verify-tag --title "Reclave $env:GITHUB_REF_NAME" --generate-notes
+          gh release create "$GITHUB_REF_NAME" \
+            "out/reclave-$GITHUB_REF_NAME-win-x64.zip" "out/reclave-$GITHUB_REF_NAME-linux-x64.tar.gz" ffmpeg-out/ffmpeg-*.tar.xz \
+            --draft --verify-tag --title "Reclave $GITHUB_REF_NAME" --generate-notes

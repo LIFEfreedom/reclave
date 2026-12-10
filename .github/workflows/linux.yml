@@ -1,7 +1,7 @@
 name: Linux
 
-# The game ships for Windows, but the solution and its tests must also build and pass on Linux
-# (RuleTests ask MSBuild itself, OS checks in the tests). Wine is needed only for MonoGame's effect
+# The whole solution and its tests must build and pass on Linux too (RuleTests ask MSBuild itself,
+# OS checks in the tests), and the game must publish there with NativeAOT. Wine is needed only for MonoGame's effect
 # compiler, and setting it up takes minutes, so this runs weekly and by hand, not on every push.
 on:
   workflow_dispatch:
@@ -55,3 +55,12 @@ jobs:
           # The runner has no sound device; OpenAL Soft's null backend lets SoundEffect open one.
           # Quoted: bare null is a YAML null, not the backend name.
           ALSOFT_DRIVERS: "null"
+
+      - name: Publish Desktop
+        shell: pwsh
+        run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish -Rid linux-x64
+
+      - name: Start the published program
+        run: |
+          publish/reclave --help > "$RUNNER_TEMP/help.txt"
+          head -n 1 "$RUNNER_TEMP/help.txt"

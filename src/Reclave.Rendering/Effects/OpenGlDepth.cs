@@ -1,12 +1,10 @@
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Reclave.Rendering;
 
 /// <summary>Синхронная малая сетка фактической глубины DesktopGL, как ReadDepth оригинала.</summary>
-internal sealed unsafe partial class OpenGlDepth : IDisposable
+internal sealed unsafe class OpenGlDepth : IDisposable
 {
     private readonly delegate* unmanaged<int, int, int, int, uint, uint, float*, void> _read =
         (delegate* unmanaged<int, int, int, int, uint, uint, float*, void>)Address("glReadPixels");
@@ -167,12 +165,7 @@ internal sealed unsafe partial class OpenGlDepth : IDisposable
 
     private static nint Address(string name)
     {
-        var address = GetProcAddress(name);
+        var address = SdlLibrary.GetProcAddress(name);
         return address != 0 ? address : throw new PlatformNotSupportedException("OpenGL:" + name);
     }
-
-    [LibraryImport("SDL2", EntryPoint = "SDL_GL_GetProcAddress", StringMarshalling = StringMarshalling.Utf8)]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
-    private static partial nint GetProcAddress(string name);
 }

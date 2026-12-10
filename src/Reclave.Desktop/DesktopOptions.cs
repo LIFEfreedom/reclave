@@ -49,6 +49,7 @@ internal sealed class DesktopOptions
                         GAME pause [фаза]: открыть паузу на экране кампании; по умолчанию фаза2
           --settings    локальный User.cfg ремейка; по умолчанию LocalAppData\Reclave\User.cfg
           --save-root   локальный каталог слотов меню; по умолчанию LocalAppData\Reclave\Save
+                        (LocalAppData в Linux — ~/.local/share)
           --ffmpeg      путь к локальному FFmpeg для Bink-видео; иначе рядом с приложением, в PATH или Program Files
           --screenshot-phase  дождаться фазы кампании 2–12 перед диагностическим снимком
           --host        open the game to others over UDP on this port (default 28000) of every
@@ -130,7 +131,7 @@ internal sealed class DesktopOptions
         var progress = new CampaignProgress(definition, LoadCampaign is { } path
             ? CampaignSave.Load(path) : definition.NewGame(Campaign!, Difficulty));
         new CampaignEquipment(files.RpgTemplates).Validate(progress, files.Templates);
-        var save = Path.GetFullPath(SaveCampaign ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Reclave", "Save", "Current"));
+        var save = Path.GetFullPath(SaveCampaign ?? Path.Combine(UserDirectory.Root, "Save", "Current"));
         if (LoadCampaign is { } loaded && save.Equals(Path.GetFullPath(loaded), StringComparison.OrdinalIgnoreCase) && SaveCampaign is null)
         { save += "-continued"; }
         var original = GameDirectory is { } install ? Path.TrimEndingDirectorySeparator(Path.GetFullPath(install)) + Path.DirectorySeparatorChar : "";

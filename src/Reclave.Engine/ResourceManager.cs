@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Runtime.CompilerServices;
 using Reclave.Engine.Physics;
 using Reclave.Formats.Animations;
+using Reclave.Formats.DataFiles;
 using Reclave.Formats.Models;
 using Reclave.Formats.Registry;
 using Reclave.Formats.Sounds;
@@ -253,36 +254,8 @@ public sealed class ResourceManager
         }
     }
 
-    // A file or directory at a path relative to Sbz1, each part matched ignoring case, or null; a
-    // path that would leave Sbz1 — a part "." or "..", a drive — is none (names come from the server
-    // and from rcon).
-    private string? FindPath(string relativePath)
-    {
-        var path = Sbz1Directory;
-        foreach (var part in relativePath.Split(['\\', '/'], StringSplitOptions.RemoveEmptyEntries))
-        {
-            if (part is "." or ".." || part.Contains(':', StringComparison.Ordinal))
-            {
-                return null;
-            }
-
-            var next = Path.Combine(path, part);
-            if (!File.Exists(next) && !Directory.Exists(next))
-            {
-                next = Directory.Exists(path)
-                    ? Directory.EnumerateFileSystemEntries(path).FirstOrDefault(entry => string.Equals(Path.GetFileName(entry), part, StringComparison.OrdinalIgnoreCase))
-                    : null;
-                if (next is null)
-                {
-                    return null;
-                }
-            }
-
-            path = next;
-        }
-
-        return path;
-    }
+    // A file or directory at a path relative to Sbz1, each part matched ignoring case, or null.
+    private string? FindPath(string relativePath) => DataPath.Find(Sbz1Directory, relativePath);
 
     /// <summary>Проверяет наличие карты без чтения её геометрии до выгрузки старой.</summary>
     public bool HasWorld(string file)

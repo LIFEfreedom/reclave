@@ -155,7 +155,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         _worlds = worlds;
         _world = world;
         _worldIndex = worlds.FindIndex(name => string.Equals(name, world, StringComparison.OrdinalIgnoreCase));
-        _preferencesPath = options.SettingsPath ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Reclave", "User.cfg");
+        _preferencesPath = options.SettingsPath ?? Path.Combine(UserDirectory.Root, "User.cfg");
         _preferences = PlayerPreferences.Load(_preferencesPath, sbz1, Console.WriteLine);
         _soundVolume = _preferences.SoundVolume; _musicVolume = _preferences.MusicVolume;
         _settings = new SceneSettings { PortalCulling = options.PortalCulling, Sky = options.Sky, Fog = options.Fog, Lightmaps = options.Lightmaps, Wallmarks = _preferences.Wallmarks, Flares = _preferences.Flares, AllyHighlight = _preferences.AllyHighlight, MagicGlow = _preferences.MagicGlow, CharacterShadows = _preferences.CharacterShadows, SplineDetail = _preferences.SplineDetail, ModelLodOffset = _preferences.ModelLodOffset };
@@ -204,7 +204,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         Console.WriteLine("Дисплеи: " + string.Join("; ", displays.Select(display => display.Name)));
         Console.WriteLine($"Видеокаталог: {displayModes.Count}; текущий {displayMode.Width}x{displayMode.Height}@{displayMode.RefreshRate}; предел анизотропии {maximumAnisotropy}.");
         _saveCatalog = new CampaignSaveCatalog(CampaignDefinition.Load(files.FindFile(@"Registry\Campaign.xrg")!),
-            Path.Combine(_sbz1, "Save"), _options.SaveRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Reclave", "Save"));
+            Path.Combine(_sbz1, "Save"), _options.SaveRoot ?? Path.Combine(UserDirectory.Root, "Save"));
         if (_options.Menu) { RefreshSaves(); _frontend.Open(_options.Intro ? "INTRO" : "MENU"); }
         _files = files;
         Window.TextInput += OnTextInput;
