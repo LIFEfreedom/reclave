@@ -233,6 +233,7 @@ public sealed class WeaponTests
         Assert.True(character.Rpg.Inventories[1].Select(0x106, character.Rpg));
         Assert.True(character.Rpg.Inventories[1].Switch());
         character.Rpg.Attribute("health").Current = 50;
+        character.Rpg.Attribute("wait").Current = 0;
         Assert.True(character.ProcessControl(new ControlRecord(ControlType.ActivateItem, "0x106"u8)));
         for (var tick = 0; tick < 10; tick++) { Send(world, player, ControlButtons.None); }
 
@@ -255,6 +256,7 @@ public sealed class WeaponTests
         Assert.True(character.Rpg.Inventories[1].Select(0x106, character.Rpg));
         Assert.True(character.Rpg.Inventories[1].Switch());
         character.Rpg.Attribute("health").Current = 50;
+        character.Rpg.Attribute("wait").Current = 0;
         Assert.True(character.ProcessControl(new ControlRecord(ControlType.ActivateItem, "0x106"u8)));
         for (var tick = 0; tick < 10; tick++) { Send(world, player, ControlButtons.None); }
         Assert.Equal(0x20, character.Rpg.Inventories[0].Equipped?.ItemType);

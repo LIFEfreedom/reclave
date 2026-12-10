@@ -118,7 +118,12 @@ public sealed partial class AiCore
     private void WraithDive()
     {
         if (WraithState != WraithPhase.Dive)
-        { WraithPhaseTo(WraithPhase.Dive); Goal = WraithRandomPoint(WraithRadius); }
+        {
+            WraithPhaseTo(WraithPhase.Dive); Goal = WraithRandomPoint(WraithRadius);
+            // GC:10075CB0: в тесноте, где ни одна точка не свободна, призрак пролетает цель прямо вперёд.
+            // Без этого цели не было, пике не кончалось, и он висел на месте (ReviewV12 W12-1).
+            if (Goal == Invalid) { Goal = Position + FlightForward * WraithRadius; }
+        }
         if (AiWraithRules.DiveFinished(Position, Goal)) { WraithWander(); }
         else { MoveTo(Invalid, -1); }
     }

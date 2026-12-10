@@ -321,8 +321,8 @@ public sealed partial class CharacterObject
                 // GC:1014B010/100CCE30: зелье применяется временно, выбор второй руки сохраняется.
                 if (item is RpgPotion potion)
                 {
-                    var equipped = ReferenceEquals(Rpg.Inventories[potion.ItemType >> 8].Equipped, potion);
-                    if (potion.Activate(Rpg, EasyHealing)) { BeginPotionUse(potion, equipped); }
+                    _potionWaiting = potion;
+                    DrinkWaitingPotion();
                     return true;
                 }
 

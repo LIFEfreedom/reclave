@@ -206,12 +206,17 @@ public class PickupTests
         var use = new ControlRecord(ControlType.ActivateItem, "0x106"u8);
         Assert.True(actor.ProcessControl(use));
         Assert.Equal(2, potion.NumItems);
+        actor.Rpg.Attribute("wait").Current = 0;
         actor.Rpg.Attribute("health").Current = 20;
         Assert.True(actor.ProcessControl(use));
         Assert.Equal(50, actor.Rpg.Attribute("health").Current);
         Assert.Equal(50, actor.State.Health);
         Assert.Equal(1, potion.NumItems);
+        // The second one waits for the first to be drunk (ReviewV12 H12-1).
         Assert.True(actor.ProcessControl(use));
+        Assert.Equal(50, actor.Rpg.Attribute("health").Current);
+        Assert.Equal(1, potion.NumItems);
+        for (var tick = 0; tick < 100 && potion.NumItems > 0; tick++) { world.Simulate(); }
         Assert.Equal(80, actor.Rpg.Attribute("health").Current);
         Assert.Equal(80, actor.State.Health);
         Assert.Null(actor.Rpg.FindItem(0x106));

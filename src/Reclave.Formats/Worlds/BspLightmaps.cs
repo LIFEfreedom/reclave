@@ -161,10 +161,11 @@ public sealed class BspLightmaps
             lightmaps[i] = lightmap;
         }
 
-        return new BspLightmaps(format, lightmaps, data[(int)dataStart..], ReadPlacements(file, model, count), ReadPages(file, model, lightmaps, size / 3));
+        var pages = ReadPages(file, model, lightmaps, size / 3);
+        return new BspLightmaps(format, lightmaps, data[(int)dataStart..], ReadPlacements(file, model, count, pages.Length), pages);
     }
 
-    private static BspLightmapPlacement[] ReadPlacements(DataFile file, DataFileEntry model, int count)
+    private static BspLightmapPlacement[] ReadPlacements(DataFile file, DataFileEntry model, int count, int pages)
     {
         var entry = model.Find("LIGHTMAPINFO2") ?? throw new InvalidDataException("The model has LIGHTMAPS2 but no LIGHTMAPINFO2.");
         var data = file.ReadData(entry);
@@ -178,6 +179,11 @@ public sealed class BspLightmaps
         {
             var record = data.AsSpan(i * RecordSize, RecordSize);
             placements[i] = new BspLightmapPlacement(record[0], record[1] * 2, record[2] * 2, record[3], record[4], record[5]);
+            // ReviewV12 F12-1: the renderer takes the face's page and divides by the luxel size.
+            if (placements[i].Page >= pages || placements[i].Scale == 0)
+            {
+                throw new InvalidDataException($"LIGHTMAPINFO2 places lightmap {i} on page {placements[i].Page} of {pages}, {placements[i].Scale} units a luxel.");
+            }
         }
 
         return placements;
@@ -223,7 +229,8 @@ public sealed class BspLightmaps
                 var first = BinaryPrimitives.ReadUInt16LittleEndian(data[position..]);
                 var count = data[position + 2];
                 position += 3;
-                if (first + count > lightmaps.Length)
+                // A run of none would still take the place of its first lightmap (ReviewV12 F12-1).
+                if (count == 0 || first + count > lightmaps.Length)
                 {
                     throw new InvalidDataException($"LIGHTMAPCLUSTERS2 page {p} names lightmaps out of range.");
                 }

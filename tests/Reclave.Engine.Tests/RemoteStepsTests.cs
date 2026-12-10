@@ -221,8 +221,13 @@ public sealed class RemoteStepsTests(ITestOutputHelper output)
         var prediction = walk.Walker.World.Prediction;
         var (checks, misses) = (prediction.Checks, prediction.Misses);
         var kept = new ControlFrame();
-        var most = 0;
-        walk.Ticked = () => most = Math.Max(most, player.Queue.FramesReady(kept, Player.MaxFramesPerTick));
+        var (most, piled) = (0, 0);
+        walk.Ticked = () =>
+        {
+            var ready = player.Queue.FramesReady(kept, Player.MaxFramesPerTick);
+            most = Math.Max(most, ready);
+            piled += ready > 1 ? 1 : 0;
+        };
         gauge.Start();
         walk.Run(seconds);
         return new Trial(
@@ -232,17 +237,22 @@ public sealed class RemoteStepsTests(ITestOutputHelper output)
             walk.Server.Tick - tick,
             prediction.Checks - checks,
             prediction.Misses - misses,
-            most);
+            most,
+            piled);
     }
 }
 
 /// <summary>
 /// What a measured walk gave: the server's frames a tick, the watcher's frames, the ticks a frame was
-/// held back, the walker's prediction, and the most frames a tick left ready in the walker's queue.
+/// held back, the walker's prediction, the most frames a tick left ready in the walker's queue, and
+/// the ticks that left more than one.
 /// </summary>
-internal sealed record Trial(int[] Frames, StepGauge Gauge, int Held, int Ticks, int Checks, int Misses, int MostKept)
+internal sealed record Trial(int[] Frames, StepGauge Gauge, int Held, int Ticks, int Checks, int Misses, int MostKept, int Piled)
 {
     public double Share(int frames) => Frames[frames] / (double)Math.Max(1, Frames.Sum());
+
+    /// <summary>The share of ticks that left more than one frame ready.</summary>
+    public double PiledShare => Piled / (double)Math.Max(1, Ticks);
 
     /// <summary>Ms the hold added to the walker's input on average.</summary>
     public double HeldMs => Held * 50.0 / Math.Max(1, Ticks);

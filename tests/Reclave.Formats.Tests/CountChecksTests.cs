@@ -199,7 +199,28 @@ public sealed class CountChecksTests
         Assert.Throws<InvalidDataException>(() => World.Read(file));
     }
 
-    private static byte[] WorldWithLightmaps((int Width, int Height)[] maps, int pageWidth, int pageHeight, (int First, int Count)[] elements)
+    // ReviewV12 F12-1: these passed the load and threw when the scene built its pages.
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(0, 0)]
+    public void World_RejectsAnEmptyLightmapRun(int first, int count)
+    {
+        using var file = DataFile.Read(new MemoryStream(WorldWithLightmaps([(4, 2)], 4, 2, [(first, count)])));
+
+        Assert.Throws<InvalidDataException>(() => World.Read(file));
+    }
+
+    [Theory]
+    [InlineData(32, 1)]
+    [InlineData(0, 0)]
+    public void World_RejectsALightmapWithoutAPageOrASize(byte scale, byte page)
+    {
+        using var file = DataFile.Read(new MemoryStream(WorldWithLightmaps([(4, 2)], 4, 2, [(0, 1)], scale, page)));
+
+        Assert.Throws<InvalidDataException>(() => World.Read(file));
+    }
+
+    private static byte[] WorldWithLightmaps((int Width, int Height)[] maps, int pageWidth, int pageHeight, (int First, int Count)[] elements, byte scale = 32, byte page = 0)
     {
         var records = new List<byte>();
         var placements = new List<byte>();
@@ -208,7 +229,7 @@ public sealed class CountChecksTests
         {
             records.AddRange([(byte)width, (byte)height, .. BitConverter.GetBytes(offset)]);
             offset += width * height * 3;
-            placements.AddRange([32, 0, 0, 0, (byte)(width / 2), (byte)(height / 2)]);
+            placements.AddRange([scale, 0, 0, page, (byte)(width / 2), (byte)(height / 2)]);
         }
         byte[] lightmaps = [.. Ints(0x100, 0x20, maps.Length, offset), .. records, .. new byte[offset]];
         var clusters = new List<byte>();

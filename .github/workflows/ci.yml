@@ -70,6 +70,32 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # ReviewV12 T12-3: file names that differ by case, SDL's names and the folders of Linux fail only
+  # there, and the weekly Linux workflow is too late for a release. Wine is needed only to compile the
+  # effect, which no test uses, so this builds without the content.
+  linux:
+    name: Tests on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # RuleTests run git show on the commit named in .git-blame-ignore-revs.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test the formats
+        run: dotnet test tests/Reclave.Formats.Tests -c Release -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool=false
+
+      - name: Test the engine and the game
+        run: dotnet test tests/Reclave.Engine.Tests -c Release -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool=false
+        env:
+          # Quoted: bare null is a YAML null, not the backend name.
+          ALSOFT_DRIVERS: "null"
+
   publish:
     name: NativeAOT publish
     runs-on: windows-latest

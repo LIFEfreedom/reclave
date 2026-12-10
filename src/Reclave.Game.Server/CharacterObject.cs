@@ -143,7 +143,7 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
         writer.Write(_immobileTicks); writer.Write(_respawnDelay); writer.Write(_stunTicks); writer.Write(_painPause);
         writer.Write(_deadBoxPending); writer.Write((int)_lastItemButtons); writer.Write(_secondaryPressUsedHint);
         writer.Write(_useHintTick); writer.Write(_useTarget); Item(_useItem); Item(_melee);
-        Item(_potionUse); Item(_potionRestore); writer.Write(_potionStage); writer.Write(_potionStageTick); writer.Write(_potionWasEquipped);
+        Item(_potionUse); Item(_potionWaiting); Item(_potionRestore); writer.Write(_potionStage); writer.Write(_potionStageTick); writer.Write(_potionWasEquipped);
         foreach (var value in new[] { _meleeAttack, _meleeAnimation, _meleeCombo, _meleeNext, _meleeComboStart,
             _meleePreviousTick, _meleeCharacterDelay, _meleeTriggerDelay, _meleeWorldDelay }) { writer.Write(value); }
         writer.Write(_meleeEventCursor); writer.Write(_meleeWindow); writer.Write(_meleeRequested);
@@ -597,6 +597,7 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
         }
 
         TickPotionUse();
+        if (!IsDead) { DrinkWaitingPotion(); }
         SyncHealthFromRpg();
         State.WeaponLight = Rpg.Inventories[0].Equipped?.Light ?? 0;
         State.ShieldLight = Rpg.Inventories[1].Equipped?.Light ?? 0;

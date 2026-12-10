@@ -21,6 +21,7 @@ internal sealed class DesktopOptions
                        [--gui-route <file>]
                        [--mode DM|TeamDM [--mode-key <key>=<value>]...] [--team <name>]
                        [--name <name>] [--model <template>] [--cheats] [--cheats-remote] [--rcon-password <password>]
+                       [--debug-keys]
                        [--camera x,y,z,yaw,pitch] [--player-at x,y,z]
                        [--cutscene <camera>] [--cutscene-duration <seconds>] [--cutscene-fade <seconds>] [--cutscene-skip]
                        [--screenshot <out.png>] [--screenshots <dir>] [--ticks <n>] [--no-sky] [--no-fog] [--no-lightmaps]
@@ -70,6 +71,7 @@ internal sealed class DesktopOptions
           --team        команда игрока в TeamDM (консольное team оригинала): Light, Dark…
           --cheats      cheat commands (noclip, giveall…) work for the host's own player
           --cheats-remote  and for the other players too
+          --debug-keys  the debug keys below work in a campaign, a match and another's game too
           --rcon-password  let players run `map` and `pause` on this server with this password
           --camera      look with the free camera from here: position and view angles in degrees (Z is up)
           --screenshot  once in the game (and after --ticks ticks), draw one frame to a PNG and exit
@@ -101,8 +103,10 @@ internal sealed class DesktopOptions
               G camera mode, Q/Z weapon, E/X item, Esc — меню паузы;
               F — зелье здоровья; ПКМ — использовать подсвеченный объект или загрузить стрелу;
               ЛКМ — натянуть залповый лук и отпустить для выстрела;
-        the host's: F2 free camera (WASD, right mouse look, Space/C up/down, Shift fast),
-              F3 prediction, F5 lightmaps, F6 sky, F7 fog, F9 combat+AI diagnostics to %TEMP%, F12 screenshot; with a server of its own
+              F12 screenshot; with a server of its own F9 combat+AI diagnostics to %TEMP%
+        debug keys, with --world (with --debug-keys in a campaign, a match and another's game too):
+              F2 free camera (WASD, right mouse look, Space/C up/down, Shift fast),
+              F3 prediction, F5 lightmaps, F6 sky, F7 fog; with a server of its own
               P pause the server, PageUp/PageDown — уровни в корне Sbz1\Worlds
         """;
 
@@ -210,6 +214,16 @@ internal sealed class DesktopOptions
     /// <summary>Keys of the mode given on the command line; they replace those of the files and the remake's defaults.</summary>
     public IReadOnlyList<KeyValuePair<string, string>> ModeKeys => _modeKeys;
 
+    /// <summary>The debug keys in a campaign, a match or another's game too.</summary>
+    public bool DebugKeys { get; private set; }
+
+    /// <summary>
+    /// Whether the debug keys (F2, F3, F5–F7, P, PageUp, PageDown) work: in a single world of the server
+    /// here, where there is nothing to spoil; in a campaign, a match and another's game
+    /// (<paramref name="game"/> null) only when asked for with --debug-keys.
+    /// </summary>
+    internal bool DebugKeysWork(GameObject? game) => DebugKeys || game is { Campaign: null, MatchState: null };
+
     /// <summary>Cheats for the host's own player.</summary>
     public bool Cheats { get; private set; }
 
@@ -283,6 +297,7 @@ internal sealed class DesktopOptions
                 case "--help":
                 case "-h": throw new HelpRequestedException();
                 case "--trace-hud": options.TraceHud = true; continue;
+                case "--debug-keys": options.DebugKeys = true; continue;
                 case "--no-lightmaps":
                     options.Lightmaps = false;
                     continue;

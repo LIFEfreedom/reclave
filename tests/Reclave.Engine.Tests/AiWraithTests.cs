@@ -6,6 +6,7 @@ using Reclave.Engine.Physics;
 using Reclave.Engine.Server;
 using Reclave.Formats.Tests;
 using Reclave.Formats.Registry;
+using Reclave.Formats.Worlds;
 using Reclave.Game;
 using Reclave.Game.Characters;
 using Reclave.Game.Server;
@@ -282,11 +283,11 @@ public sealed class AiWraithTests
         npc.Brain.Devices.BeginTick(); Assert.True(npc.Brain.MoveTo(new(-100, 0, 80), 7)); npc.Brain.PrepareScriptMotion();
         Assert.Equal(Vector3.Zero, npc.Core.Velocity);
     }
-    private static (ServerWorld World, CharacterObject Npc) ArmedWraith(int attacks = -1, float speed = 0)
+    private static (ServerWorld World, CharacterObject Npc) ArmedWraith(int attacks = -1, float speed = 0, World? level = null)
     {
         var sphere = TestWorld.Node("weapon_contact", ("RPGCLASS", "spheredamage"), ("AI_TYPE", "MELEE_WRAITH"),
             ("ITEMTYPE", "0"), ("DAMAGE", "10, magic"), ("SKILL", "-1"), ("HITRADIUS", "8"), ("RELOADTIME", "1"));
-        var files = TestWorld.Files(TemplateLibrary.FromNodes([sphere])); files.AddWorld("Physics.xw", TestBsp.Level(1000, 300, []));
+        var files = TestWorld.Files(TemplateLibrary.FromNodes([sphere])); files.AddWorld("Physics.xw", level ?? TestBsp.Level(1000, 300, []));
         var world = new ServerWorld(TestWorld.ServerClasses(), files, new ServerOptions { PauseUntilLoaded = false, GameClass = "GameCampaign" });
         world.ChangeWorld("Physics", [TestWorld.Node("world", ("CLASSNAME", "WorldSpawn"), ("BSPMODELINDEX", "0"))]);
         var keys = TestWorld.Node("npc", ("CLASSNAME", "Character"), ("TARGETNAME", "wraith"), ("ORIGIN", "0,0,80"),
@@ -472,6 +473,25 @@ public sealed class AiWraithTests
         Assert.Equal(100, enemy.State.Health); Assert.Equal(-6, npc.Brain.PathState);
         Send(npc, 69); world.Simulate(); Assert.Equal(AiCore.WraithPhase.Idle, npc.Brain.WraithState); Assert.Equal(ObjectReference.None, npc.Brain.WraithTarget);
         Send(npc, 75); world.Simulate(); Assert.Equal(AiBehaviourKind.Wraith, npc.Brain.Behaviour);
+    }
+    // ReviewV12 W12-1: в тесноте свободной точки для пике нет, и призрак навсегда висел в этой фазе.
+    [Fact]
+    public void ADiveWithoutAFreePointGoesStraightAheadAndEnds()
+    {
+        var (world, npc) = ArmedWraith(speed: 7, level: TestBsp.NavigableLevel(1000, 300,
+            NavigationBuilder.Grid(_ => 0, 8, new(-1024, -256, 0))));
+        var enemy = Enemy(world, "enemy", new(40, 0, 80));
+        world.Send(enemy.Index, new ObjectMessage(GameMessages.Immortal, 1));
+        int dives = 0, stuck = 0;
+        for (var tick = 0; tick < 200; tick++)
+        {
+            world.Simulate();
+            stuck = npc.Brain.WraithState == AiCore.WraithPhase.Dive ? stuck + 1 : 0;
+            if (stuck == 1) { dives++; }
+            Assert.True(stuck < 60, $"пике не кончается: own={npc.Core.Position}, goal={npc.Brain.Goal}");
+        }
+
+        Assert.True(dives > 0);
     }
     [Fact]
     public void TargetDeathSelectsTheOtherPlayerAndSpawnClearsState()

@@ -24,6 +24,9 @@ public sealed partial class CharacterObject
     private int _useTarget = -1;
     private RpgItem? _useItem;
     private RpgPotion? _potionUse;
+
+    // The potion of the hotkey that has not been drunk yet: the hands are busy.
+    private RpgPotion? _potionWaiting;
     private RpgItem? _potionRestore;
     private int _potionStage;
     private int _potionStageTick;
@@ -133,6 +136,19 @@ public sealed partial class CharacterObject
             else if (item is RpgAmmo ammo && inventory == 1) { ActivateSecondary(ammo, direct); }
             else if (item is RpgPotion potion) { BeginPotionUse(potion, equipped: true); }
         }
+    }
+
+    // GC:100CCBC0/100CE5E0: the hotkey only names the item to use, one at a time, and it is used when
+    // `wait` is over. So a press in the middle of a blow, a reload or another drink waits for its end, and
+    // more presses add nothing: they healed at once, a potion each (ReviewV12 H12-1).
+    private void DrinkWaitingPotion()
+    {
+        if (_potionWaiting is not { } potion || _potionUse is not null || Rpg.Attribute("wait").Current != 0) { return; }
+        _potionWaiting = null;
+        var items = Rpg.Inventories[potion.ItemType >> 8];
+        // Asked before the drink: the last potion leaves the hand with it.
+        var equipped = ReferenceEquals(items.Equipped, potion);
+        if (items.Items.Contains(potion) && potion.Activate(Rpg, EasyHealing)) { BeginPotionUse(potion, equipped); }
     }
 
     // GC:1014B010/100CCE30: питьё — последовательность рук: прежний предмет второй руки

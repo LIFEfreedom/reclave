@@ -26,14 +26,18 @@ docs/review/
 docs/plans/
 docs/archive/plans/
 
-# original game files and saves: the remake reads them from the user's install
-*.xrg
-*.xtc
-*.xwc
-*.xw
-*.xmd
-*.xsa
-*.xfc
-*.xdf
-*.bik
+# original game files and saves: the remake reads them from the user's install; in any case, as the
+# install names half of its worlds .XW and Linux tells them apart (RuleTests checks the tracked files)
+*.[xX][rR][gG]
+*.[xX][tT][cC]
+*.[xX][tT][xX]
+*.[xX][wW][cC]
+*.[xX][wW]
+*.[xX][mM][dD]
+*.[xX][sS][aA]
+*.[xX][sS][uU]
+*.[xX][fF][cC]
+*.[xX][dD][fF]
+*.[bB][iI][kK]
+*.[mM][oO][sS][iI][mM][aA][gG][eE]
 /original_hud.jpg

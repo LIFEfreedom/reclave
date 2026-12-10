@@ -131,6 +131,7 @@ public sealed partial class CharacterObject
             // ReviewV5 #255: a checkpoint cuts the drink short - run its ending (the last
             // worn potion gives way to the shield) instead of leaving the bottle in hand.
             FinishPotionUse();
+            _potionWaiting = null;
             World.PlayerOfObject(Index)?.Queue.Clear();
             World.Send(checkpoint.Index, new ObjectMessage(0x13C, Sender: Index));
             return;
@@ -139,7 +140,7 @@ public sealed partial class CharacterObject
         Rpg.DeactivateEquipped(0);
         Rpg.DeactivateEquipped(1);
         Dismount();
-        _potionUse = null; _potionRestore = null; _potionStage = 0; _potionWasEquipped = false;
+        _potionUse = null; _potionWaiting = null; _potionRestore = null; _potionStage = 0; _potionWasEquipped = false;
         _heldWeapon = _pendingWeapon = null;
         _weaponAfterReload = false;
         _bowStage = BowStage.None; _bowAnimationEnd = -1;

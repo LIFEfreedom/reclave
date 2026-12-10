@@ -58,6 +58,7 @@ public sealed class PotionHealTests
         actor.Rpg.Attribute("health").Current = 20;
         var carried = Assert.IsType<RpgPotion>(new RpgFactory(files.RpgTemplates).Create("potion_test"));
         Assert.True(actor.Rpg.GiveItem(carried).Accepted);
+        actor.Rpg.Attribute("wait").Current = 0;
         Assert.True(actor.ProcessControl(new ControlRecord(ControlType.ActivateItem, "0x106"u8)));
         Assert.Equal(expected, actor.Rpg.Attribute("health").Current);
     }

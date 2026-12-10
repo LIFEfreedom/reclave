@@ -44,10 +44,11 @@ If something works differently than in the original, [open an issue](https://git
 
 ## Download
 
-The Windows and Linux (x64) builds are in [Releases](https://github.com/LIFEfreedom/reclave/releases):
-an archive with the program, its libraries, FFmpeg and the licenses. Unpack it into any folder and run
-`reclave.exe` on Windows or `./reclave` on Linux. The dedicated server is not in the archives: build it
-from source (below).
+The builds are in [Releases](https://github.com/LIFEfreedom/reclave/releases): an archive with the
+program, its libraries, FFmpeg and the licenses. Unpack it into any folder and run `reclave.exe` on
+Windows or `./reclave` on Linux. The Linux (x64) archive comes with the first release after v0.9.6;
+v0.9.6 itself is for Windows only. The dedicated server is not in the archives: build it from source
+(below).
 
 ## Build and run
 
@@ -57,6 +58,11 @@ cd reclave
 dotnet build Reclave.slnx
 dotnet run --project src/Reclave.Desktop
 ```
+
+That is all on Windows. On Linux, MonoGame's effect compiler needs Wine; without it, build with
+`-p:EnableMGCBItems=false` and put the compiled `Layer.xnb` into `Content` next to the program
+([details](docs/development.md#сборка-под-linux), in Russian). The dedicated server and the tests need
+neither.
 
 The original install is found automatically: the `RECLAVE_GAME` variable, the program's folder, the
 Steam and GOG registries and the registry keys of the disc install; on Linux, the Steam libraries and

@@ -213,7 +213,7 @@ public class InputTests
     [Fact]
     public void AClientHasItsShareOfVariablesAndPaysForThem()
     {
-        using var harness = new Harness(0, level: Level());
+        using var harness = new Harness(0, new ServerNetworkOptions { Clock = () => TimeSpan.Zero }, Level());
         var client = harness.Connect("a", As("a"));
         harness.Load();
         var session = harness.Network.Sessions[0];
@@ -316,7 +316,7 @@ public class InputTests
     [Fact]
     public void ChatReachesEveryoneAndAFloodIsCut()
     {
-        using var harness = new Harness(0, level: Level());
+        using var harness = new Harness(0, new ServerNetworkOptions { Clock = () => TimeSpan.Zero }, Level());
         var a = harness.Connect("a", As("a"));
         var b = harness.Connect("b", As("b"));
         var heardA = new List<string>();
@@ -354,6 +354,31 @@ public class InputTests
         harness.Frame(0);
         Assert.Contains("b: again", heardA);
         Assert.DoesNotContain("b: and again", heardA);
+    }
+
+    // ReviewV12 E12-1: the credit came back by the world's ticks alone, so in a pause it never did.
+    [Fact]
+    public void TheCreditComesBackWhileTheWorldStands()
+    {
+        var now = TimeSpan.FromSeconds(1);
+        using var harness = new Harness(0, new ServerNetworkOptions { Clock = () => now }, Level());
+        var client = harness.Connect("a", As("a"));
+        var heard = new List<string>();
+        client.ConsoleOutput = heard.Add;
+        harness.Load();
+        harness.World.PausedByHost = true;
+        for (var i = 0; i < 20; i++) { client.Say($"spam {i}"); }
+        harness.Frame(0);
+        harness.Frame(0);
+        int Said() => heard.Count(line => line.StartsWith("a: ", StringComparison.Ordinal));
+        Assert.Equal(ClientRules.TextBurst, Said());
+
+        // A second is twenty ticks of a world that runs: two lines.
+        now += TimeSpan.FromSeconds(1);
+        for (var i = 0; i < 5; i++) { client.Say($"later {i}"); }
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(ClientRules.TextBurst + 2, Said());
     }
 
     [Fact]

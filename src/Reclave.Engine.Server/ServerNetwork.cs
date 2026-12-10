@@ -233,6 +233,9 @@ public sealed class ClientSession
 
     internal int LastUpdateTick { get; set; }
 
+    // A client changed the standing world: an update goes without waiting for a tick.
+    internal bool ChangedInPause { get; set; }
+
     internal int NextRecordStart { get; set; } = 1;
 
     // A transport message the transport did not take yet, and since when; nothing new is built until it goes.
@@ -283,11 +286,13 @@ public sealed class ClientSession
     // The pause the client was told of last.
     internal bool? SentPause { get; set; }
 
-    // Chat lines and rcon commands it may still send, counted from this tick; whether it was told it
-    // talks too much, and that cheats are not its to use.
+    // Chat lines and rcon commands it may still send, counted from this tick and this time; whether it
+    // was told it talks too much, and that cheats are not its to use.
     internal int TextCredit { get; set; } = ClientRules.TextBurst;
 
     internal int TextTick { get; set; }
+
+    internal TimeSpan TextAt { get; set; }
 
     internal bool Hushed { get; set; }
 
@@ -623,7 +628,7 @@ public sealed class ServerNetwork : IDisposable
     {
         var id = _freeSessionIds.Count > 0 ? TakeSmallestFreeId() : _nextSessionId++;
 
-        var session = new ClientSession(id, connection) { Trusted = trusted, TextTick = world.Tick, AcceptedAt = Now, AddressKey = AddressOf(connection) };
+        var session = new ClientSession(id, connection) { Trusted = trusted, TextTick = world.Tick, TextAt = Now, AcceptedAt = Now, AddressKey = AddressOf(connection) };
         _sessions.Add(session);
         // ReviewV3 №183: the newcomer hears one reason, the first that fires. ReviewV6 #284
         // (N6-4, owner's decision of 2026-11-12): its address's caps are checked before the
@@ -924,6 +929,7 @@ public sealed class ServerNetwork : IDisposable
                     var taken = session.SetVariables(ClientRules.Clean(variables));
                     session.Player?.SetVariables(taken);
                     world.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientVariables, session.Id));
+                    ChangedInPause();
                 }
 
                 break;
@@ -944,7 +950,11 @@ public sealed class ServerNetwork : IDisposable
                 var gameCommand = Protocol.GameCommand.Read(data);
                 if (Talks(session, gameCommand.Text) && session.State == SessionState.InGame
                     && ClientRules.Printable(gameCommand.Text, ClientRules.MaxText) is { Length: > 0 } gameText)
-                { world.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientGameCommand, session.Id, Data: gameText)); }
+                {
+                    world.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientGameCommand, session.Id, Data: gameText));
+                    ChangedInPause();
+                }
+
                 break;
             case MessageType.Command when session.Welcomed:
                 var command = Protocol.Command.Read(data);
@@ -1172,6 +1182,14 @@ public sealed class ServerNetwork : IDisposable
         }
     }
 
+    // The game takes a client's command while the world stands - a guest buys while the host is in the
+    // menu - and no tick will carry what it changed, so every client's next build does (ReviewV12 E12-1).
+    private void ChangedInPause()
+    {
+        if (!world.Paused) { return; }
+        foreach (var session in _sessions) { session.ChangedInPause = true; }
+    }
+
     // A line for the client's console now, ahead of anything built later.
     [WireFormat]
     private static void Tell(ClientSession session, string text)
@@ -1193,14 +1211,17 @@ public sealed class ServerNetwork : IDisposable
     }
 
     // The client's credit for lines, commands and variables: past it a message is dropped, and the
-    // client hears it once until the credit comes back — one a TextTicks ticks, up to TextBurst.
+    // client hears it once until the credit comes back — one a TextTicks ticks, up to TextBurst. The
+    // ticks stop with the world and its time does not, so the larger of the two counts (ReviewV12 E12-1).
     private bool Spends(ClientSession session)
     {
-        var earned = (world.Tick - session.TextTick) / ClientRules.TextTicks;
-        if (earned > 0)
+        var passed = (int)Math.Clamp((Now - session.TextAt).TotalSeconds * TickTime.PerSecond, world.Tick - session.TextTick, int.MaxValue);
+        if (passed >= ClientRules.TextTicks)
         {
-            session.TextCredit = Math.Min(ClientRules.TextBurst, session.TextCredit + earned);
-            session.TextTick += earned * ClientRules.TextTicks;
+            session.TextCredit = Math.Min(ClientRules.TextBurst, session.TextCredit + (passed / ClientRules.TextTicks));
+            var rest = passed % ClientRules.TextTicks;
+            session.TextTick = world.Tick - rest;
+            session.TextAt = Now - TimeSpan.FromSeconds(rest * (double)TickTime.Seconds);
         }
 
         if (session.TextCredit == 0)
@@ -1489,11 +1510,21 @@ public sealed class ServerNetwork : IDisposable
                 var budget = (int)Math.Clamp((long)session.Rate * ticks / TickTime.PerSecond, _options.UpdateBudget, int.MaxValue);
                 WriteUpdate(session, ref writer, budget, ticks);
                 session.LastUpdateTick = world.Tick;
+                session.ChangedInPause = false;
+            }
+            else if (session.ChangedInPause)
+            {
+                // What a client changed in the standing world; past the budget the rest goes with the
+                // next build, as long as there is any.
+                var complete = WriteUpdate(session, ref writer, _options.UpdateBudget, world.Tick - session.LastUpdateTick);
+                session.LastUpdateTick = world.Tick;
+                session.ChangedInPause = !complete && session.LastRecords > 0;
             }
 
             // The registry's turn does not wait for an update's (100BAE50 marks them apart, and the
-            // mark stays until the changes go): a turn of any tick since the last look counts.
-            session.RegistryDue |= RegistryTurnSince(session.Id, session.RegistryTurnsTick, world.Tick);
+            // mark stays until the changes go): a turn of any tick since the last look counts. A world
+            // that stands has no turns, and every look is one.
+            session.RegistryDue |= world.Paused || RegistryTurnSince(session.Id, session.RegistryTurnsTick, world.Tick);
             session.RegistryTurnsTick = world.Tick;
             if (session.RegistryDue)
             {

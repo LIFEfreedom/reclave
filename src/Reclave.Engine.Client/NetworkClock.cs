@@ -108,10 +108,12 @@ public sealed class NetworkClock : IClientClock
         var arrived = queued.Count - _waiting;
         for (var i = 0; i < arrived; i++)
         {
-            if (!double.IsNaN(_lastArrival))
+            // An update of no ticks comes from a standing server, when a player did something: its
+            // interval says nothing of the link.
+            var ticks = queued[queued.Count - arrived + i];
+            if (!double.IsNaN(_lastArrival) && ticks > 0)
             {
                 var interval = i == 0 ? Now - _lastArrival : 0;
-                var ticks = Math.Max(1, queued[queued.Count - arrived + i]);
                 _jitter += (Math.Abs((interval * TimeScale) - (ticks * Tick)) - _jitter) / 16;
             }
 

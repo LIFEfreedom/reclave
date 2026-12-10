@@ -13,6 +13,25 @@ public sealed class DesktopOptionsTests
         Assert.Throws<ArgumentException>(() => DesktopOptions.Parse(["--world", "Csd01", "--gui-route", "map.route"]));
     }
 
+    // ReviewV12 C12-1: PageDown changed the world of a campaign for everyone, and P stopped it silently.
+    [Fact]
+    public void DebugKeysWorkInASingleWorldAndElsewhereOnlyWhenAskedFor()
+    {
+        using var harness = CampaignServerTests.Create();
+        harness.Load();
+        var game = Assert.IsType<Reclave.Game.Server.GameObject>(harness.World[Reclave.Engine.Server.ServerWorld.GameObjectIndex]);
+        var plain = DesktopOptions.Parse(["--world", "Csd01"]);
+        var asked = DesktopOptions.Parse(["--world", "Csd01", "--debug-keys"]);
+        Assert.True(plain.DebugKeysWork(game));
+        game.StartCampaign(CampaignTests.Definition(), "Light", 1);
+        Assert.False(plain.DebugKeysWork(game));
+        Assert.True(asked.DebugKeysWork(game));
+
+        // Another's game: there is no server here to ask.
+        Assert.False(plain.DebugKeysWork(null));
+        Assert.True(asked.DebugKeysWork(null));
+    }
+
     [Fact]
     public void ModeNamesTheGameOfTheServerHere()
     {

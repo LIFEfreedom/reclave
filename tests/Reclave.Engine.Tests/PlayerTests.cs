@@ -136,6 +136,43 @@ public class PlayerTests
         Assert.False(client.ServerPaused);
     }
 
+    // ReviewV12 E12-1: the game takes a guest's commands while the host's menu holds the world, and
+    // nothing of what they changed reached anyone before the first tick.
+    [Fact]
+    public void WhatACommandChangesInThePauseReachesTheClientsAtOnce()
+    {
+        using var harness = new Harness(0, level: Level());
+        var a = harness.Connect("a", As("a"));
+        var b = harness.Connect("b", As("b"));
+        harness.Load();
+        harness.Frame(4);
+        var player = harness.Network.Sessions.Single(session => session.Name == "a").Player!;
+        harness.World.PausedByHost = true;
+        harness.Frame(0);
+        var tick = harness.World.Tick;
+        var applied = b.World.UpdatesApplied;
+
+        // What a command would change: the player's registry and an object.
+        a.GameCommand("equip_buy something");
+        player.Registry.Set(ClientRegistry.Main, "PROBE", 7);
+        harness.World.Physics.SetVelocity(player.Object, new Vector3(1, 2, 3));
+        harness.Frame(0);
+        Assert.Equal(7, a.World.Registry.GetInt(ClientRegistry.Main, "PROBE"));
+        Assert.Equal(new Vector3(1, 2, 3), a.World[player.Object]!.Core.Velocity);
+        Assert.Equal(0, a.World.LastHeader.Ticks);
+        Assert.Equal(tick, a.World.ServerTick);
+        Assert.Equal(applied + 1, b.World.UpdatesApplied);
+
+        // Nothing more goes until somebody does something again.
+        for (var frame = 0; frame < 20; frame++) { harness.Frame(0); }
+        Assert.Equal(applied + 1, b.World.UpdatesApplied);
+
+        harness.World.PausedByHost = false;
+        harness.Frame(3);
+        Assert.Equal(applied + 4, b.World.UpdatesApplied);
+        Assert.Equal(harness.World.Tick, b.World.ServerTick);
+    }
+
     private static List<RegistryNode> Level() =>
         [.. TestWorld.Level(), TestWorld.Node("start", ("CLASSNAME", "info_player_start"), ("ORIGIN", "30,40,50"))];
 

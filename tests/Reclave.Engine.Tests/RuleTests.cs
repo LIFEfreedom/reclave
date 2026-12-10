@@ -597,6 +597,36 @@ public partial class RuleTests
             || path.EndsWith(".i64", StringComparison.Ordinal) || path.EndsWith(".idb", StringComparison.Ordinal);
     }
 
+    // ReviewV12 T12-2: the game's own files and IDA's exports of it never enter the public tree, in
+    // whatever case they are named; .gitignore is the first guard, this is the second.
+    private static readonly string[] OriginalExtensions =
+    [
+        ".xrg", ".xtc", ".xtx", ".xwc", ".xw", ".xmd", ".xsa", ".xsu", ".xfc", ".xdf", ".bik", ".mosimage",
+        ".asm", ".dll.c", ".exe.c", ".i64", ".idb", ".id0", ".id1", ".id2", ".nam", ".til",
+    ];
+
+    internal static bool IsOriginalFile(string path) => OriginalExtensions.Any(extension => path.EndsWith(extension, StringComparison.OrdinalIgnoreCase));
+
+    [Fact]
+    public void NoFileOfTheOriginalIsTracked()
+    {
+        Assert.Equal([], TrackedFiles(RepositoryRoot()).Where(IsOriginalFile).Order(StringComparer.Ordinal));
+        Assert.True(IsOriginalFile("Worlds/Vatar.XW") && IsOriginalFile("a/b.MosImage") && IsOriginalFile("GameClasses.dll.c"));
+        Assert.False(IsOriginalFile("src/Reclave.Formats/Worlds/World.cs"));
+    }
+
+    // Each of the game's extensions is ignored in any case (git matches .gitignore by case on Linux).
+    [Fact]
+    public void GitIgnoresTheOriginalsFilesInAnyCase()
+    {
+        var patterns = File.ReadAllLines(Path.Combine(RepositoryRoot(), ".gitignore"));
+        foreach (var extension in OriginalExtensions.TakeWhile(extension => extension != ".asm"))
+        {
+            var pattern = "*." + string.Concat(extension[1..].Select(letter => $"[{letter}{char.ToUpperInvariant(letter)}]"));
+            Assert.Contains(pattern, patterns);
+        }
+    }
+
     // The tracked set the link check stands on: names as git reports them (forward slashes).
     private static readonly Dictionary<string, HashSet<string>> TrackedCache = new(StringComparer.Ordinal);
 

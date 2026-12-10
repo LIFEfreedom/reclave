@@ -161,6 +161,15 @@ public sealed class MatchModeTests
         Assert.InRange(Vector2.Distance(new Vector2(ann.X, ann.Y), new Vector2(bob.X, bob.Y)), 165, 175);
     }
 
+    // ReviewV12 C12-1.
+    [Fact]
+    public void TheHostsDebugKeysDoNotWorkInAMatch()
+    {
+        var (harness, game) = Start(Mode("DM"), [("Ann", "Light")]);
+        using var _ = harness;
+        Assert.False(Reclave.Desktop.DesktopOptions.Parse(["--world", "Arena", "--mode", "DM"]).DebugKeysWork(game));
+    }
+
     [Fact]
     public void TheDuelGetsAStartOnEachBridgeInsteadOfTheIsland()
     {

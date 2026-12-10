@@ -133,6 +133,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
     private bool _padReleaseRequired;
     private bool _paused;
     private bool _free;
+    private bool _debugKeysWorked;
     private bool _captured;
     private string? _cameraWorld;
     private int _enteredTick = -1;
@@ -370,7 +371,12 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         }
         var frontendCapturedInput = _frontend!.CapturesInput;
         HandleFrontend(keys, mouse);
-        if (server is not null && !_frontend!.CapturesInput && (DebugPressed(keys, Keys.PageDown) || DebugPressed(keys, Keys.PageUp)))
+        // ReviewV12 C12-1: these change the game of everyone in it, or show what a player does not see.
+        var debugKeysWork = _options.DebugKeysWork(server?[ServerWorld.GameObjectIndex] as GameObject);
+        if (_debugKeysWorked && !debugKeysWork) { UndoDebugKeys(server, client); }
+        _debugKeysWorked = debugKeysWork;
+        var debugKeys = debugKeysWork && !_frontend!.CapturesInput;
+        if (server is not null && debugKeys && (DebugPressed(keys, Keys.PageDown) || DebugPressed(keys, Keys.PageUp)))
         {
             // The host's console: `map <name>`.
             if (SelectWorld(DebugPressed(keys, Keys.PageDown)) is { } world)
@@ -379,13 +385,13 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
             }
         }
 
-        if (!_frontend!.CapturesInput)
+        if (debugKeys)
         {
             _settings.Lightmaps ^= DebugPressed(keys, Keys.F5);
             _settings.Sky ^= DebugPressed(keys, Keys.F6);
             _settings.Fog ^= DebugPressed(keys, Keys.F7);
         }
-        if (server is not null && !_frontend!.CapturesInput && DebugPressed(keys, Keys.P))
+        if (server is not null && debugKeys && DebugPressed(keys, Keys.P))
         {
             // The host's console: `pause` — the server stops and its sessions hear of it (0x1D); rcon
             // may have paused it too.
@@ -394,8 +400,8 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
 
         _paused = server?.PausedByHost ?? false;
 
-        if (!_frontend!.CapturesInput) { client.Prediction.Enabled ^= DebugPressed(keys, Keys.F3); }
-        if (!_frontend!.CapturesInput && DebugPressed(keys, Keys.F2))
+        if (debugKeys) { client.Prediction.Enabled ^= DebugPressed(keys, Keys.F3); }
+        if (debugKeys && DebugPressed(keys, Keys.F2))
         {
             _free = !_free;
             input.ReleaseAll();
@@ -1310,6 +1316,17 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         _campaignWindow?.Sent(command);
         session.GameCommand(command);
     }
+
+    // A campaign started from the menu of a single world: what the keys had switched could not be
+    // switched back there.
+    private void UndoDebugKeys(ServerWorld? server, ClientWorld client)
+    {
+        _free = _options.Camera is not null;
+        (_settings.Lightmaps, _settings.Sky, _settings.Fog) = (_options.Lightmaps, _options.Sky, _options.Fog);
+        client.Prediction.Enabled = _options.Predict;
+        if (server is not null && !_menuPaused) { server.PausedByHost = false; }
+    }
+
     // ReviewV4 #242: key.ToString() allocated an enum name (and its reflection stub) on
     // every frame for every debug key; the names are cached after the first frame.
     private static readonly Dictionary<Keys, string> DebugKeyNames = [];

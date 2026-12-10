@@ -63,7 +63,8 @@
 Нужны .NET 11 SDK и установленная Enclave. Установка ищется сама: переменная `RECLAVE_GAME`,
 папка программы, реестр Steam и GOG; иначе — `--game <папка>`.
 Шейдер собирается конвейером MonoGame в сборке `Rendering`; инструмент `dotnet-mgcb` подтягивается
-сам (`.config/dotnet-tools.json`).
+сам (`.config/dotnet-tools.json`). В Linux компилятору шейдера нужен Wine или готовый `Layer.xnb` —
+см. [«Сборка под Linux»](#сборка-под-linux).
 
 ```bash
 dotnet run --project src/Reclave.Desktop -- --world Wilderness_II
@@ -72,9 +73,11 @@ dotnet run --project src/Reclave.Desktop -- --world Wilderness_II
 Без флагов открывается главное меню (`--menu`); один мир напрямую — `--world`, кампания — `--campaign Light|Dark` (`--difficulty 0|1|2`), продолжение — `--load-campaign <файл>`, запись — `--save-campaign <файл>`. Все ключи — `reclave --help`, полный разбор — в [DesktopOptions](../src/Reclave.Desktop/DesktopOptions.cs).
 
 В `reclave` — бинды оригинала: WASD — ход, мышь — взгляд, пробел — прыжок, C — присед, кнопки
-мыши — атака, G — режим камеры; F2 — свободная камера (WASD, правая кнопка мыши, Shift — быстрее),
-F3 — предсказание, F5/F6/F7 — лайтмапы, небо и туман, P — пауза сервера, PageUp/PageDown — соседний
-уровень, F12 — снимок в Pictures\Reclave (`--screenshots <папка>`); `--no-sound` — без звука, `--link 0.1,0.05` — клиент через линию с задержкой
+мыши — атака, G — режим камеры, F12 — снимок в Pictures\Reclave (`--screenshots <папка>`). Отладочные
+клавиши: F2 — свободная камера (WASD, правая кнопка мыши, Shift — быстрее), F3 — предсказание,
+F5/F6/F7 — лайтмапы, небо и туман, P — пауза сервера, PageUp/PageDown — соседний уровень. Они
+действуют, когда мир запущен через `--world`; в кампании, сетевом режиме и чужой игре — только с
+`--debug-keys`. Ещё о запуске: `--no-sound` — без звука, `--link 0.1,0.05` — клиент через линию с задержкой
 0,1 с и дрожанием 0,05 с. Остальные ключи — `reclave --help`.
 
 Для записываемой ручной проверки отдельной миссии есть
@@ -271,7 +274,15 @@ dotnet publish src/Reclave.Desktop -c Release -r linux-x64
 Шейдер `Layer.fx` компилирует DirectX-компилятор MonoGame: в Linux ему нужен Wine (его ставит workflow
 [Linux](../.github/workflows/linux.yml)). Готовый `Layer.xnb` для всех систем один, поэтому выпуск берёт
 его из сборки Windows, а сборка в Linux идёт с `-p:EnableMGCBItems=false`; файл кладётся в `Content`
-рядом с программой.
+рядом с программой. Без Wine из исходников собирают так же:
+
+```bash
+dotnet build src/Reclave.Desktop -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool=false
+```
+
+`Layer.xnb` для неё берут из `Content` любого архива выпуска той же версии или из сборки Windows.
+Выделенному серверу и тестам он не нужен: [CI](../.github/workflows/ci.yml) гоняет тесты в Linux с
+этими же ключами при каждой отправке.
 
 Чем Linux отличается для кода:
 

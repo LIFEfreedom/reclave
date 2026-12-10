@@ -603,7 +603,10 @@ public class Stage56PresentationTests
         var use = new ControlRecord(ControlType.ActivateItem, "0x106"u8);
         Assert.True(actor.ProcessControl(use)); play.Frame();
         Assert.Equal(1, HudData.Quantity(State(play.Client, actor.Index).HudSlot0));
-        Assert.True(actor.ProcessControl(use)); play.Frame();
+        // The second potion waits for the first to be drunk (ReviewV12 H12-1).
+        Assert.True(actor.ProcessControl(use));
+        for (var tick = 0; tick < 100 && actor.Rpg.FindItem(0x106) is not null; tick++) { play.Frame(); }
+        play.Frame();
         Assert.Null(actor.Rpg.FindItem(0x106));
         state = State(play.Client, actor.Index);
         Assert.Equal("key", HudData.SurfaceName(play.Client.Resources, HudData.Surface(state.HudSlot0)));

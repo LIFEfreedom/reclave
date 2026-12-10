@@ -156,7 +156,7 @@ jobs:
     name: Linux x64
     needs: [ffmpeg, windows]
     # The oldest image there is: the program needs at least the glibc it was linked with, and MonoGame's
-    # own libraries ask for 2.34 already. The weekly Linux workflow runs the tests.
+    # own libraries ask for 2.34 already. CI runs the tests on Linux on every push.
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:

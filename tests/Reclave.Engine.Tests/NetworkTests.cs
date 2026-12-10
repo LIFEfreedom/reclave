@@ -155,6 +155,23 @@ public class NetworkTests
     }
 
     [Fact]
+    public void AnUpdateOfAStandingServerIsNoMeasureOfTheLink()
+    {
+        // A standing server sends only when a player did something, seconds apart (ReviewV12 E12-1).
+        var clock = new NetworkClock();
+        clock.UpdatesToApply([1]);
+        for (var click = 1; click <= 10; click++)
+        {
+            clock.Now = click * 3;
+            Assert.Equal(1, clock.UpdatesToApply([0]));
+            clock.UpdatesToApply([]);
+        }
+
+        Assert.Equal(0, clock.Jitter);
+        Assert.Equal(1, clock.TargetDepth);
+    }
+
+    [Fact]
     public void ANewWorldStartsTheClockAgain()
     {
         // A load of 3 s between two worlds: measured as one interval it was 3 s of jitter that kept
