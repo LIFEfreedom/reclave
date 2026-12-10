@@ -386,6 +386,41 @@ public class SoundSystemTests
     }
 
     [Fact]
+    public void MusicKeepsNoneOfThePcmItHasPlayed()
+    {
+        // ReviewV11 C11-1: only the speech on a channel reads its amplitude. Music queued every buffer for
+        // it and nobody took them back: ~0.6 GB an hour a track.
+        var path = Path.Combine(Path.GetTempPath(), "reclave-music-" + Guid.NewGuid() + ".xwc");
+        var ogg = Convert.FromBase64String(MonoOgg);
+        File.WriteAllBytes(path, [.. new byte[WaveInfo.StreamOffset], .. ogg]);
+        try
+        {
+            WaveInfo[] waves = [new("theme", 0, WaveInfo.StreamOffset + ogg.Length, 1102, (22050u << 14) | (1u << 6) | 2u)];
+            SoundDescription[] sounds = [new("theme", ["theme"], 100, 10, 0, 0, 1, 1, 0, 1, 0, 0, 0)];
+            const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
+            var container = (WaveContainer)typeof(WaveContainer).GetConstructor(Hidden, [typeof(string), typeof(WaveInfo[]), typeof(SoundDescription[])])!
+                .Invoke([path, waves, sounds]);
+            var catalog = (SoundCatalog)typeof(SoundCatalog).GetConstructor(Hidden, [typeof(IReadOnlyList<WaveContainer>)])!.Invoke([new[] { container }]);
+            using var system = new SoundSystem(catalog, _ => "") { MusicVolume = 0 };
+            if (!system.Device.Update()) { return; }
+            system.UpdateMusic("theme;", 0);
+            var limit = System.Diagnostics.Stopwatch.StartNew();
+            while (system.SubmittedBuffers < 6 && limit.Elapsed < TimeSpan.FromSeconds(10))
+            {
+                Microsoft.Xna.Framework.FrameworkDispatcher.Update();
+                system.Update(default, System.Numerics.Vector3.UnitX);
+                Thread.Sleep(5);
+            }
+            Assert.True(system.SubmittedBuffers >= 6, $"buffers={system.SubmittedBuffers}, voices={system.MusicVoices}");
+            var playing = (System.Collections.IDictionary)typeof(SoundSystem).GetField("_musicVoices", Hidden)!.GetValue(system)!;
+            var playback = Assert.Single(playing.Values.Cast<object>());
+            var voice = playback.GetType().GetProperty("A", Hidden)!.GetValue(playback)!;
+            Assert.Null(voice.GetType().GetProperty("Amplitude", Hidden)!.GetValue(voice));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
     public void DecodeChannelGateRejectsNonMonoStereo()
     {
         // ReviewV7 R7-5: Decode refuses what it cannot lay out, through the same

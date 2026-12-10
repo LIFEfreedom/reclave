@@ -41,6 +41,21 @@ public sealed class AiParityTests
         Assert.Equal(ObjectFlags.None, npc.Core.Flags & (CharacterFlags.Immobile | CharacterFlags.Hidden | CharacterFlags.CutsceneCamera));
     }
 
+    [Fact]
+    public void ACharacterPlacedFacingStraightDownHasAHeadingAndItsMindRuns()
+    {
+        // ReviewV11 W11-1: FallingPrincess of Ark_Moor_L, whose X axis is vertical. Its yaw was 0/0, and
+        // the AI that looks where the character was placed ended the game two minutes into the last fight.
+        var world = Room();
+        var node = TestWorld.Node("npc", ("CLASSNAME", "Character"), ("TARGETNAME", "princess"), ("ORIGIN", "0,0,1"),
+            ("ANGLES", "-270,-90,0"), ("AI_ACTIVATED", "1"), ("AI_BEHAVIOUR", "Hold"), ("PHYS_NOGRAVITY", "1"));
+        var rpg = TestWorld.Node("RPGOBJECT", ("ATTRIB_WAIT", "0")); rpg.Value = "char"; node.Add(rpg);
+        var princess = Assert.IsType<CharacterObject>(world[world.Create(node)]);
+        var axis = world.WorldMatrix(princess.Index);
+        Assert.Equal((0f, 0f), (axis.M11, axis.M12));
+        for (var i = 0; i < 40; i++) { world.Simulate(); Assert.True(float.IsFinite(princess.Motion.Look.Z)); }
+    }
+
     private static ServerWorld Room(bool navigation = false, int width = 1000, bool blocked = false)
     {
         var weapon = TestWorld.Node("weapon_sword", ("RPGCLASS", "melee"), ("AI_TYPE", "MELEE_SWORD"), ("ITEMTYPE", "5"));

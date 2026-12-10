@@ -415,6 +415,40 @@ public sealed class CampaignServerTests
         Assert.True(harness.WaitFor(() => !harness.Clients[0].World.TimeLeap && !late.World.TimeLeap));
     }
 
+    [Theory]
+    [InlineData(3, false, false)]  // The screen is still going dark: the camera has not begun.
+    [InlineData(20, false, false)]
+    [InlineData(20, true, false)]
+    [InlineData(20, false, true)]
+    public void ASceneEndsWithTheGuestItPlaysFor(int ticks, bool udp, bool hostToo)
+    {
+        // ReviewV11 W11-2: the record that ends the scene is for $activator. With his body gone it reached
+        // nobody, and the NPCs stood still for the rest of the level.
+        using var harness = Create(udp: udp); var game = StartMission(harness, 1);
+        Assert.True(harness.WaitFor(() => harness.Clients.All(c => c.State == Reclave.Protocol.SessionState.InGame)));
+        harness.Frame(40); Assert.True((game.State.Color(harness.World.Tick) >> 24) < 200);
+        var ai = Reclave.Game.Server.AI.AiWorld.Of(harness.World);
+        var host = Assert.IsType<CharacterObject>(harness.World[game.Records[0].Object]);
+        var scene = harness.World.Create(TestWorld.Node("scene", ("CLASSNAME", "engine_path"), ("TARGETNAME", "scene"), ("ORIGIN", "80,0,50"),
+            ("TIMEDMESSAGE0", "0;0x1008;$activator;0"), ("TIMEDMESSAGE1", "3;0x1009;$activator")));
+        harness.World.Send(scene, new ObjectMessage(ObjectMessages.Impulse, 1, Sender: game.Records[1].Object));
+        if (hostToo) { SimpleMessage.Parse("0x1008;$activator;999").Send(harness.World, scene, host.Index); }
+        harness.Frame(ticks); Assert.True(ai.ScriptOnly);
+
+        harness.Clients[1].Disconnect("bye");
+        Assert.True(harness.WaitFor(() => !game.Records.ContainsKey(1)));
+        Assert.Equal(hostToo, ai.ScriptOnly);
+        Assert.Equal(hostToo, (host.Core.Flags & CharacterFlags.CutsceneCamera) != 0);
+        harness.Frame(80);
+        Assert.Equal(0u, game.State.Color(harness.World.Tick) >> 24);
+        Assert.Null(game.LevelResult);
+        if (!hostToo) { return; }
+        // The host's own scene went on, and its own record ends it.
+        Assert.True(ai.ScriptOnly);
+        SimpleMessage.Parse("0x1009;$activator").Send(harness.World, scene, host.Index);
+        Assert.False(ai.ScriptOnly);
+    }
+
     [Fact]
     public void NetworkClockRestartsAfterTimeLeapInsteadOfWaitingForSkippedSeconds()
     {

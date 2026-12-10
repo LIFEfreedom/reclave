@@ -90,10 +90,12 @@ public static class EngineRotation
 
     /// <summary>
     /// Angle of the vector (x, y) in turns, from −1/8 up to 7/8 (MXR.dll 100229F0, an atan2 built
-    /// from octants).
+    /// from octants). A zero vector has the angle 0: the original divides 0 by 0 there, and the NaN
+    /// became the yaw of a character whose X axis is vertical (ReviewV11 W11-1).
     /// </summary>
     public static float AngleTurns(float x, float y)
     {
+        if (x == 0 && y == 0) { return 0; }
         float ax = MathF.Abs(x), ay = MathF.Abs(y);
         const float ToTurns = 0.1591549430918953f;
         if (ax > ay)

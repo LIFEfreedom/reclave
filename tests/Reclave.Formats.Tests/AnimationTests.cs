@@ -178,6 +178,7 @@ public sealed class AnimationTests
     [InlineData(-1f, -0.5f, 0.57379022f)]
     [InlineData(0.2f, -1f, 0.78142077f)]
     [InlineData(1f, -0.1f, -0.01586275f)]
+    [InlineData(0f, 0f, 0f)] // ReviewV11 W11-1: the original divides 0 by 0 here.
     public void AngleTurns_IsAtan2InTurns(float x, float y, float turns) =>
         Assert.Equal(turns, EngineRotation.AngleTurns(x, y), 4);
 

@@ -464,7 +464,9 @@ public sealed partial class SoundSystem : ISoundOutput, IMusicOutput, IDisposabl
         var voice = new Voice
         {
             Instance = instance, Device = Device, Stream = stream, Channel = channel, CachedWave = cachedWave,
-            Amplitude = stream is null ? null : new PcmPlaybackAmplitude(wave.SampleRate * MathF.Pow(2, Math.Clamp(MathF.Log2(Math.Max(pitch * stretch, 0.001f)), -1, 1)), wave.Channels),
+            // Only a channel's voice has its amplitude read, and that is what empties the queue: music,
+            // which is on none, kept all the PCM it had played (ReviewV11 C11-1).
+            Amplitude = stream is null || music ? null : new PcmPlaybackAmplitude(wave.SampleRate * MathF.Pow(2, Math.Clamp(MathF.Log2(Math.Max(pitch * stretch, 0.001f)), -1, 1)), wave.Channels),
             Priority = sound.Priority, Order = _started++, Positioned = positioned, Position = position,
             Mono = wave.Channels == 1,
             Volume = music ? volume : (sound.Volume + ((float)_random.NextDouble() * sound.VolumeRandom)) * volume,
@@ -523,7 +525,7 @@ public sealed partial class SoundSystem : ISoundOutput, IMusicOutput, IDisposabl
             instance.SubmitBuffer(pcm);
             SubmittedBuffers++;
             voice.Starved = false;
-            voice.Amplitude!.Enqueue(pcm);
+            voice.Amplitude?.Enqueue(pcm);
         }
         if (start && instance.PendingBufferCount > 0 && instance.State == SoundState.Stopped) { instance.Play(); }
         if (empty && instance.PendingBufferCount > 0) { voice.AmplitudeTick = Stopwatch.GetTimestamp(); }

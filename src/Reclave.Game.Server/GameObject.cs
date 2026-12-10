@@ -129,7 +129,7 @@ public sealed partial class GameObject : ServerObject<GameState>
         if (source is not null && !actors.Contains(source)) { actors.Add(source); }
         foreach (var actor in actors)
         {
-            if ((actor.Core.Flags & CharacterFlags.CutsceneCamera) == 0 && actor.CutsceneStartTick < 0) { continue; }
+            if (!actor.InCutscene) { continue; }
             World.Send(actor.Index, new ObjectMessage(GameMessages.SetCharacterFlags, 0,
                 (int)(CharacterFlags.Immobile | CharacterFlags.Hidden)));
             SetInGameCutsceneWindow(actor, false);
@@ -139,6 +139,18 @@ public sealed partial class GameObject : ServerObject<GameState>
         AiWorld.Of(World).ScriptOnly = false;
         World.Send(Index, new ObjectMessage(GameMessages.Fade, -500));
         return true;
+    }
+
+    // A scene ends by a record to the hero it plays for, $activator: with his body gone it reaches
+    // nobody, and the NPCs, which a scene holds still, stayed so for the rest of the level (decisions.md
+    // 62; ReviewV11 W11-2). Another player's scene goes on and ends by its own record.
+    private void EndCutsceneOfLeaver(CharacterObject leaver)
+    {
+        foreach (var player in World.Players)
+        {
+            if (player is not null && player.Object != leaver.Index && World[player.Object] is CharacterObject { InCutscene: true }) { return; }
+        }
+        EndInGameCutscene(leaver);
     }
 
     /// <summary>Диагностический вход CUTSCENE_CAMERATARGET; не запускает кампанию этапа 6.</summary>
@@ -269,7 +281,11 @@ public sealed partial class GameObject : ServerObject<GameState>
                 if (_records.Remove(message.Param0, out var left))
                 {
                     CampaignPlayerLeft(left);
-                    if (World[left.Object] is { } body) { World.Destroy(body.Index); }
+                    if (World[left.Object] is { } body)
+                    {
+                        if (body is CharacterObject { InCutscene: true } actor) { EndCutsceneOfLeaver(actor); }
+                        World.Destroy(body.Index);
+                    }
                 }
                 FinishCampaignEquipment(); PublishCampaign();
                 if (CampaignPhase == 8) { RefreshEquipmentWait(); }

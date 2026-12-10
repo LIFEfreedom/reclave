@@ -23,6 +23,8 @@ public sealed partial class CharacterObject
     private int _cutsceneStartTick = -1;
     private ObjectReference _pendingCutsceneCamera = ObjectReference.None;
     public int CutsceneStartTick => _cutsceneStartTick;
+    /// <summary>An in-game scene shows itself to this character, or is about to once the screen is dark.</summary>
+    internal bool InCutscene => (Core.Flags & CharacterFlags.CutsceneCamera) != 0 || _cutsceneStartTick >= 0;
     private readonly CharacterAnimator _animator = new();
     private CharacterAnimationSource? _animations;
     private CharacterPose? _pose;
