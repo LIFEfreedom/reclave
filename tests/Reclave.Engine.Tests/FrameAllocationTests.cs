@@ -307,6 +307,42 @@ public sealed class FrameAllocationTests
     }
 
     [Fact]
+    public void APrecacheWithoutASoundDeviceLeavesTheWavesForLater()
+    {
+        // ReviewV10 I-9: MonoGame throws on every SoundEffect while the machine has no output, and the
+        // precache of the first world took the whole game down with it. The world loads, and the wave is
+        // not remembered as refused: it plays once there is a device again.
+        var path = Path.Combine(Path.GetTempPath(), "reclave-precache-" + Guid.NewGuid() + ".xwc");
+        var ogg = Convert.FromBase64String(SoundSystemTests.MonoOgg);
+        File.WriteAllBytes(path, [.. new byte[WaveInfo.StreamOffset], .. ogg]);
+        try
+        {
+            WaveInfo[] waves = [new("boom", 0, WaveInfo.StreamOffset + ogg.Length, 1102, (22050u << 14) | (1u << 6))];
+            SoundDescription[] sounds = [new("boom", ["boom"], 100, 10, 0, 0, 1, 1, 0, 1, 0, 0, 0)];
+            var container = (WaveContainer)typeof(WaveContainer)
+                .GetConstructor(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance,
+                    [typeof(string), typeof(WaveInfo[]), typeof(SoundDescription[])])!
+                .Invoke([path, waves, sounds]);
+            var catalog = (SoundCatalog)typeof(SoundCatalog)
+                .GetConstructor(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, [typeof(IReadOnlyList<WaveContainer>)])!
+                .Invoke([new[] { container }]);
+            var resources = new MapResources("test");
+            resources.Set(1, ResourceClass.Sound, "SND:boom");
+            using var system = new SoundSystem(catalog, _ => "");
+            var loads = 0;
+            system.Precache(resources, _ => null, (_, _, _) =>
+            {
+                loads++;
+                throw new Microsoft.Xna.Framework.Audio.NoAudioHardwareException("no device");
+            });
+            Assert.Equal((0, 0L), system.Precached);
+            Assert.True(loads <= 1);
+            if (system.Device.Available) { Assert.NotNull(system.StaticWave(container, "boom", container.FindWave("boom")!, 1)); }
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
     public void ASplineRebuildAllocatesNothing()
     {
         // A camera that changes a brush's levels rebuilds it: every face is tessellated again into

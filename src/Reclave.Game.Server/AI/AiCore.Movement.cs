@@ -163,8 +163,15 @@ public sealed partial class AiCore
             // GC:100A3B00: прибытие отмечается отдельно от результата поиска.
             _pathArrived = true; _lastWaypoint = Invalid; Idle(); return true;
         }
-        if (next.Code == 5) { ResetPath(); Idle(); return false; }
         if (next.Position == Invalid) { ResetPath(); Idle(); return false; }
+        if (next.Code == 5)
+        {
+            // GC:100A3B00: the next leg is still being searched for. It stands and keeps the path:
+            // dropped here, the search began anew at the same node each time and some routes never
+            // arrived (ReviewV10 W-7). A leg that failed answers with no position on the next call.
+            _lastWaypoint = next.Position; _stuck.Reset(); _jumpImpulse = false;
+            Idle(); return true;
+        }
         Devices.Stance((next.Flags & 1) != 0);
         var waypoint = next.Position;
         if (waypoint != _lastWaypoint) { _stuck.Reset(); }

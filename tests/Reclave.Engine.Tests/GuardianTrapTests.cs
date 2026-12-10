@@ -32,10 +32,10 @@ public sealed class GuardianTrapTests
         [("CLASSNAME", "Engine_Path"), ("TARGETNAME", "trapped_s"), ("ORIGIN", "0,80,40")],
     ];
 
-    private static (Harness Harness, CharacterObject[] Players) Start(string world)
+    internal static (Harness Harness, CharacterObject[] Players) Start(string world, params (string Key, string Value)[][] extra)
     {
         var files = new ResourceManager(Path.Combine(Path.GetTempPath(), "guardian-trap-no-install"), Templates());
-        files.AddWorld(world, TestBsp.Level(100, 200, [], Objects));
+        files.AddWorld(world, TestBsp.Level(100, 200, [], [.. Objects, .. extra]));
         var mode = GameModes.Make(Templates(), "DM", RegistryText.Parse("*roundcountdown 0"),
             RegistryText.Parse("*gameclass EnclaveDM\n*defaultrespawntime 10"));
         var harness = new Harness(0, files: files, level: [], world: "Initial", serverOptions: mode.Options());

@@ -19,6 +19,17 @@ public sealed partial class GameObject
         }
     }
 
+    /// <summary>
+    /// The host closes its coop game: the progress is written as quitcampaign writes it. False — the
+    /// write failed, and the campaign stays with the error on its screen. Without a campaign, true.
+    /// </summary>
+    public bool SaveBeforeLeaving()
+    {
+        if (Campaign is null || TrySaveCampaign()) { return true; }
+        PublishCampaign();
+        return false;
+    }
+
     private bool CampaignSaveCommand(int client, string argument)
     {
         if (!CampaignHost(client)) { return false; }

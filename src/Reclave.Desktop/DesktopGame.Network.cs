@@ -239,6 +239,8 @@ internal sealed partial class DesktopGame
     private void QuitMatchToMenu(string window = "MENU")
     {
         if (!_frontend!.IsGuest && _udp is null) { _frontend.Open(window); return; }
+        // Ведущий кооператива сохраняет кампанию, как quitcampaign: вместе с сетью закрывается и его сервер.
+        if (_server?[ServerWorld.GameObjectIndex] is GameObject game && !game.SaveBeforeLeaving()) { _frontend.Close(); return; }
         _menuJoin = false;
         _frontend.Close();
         _pendingNetwork = () => { SwitchNetwork(null); _frontend!.Open(window); };

@@ -37,6 +37,7 @@ internal sealed partial class DesktopGame
     private void HandleFrontend(KeyboardState keys, MouseState mouse)
     {
         var window = _frontend!;
+        window.IsNetworkHost = _udp is not null;
         var previousWindow = window.Name;
         if (!_preferences.DarkCampaignUnlocked && (window.DarkCampaignUnlocked
             || _client?.Registry.Channel(2).Find("GAMESTATE")?.GetValue("DARKCAMPAIGNUNLOCKED") == "1"))

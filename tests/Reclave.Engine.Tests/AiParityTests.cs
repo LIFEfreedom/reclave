@@ -206,6 +206,34 @@ public sealed class AiParityTests
     }
 
     [Fact]
+    public void ACharacterStandsAndKeepsItsPathWhileTheNextLegIsSearched()
+    {
+        // ReviewV10 W-7, GC:100A3B00: at a node of the graph the way on takes several ticks to find.
+        // The remake threw the whole path away there and asked for it again from the same spot.
+        var world = Room(true); var npc = Npc(world, "npc", "0,0,1"); world.Simulate();
+        var paths = NavigationTests.LazyWorld(); var start = NavigationTests.LazyStart(paths);
+        var request = NavigationTests.ReadyRequest(paths, npc.Index); var follow = request.Follow();
+        Place(npc, start.X, start.Y, start.Z);
+        npc.Brain.Devices.BeginTick(); npc.Brain.MoveTo(request.Goal, 8); npc.Brain.ResetPath();
+        SetField(npc.Brain, PrivateMembers.AiCore.Request, request);
+        SetField(npc.Brain, PrivateMembers.AiCore.Follow, follow);
+        SetField(npc.Brain, PrivateMembers.AiCore.PathStateBackingField, 3);
+
+        var waited = 0;
+        for (; waited < 500; waited++)
+        {
+            paths.Navigation.Tick++;
+            SetField(npc.Brain, PrivateMembers.AiCore.MovedThisTick, false);
+            npc.Brain.Devices.BeginTick();
+            Assert.True(npc.Brain.MoveTo(request.Goal, 8));
+            Assert.Same(follow, Field<PathFollow>(npc.Brain, PrivateMembers.AiCore.Follow));
+            if (Field<bool>(npc.Brain, PrivateMembers.AiCore.MovedThisTick)) { break; }
+        }
+
+        Assert.InRange(waited, 2, 499);
+    }
+
+    [Fact]
     public void LowPathPointIssuesCrouchThroughPhysicsAndFullArrivalStops()
     {
         var world = Room(true); var npc = Npc(world, "npc", "0,0,1"); world.Simulate();

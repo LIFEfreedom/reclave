@@ -61,6 +61,30 @@ public sealed class CampaignGuestTests
         Assert.Equal("GAMEMENU_CAMPAIGN", window.Name);
     }
 
+    [Theory]
+    [InlineData(true, false, "quittomenu")]
+    [InlineData(false, true, "quittomenu")]
+    [InlineData(false, false, "quitcampaign")]
+    public void TheShippedQuitButtonLeavesACoopGame(bool guest, bool host, string command)
+    {
+        // ReviewV10 C-10: the button of the game's P3Wnd.xrg has P3COMMAND 3 besides its script, and the
+        // command wins; quitcampaign kept a guest in the mission and the host's sessions open.
+        var window = new FrontendWindow(RegistryText.Parse("""
+            *WINDOW MENU { *CLASSNAME P3Menu }
+            *WINDOW GAMEMENU_CAMPAIGN { *CLASSNAME P3Menu
+                *WINDOW { *CLASSNAME P3Button *ID quit *RGN 210,390,220,25 *SCRIPT_PRESSED "initcampaign 2" *P3COMMAND 3 } }
+            *WINDOW DIALOG { *CLASSNAME MemCardDialog *RGN 0,0,640,480
+                *WINDOW { *CLASSNAME DialogButton *ID Yes *RGN 245,240,50,22 *TEXT Yes }
+                *WINDOW { *CLASSNAME DialogButton *ID No *RGN 370,240,50,22 *TEXT No } }
+            """), new TextLocalization([])) { IsGuest = guest, IsNetworkHost = host };
+        Assert.True(window.OpenPause(campaign: true, 2, worldReady: true));
+        window.Update(1);
+        Assert.Null(window.Select("quit"));
+        Assert.True(window.DialogOpen);
+        window.Update(1.25);
+        Assert.Equal(new FrontendAction(command), window.Select("Yes"));
+    }
+
     [Fact]
     public void CampaignMenuBroadcastDoesNotTrapGuest()
     {

@@ -428,7 +428,8 @@ public sealed class TriggerDamageObject : TriggerObject
 /// <c>trigger_teleport</c> (GameClasses.dll 10030600, 1002AA70, 100296D0): an object whose primitive
 /// touches the volume goes to a random object named TARGET (info_teleport_destination), keeping its
 /// place and turn relative to the trigger; one standing there is crushed (0x106). Without
-/// TELEPORT_SILENT it flashes and sounds.
+/// TELEPORT_SILENT it flashes and sounds. Remake (decisions.md 61): a player is put beside a partner
+/// who still stands at the exit, and crushes nobody.
 /// </summary>
 public sealed class TriggerTeleportObject : TriggerObject
 {
@@ -532,6 +533,13 @@ public sealed class TriggerTeleportObject : TriggerObject
                 World.Physics.PopSelection();
             }
 
+            if (PartnerAmong(index, crushed) is { } partner)
+            {
+                // The partner's own place is known to hold a character, the exit's offset is not.
+                ((CharacterObject)obj).MoveBeside(partner);
+                return true;
+            }
+
             foreach (var victim in crushed)
             {
                 World.Send(victim, new ObjectMessage(GameMessages.Telefrag, 0, 0, index));
@@ -545,6 +553,20 @@ public sealed class TriggerTeleportObject : TriggerObject
 
         World.Send(index, new ObjectMessage(GameMessages.Teleported));
         return true;
+    }
+
+    // Two living players of one side: the campaign's coop. In the network modes every player is of
+    // team −4, an enemy of all (decisions.md 41), and the exit still crushes.
+    private int? PartnerAmong(int index, List<int> standing)
+    {
+        if (World[index] is not CharacterObject { Team: >= 0 } traveller || World.PlayerOfObject(index) is null) { return null; }
+        foreach (var other in standing)
+        {
+            if (other != index && World[other] is CharacterObject { IsDead: false } partner && partner.Team == traveller.Team
+                && World.PlayerOfObject(other) is not null) { return other; }
+        }
+
+        return null;
     }
 }
 

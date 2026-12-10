@@ -157,7 +157,8 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
         Reference(_aimTarget); writer.Write(_aimHitCode.HasValue); if (_aimHitCode is { } hit) { writer.Write(hit); }
         Reference(_staffShield); writer.Write(_staffManaTick); writer.Write(_staffIdleTicks); writer.Write(_darkZoneTime);
         writer.Write(_companions.Count);
-        foreach (var companion in _companions) { Reference(companion.Reference); Item(companion.Weapon); writer.Write(companion.EndTick); }
+        foreach (var companion in _companions) { Reference(companion.Reference); Item(companion.Weapon); }
+        writer.Write(_timeoutTick);
         Reference(_mount); writer.Write(_waitingForPlace); AiCore.WritePoint(writer, _placeOrigin); writer.Write((int)_placeType);
         writer.Write(_aiControlTick); writer.Write(_aiControlWorld); writer.Write(LastLine.Line); writer.Write(LastLine.Tick);
         writer.Write(CutsceneSkipTick);
@@ -354,8 +355,14 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
                 _spawnEffectGround = value;
                 return true;
             case "TIMEOUT_SOUND":
+                _timeoutSound = World.SoundNumber(value);
+                return true;
             case "TIMEOUT_EFFECT_CENTER":
+                _timeoutEffectCenter = value;
+                return true;
             case "TIMEOUT_EFFECT_GROUND":
+                _timeoutEffectGround = value;
+                return true;
             case "TELEPORT_EFFECT":
                 _teleportEffect = value;
                 return true;
@@ -628,6 +635,12 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
             return;
         }
 
+        if (_timeoutTick > 0 && State.Clock >= _timeoutTick)
+        {
+            TimeOut();
+            return;
+        }
+
         State.Options = IsAiControlled ? State.Options | CharacterOptions.RawInput : State.Options & ~CharacterOptions.RawInput;
         if (State.PlayerNumber < 0 && _immobileTicks > 0 && --_immobileTicks == 0)
         {
@@ -680,7 +693,7 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
             UseItems();
             TickWeapons();
             TickStaff();
-            TickCompanions();
+            PruneCompanions();
             if (State.Health <= 0)
             {
                 Die(-1, DamageType.None);
@@ -816,6 +829,9 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
                 return 1;
             case GameMessages.CharacterClock:
                 return State.Clock;
+            case GameMessages.CompanionDuration when message.Param0 > 0:
+                _timeoutTick = State.Clock + message.Param0;
+                return 1;
             case GameMessages.IsDead:
                 return IsDead ? 1 : 0;
             case GameMessages.Immortal:

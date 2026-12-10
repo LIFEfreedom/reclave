@@ -67,6 +67,9 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
     public string Status { get; set; } = "";
     /// <summary>ReviewV2 №164: гость кампании (--connect); ему недоступны главное меню и действия ведущего.</summary>
     public bool IsGuest { get; set; }
+
+    /// <summary>The host's game is open to others over UDP.</summary>
+    public bool IsNetworkHost { get; set; }
     /// <summary>The arena's window selectclass can be opened again: GAMEMENU gets «Change hero» (decisions.md 44).</summary>
     public bool ArenaLoadout { get; set; }
     public bool CapturesInput => _gui is not null;
@@ -457,7 +460,9 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
             {
                 case "1": OpenDialog("§LMENU_EXIT_R_Q", new FrontendAction("endchallenge", "2")); break;
                 case "2": OpenDialog("§LMENU_EXIT_E_Q", new FrontendAction("endchallenge", "4")); break;
-                case "3": OpenDialog("§LMENU_EXIT_Q_Q", new FrontendAction("quitcampaign")); break;
+                // decisions.md 45: в кооперативе «Выход в меню» уходит из сетевой игры. Сервер принимает
+                // quitcampaign только от ведущего и оставляет сессии открытыми (ReviewV10 C-10).
+                case "3": OpenDialog("§LMENU_EXIT_Q_Q", new FrontendAction(IsGuest || IsNetworkHost ? "quittomenu" : "quitcampaign")); break;
                 case "26": Close(); break;
                 case "42": Open("OPTIONS"); break;
                 case "4711":

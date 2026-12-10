@@ -243,19 +243,19 @@ public sealed class NavigationTests
         Assert.False(world.GridPlaces.Contains(17)); Assert.False(world.GraphPlaces.Contains(17));
     }
 
-    private static PathfindingWorld LazyWorld()
+    internal static PathfindingWorld LazyWorld()
     {
         var graph = new NavigationGraph(32,
             [new(0, 1, new(10, 10, 1)), new(1, 0, new(110, 10, 1))], [new(0, 1, 1)]);
         return new(Nav(c => c.Z == 0 || (c.X == 50 && c.Y >= 8 && c.Y <= 16 && c.Z < 20) ? (byte)0 : (byte)1, graph, 2));
     }
-    private static PathRequest ReadyRequest(PathfindingWorld world, int owner, byte priority = 0)
+    internal static PathRequest ReadyRequest(PathfindingWorld world, int owner, byte priority = 0)
     {
         var request = new PathRequest(world, owner, Small, budget: 2, priority: priority);
         Ready(request);
         return request;
     }
-    private static Vector3 LazyStart(PathfindingWorld world) => world.Navigation.Queries.Center(new(10, 10, 1));
+    internal static Vector3 LazyStart(PathfindingWorld world) => world.Navigation.Queries.Center(new(10, 10, 1));
     private static void Ready(PathRequest request)
     {
         var nav = request.World.Navigation;

@@ -39,6 +39,10 @@ public sealed partial class CharacterObject
     private string? _spawnEffectCenter;
     private string? _spawnEffectGround;
     private string? _teleportEffect;
+    private string? _timeoutEffectCenter;
+    private string? _timeoutEffectGround;
+    private int _timeoutSound;
+    private int _timeoutTick;
     private string? _damageEffect;
     private string? _deathEffect;
     private int _immobileTicks;
@@ -184,6 +188,26 @@ public sealed partial class CharacterObject
         {
             World.SetParent(death, Index);
         }
+    }
+
+    /// <summary>
+    /// A summoned character's time is up (GC:10133530). It goes without a death — no blow a team
+    /// filter could drop, no killer, line, fallen weapon or corpse: dead and still, unseen, its
+    /// TIMEOUT_* effects and sound in its place, and the body removed in a second.
+    /// </summary>
+    private void TimeOut()
+    {
+        _timeoutTick = 0;
+        if (_melee is { } melee) { MeleeTrail(melee, false); _melee = null; }
+        _heldBlows.Clear();
+        Core.Flags |= CharacterFlags.Dead | CharacterFlags.Immobile;
+        Brain.Died();
+        var position = World.WorldMatrix(Index).Translation;
+        CreateEffect(_timeoutEffectCenter, Matrix4x4.CreateTranslation(World.Physics.Bounds(Index).Center), Index);
+        CreateEffect(_timeoutEffectGround, Matrix4x4.CreateTranslation(position), Index);
+        World.PlaySound(position, _timeoutSound);
+        State.Opacity = 0;
+        State.LifeTick = State.Clock + 20;
     }
 
     /// <summary>

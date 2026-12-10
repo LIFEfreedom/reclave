@@ -209,6 +209,9 @@ public static class GameMessages
     /// <summary>To a character: answer the generation-checked target currently under its aim.</summary>
     public const int AimTarget = 0x1043;
 
+    /// <summary>To a summoned character: its time is up after P0 of its own ticks (GC:100C29E0 → 10152EE0).</summary>
+    public const int CompanionDuration = 0x1045;
+
     /// <summary>GC1014BD10: уведомление HUD; P0 — DLG, P1 — строка, data — числовая подстановка.</summary>
     public const int HudText = 0x1048;
 

@@ -1477,6 +1477,31 @@ public sealed class CampaignServerTests
             *CHARACTERS { *paladin { *AVAILABLE 1 *ITEMS { *shield "" } *AVAILABLEITEMS { *sword "" } } } }
         """));
 
+    [Fact]
+    public void AHostLeavingItsCoopGameSavesTheCampaignFirst()
+    {
+        // ReviewV10 C-10: the host's exit closes the network with the server in it, without quitcampaign.
+        using var harness = Create(); harness.Load();
+        var definition = QuitStoreDefinition();
+        var directory = Path.Combine(Path.GetTempPath(), "campaign-leave-coop-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var game = StartQuitStore(harness, definition, directory);
+            Assert.True(game.BuyCampaignItem(0, "sword"));
+            Assert.False(game.SaveBeforeLeaving());
+            Assert.Equal(8, game.CampaignPhase);
+            Assert.False(string.IsNullOrEmpty(harness.World.PlayerOf(0)!.Registry.Get(0, "CAMPAIGNSAVEERROR")));
+
+            game.CampaignSavePath = Path.Combine(directory, "progress.save");
+            Assert.True(game.SaveBeforeLeaving());
+            var saved = new CampaignProgress(definition, CampaignSave.Load(game.CampaignSavePath));
+            Assert.Equal(game.Campaign!.Gold, saved.Gold);
+            Assert.Contains("sword", saved.PlayerItems(0));
+        }
+        finally { Directory.Delete(directory, recursive: true); }
+    }
+
     private static GameObject StartQuitStore(Harness harness, CampaignDefinition definition, string savePath)
     {
         var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);

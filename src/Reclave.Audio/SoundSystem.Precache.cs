@@ -17,6 +17,8 @@ public sealed partial class SoundSystem
     /// static wave of theirs is decoded at each stretch the sound's pitch range can take. The first play
     /// then costs a frame nothing (archive issue #242). Cached waves this world does not name go, unless
     /// a voice or the music still plays them (PrecacheBegin); streaming waves stay streamed.
+    /// Without a sound device nothing is decoded: each wave is then read at its first play after the
+    /// device comes back (ReviewV10 I-9).
     /// </summary>
     public void Precache(ClientWorld world) =>
         Precache(world.Resources, name => world.Files?.GetDialogue(name));
@@ -24,7 +26,8 @@ public sealed partial class SoundSystem
     /// <summary>The waves decoded by the last precache and their PCM in bytes (the original prints "%f MB Precached Sounds").</summary>
     public (int Waves, long Bytes) Precached { get; private set; }
 
-    internal void Precache(MapResources resources, Func<string, Dialogue?> dialogue)
+    // load replaces LoadStatic, so that a test can drive a device lost in the middle.
+    internal void Precache(MapResources resources, Func<string, Dialogue?> dialogue, Func<WaveContainer, WaveInfo, int, SoundEffect?>? load = null)
     {
         var started = Stopwatch.GetTimestamp();
         var wanted = new List<(WaveContainer Container, string Wave, WaveInfo Info, int Stretch)>();
@@ -47,14 +50,22 @@ public sealed partial class SoundSystem
 
         Release(keys);
         var (count, bytes) = (0, 0L);
-        foreach (var (container, wave, info, stretch) in wanted)
+        if (Device.Update())
         {
-            if (_waves.ContainsKey((container.Path, wave, stretch))) { continue; }
-            var effect = LoadStatic(container, info, stretch);
-            _waves[(container.Path, wave, stretch)] = effect;
-            if (effect is null) { continue; }
-            count++;
-            bytes += StretchedByteCount((int)Math.Min(info.Samples, int.MaxValue), stretch, info.Channels);
+            try
+            {
+                foreach (var (container, wave, info, stretch) in wanted)
+                {
+                    if (_waves.ContainsKey((container.Path, wave, stretch))) { continue; }
+                    var effect = (load ?? LoadStatic)(container, info, stretch);
+                    _waves[(container.Path, wave, stretch)] = effect;
+                    if (effect is null) { continue; }
+                    count++;
+                    bytes += StretchedByteCount((int)Math.Min(info.Samples, int.MaxValue), stretch, info.Channels);
+                }
+            }
+            // MonoGame makes no SoundEffect without a device; unlike a refused wave, that is not cached.
+            catch (NoAudioHardwareException error) { Log?.Invoke($"Audio: precache stopped, no device: {error.Message}"); }
         }
 
         Precached = (count, bytes);

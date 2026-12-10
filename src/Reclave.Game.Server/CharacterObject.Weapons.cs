@@ -32,7 +32,7 @@ public sealed partial class CharacterObject
     private int _staffManaTick;
     private int _staffIdleTicks;
     private float _darkZoneTime;
-    private readonly List<(ObjectReference Reference, RpgWeapon Weapon, int EndTick)> _companions = [];
+    private readonly List<(ObjectReference Reference, RpgWeapon Weapon)> _companions = [];
     // The equipped weapon and shield (100CEF30 and 1014B050): their model, attachment, animation
     // sounds and the weapon's stance group. Later selections call this again after the switch.
     internal void ResetCampaignEquipment()
@@ -714,12 +714,17 @@ public sealed partial class CharacterObject
         return false;
     }
 
-    /// <summary>Makes a created character (its owner this one) a companion: the summoner's team, AI control, the list.</summary>
+    /// <summary>
+    /// Makes a created character (its owner this one) a companion: the summoner's team, AI control, the
+    /// list, its own term — the companion counts it down itself, so it ends whatever the teams and the
+    /// summoner's fate (ReviewV10 H-1: the blow that ended it was dropped as an ally's).
+    /// </summary>
     internal void Enlist(int companion, RpgWeapon weapon)
     {
         World.Send(companion, new ObjectMessage(GameMessages.SetTeam, Team, Sender: Index));
         World.Send(companion, new ObjectMessage(GameMessages.AiControl, 1, Sender: Index));
-        _companions.Add((World.Reference(companion), weapon, weapon.CompanionDuration > 0 ? World.Tick + weapon.CompanionDuration : int.MaxValue));
+        World.Send(companion, new ObjectMessage(GameMessages.CompanionDuration, weapon.CompanionDuration, Sender: Index));
+        _companions.Add((World.Reference(companion), weapon));
     }
 
     private void FireCompanion(RpgWeapon weapon)
@@ -729,7 +734,7 @@ public sealed partial class CharacterObject
             return;
         }
 
-        _companions.RemoveAll(companion => World.Resolve(companion.Reference) < 0);
+        PruneCompanions();
         if (_companions.Count(companion => ReferenceEquals(companion.Weapon, weapon)) >= weapon.MaximumCompanions)
         {
             return;
@@ -768,22 +773,12 @@ public sealed partial class CharacterObject
         FinishWeaponUse(weapon);
     }
 
-    private void TickCompanions()
+    // GC:100C1900: a companion frees its place when its body is gone, not at its death.
+    private void PruneCompanions()
     {
         for (var i = _companions.Count - 1; i >= 0; i--)
         {
-            var companion = _companions[i];
-            var index = World.Resolve(companion.Reference);
-            if (index < 0)
-            {
-                _companions.RemoveAt(i);
-            }
-            else if (World.Tick >= companion.EndTick)
-            {
-                World.Send(index, new ObjectMessage(GameMessages.Damage, Sender: Index,
-                    Data: new DamageInfo(ushort.MaxValue, DamageType.Summon)));
-                _companions.RemoveAt(i);
-            }
+            if (World.Resolve(_companions[i].Reference) < 0) { _companions.RemoveAt(i); }
         }
     }
 

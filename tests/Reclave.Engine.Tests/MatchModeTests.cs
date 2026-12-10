@@ -119,6 +119,38 @@ public sealed class MatchModeTests
     }
 
     [Fact]
+    public void AnArenaAfterAHardCampaignStartsWithNothingOfIt()
+    {
+        // ReviewV10 C-1: the menu starts the arena on the server the campaign ran on. The client took
+        // the campaign's GAMESTATE, phase and window for the arena's and drew no world, and the level's
+        // objects were chosen by the mask of a hard campaign.
+        using var harness = CampaignServerTests.Create();
+        CampaignServerTests.StartMission(harness, 2);
+        harness.Frame(4);
+        Assert.Equal(4, harness.World.SpawnMask);
+        Assert.All(harness.Clients, client => Assert.NotNull(client.World.Registry.Channel(2).Find("GAMESTATE")));
+
+        var mode = Mode("DM");
+        harness.World.UseGame(mode.GameClass, mode.Keys);
+        harness.World.RequestWorldChange("Arena", [.. Starts
+            .Prepend([("CLASSNAME", "WorldSpawn")])
+            .Select(keys => TestWorld.Node("OBJECT", keys))]);
+        harness.Frame(0); harness.Load(); harness.Frame(4);
+
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        Assert.NotNull(game.Match);
+        Assert.Equal(1, harness.World.SpawnMask);
+        Assert.All(harness.Clients, client =>
+        {
+            var registry = client.World.Registry;
+            Assert.Null(registry.Channel(2).Find("GAMESTATE"));
+            Assert.Null(registry.Get(0, "CAMPAIGNPHASE"));
+            Assert.Null(registry.Get(0, "CAMPAIGNMENU"));
+            Assert.NotNull(registry.Channel(ClientRegistry.Scoreboard).Find("MATCH"));
+        });
+    }
+
+    [Fact]
     public void ADeathmatchPlayerAppearsAtTheStartFarthestFromTheOthers()
     {
         // Four starts in the corners of a 120 × 120 square: whoever comes second takes the far corner.

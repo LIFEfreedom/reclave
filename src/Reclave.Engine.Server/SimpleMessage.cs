@@ -15,7 +15,7 @@ public enum MessageTarget : sbyte
     /// <summary>$game: the game object.</summary>
     Game = 2,
 
-    /// <summary>$player: the player nearest to the owner.</summary>
+    /// <summary>$player: the player the script is about, the nearest to the owner for want of one.</summary>
     Player = 3,
 
     /// <summary>$allplayers.</summary>
@@ -76,10 +76,13 @@ public sealed record SimpleMessage(int Code, string Target, MessageTarget Target
 
     /// <summary>
     /// Sends the record (10026850): to the owner, the activator (a positive one; otherwise the console
-    /// says it is not known), the game object, the player nearest the owner, every player, or every
-    /// object with the name, synchronously.
+    /// says it is not known), the game object, the player, every player, or every object with the
+    /// name, synchronously. $player is the player nearest the owner in the original, which never had
+    /// two in a campaign. With a partner the nearest is whoever walked up, so it is the character the
+    /// sender keeps to (<paramref name="player"/>, a path's run), then the activator when a player
+    /// plays it, and the nearest only after them (docs/decisions.md, 62).
     /// </summary>
-    public void Send(ServerWorld world, int owner, int activator)
+    public void Send(ServerWorld world, int owner, int activator, int player = 0)
     {
         if (Code == 0)
         {
@@ -107,18 +110,18 @@ public sealed record SimpleMessage(int Code, string Target, MessageTarget Target
                 world.Send(ServerWorld.GameObjectIndex, message);
                 break;
             case MessageTarget.Player:
-                if (world.NearestPlayer(owner) is var nearest and > 0)
+                if ((player > 0 ? player : PlayerFor(world, owner, activator)) is var receiver and > 0)
                 {
-                    world.Send(nearest, message);
+                    world.Send(receiver, message);
                 }
 
                 break;
             case MessageTarget.AllPlayers:
-                foreach (var player in world.PlayerObjects.ToList())
+                foreach (var each in world.PlayerObjects.ToList())
                 {
-                    if (world[player] is not null)
+                    if (world[each] is not null)
                     {
-                        world.Send(player, message);
+                        world.Send(each, message);
                     }
                 }
 
@@ -128,6 +131,10 @@ public sealed record SimpleMessage(int Code, string Target, MessageTarget Target
                 break;
         }
     }
+
+    /// <summary>Whom $player means to an owner set off by <paramref name="activator"/>; 0 for nobody.</summary>
+    public static int PlayerFor(ServerWorld world, int owner, int activator) =>
+        world[activator] is not null && world.PlayerOfObject(activator) is not null ? activator : world.NearestPlayer(owner);
 
     /// <summary>
     /// Asks the receivers to register what the record will need (10026490): the record's message with

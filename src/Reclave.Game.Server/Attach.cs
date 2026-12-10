@@ -99,6 +99,9 @@ public class AttachObject : ServerObject<AttachState>
     // ReviewV5 #252 (W5-1): "no activator" is the original 0 (100181A0 zeroes the field),
     // while -1 means the activator was lost. Slot 0 is never allocated, so (0, 0) is the zero.
     private ObjectReference _activator = new(0, 0);
+    // docs/decisions.md, 62: whom $player means for this run of the timeline, and who is starting it.
+    private Player? _player;
+    private Player? _caller;
     private float _destroyTime = -1;
     private float _destroyPhysicsTime = -1;
     private float _damage;
@@ -116,6 +119,7 @@ public class AttachObject : ServerObject<AttachState>
     {
         base.WriteSimulationState(writer);
         writer.Write((int)Options); writer.Write((int)Kind); writer.Write(_next); writer.Write(_pause); writer.Write(_activator.Index); writer.Write(_activator.Generation);
+        writer.Write(_player?.Slot ?? -1);
         writer.Write(_destroyTime); writer.Write(_destroyPhysicsTime); writer.Write(_damage);
         writer.Write(_handMin); writer.Write(_handMax); writer.Write(_continueAtLimit); writer.Write(_jump ?? "");
         Matrix(_stepFrom); Matrix(_stepTo);
@@ -327,7 +331,7 @@ public class AttachObject : ServerObject<AttachState>
             case ObjectMessages.Impulse:
                 if ((Options & AttachOptions.WaitSpawn) == 0)
                 {
-                    Impulse(message.Param0, message.Sender);
+                    Impulse(message.Param0, message.Sender, message.Param1);
                 }
 
                 return 1;
@@ -526,7 +530,7 @@ public class AttachObject : ServerObject<AttachState>
                 Dispatch(time + 0.001f);
                 Core.AnimationTick = (float)(Core.AnimationTick + (duration * 20.0));
                 time = PathTime;
-                _next = 0;
+                RestartTimeline();
             }
 
             if (time < 0.0499 && (Options & AttachOptions.StopPending) != 0)
@@ -546,7 +550,11 @@ public class AttachObject : ServerObject<AttachState>
     internal float AdvanceTime() => Advance();
 
     /// <summary>The timeline from the next record (10019150); impulses may restart it (EP Play).</summary>
-    protected void RestartTimeline() => _next = 0;
+    protected void RestartTimeline()
+    {
+        _next = 0;
+        _player = _caller;
+    }
 
     /// <summary>The last record's time, or −1.</summary>
     protected float TimelineEnd => _timeline.Count > 0 ? _timeline[^1].Time : -1;
@@ -555,6 +563,25 @@ public class AttachObject : ServerObject<AttachState>
     // ReviewV5 #252 (W5-1): the original sends 0 with no activator (1006E760 turns it into
     // player 0); a stored reference that went stale still resolves to -1 and stays a no-op.
     private int ResolveActivator() => _activator.Index == 0 ? 0 : World.Resolve(_activator);
+
+    // The player an impulse is about: the one the path that sent it keeps to, or the one who plays
+    // its sender; null when no player has a part in it.
+    private Player? CallerOf(int sender, int source) =>
+        (World[source] as AttachObject)?._player ?? World.PlayerOfObject(sender);
+
+    // The character $player means to the records of this run. A script takes the controls, hides the
+    // hero and gives both back in records seconds apart, often on several paths: chosen anew for each
+    // record, the nearest player was one for the first and another for the last (ReviewV10 W-1). So a
+    // run keeps to one player, in whatever body, until its timeline begins again or the player leaves.
+    private int RunPlayer()
+    {
+        if (_player is null || !World.Players.Contains(_player) || World[_player.Object] is null)
+        {
+            _player = World.PlayerOfObject(SimpleMessage.PlayerFor(World, Index, ResolveActivator()));
+        }
+
+        return _player?.Object ?? 0;
+    }
 
     // Slot 37: shows the object; with gamephysics its model becomes the primitive (NAVIGATION unless
     // blocknav) and the server moves it from now on.
@@ -591,14 +618,14 @@ public class AttachObject : ServerObject<AttachState>
     // Slot 38 (1001CA10): a paused timeline waits for its impulse; handdriven steps; otherwise
     // 0 stops, −1 resets, −2 reverses, −3 goes to the end, anything else plays with the sender as
     // activator.
-    private void Impulse(int value, int sender)
+    private void Impulse(int value, int sender, int source)
     {
         if (_pause != -1)
         {
             if (value == _pause)
             {
                 _pause = -1;
-                Play(Core.Anim2 + 1);
+                PlayFor(CallerOf(sender, source), Core.Anim2 + 1);
             }
 
             return;
@@ -657,9 +684,18 @@ public class AttachObject : ServerObject<AttachState>
                 break;
             default:
                 _activator = sender == 0 ? new ObjectReference(0, 0) : World.Reference(sender);
-                Play(value);
+                PlayFor(CallerOf(sender, source), value);
                 break;
         }
+    }
+
+    // Plays for a player: a run that begins is about this one, a run under way keeps its own.
+    private void PlayFor(Player? caller, int sequence)
+    {
+        _caller ??= caller;
+        _player ??= _caller;
+        Play(sequence);
+        _caller = null;
     }
 
     // Slot 35: the time runs the other way, continuously while playing.
@@ -684,7 +720,12 @@ public class AttachObject : ServerObject<AttachState>
         if (State.JumpTick > 0 && (int)Math.Round(time * 20.0, MidpointRounding.ToEven) == State.JumpTick
             && World[State.JumpTarget] is { IsDestroyed: false } jump && jump.Generation == State.JumpGeneration)
         {
+            // This impulse does not name its path, unlike a record's: the next one is told by hand
+            // whom the run is about.
+            var next = jump as AttachObject;
+            if (next is not null) { next._caller = _player; }
             World.Send(State.JumpTarget, new ObjectMessage(ObjectMessages.Impulse, 1, 0, ResolveActivator()));
+            if (next is not null) { next._caller = null; }
         }
 
         while (IsRunning && _next < _timeline.Count && _pause == -1 && time + 0.001f > _timeline[_next].Time)
@@ -697,7 +738,7 @@ public class AttachObject : ServerObject<AttachState>
             }
             else
             {
-                message.Send(World, Index, ResolveActivator());
+                message.Send(World, Index, ResolveActivator(), message.TargetType == MessageTarget.Player ? RunPlayer() : 0);
             }
 
             _next++;

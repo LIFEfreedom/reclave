@@ -698,6 +698,44 @@ public sealed class WeaponTests
         Send(world, player, ControlButtons.Attack);
         Assert.Single(world.Objects.OfType<CharacterObject>(), obj => obj.Index != character.Index);
     }
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(0, false)]
+    [InlineData(-4, true)]
+    public void ASummonedCompanionsTimeRunsOut(int team, bool summonerStays)
+    {
+        // ReviewV10 H-1: the term was ended by a blow of the summoner's. In a campaign both are of one
+        // team, the ally filter dropped it, and the golem stayed for good, out of the staff's limit.
+        // GC:100C29E0 gives the companion its term, GC:10133530 ends it - no death, no corpse.
+        var staff = TestWorld.Node("weapon_staff", ("RPGCLASS", "staffsummon"), ("ITEMTYPE", "0"),
+            ("SUMMON", "companion"), ("SUMMON_THRESHOLD", "0.1"), ("SUMMON_MAXRANGE", "40"),
+            ("SUMMON_MARGIN", "1"), ("SUMMON_MANACOST", "10"), ("SUMMON_COMPISDURATION", "1"));
+        var (world, player, character) = Harness([staff], [
+            TestWorld.Node("companion", ("CLASSNAME", "Character"), ("PHYS_WIDTH", "13"), ("PHYS_GHOST", "1"),
+                ("AI_ACTIVATED", "1"), ("AI_BEHAVIOUR", "Follow"), ("TIMEOUT_EFFECT_GROUND", "gone"), ("TELEPORT_EFFECT", "moved")),
+            TestWorld.Node("gone", ("CLASSNAME", "Ext_Model"), ("TARGETNAME", "gone")),
+            TestWorld.Node("moved", ("CLASSNAME", "Ext_Model"), ("TARGETNAME", "moved")),
+        ], ("WEAPON_STAFF", ""));
+        world.Send(character.Index, new ObjectMessage(GameMessages.SetTeam, team));
+        Hold(world, player, 3);
+        var companion = Assert.Single(world.Objects.OfType<CharacterObject>(), obj => obj != character);
+        Assert.Equal(team, companion.Team);
+        if (!summonerStays) { world.Destroy(character.Index); }
+
+        var lived = 0;
+        while (!companion.IsDead && lived < 40) { world.Simulate(); lived++; }
+        Assert.InRange(lived, 18, 21);
+        Assert.Equal(0, companion.State.Opacity);
+        Assert.NotNull(world.FindRandom("gone"));
+        Assert.Null(world.FindRandom("moved"));
+        Assert.Equal(-1, companion.LastLine.Line);
+
+        for (var tick = 0; tick < 18; tick++) { world.Simulate(); }
+        Assert.Contains(companion, world.Objects);
+        for (var tick = 0; tick < 4; tick++) { world.Simulate(); }
+        Assert.DoesNotContain(companion, world.Objects);
+    }
+
     [Fact]
     public void CompanionLimitIsPerStaffAndFreesDestroyedSlots()
     {

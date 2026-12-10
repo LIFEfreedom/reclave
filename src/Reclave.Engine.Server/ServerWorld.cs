@@ -239,7 +239,9 @@ public sealed class ServerWorld
     /// with its state when it is of the mode's class, the campaign lives in it; a new one hears 0x10
     /// and 0x14 for every client once the world is spawned — the level's objects are created in the
     /// order of OBJECTATTRIBS if their SERVERFLAGS meet <see cref="SpawnMask"/>, then every object gets
-    /// OnSpawnWorld and a second pass. The tick counter and the player slots go on.
+    /// OnSpawnWorld and a second pass. The tick counter and the player slots go on. A game object of
+    /// another class finds the players' registries empty and the spawn mask at its default: what the
+    /// old one wrote there belonged to another game (ReviewV10 C-1).
     /// <paramref name="objects"/> replaces the world file's objects (synthetic worlds).
     /// </summary>
     public void ChangeWorld(string name, IReadOnlyList<RegistryNode>? objects = null)
@@ -271,6 +273,12 @@ public sealed class ServerWorld
         }
         else
         {
+            if (oldGame is not null)
+            {
+                SpawnMask = 1;
+                foreach (var player in _players) { player?.Registry.Clear(); }
+            }
+
             var gameKeys = new RegistryNode(GameObjectName, "");
             gameKeys.SetValue("CLASSNAME", _options.GameClass);
             gameKeys.SetValue("TARGETNAME", GameObjectName);

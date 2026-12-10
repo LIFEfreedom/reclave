@@ -280,7 +280,9 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         var client = _client!;
         var input = _input!;
         var session = _session!;
-        if (client.Registry.Channel(2).Find("GAMESTATE") is not null)
+        // Арена после кампании на том же сервере: её окна не закрывают мир (ReviewV10 C-1).
+        if (client.Registry.Channel(2).Find("GAMESTATE") is null) { _campaignWindow = null; }
+        else
         {
             _campaignWindow ??= CampaignWindow.Load(client.Files!);
             _campaignWindow.Synchronize(client.Registry, session.ClientId, CampaignWorldReady(), client.WorldNumber);

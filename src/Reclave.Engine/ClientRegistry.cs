@@ -69,6 +69,17 @@ public sealed class ClientRegistry
     /// <summary>A key as an integer (CStr::Val_int), <paramref name="fallback"/> when it is missing.</summary>
     public int GetInt(int channel, string key, int fallback = 0) => Get(channel, key) is { } value ? KeyFlags.Number(value) : fallback;
 
+    /// <summary>Empties every channel: the keys belong to a game object the server no longer has.</summary>
+    public void Clear()
+    {
+        for (var channel = 0; channel < Channels; channel++)
+        {
+            if (_channels[channel].Children.Count == 0) { continue; }
+            _channels[channel] = new RegistryNode("", "");
+            Touch(channel);
+        }
+    }
+
     /// <summary>Камера результата переживает удаление Info_Intermission и приходит позднему клиенту.</summary>
     public void SetWindowCamera(Matrix4x4? matrix) => Set(Main, WindowCameraMatrix, matrix is { } m
         ? FormattableString.Invariant($"{m.M11:R} {m.M12:R} {m.M13:R} {m.M14:R} {m.M21:R} {m.M22:R} {m.M23:R} {m.M24:R} {m.M31:R} {m.M32:R} {m.M33:R} {m.M34:R} {m.M41:R} {m.M42:R} {m.M43:R} {m.M44:R}") : "");
