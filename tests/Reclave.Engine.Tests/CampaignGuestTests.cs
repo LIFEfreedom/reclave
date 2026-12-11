@@ -2,6 +2,7 @@ using Reclave.Engine.Client;
 using Reclave.Engine.Server;
 using Reclave.Formats.Registry;
 using Reclave.Game;
+using Reclave.Game.Characters;
 using Reclave.Game.Client;
 using Reclave.Game.Server;
 using Xunit;
@@ -291,6 +292,79 @@ public sealed class CampaignGuestTests
         harness.Frame(3000);
         Assert.True(game.Records.Values.Single(r => r.Name == "player2").EquipmentReady);
     }
+
+    // ReviewV11 I11-1: a mission started past the wait for a slow guest gave him a hero nobody held,
+    // and the hero's death failed the mission for all.
+    [Fact]
+    public void AGuestStillLoadingGetsHisHeroOnlyWhenHeEnters()
+    {
+        var now = TimeSpan.FromSeconds(1);
+        using var harness = CampaignEquipmentTests.Harness(2, clock: () => now);
+        var (game, guest) = StartWithoutTheGuest(harness, () => now += TimeSpan.FromSeconds(31));
+        Assert.IsType<CharacterObject>(harness.World[game.Records[0].Object]);
+        Assert.Equal(0, game.Records[1].Object);
+        Assert.Equal(0, harness.World.PlayerOf(1)!.Object);
+        Assert.Single(harness.World.Objects.OfType<CharacterObject>(), hero => !hero.IsDestroyed);
+        harness.Frame(100);
+        Assert.Equal(2, game.CampaignPhase);
+        Assert.Equal(0, game.Records[1].Object);
+
+        harness.Clients.Add(guest); harness.Load(); harness.Frame(4);
+        var late = Assert.IsType<CharacterObject>(harness.World[game.Records[1].Object]);
+        Assert.False(late.IsSpectator); Assert.False(late.IsDead);
+        Assert.Equal(0, (int)(late.Core.Flags & CharacterFlags.Immobile));
+        Assert.Contains(late.Rpg.Inventories[0].Items, item => item.Name == "item_basic");
+        Assert.Equal(late.Index, harness.World.PlayerOf(1)!.Object);
+        Assert.Equal(2, game.CampaignPhase);
+    }
+
+    // The scoreboard's bodies are for those in the game too: the guest gets his own when he enters.
+    [Fact]
+    public void AMissionMayEndBeforeASlowGuestEnters()
+    {
+        var now = TimeSpan.FromSeconds(1);
+        using var harness = CampaignEquipmentTests.Harness(2, clock: () => now);
+        var (game, guest) = StartWithoutTheGuest(harness, () => now += TimeSpan.FromSeconds(31));
+        harness.World.Send(ServerWorld.GameObjectIndex, new ObjectMessage(0x128, 1));
+        harness.Frame(40);
+        Assert.Equal(10, game.CampaignPhase);
+        Assert.Equal(0, game.Records[1].Object);
+
+        harness.Clients.Add(guest); harness.Load(); harness.Frame(4);
+        Assert.IsType<CharacterObject>(harness.World[game.Records[1].Object]);
+        Assert.Equal(10, game.CampaignPhase);
+    }
+
+    // Both choose their equipment, the guest stops answering on the way into the mission, the host waits
+    // the limit out and starts.
+    private static (GameObject Game, ServerSession Guest) StartWithoutTheGuest(Harness harness, Action waitOut)
+    {
+        harness.Load();
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        game.StartCampaign(CampaignEquipmentTests.Definition(), "light", 1);
+        harness.Load();
+        Assert.True(game.SelectCampaignChallenge(0, "mission"));
+        harness.Frame(0); harness.Load(); harness.Frame(4);
+        harness.Clients[1].GameCommand("cmd equipnext"); harness.Frame(4);
+        harness.Clients[0].GameCommand("cmd equipnext"); harness.Frame(4);
+        Assert.Equal(12, game.CampaignPhase);
+
+        var guest = harness.Clients[1];
+        harness.Clients.Remove(guest);
+        Assert.True(game.AdvanceCampaign(0, 12));
+        harness.Frame(0); harness.Load();
+        Assert.Equal(9, game.CampaignPhase);
+        Assert.True(harness.World.PausedForLoading);
+        Assert.False(game.AdvanceCampaign(0, 9));
+        waitOut();
+        harness.Frame(0);
+        Assert.False(harness.World.PausedForLoading);
+        Assert.True(game.AdvanceCampaign(0, 9));
+        harness.Frame(4);
+        Assert.Equal(2, game.CampaignPhase);
+        return (game, guest);
+    }
+
     // ReviewV4 #228 (W4-1, mutant :71): with two guests ready, the first one's purchase
     // restarts the clock - the buyer himself, now silent, is not forced on the old deadline.
     [Fact]

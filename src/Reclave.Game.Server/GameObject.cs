@@ -273,6 +273,7 @@ public sealed partial class GameObject : ServerObject<GameState>
                 World.SendConsole(-1, $"{(_records.TryGetValue(message.Param0, out var speaker) ? speaker.Name : "?")}: {text}");
                 return 1;
             case ObjectMessages.ClientEntered:
+                if (_records.TryGetValue(message.Param0, out var entered)) { entered.Entered = true; }
                 Spawn(message.Param0);
                 if (CampaignPhase == 8) { RefreshEquipmentWait(); }
                 return 1;
@@ -319,6 +320,7 @@ public sealed partial class GameObject : ServerObject<GameState>
                 foreach (var record in _records.Values)
                 {
                     record.Object = 0;
+                    record.Entered = false;
                     record.Checkpoint = ObjectReference.None;
                     record.PreviousHost = ObjectReference.None;
                 }
@@ -403,7 +405,8 @@ public sealed partial class GameObject : ServerObject<GameState>
     // (Player_SpawnObject, GW:100B9100) and made the slot's.
     private void Spawn(int client)
     {
-        if (!_records.TryGetValue(client, out var record) || World.PlayerOf(client) is not { } player)
+        // Remake: a client still loading the world gets no body (decisions.md 64; ReviewV11 I11-1).
+        if (!_records.TryGetValue(client, out var record) || !record.Entered || World.PlayerOf(client) is not { } player)
         {
             return;
         }
@@ -469,6 +472,12 @@ public sealed class PlayerRecord(int client)
     /// <summary>The arena's choice in the window selectclass (decisions.md 44); null — the client's MODEL.</summary>
     public ArenaChoice? Loadout { get; internal set; }
 
+    /// <summary>
+    /// The client entered the game (0x12): only then does the record get a character. The campaign counts it
+    /// for the current world, the network modes once for the match.
+    /// </summary>
+    public bool Entered { get; internal set; }
+
     /// <summary>The client's character, 0 for none.</summary>
     public int Object { get; set; }
 
@@ -479,9 +488,6 @@ public sealed class PlayerRecord(int client)
 
     /// <summary>The record's place in the list (+32): the first one free when it was made.</summary>
     public int Place { get; internal set; }
-
-    /// <summary>The client entered the game (0x12): only then does the record get a character.</summary>
-    public bool Entered { get; internal set; }
 
     /// <summary>The team's name (+16) and its place among the teams (+40, −1 for none).</summary>
     public string Team { get; internal set; } = "";

@@ -1119,3 +1119,10 @@
     Тесты: `CampaignEquipmentTests.EveryPressOnTheEquipmentScreenReachesTheServer`,
     `InputTests.AGuestsGameCommandsHaveACreditApartFromChat`,
     `CampaignEquipmentPredictionTests.AReadinessTheServerDoesNotConfirmIsSentAgain`.
+64. **Герой гостя появляется, когда гость вошёл в мир** (ReviewV11 I11-1, 2026-12-11). Смена мира ждёт
+    медленного гостя не дольше 30 с, и ведущий мог начать миссию без него. Герой создавался всем сразу:
+    гостя он ждал на старте без управления, и его смерть проваливала миссию всем. Теперь тело в кампании
+    получает только тот, кто загрузил текущий мир; остальным оно достаётся при входе, вместе с купленным
+    снаряжением, как вошедшему посреди миссии. То же у табло: миссия может кончиться раньше, чем гость
+    загрузится. Тесты: `CampaignGuestTests.AGuestStillLoadingGetsHisHeroOnlyWhenHeEnters`,
+    `CampaignGuestTests.AMissionMayEndBeforeASlowGuestEnters`.

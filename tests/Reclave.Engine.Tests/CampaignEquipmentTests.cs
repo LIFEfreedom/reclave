@@ -118,7 +118,7 @@ public sealed class CampaignEquipmentTests
         Assert.Equal(before, progress.PlayerItems(0)); Assert.Equal(100, progress.Gold);
     }
 
-    internal static Harness Harness(int clients = 2, bool udp = false, bool trusted = true)
+    internal static Harness Harness(int clients = 2, bool udp = false, bool trusted = true, Func<TimeSpan>? clock = null)
     {
         var actors = RegistryText.Parse("""
             *Player_paladin { *CLASSNAME Character *RPGOBJECT char { *ITEM0 item_expensive } }
@@ -129,7 +129,7 @@ public sealed class CampaignEquipmentTests
         var files = new ResourceManager(Path.Combine(Path.GetTempPath(), "campaign-shop-no-install"), TemplateLibrary.FromNodes(actors.Children), Templates());
         foreach (var name in new[] { "Campaign", "Mission" })
         { files.AddWorld(name, TestBsp.RoomWorld([("CLASSNAME", "WorldSpawn"), ("BSPMODELINDEX", "0")], [("CLASSNAME", "Info_Player_Start")])); }
-        return new Harness(clients, files: files, level: [], world: "Initial", udp: udp, trusted: trusted);
+        return new Harness(clients, clock is null ? null : new ServerNetworkOptions { Clock = clock }, files: files, level: [], world: "Initial", udp: udp, trusted: trusted);
     }
 
     // ReviewV11 C11-2, ReviewV10 C-11: the commands shared the eight chat lines' credit, so a player who
