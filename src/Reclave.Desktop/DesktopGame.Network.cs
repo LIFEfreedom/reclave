@@ -66,17 +66,27 @@ internal sealed partial class DesktopGame
     /// <summary>Открывает свой сервер другим по UDP (один раз за сервер).</summary>
     private void OpenUdp(IPEndPoint? endpoint = null)
     {
-        if (_udp is not null) { return; }
+        if (_udp is null) { AcceptUdp(ListenUdp(endpoint)); }
+    }
+
+    /// <summary>Занимает порт; до <see cref="AcceptUdp"/> сервер никого с него не принимает.</summary>
+    private LiteNetLibListener ListenUdp(IPEndPoint? endpoint = null)
+    {
         if (_network is null) { throw new ArgumentException("Открыть игру другим может только ведущий."); }
         endpoint ??= _options.Host ?? new IPEndPoint(IPAddress.Any, LiteNetLibOptions.DefaultPort);
         try
         {
-            _udp = new LiteNetLibListener(endpoint.Port, endpoint.Address.Equals(IPAddress.Any) ? null : endpoint.Address,
+            return new LiteNetLibListener(endpoint.Port, endpoint.Address.Equals(IPAddress.Any) ? null : endpoint.Address,
                 new LiteNetLibOptions { MaxIncomingMessage = ClientRules.MaxMessage }) { Answer = _network.Answer };
         }
         catch (InvalidOperationException e) { throw new IOException(e.Message, e); }
-        _network.AddListener(_udp);
-        Console.WriteLine($"Open to others on UDP port {_udp.Port}.");
+    }
+
+    private void AcceptUdp(LiteNetLibListener udp)
+    {
+        _udp = udp;
+        _network!.AddListener(udp);
+        Console.WriteLine($"Open to others on UDP port {udp.Port}.");
     }
 
     private void CreateClient(ResourceManager files)
@@ -187,16 +197,19 @@ internal sealed partial class DesktopGame
         _networkClock.Restart();
     }
 
-    /// <summary>Кооператив: своя кампания открывается другим, дальше — обычные «Новая игра»/«Загрузка».</summary>
+    /// <summary>
+    /// Кооператив: обычные «Новая игра»/«Загрузка», но начатая кампания открывается другим
+    /// (<see cref="StartMenuCampaign"/>). Раньше начала гостю входить некуда.
+    /// </summary>
     private void HostCoop(string kind)
     {
         if (_server is null || _network is null) { throw new ArgumentException("Создать игру может только ведущий."); }
-        OpenUdp();
         _network.ServerName = ServerTitle();
         _session!.SendVariables([new("NAME", PlayerName)]);
         _frontend!.Open(kind == "load" ? "LOADGAME" : "SELECTDIFFICULTY");
         _frontend.Status = "";
-        Console.WriteLine($"Мультиплеер: кооператив открыт ({kind}).");
+        _frontend.HostingCoop = true;
+        Console.WriteLine($"Мультиплеер: выбор кампании кооператива ({kind}).");
     }
 
     /// <summary>

@@ -325,6 +325,20 @@ public sealed class MultiplayerWindowTests
         Assert.Equal("MENU", window.Name);
     }
 
+    // ReviewV10 C-6: the game was opened to others before the campaign was chosen, and stayed open when
+    // the player went back to the menu instead.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void GoingBackToTheMenuGivesUpTheCooperativeGame(bool closed)
+    {
+        var window = Multiplayer();
+        window.Open("SELECTDIFFICULTY"); window.HostingCoop = true;
+        Assert.True(window.HostingCoop);
+        if (closed) { window.Close(); } else { window.Cancel(); Assert.Equal("MENU", window.Name); }
+        Assert.False(window.HostingCoop);
+    }
+
     [Fact]
     public void AFailedConnectionReopensTheJoinListWithTheReason()
     {

@@ -184,11 +184,17 @@ internal sealed partial class DesktopGame
         { throw new InvalidDataException("Тёмная кампания ещё не открыта."); }
         var progress = new CampaignProgress(definition, source is null ? definition.NewGame(campaign!, _frontend!.Difficulty) : CampaignSave.Load(source));
         new CampaignEquipment(files.RpgTemplates).Validate(progress, files.Templates);
+        if (_server[ServerWorld.GameObjectIndex] is not GameObject game) { throw new InvalidDataException("В мире нет объекта игры."); }
         var destination = source is null ? _saveCatalog!.NewPath(_frontend!.SaveName) : _saveCatalog!.LoadPath(source);
+        // Занятый порт кооператива — отказ до записи; неудачная запись порт освобождает.
+        var udp = _frontend!.HostingCoop && _udp is null ? ListenUdp() : null;
         try { CampaignSave.Save(destination, progress.SaveFileState(DateTime.Now)); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        { throw new IOException("Не удалось записать локальное сохранение. Проверьте доступ к каталогу.", e); }
-        if (_server[ServerWorld.GameObjectIndex] is not GameObject game) { throw new InvalidDataException("В мире нет объекта игры."); }
+        {
+            udp?.Dispose();
+            throw new IOException("Не удалось записать локальное сохранение. Проверьте доступ к каталогу.", e);
+        }
+        if (udp is not null) { AcceptUdp(udp); }
         game.CampaignSavePath = destination;
         _menuCampaignVersion = _client.Registry.Version(2);
         _menuCampaignPending = true;

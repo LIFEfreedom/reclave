@@ -70,6 +70,11 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
 
     /// <summary>The host's game is open to others over UDP.</summary>
     public bool IsNetworkHost { get; set; }
+    /// <summary>
+    /// The campaign being chosen is a cooperative one: the host opens it to others when it starts, not
+    /// before (ReviewV10 C-6). Back in the main menu it is not.
+    /// </summary>
+    public bool HostingCoop { get; set; }
     /// <summary>The arena's window selectclass can be opened again: GAMEMENU gets «Change hero» (decisions.md 44).</summary>
     public bool ArenaLoadout { get; set; }
     public bool CapturesInput => _gui is not null;
@@ -304,7 +309,7 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         return true;
     }
 
-    public void Close() { CancelSecret(); CancelPointer(); ResetMultiplayer(); _multiplayerPressed = false; _bindingWarningUntil = -1; _optionsSavingUntil = -1; _optionsSaveRequested = false; _optionsSaveFailed = false; _videoModeConfirmationUntil = -1; _videoModeApplyRequested = false; ResetVideoSelection(); BindingCapture = ""; _gui = null; _dialog = null; _data = null; MenuAnimation = null; BindingsAnimation = null; OptionsAnimation = null; LoadAnimation = null; DifficultyAnimation = null; NewGameAnimation = null; _choiceFocus = null; Scroller = null; CreditsMusic = ""; Name = ""; Error = ""; }
+    public void Close() { HostingCoop = false; CancelSecret(); CancelPointer(); ResetMultiplayer(); _multiplayerPressed = false; _bindingWarningUntil = -1; _optionsSavingUntil = -1; _optionsSaveRequested = false; _optionsSaveFailed = false; _videoModeConfirmationUntil = -1; _videoModeApplyRequested = false; ResetVideoSelection(); BindingCapture = ""; _gui = null; _dialog = null; _data = null; MenuAnimation = null; BindingsAnimation = null; OptionsAnimation = null; LoadAnimation = null; DifficultyAnimation = null; NewGameAnimation = null; _choiceFocus = null; Scroller = null; CreditsMusic = ""; Name = ""; Error = ""; }
 
     public void Back()
     {
@@ -347,6 +352,7 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         _data = windows.FindAll("WINDOW").FirstOrDefault(w => w.Value.Equals(source, StringComparison.OrdinalIgnoreCase))?.Clone();
         if (_data is null) { throw new InvalidDataException("Неизвестное меню: " + name); }
         if (name != Name || name != MultiplayerWindow) { ResetMultiplayer(); }
+        if (name is "MENU" or MultiplayerWindow) { HostingCoop = false; }
         _multiplayerPressed = false;
         Name = name; Error = ""; _lastInput = -1; _filmStep = 0; _bindingWarningUntil = -1;
         _optionsSavingUntil = -1; _optionsSaveRequested = false; _optionsSaveFailed = false;
