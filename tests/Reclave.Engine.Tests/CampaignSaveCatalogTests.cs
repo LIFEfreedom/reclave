@@ -116,7 +116,7 @@ public sealed class CampaignSaveCatalogTests
             var installed = Path.Combine(original, "Game", "gamestate.xrg"); CampaignSave.Save(installed, state);
             var before = File.ReadAllBytes(installed); var originalFiles = Directory.GetFileSystemEntries(original, "*", SearchOption.AllDirectories);
             // Вторая копия — слот прежних версий ремейка Имя-<GUID>.
-            var first = catalog.NewPath("Game"); var second = Path.Combine(local, "game-" + Guid.NewGuid().ToString("N"), "gamestate.xrg");
+            var first = catalog.NewPath("Game"); var second = Path.Combine(local, "Game-" + Guid.NewGuid().ToString("N"), "gamestate.xrg");
             var other = catalog.NewPath("Other");
             CampaignSave.Save(first, state); CampaignSave.Save(second, state); CampaignSave.Save(other, state);
             File.WriteAllText(Path.Combine(Path.GetDirectoryName(second)!, "keep.txt"), "x");
@@ -132,6 +132,26 @@ public sealed class CampaignSaveCatalogTests
             Assert.Equal(["Game", "Other"], catalog.Read().Select(entry => entry.Name).Order(StringComparer.Ordinal));
             Assert.ThrowsAny<ArgumentException>(() => new CampaignSaveCatalog(definition, original, Path.Combine(original, "remake")).Delete("Game"));
             Assert.True(File.Exists(installed));
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    // ReviewV12 C12-4: on Linux a slot copied from Windows may say GameState.XRG, and Game is not game.
+    [Fact]
+    public void SlotsAreTheFoldersOfTheSystem()
+    {
+        var root = Temporary();
+        try
+        {
+            var definition = CampaignTests.Definition(); var local = Path.Combine(root, "local");
+            var catalog = new CampaignSaveCatalog(definition, Path.Combine(root, "original"), local);
+            var state = definition.NewGame("Light", 1);
+            CampaignSave.Save(Path.Combine(local, "Copied", "GameState.XRG"), state);
+            CampaignSave.Save(Path.Combine(local, "Game", "gamestate.xrg"), state);
+            Assert.Equal(["Copied", "Game"], catalog.Read().Select(entry => entry.Name).Order(StringComparer.Ordinal));
+            Assert.Equal("copied", Path.GetFileName(Path.GetDirectoryName(catalog.LoadPath(Path.Combine(local, "Copied", "GameState.XRG"))))!, ignoreCase: true);
+            Assert.True(File.Exists(catalog.LoadPath(Path.Combine(local, "Copied", "GameState.XRG"))));
+            Assert.Equal((OperatingSystem.IsWindows() ? 1 : 0, 0), catalog.Delete("game"));
         }
         finally { Directory.Delete(root, true); }
     }

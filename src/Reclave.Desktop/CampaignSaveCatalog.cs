@@ -1,4 +1,5 @@
 using Reclave.Engine;
+using Reclave.Formats.DataFiles;
 using Reclave.Formats.Registry;
 using Reclave.Game;
 using Reclave.Game.Client;
@@ -8,6 +9,10 @@ namespace Reclave.Desktop;
 /// <summary>Каталог исходных и локальных сохранений; запись идёт только в локальные слоты, установка не меняется.</summary>
 internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string originalRoot, string localRoot)
 {
+    // ReviewV12 C12-4: в Linux Game и game — разные папки; в Windows — одна.
+    private static readonly StringComparison PathCase = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+    private static readonly StringComparer PathComparer = StringComparer.FromComparison(PathCase);
+
     public string LocalRoot { get; } = Path.GetFullPath(localRoot);
     /// <summary>Ошибки каталогов; испорченное сохранение остаётся записью с <see cref="CampaignSaveEntry.Broken"/>.</summary>
     public string Error { get; private set; } = "";
@@ -18,7 +23,7 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
     // ReviewV10 I-10: --save-root может быть ссылкой (junction) на папку сохранений установки или лежать за
     // такой ссылкой; строки путей тогда разные, а файлы одни, и «Удалить» стирало бы файлы установки.
     private bool InInstall(string path) =>
-        (RealPath(path) + Path.DirectorySeparatorChar).StartsWith(RealPath(originalRoot) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+        (RealPath(path) + Path.DirectorySeparatorChar).StartsWith(RealPath(originalRoot) + Path.DirectorySeparatorChar, PathCase);
 
     /// <summary>Полный путь, в котором каждая существующая ссылка заменена её целью.</summary>
     internal static string RealPath(string path)
@@ -40,10 +45,10 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         Error = "";
         List<CampaignSaveEntry> entries = [];
         var hidden = Hidden();
-        foreach (var root in new[] { LocalRoot, Path.GetFullPath(originalRoot) }.DistinctBy(RealPath, StringComparer.OrdinalIgnoreCase))
+        foreach (var root in new[] { LocalRoot, Path.GetFullPath(originalRoot) }.DistinctBy(RealPath, PathComparer))
         {
             if (!Directory.Exists(root)) { continue; }
-            var original = RealPath(root).Equals(RealPath(originalRoot), StringComparison.OrdinalIgnoreCase);
+            var original = RealPath(root).Equals(RealPath(originalRoot), PathCase);
             try
             {
                 foreach (var path in Slots(root).OrderByDescending(File.GetLastWriteTimeUtc))
@@ -87,13 +92,13 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         var deleted = 0;
         if (Directory.Exists(LocalRoot))
         {
-            foreach (var path in Slots(LocalRoot).Where(p => SlotName(p).Equals(name, StringComparison.OrdinalIgnoreCase)).ToArray())
+            foreach (var path in Slots(LocalRoot).Where(p => SlotName(p).Equals(name, PathCase)).ToArray())
             {
                 var full = Path.GetFullPath(path);
-                if (!full.StartsWith(local, StringComparison.OrdinalIgnoreCase) || InInstall(full)) { continue; }
+                if (!full.StartsWith(local, PathCase) || InInstall(full)) { continue; }
                 File.Delete(full); deleted++;
                 // Каталог слота удаляется, только если в нём больше ничего нет.
-                if (Path.GetDirectoryName(full) is { } folder && !folder.Equals(Path.TrimEndingDirectorySeparator(LocalRoot), StringComparison.OrdinalIgnoreCase)
+                if (Path.GetDirectoryName(full) is { } folder && !folder.Equals(Path.TrimEndingDirectorySeparator(LocalRoot), PathCase)
                     && !Directory.EnumerateFileSystemEntries(folder).Any())
                 { Directory.Delete(folder); }
             }
@@ -102,7 +107,7 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         if (Directory.Exists(originalRoot))
         {
             var hidden = Hidden();
-            added = [.. Slots(Path.GetFullPath(originalRoot)).Where(p => SlotName(p).Equals(name, StringComparison.OrdinalIgnoreCase))
+            added = [.. Slots(Path.GetFullPath(originalRoot)).Where(p => SlotName(p).Equals(name, PathCase))
                 .Select(Path.GetFullPath).Where(hidden.Add)];
             if (added.Length > 0) { Directory.CreateDirectory(LocalRoot); File.AppendAllLines(HiddenPath, added); }
         }
@@ -111,15 +116,17 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
 
     private HashSet<string> Hidden()
     {
-        try { return new(File.Exists(HiddenPath) ? File.ReadAllLines(HiddenPath).Where(line => line.Length > 0) : [], StringComparer.OrdinalIgnoreCase); }
+        try { return new(File.Exists(HiddenPath) ? File.ReadAllLines(HiddenPath).Where(line => line.Length > 0) : [], PathComparer); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        { Console.WriteLine("Каталог " + HiddenPath + ": " + e.Message); return new(StringComparer.OrdinalIgnoreCase); }
+        { Console.WriteLine("Каталог " + HiddenPath + ": " + e.Message); return new(PathComparer); }
     }
 
     private static IEnumerable<string> Slots(string root) =>
         Directory.EnumerateFiles(root).Where(p => Path.GetFileName(p).StartsWith("Current", StringComparison.OrdinalIgnoreCase)
                 || Path.GetExtension(p).Equals(".xrg", StringComparison.OrdinalIgnoreCase))
-            .Concat(Directory.EnumerateDirectories(root).Select(d => Path.Combine(d, "gamestate.xrg"))).Where(File.Exists);
+            .Concat(Directory.EnumerateDirectories(root).Select(d => DataPath.Find(d, SlotFile)).OfType<string>()).Where(File.Exists);
+
+    private const string SlotFile = "gamestate.xrg";
 
     private static DateTime ModifiedUtc(string path)
     {
@@ -159,11 +166,12 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         var device = name.ToUpperInvariant();
         if (device is "CON" or "PRN" or "AUX" or "NUL" || device.Length == 4 && device[..3] is "COM" or "LPT" && device[3] is >= '1' and <= '9')
         { throw new RemakeException("REMAKE_RESERVEDNAME", name); }
-        var destination = Path.GetFullPath(Path.Combine(LocalRoot, name, "gamestate.xrg"));
+        var destination = Path.GetFullPath(Path.Combine(LocalRoot, name, SlotFile));
         // Имя из одних точек увело бы слот из его каталога.
-        if (!Path.TrimEndingDirectorySeparator(LocalRoot).Equals(Path.GetDirectoryName(Path.GetDirectoryName(destination)), StringComparison.OrdinalIgnoreCase))
+        if (!Path.TrimEndingDirectorySeparator(LocalRoot).Equals(Path.GetDirectoryName(Path.GetDirectoryName(destination)), PathCase))
         { throw new RemakeException("REMAKE_RESERVEDNAME", name); }
         if (InInstall(destination)) { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
-        return destination;
+        // Уже лежащий файл слота может называться в другом регистре.
+        return DataPath.Find(Path.GetDirectoryName(destination)!, SlotFile) ?? destination;
     }
 }

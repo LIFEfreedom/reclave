@@ -140,7 +140,7 @@ public sealed partial class PlayerPreferences
     public static PlayerPreferences Load(string path, string? originalDirectory = null, Action<string>? log = null)
     {
         var result = new PlayerPreferences { _originalDirectory = originalDirectory is null ? null : Path.GetFullPath(originalDirectory), Log = log };
-        if (originalDirectory is not null) { result.Read(Path.Combine(originalDirectory, "User.cfg")); }
+        if (originalDirectory is not null && Formats.DataFiles.DataPath.Find(originalDirectory, "User.cfg") is { } original) { result.Read(original); }
         result.Read(path);
         return result;
     }

@@ -218,7 +218,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
             Console.WriteLine("Режимы экрана не получены: " + e.Message);
         }
         _saveCatalog = new CampaignSaveCatalog(CampaignDefinition.Load(files.FindFile(@"Registry\Campaign.xrg")!),
-            Path.Combine(_sbz1, "Save"), _options.SaveRoot ?? Path.Combine(UserDirectory.Root, "Save"));
+            Reclave.Formats.DataFiles.DataPath.Find(_sbz1, "Save") ?? Path.Combine(_sbz1, "Save"), _options.SaveRoot ?? Path.Combine(UserDirectory.Root, "Save"));
         _frontend.RefreshSaves = RefreshSaves;
         if (_options.Menu) { _frontend.Open(_options.Intro ? "INTRO" : "MENU"); }
         _files = files;
