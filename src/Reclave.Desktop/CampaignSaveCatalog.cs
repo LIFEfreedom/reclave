@@ -118,8 +118,9 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
     /// <summary>
     /// Слот, куда пишет загруженная игра: <c>Save\&lt;имя&gt;</c>, как в оригинале (GW:100340F0). Локальный слот
     /// продолжается на месте; сохранение установки и старый слот ремейка <c>Имя-&lt;GUID&gt;</c> пишутся в него.
+    /// Имя уже есть на диске, поэтому годится любое, и «Игра» русского издания тоже.
     /// </summary>
-    public string LoadPath(string source) => NewPath(SlotName(source));
+    public string LoadPath(string source) => SlotPath(SlotName(source).Trim());
 
     /// <summary>
     /// Слот <c>Save\&lt;имя&gt;\gamestate.xrg</c> локального каталога, как в оригинале. Одноимённую игру он
@@ -130,11 +131,19 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         name = name.Trim();
         if (name.Length is 0 or > 24 || name.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not (' ' or '-' or '_')))
         { throw new ArgumentException("Имя игры должно содержать 1–24 латинских буквы, цифры, пробелы, '-' или '_'."); }
+        return SlotPath(name);
+    }
+
+    private string SlotPath(string name)
+    {
         // Имена устройств Windows (CON, NUL, COM1…) нельзя дать каталогу.
         var device = name.ToUpperInvariant();
         if (device is "CON" or "PRN" or "AUX" or "NUL" || device.Length == 4 && device[..3] is "COM" or "LPT" && device[3] is >= '1' and <= '9')
         { throw new ArgumentException("Имя «" + name + "» зарезервировано Windows."); }
         var destination = Path.GetFullPath(Path.Combine(LocalRoot, name, "gamestate.xrg"));
+        // Имя из одних точек увело бы слот из его каталога.
+        if (!Path.TrimEndingDirectorySeparator(LocalRoot).Equals(Path.GetDirectoryName(Path.GetDirectoryName(destination)), StringComparison.OrdinalIgnoreCase))
+        { throw new ArgumentException("Имя «" + name + "» не годится для каталога."); }
         var original = Path.TrimEndingDirectorySeparator(Path.GetFullPath(originalRoot)) + Path.DirectorySeparatorChar;
         if (destination.StartsWith(original, StringComparison.OrdinalIgnoreCase)) { throw new ArgumentException("Каталог ремейка находится внутри исходных сохранений."); }
         return destination;

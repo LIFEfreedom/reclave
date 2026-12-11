@@ -155,6 +155,31 @@ public sealed class CampaignSaveCatalogTests
         finally { Directory.Delete(root, true); }
     }
 
+    // ReviewV10 I-1: «Игра» is the default name of the Russian edition; its save was listed and did not load.
+    [Theory]
+    [InlineData("Игра")]
+    [InlineData("A name of more than twenty four letters")]
+    [InlineData("Ann's game (2)")]
+    public void ASaveOfTheInstallLoadsWhateverItsName(string name)
+    {
+        var root = Temporary();
+        try
+        {
+            var definition = CampaignTests.Definition(); var original = Path.Combine(root, "original"); var local = Path.Combine(root, "local");
+            var catalog = new CampaignSaveCatalog(definition, original, local);
+            CampaignSave.Save(Path.Combine(original, name, "gamestate.xrg"), definition.NewGame("Light", 1));
+            var entry = Assert.Single(catalog.Read());
+            Assert.Equal(name, entry.Name);
+            var slot = catalog.LoadPath(entry.Path);
+            Assert.Equal(Path.Combine(Path.GetFullPath(local), name, "gamestate.xrg"), slot);
+            CampaignSave.Save(slot, definition.NewGame("Light", 1));
+            Assert.Equal(slot, catalog.LoadPath(slot));
+            Assert.Equal([name, name], catalog.Read().Select(found => found.Name));
+            Assert.Throws<ArgumentException>(() => catalog.NewPath(name));
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
     [Fact]
     public void UnlockPersistsInLocalPreferencesAcrossRestart()
     {
