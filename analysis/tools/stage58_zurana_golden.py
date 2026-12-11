@@ -1,10 +1,9 @@
 """Стадии Zurana: исполнение GC:10083050, FPCW=0x27F, службы мира подменены."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, 'analysis/work/ai')
+import stand  # noqa: E402,F401
 from gcemu import GCEmu  # noqa: E402
 from unicorn.x86_const import UC_X86_REG_ESP  # noqa: E402
 

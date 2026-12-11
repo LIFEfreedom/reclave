@@ -1,7 +1,6 @@
 """Запрос позднего комбо: настоящие GC:100C3580/100C4140, фиктивный источник событий."""
-import sys
 
-sys.path.insert(0, 'analysis/work/ai')
+import stand  # noqa: E402,F401
 from gcemu import GCEmu  # noqa: E402
 from unicorn.x86_const import UC_X86_REG_ECX  # noqa: E402
 
