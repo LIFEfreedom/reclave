@@ -599,6 +599,27 @@ public sealed class MatchModeTests
         Assert.Equal(health, ann.Rpg.Attribute("health").Current);
     }
 
+    // ReviewV10 H-2: the golem's kill had no record, and the victim paid for it as for a suicide.
+    [Fact]
+    public void ACompanionsKillIsItsSummoners()
+    {
+        var (harness, game) = Start(Mode("DM"), [("Ann", "Light"), ("Bob", "Light")]);
+        using var _ = harness;
+        var golem = Golem(harness, Character(harness, game, 0));
+        harness.World.Send(game.Records[1].Object, new ObjectMessage(GameMessages.Damage, Sender: golem.Index,
+            Data: new DamageInfo(3000, DamageType.None)));
+        Assert.Equal((1, 0), (game.Records[1].Deaths, game.Records[1].Frags));
+        Assert.Equal(1, game.Records[0].Frags);
+    }
+
+    private static CharacterObject Golem(Harness harness, CharacterObject summoner)
+    {
+        var index = harness.World.Create("Player_Paladin", Matrix4x4.CreateTranslation(-60, 0, 0), summoner.Index);
+        summoner.Enlist(index, new Reclave.Game.Server.Rpg.RpgWeapon("staff", "staffsummon"));
+        harness.World.Simulate();
+        return Assert.IsType<CharacterObject>(harness.World[index]);
+    }
+
     [Fact]
     public void TeamKillCostsTheOwnTeamsGold()
     {

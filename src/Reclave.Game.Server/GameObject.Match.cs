@@ -60,7 +60,8 @@ public sealed partial class GameObject
             case ObjectMessages.ClientGameCommand when message.Data is string command:
                 return match.Command(message.Param0, command) ? 1 : 0;
             case GameMessages.CharacterKilled:
-                match.Killed(RecordOfSlot(message.Param0), message.Sender > 0 ? RecordOfObject(message.Sender) : null);
+                // A companion kills for its summoner, as it hits for it.
+                match.Killed(RecordOfSlot(message.Param0), message.Sender > 0 ? RecordOfObject(CampOf(message.Sender)) : null);
                 return 1;
             case GameMessages.DamageFilter:
                 // ReviewV9 G9-1: a companion hits for its summoner, so FRIENDLYFIRE spares the summoner's team.
