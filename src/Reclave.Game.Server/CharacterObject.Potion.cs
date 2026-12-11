@@ -365,16 +365,32 @@ public sealed partial class CharacterObject
             return;
         }
 
+        // 1014FC80: добыча шлёт 0x2002 с P0 = 0 — подбирается сразу, без задержки обмена.
+        PutOnGround(item, Index, 0);
+    }
+
+    /// <summary>
+    /// A mission item of a partner who left (decisions.md 69), taken as from the ground. One of a type
+    /// this hero already has lies down by him instead: a hero carries one of each, and the level may
+    /// need both.
+    /// </summary>
+    internal void TakeMissionItem(RpgItem item)
+    {
+        if (Rpg.FindItem(item.ItemType) is null) { TakeGroundItem(item, -1); }
+        else { PutOnGround(item); }
+    }
+
+    internal void PutOnGround(RpgItem item, int owner = -1, int delay = 40)
+    {
         var matrix = Matrix4x4.CreateTranslation(World.WorldMatrix(Index).Translation + new Vector3(0, 0, 16));
         // Добыча остаётся на месте смерти, в том числе над склоном.
         var keys = new RegistryNode("drop", "");
         keys.SetValue("CLASSNAME", "Item");
         keys.SetValue("FLAGS", "nofall");
-        var ground = World.Create(keys, matrix, Index);
+        var ground = World.Create(keys, matrix, owner);
         if (ground >= 0)
         {
-            // 1014FC80: добыча шлёт 0x2002 с P0 = 0 — подбирается сразу, без задержки обмена.
-            World.Send(ground, new ObjectMessage(GameMessages.GroundExchange, 0, Sender: Index, Data: item));
+            World.Send(ground, new ObjectMessage(GameMessages.GroundExchange, delay, Sender: Index, Data: item));
         }
     }
 

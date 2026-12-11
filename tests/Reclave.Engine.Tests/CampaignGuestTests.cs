@@ -437,4 +437,87 @@ public sealed class CampaignGuestTests
         harness.Frame(4);
         Assert.Equal(spent ? 3 : 2, game.CampaignPhase);
     }
+
+    // ReviewV10 H-4: the mission items of a player who left went with his body, and without the fuse of
+    // Mines_of_Ungard or a key the mission could only be started again.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheMissionItemsOfALeaverStayWithTheParty(bool hostHasOne)
+    {
+        using var harness = CampaignEquipmentTests.Harness(2);
+        var (game, heroes) = StartTogether(harness);
+        var (host, guest) = (heroes[0], heroes[1]);
+        foreach (var name in new[] { "pickup_key", "pickup_fuse" }) { Give(harness, guest, name); }
+        if (hostHasOne) { Give(harness, host, "pickup_key"); }
+        var own = host.Rpg.FindItem(0x184);
+
+        harness.Clients[1].Disconnect("bye");
+        Assert.True(harness.WaitFor(() => game.Records.Count == 1));
+        Assert.Null(harness.World[guest.Index]);
+        Assert.Equal("pickup_fuse", host.Rpg.FindItem(0x193)?.Name);
+        Assert.Equal("pickup_key", host.Rpg.FindItem(0x184)?.Name);
+        var ground = harness.World.Objects.OfType<ItemObject>().ToArray();
+        if (!hostHasOne) { Assert.Empty(ground); return; }
+
+        // Two doors, two keys: the second one lies by the hero, who cannot carry both.
+        Assert.Same(own, host.Rpg.FindItem(0x184));
+        var left = Assert.Single(ground);
+        Assert.Equal("pickup_key", left.Item?.Name);
+        Assert.InRange(System.Numerics.Vector3.Distance(left.Core.Position, host.Core.Position), 0, 32);
+    }
+
+    // What he brought or drinks is his: only the mission's items stay.
+    [Fact]
+    public void TheEquipmentOfALeaverGoesWithHim()
+    {
+        using var harness = CampaignEquipmentTests.Harness(2);
+        var (_, heroes) = StartTogether(harness);
+        Give(harness, heroes[1], "ammo_small");
+        harness.Clients[1].Disconnect("bye"); harness.Frame(4);
+        Assert.Null(heroes[0].Rpg.FindItem(0x110));
+        Assert.Empty(harness.World.Objects.OfType<ItemObject>());
+    }
+
+    // A dead partner cannot take them: they lie where the leaver stood.
+    [Fact]
+    public void WithNoLivingPartnerTheMissionItemsLieWhereTheLeaverStood()
+    {
+        using var harness = CampaignEquipmentTests.Harness(2);
+        var (game, heroes) = StartTogether(harness);
+        Give(harness, heroes[1], "pickup_key");
+        var place = heroes[1].Core.Position;
+        heroes[0].Die(-1, DamageType.None);
+        Assert.True(heroes[0].IsDead); Assert.Equal(2, game.CampaignPhase);
+        harness.World.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientLeft, 1));
+        var left = Assert.Single(harness.World.Objects.OfType<ItemObject>());
+        Assert.Equal("pickup_key", left.Item?.Name);
+        Assert.InRange(System.Numerics.Vector3.Distance(left.Core.Position, place), 0, 32);
+        Assert.Null(heroes[0].Rpg.FindItem(0x184));
+    }
+
+    private static void Give(Harness harness, CharacterObject hero, string name)
+    {
+        Assert.Equal(1, harness.World.Send(hero.Index, new ObjectMessage(GameMessages.ChangeItem, Data: name)));
+        Assert.Contains(hero.Rpg.Inventories.SelectMany(inventory => inventory.Items), item => item.Name == name);
+    }
+
+    private static (GameObject Game, CharacterObject[] Heroes) StartTogether(Harness harness)
+    {
+        harness.Load();
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        game.StartCampaign(CampaignEquipmentTests.Definition(), "light", 1);
+        harness.Load();
+        Assert.True(game.SelectCampaignChallenge(0, "mission"));
+        harness.Frame(0); harness.Load(); harness.Frame(4);
+        foreach (var client in harness.Clients) { client.GameCommand("cmd equipnext"); harness.Frame(4); }
+        Assert.True(harness.WaitFor(() => game.CampaignPhase == 12));
+        Assert.True(game.AdvanceCampaign(0, 12));
+        harness.Frame(0); harness.Load();
+        Assert.True(harness.WaitFor(() => !harness.World.PausedForLoading));
+        Assert.True(game.AdvanceCampaign(0, 9));
+        harness.Frame(4);
+        Assert.Equal(2, game.CampaignPhase);
+        return (game, [.. game.Records.Values.OrderBy(r => r.Client).Select(r => Assert.IsType<CharacterObject>(harness.World[r.Object]))]);
+    }
 }

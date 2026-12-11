@@ -1181,3 +1181,13 @@
     игры это не меняет: там импульс приходит уже после задержки. Тесты:
     `CampaignServerTests.TwoDeathsInARowLeaveTheCheckpointToTheLevelsScript`,
     `CampaignServerTests.AnotherCheckpointCancelsTheImpulseThatWaitsForTheDelay`.
+69. **Предметы заданий вышедшего игрока остаются в миссии** (ReviewV10 H-4, 2026-12-11). Ключи, части
+    заряда и прочие предметы `RpgPickups.xrg` (класс `pickup`) лежат у того, кто их подобрал, и исчезали
+    вместе с телом вышедшего: без запала в Mines_of_Ungard или без ключа миссию можно было только начать
+    заново. Теперь во время миссии их получает первый по номеру живой герой, с той же надписью и звуком,
+    что при подборе. Если предмет такого типа у него уже есть (две двери — два ключа), второй ложится
+    рядом с ним: двух одинаковых герой не носит и в оригинале. Если живых напарников нет, предметы
+    остаются там, где стоял вышедший. Оружие, броня, боеприпасы и зелья уходят с ним. Тесты:
+    `CampaignGuestTests.TheMissionItemsOfALeaverStayWithTheParty`,
+    `CampaignGuestTests.TheEquipmentOfALeaverGoesWithHim`,
+    `CampaignGuestTests.WithNoLivingPartnerTheMissionItemsLieWhereTheLeaverStood`.

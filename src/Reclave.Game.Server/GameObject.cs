@@ -287,6 +287,7 @@ public sealed partial class GameObject : ServerObject<GameState>
                     if (World[left.Object] is { } body)
                     {
                         if (body is CharacterObject { InCutscene: true } actor) { EndCutsceneOfLeaver(actor); }
+                        if (body is CharacterObject hero) { KeepMissionItems(hero); }
                         World.Destroy(body.Index);
                     }
                 }

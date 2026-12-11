@@ -36,6 +36,8 @@ public sealed class CampaignEquipmentTests
         *armour_level2 { *CLASSNAME armour_level1 *PRICE 150 *NUMITEMS 2 }
         *ammo_small { *RPGCLASS ammo *ITEMTYPE 0x110 *PRICE 10 *NUMITEMS 10 }
         *ammo_large { *CLASSNAME ammo_small *PRICE 20 *NUMITEMS 20 }
+        *pickup_key { *RPGCLASS pickup *ITEMTYPE 0x184 *FLAGS questitem+unselectable }
+        *pickup_fuse { *RPGCLASS pickup *ITEMTYPE 0x193 *FLAGS questitem+unselectable }
         """).Children);
 
     internal static CampaignDefinition Definition(bool noEquip = false, int threshold = 0, string music = "") => new(RegistryText.Parse($$"""

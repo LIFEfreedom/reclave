@@ -6,6 +6,7 @@ using Reclave.Engine.Server;
 using Reclave.Formats.Registry;
 using Reclave.Formats.Videos;
 using Reclave.Game.Characters;
+using Reclave.Game.Server.Rpg;
 
 namespace Reclave.Game.Server;
 
@@ -385,6 +386,20 @@ public sealed partial class GameObject
     public void SaveCampaign()
     {
         if (Campaign is not null && CampaignSavePath is { Length: > 0 } path) { CampaignSave.Save(path, Campaign.SaveFileState(DateTime.Now)); }
+    }
+
+    // Coop (decisions.md 69): the keys and parts of a hero who leaves the mission stay in it, with the first
+    // living hero or, when there is none, where the leaver stood.
+    private void KeepMissionItems(CharacterObject leaver)
+    {
+        if (Campaign is null || CampaignPhase != 2) { return; }
+        var heir = _records.Values.OrderBy(record => record.Client).Select(record => World[record.Object]).OfType<CharacterObject>()
+            .FirstOrDefault(hero => hero is { IsDestroyed: false, IsDead: false, IsSpectator: false });
+        foreach (var item in leaver.Rpg.Inventories.SelectMany(inventory => inventory.Items).OfType<RpgPickup>().ToArray())
+        {
+            leaver.Rpg.RemoveItem(item);
+            if (heir is not null) { heir.TakeMissionItem(item); } else { leaver.PutOnGround(item); }
+        }
     }
 
     internal void ActivateCheckpoint(CheckpointObject checkpoint)
