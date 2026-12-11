@@ -29,6 +29,11 @@ public sealed class ProceduralModelLimitTests
         return frame.Geometry;
     }
 
+    // ReviewV12 R12-3.
+    [Fact]
+    public void TheLeastSizeOfAnExplosionHasItsBounds() =>
+        Assert.Equal(65536, new ExplosionModel().BoundRadius(new ModelAnimation { Anim1 = short.MinValue }));
+
     [Theory]
     [InlineData("Sphere", "SEG=300,SID=300")]
     [InlineData("Sphere", "SEG=2000000000,SID=2000000000")]

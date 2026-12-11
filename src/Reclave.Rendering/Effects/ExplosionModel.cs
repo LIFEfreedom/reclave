@@ -28,7 +28,8 @@ public sealed class ExplosionModel : ProceduralModel
         AddSurface("ExplosionSmoke");
     }
 
-    public override float BoundRadius(in ModelAnimation animation) => Math.Abs(animation.Anim1) * 2f;
+    // As an int: Math.Abs throws for the least short, and a world or the host may send it.
+    public override float BoundRadius(in ModelAnimation animation) => Math.Abs((int)animation.Anim1) * 2f;
     public override Box3 Box(in ModelAnimation animation) => new(new Vector3(-BoundRadius(animation)), new Vector3(BoundRadius(animation)));
 
     public override void Render(ProceduralFrame frame, in ModelAnimation animation, in Matrix4x4 matrix)
