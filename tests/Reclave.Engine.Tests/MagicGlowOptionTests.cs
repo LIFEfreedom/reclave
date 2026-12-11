@@ -55,6 +55,17 @@ public sealed class MagicGlowOptionTests
         Assert.Equal((new Vector3(1, 2, 3), new Vector3(0.5f), 100f), Assert.Single(sink.Lights));
     }
 
+    // ReviewV10 R-6: the switch of the option in the renderer.
+    [Fact]
+    public void TheRendererDropsTheGlowWhenTheOptionIsOff()
+    {
+        var sink = new LightSink();
+        new SceneSettings { MagicGlow = false }.AddMagicGlow(sink, new Vector3(1, 2, 3), new Vector3(0.5f), 100);
+        Assert.Empty(sink.Lights);
+        new SceneSettings { MagicGlow = true }.AddMagicGlow(sink, new Vector3(1, 2, 3), new Vector3(0.5f), 100);
+        Assert.Equal((new Vector3(1, 2, 3), new Vector3(0.5f), 100f), Assert.Single(sink.Lights));
+    }
+
     private sealed class LightSink : IRenderSink
     {
         public List<(Vector3 Position, Vector3 Color, float Radius)> Lights { get; } = [];

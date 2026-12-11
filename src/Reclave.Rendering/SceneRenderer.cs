@@ -91,6 +91,12 @@ public sealed class SceneSettings
         AllyHighlight = preferences.AllyHighlight;
         MagicGlow = preferences.MagicGlow;
     }
+
+    /// <summary>The glow of magic goes to <paramref name="lights"/> as a light, or nowhere with the option off.</summary>
+    internal void AddMagicGlow(IRenderSink lights, Numerics.Vector3 position, Numerics.Vector3 color, float radius)
+    {
+        if (MagicGlow) { lights.AddLight(position, color, radius); }
+    }
 }
 
 /// <summary>
@@ -478,13 +484,8 @@ public sealed partial class SceneRenderer : IRenderSink, IClientPrecache, IDispo
     public void AddLight(Numerics.Vector3 position, Numerics.Vector3 color, float radius, bool force = false) =>
         _procedurals.Add(new ProceduralRequest(null, default, default, 1, new FlickerLight(position, color, radius), force));
 
-    public void AddMagicGlow(Numerics.Vector3 position, Numerics.Vector3 color, float radius)
-    {
-        if (_settings.MagicGlow)
-        {
-            AddLight(position, color, radius);
-        }
-    }
+    public void AddMagicGlow(Numerics.Vector3 position, Numerics.Vector3 color, float radius) =>
+        _settings.AddMagicGlow(this, position, color, radius);
 
     /// <summary>GC1015BB40: S_DROPSHADOW размер40, допуск40, затухание1300…1400 через время поверхности.</summary>
     public void AddDropShadow(Numerics.Vector3 position, float alpha)
