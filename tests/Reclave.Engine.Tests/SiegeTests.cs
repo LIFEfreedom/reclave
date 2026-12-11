@@ -126,6 +126,45 @@ public sealed class SiegeTests
         }
     }
 
+    // ReviewV10 W-5: a machine left in the middle of its charge froze there, and fired the next rider's
+    // first tick. GC:1005C620, 1005D050: it goes on by itself, and a controlled charge is let go with the rider.
+    [Theory]
+    [InlineData("0", 1, 1f)]
+    [InlineData("controlledcharge", 1, null)]
+    [InlineData("autocharge", 0, 0f)]
+    public void AMachineLeftInTheMiddleOfItsChargeGoesOnByItself(string flags, int shots, float? charge)
+    {
+        var world = new ServerWorld(TestWorld.ServerClasses(), TestWorld.Files(),
+            new ServerOptions { PauseUntilLoaded = false, Seed = 1 });
+        world.ChangeWorld("Siege", [
+            TestWorld.Node("gun", ("CLASSNAME", "Emitter"), ("TARGETNAME", "gun"),
+                ("PARENT", "machine"), ("SPAWN", "Projectile"), ("VELOCITY", "100")),
+            TestWorld.Node("machine", ("CLASSNAME", "Siege"), ("TARGETNAME", "machine"),
+                ("EMITTER", "gun"), ("SIEGEFLAGS", flags),
+                ("CHARGEDURATION", "1"), ("RELEASEDURATION", "0.1"), ("RELOADDURATION", "0.1")),
+        ]);
+        var siege = Assert.IsType<SiegeObject>(world.FindRandom("machine"));
+        var emitter = Assert.IsType<EmitterObject>(world[siege.Emitter]);
+        var first = Character(world, "0,0,1");
+        world.Send(first.Index, new ObjectMessage(GameMessages.Mount, siege.Index));
+        first.ProcessControl(ControlRecord.Buttons(ControlButtons.Attack));
+        for (var tick = 0; tick < 5; tick++) { world.Simulate(); }
+        Assert.Equal(1, siege.State.SiegePhase);
+        first.ProcessControl(ControlRecord.Buttons(ControlButtons.Attack | ControlButtons.Attack2));
+        Assert.Equal(-1, siege.Rider);
+
+        for (var tick = 0; tick < 60; tick++) { world.Simulate(); }
+        Assert.Equal(shots, emitter.TotalEmitted);
+        if (charge is { } full) { Assert.Equal(full, siege.State.SiegeReleaseCharge); }
+        else { Assert.InRange(siege.State.SiegeReleaseCharge, 0.01f, 0.9f); }
+
+        var second = Character(world, "0,20,1");
+        world.Send(second.Index, new ObjectMessage(GameMessages.Mount, siege.Index));
+        Assert.Equal(second.Index, siege.Rider);
+        for (var tick = 0; tick < 60; tick++) { world.Simulate(); }
+        Assert.Equal(shots, emitter.TotalEmitted);
+    }
+
     [Fact]
     public void HoldingAttackCompletesTheChargeWithoutAnotherButtonRecord()
     {

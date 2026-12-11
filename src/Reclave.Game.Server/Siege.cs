@@ -169,9 +169,9 @@ public sealed class SiegeObject : HookObject
             }
 
             Center();
-            return;
         }
 
+        // GC:1005C620: the charge, the release and the reload go on without a rider too.
         switch (State.SiegePhase)
         {
             case 1:
@@ -211,6 +211,7 @@ public sealed class SiegeObject : HookObject
 
     protected override void OnDestroy()
     {
+        State.SiegePhase = 0;
         Unmount(notifyRider: true);
         base.OnDestroy();
     }
@@ -236,6 +237,9 @@ public sealed class SiegeObject : HookObject
 
     private void Unmount(bool notifyRider)
     {
+        // GC:1005D050: with the rider a controlled charge is let go.
+        if (State.SiegePhase == 1 && _flags.HasFlag(SiegeFlags.ControlledCharge)) { BeginRelease(); }
+
         var rider = Rider;
         _rider = ObjectReference.None;
         State.SiegeRider = 0;
