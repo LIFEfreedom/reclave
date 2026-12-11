@@ -39,7 +39,16 @@ $lines = @{}
 $runs = @()
 foreach ($project in $projects) {
     $output = Join-Path $ResultsDirectory $project
-    if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Recurse -Force }
+    # Прежний отчёт удаляется целиком, но только отчёт: папка с меткой этого скрипта или с его tests.trx.
+    $mark = Join-Path $output '.coverage'
+    if ((Test-Path -LiteralPath $output) -and @(Get-ChildItem -LiteralPath $output -Force).Count -gt 0) {
+        if (!(Test-Path -LiteralPath $mark) -and !(Test-Path -LiteralPath (Join-Path $output 'tests.trx'))) {
+            throw "$output is not a coverage report of this script; remove it yourself or choose another -ResultsDirectory"
+        }
+        Remove-Item -LiteralPath $output -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $output | Out-Null
+    Set-Content -LiteralPath $mark -Value 'tests/coverage.ps1'
     $arguments = @('test', (Join-Path $PSScriptRoot $project), '-c', $Configuration,
         '--settings', $settings, '--collect', 'XPlat Code Coverage',
         '--results-directory', $output, '--logger', 'trx;LogFileName=tests.trx')
