@@ -105,7 +105,7 @@ public class UdpTests
     [Fact]
     public void AMessageOverTheLimitClosesTheConnection()
     {
-        using var pair = new Pair(new LiteNetLibOptions { MaxMessage = 1000 });
+        using var pair = new Pair(new LiteNetLibOptions { MaxMessage = 1000 }, new LiteNetLibOptions());
         Assert.True(pair.Client.TrySend(Message(1, 900)));
         Assert.True(pair.Client.TrySend(Message(2, 2000)));
         var received = new List<int>();
@@ -115,6 +115,18 @@ public class UdpTests
             return pair.Server.State == LinkState.Closed;
         }), $"the server's end is {pair.Server.State}");
         Assert.Equal([1], received);
+        Assert.True(Wait(pair, () => pair.Client.State == LinkState.Closed), $"the client is {pair.Client.State}");
+    }
+
+    // ReviewV12 F12-4: such a message threw out of the sender's frame.
+    [Fact]
+    public void AMessageTooLongToSendClosesTheConnection()
+    {
+        using var pair = new Pair(new LiteNetLibOptions { MaxMessage = 1000 }, new LiteNetLibOptions());
+        Assert.True(pair.Server.TrySend(Message(1, 1000)));
+        Assert.Equal(Message(1, 1000), Assert.Single(Receive(pair, pair.Client, 1, () => { })));
+        Assert.False(pair.Server.TrySend(Message(2, 9000)));
+        Assert.Equal(LinkState.Closed, pair.Server.State);
         Assert.True(Wait(pair, () => pair.Client.State == LinkState.Closed), $"the client is {pair.Client.State}");
     }
 

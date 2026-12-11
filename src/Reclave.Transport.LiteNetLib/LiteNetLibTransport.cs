@@ -529,6 +529,15 @@ internal sealed class LiteNetLibConnection(LiteNetLibEndpoint endpoint, LiteNetP
             return false;
         }
 
+        // ReviewV12 F12-4: LiteNetLib throws at a message of too many fragments, which would take the
+        // whole host down. The connection closes instead, as it does for an overlong one that came in.
+        if (message.Length > endpoint.Options.MaxMessage)
+        {
+            _state = LinkState.Closed;
+            endpoint.Manager.DisconnectPeer(peer);
+            return false;
+        }
+
         peer.SendWithDeliveryEvent(message, DeliveryMethod.ReliableOrdered, this);
         _sent++;
         endpoint.Manager.TriggerUpdate();
