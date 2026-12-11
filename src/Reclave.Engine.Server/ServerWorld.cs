@@ -1248,6 +1248,8 @@ public sealed class ServerWorld
         _posted.Clear();
         _sounds.Clear();
         _unsentSounds.Clear();
+        _netMessages.Clear(); // the objects they are for are gone; the console lines are for players, who stay
+        _unsentNetMessages.Clear();
         _classMessages.Clear();
         _unsentClassMessages.Clear();
         _names.Clear();
