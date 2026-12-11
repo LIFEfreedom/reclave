@@ -626,7 +626,8 @@ public sealed partial class PhysicsWorld
             return new Motion(Vector3.UnitX, 0, velocity);
         }
 
-        var angle = Math.Acos(turn.W);
+        // The matrices of a long turn drift from unit length, and past ±1 the arc cosine is NaN.
+        var angle = Math.Acos(Math.Clamp(turn.W, -1, 1));
         return new Motion(axis * (1 / MathF.Sqrt(axisSquared)), (float)((angle + angle) * 0.1591549430918953), velocity);
     }
 

@@ -13,6 +13,21 @@ namespace Reclave.Engine.Tests;
 /// </summary>
 public class PhysicsTests
 {
+    // ReviewV10 F-4: an hour of turning grew the matrix past unit length, and the speed became NaN.
+    [Fact]
+    public void ATurnOfDriftedMatricesHasASpeed()
+    {
+        var motion = PhysicsWorld.MotionTo(Matrix4x4.CreateRotationZ(0.1f), Matrix4x4.CreateRotationZ(0.2f) * 1.00001f);
+        Assert.InRange(motion.RotationSpeed, 0, 1);
+        for (var step = 0; step < 64; step++)
+        {
+            var drifted = Matrix4x4.CreateRotationZ(step * 0.1f) * (1 + (step * 0.0001f));
+            drifted.M44 = 1;
+            var turn = PhysicsWorld.MotionTo(drifted, Matrix4x4.CreateRotationX(0.003f) * drifted);
+            Assert.False(float.IsNaN(turn.RotationSpeed), $"step {step}");
+        }
+    }
+
     private const string Box = "BOX,8,8,8,0,0,0";
 
     [Fact]
