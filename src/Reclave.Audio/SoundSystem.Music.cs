@@ -140,7 +140,9 @@ public sealed partial class SoundSystem
     private void CloseMusic()
     {
         _musicClosing.Set();
-        if (!_musicThread.Join(5000)) { throw new InvalidOperationException("Audio: музыкальный поток не завершился."); }
+        // Как у декодера звуков: застрявший фоновый поток не прерывает закрытие игры, и его голоса
+        // остаются при нём.
+        if (!_musicThread.Join(5000)) { Log?.Invoke("Audio: музыкальный поток не завершился."); return; }
         _musicClosing.Dispose();
         foreach (var pair in _musicVoices.Values) { pair.Close(); }
         _musicVoices.Clear();

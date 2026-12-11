@@ -29,8 +29,9 @@ internal sealed class PcmStreamingWorker : IDisposable
     {
         Volatile.Write(ref _closing, true);
         _wake.Set();
-        if (!_thread.Join(5000)) { throw new InvalidOperationException("Audio: декодер не завершился."); }
-        _wake.Dispose();
+        // Фоновый поток, застрявший в чтении диска, кончится вместе с процессом; исключение здесь
+        // прервало бы закрытие игры. Событие остаётся ему: оно ещё понадобится.
+        if (_thread.Join(5000)) { _wake.Dispose(); }
     }
 
     private void Run()
