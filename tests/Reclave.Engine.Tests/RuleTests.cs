@@ -1640,6 +1640,13 @@ public partial class RuleTests
         throw new InvalidOperationException("Cannot find the repository root above " + AppContext.BaseDirectory);
     }
 
+    // All of the offenders in the message: xunit cuts a long collection or string short.
+    private static void AssertNone(IEnumerable<string> offenders)
+    {
+        var all = offenders.Order(StringComparer.Ordinal).ToList();
+        Assert.True(all.Count == 0, string.Join(Environment.NewLine, all));
+    }
+
     // Our assemblies an assembly references, directly or through others.
     private static IEnumerable<Assembly> Below(Assembly assembly)
     {
@@ -1720,35 +1727,35 @@ public partial class RuleTests
         || owner == "System.Security.Cryptography.RandomNumberGenerator"
         || (owner == "System.Random" && member.IsConstructor && member.GetParameters().Length == 0);
 
-    // Calls the scan forgives, each with its reason: a save file stamps the user's wall clock,
-    // and that stamp never feeds the simulation back.
+    // Calls the scan forgives, each with its reason — the one call, not all its method makes (ReviewV12
+    // T12-7): a save file stamps the user's wall clock, and that stamp never feeds the simulation back.
     private static readonly HashSet<string> SharedStateExcuses =
     [
-        "Reclave.Game.Server.GameObject.SaveCampaign",
+        "Reclave.Game.Server.GameObject.SaveCampaign -> System.DateTime.get_Now",
         // ReviewV3 №184: очередь loopback берёт общий пул, но не разделяет его: байты копируются
         // внутрь при постановке и наружу при чтении, возврат — после копии наружу, арендованный
         // массив очередь не покидает, непрочитанные остатки забирает GC (двойного возврата нет).
-        "Reclave.Transport.LoopbackQueue.TryEnqueue",
-        "Reclave.Transport.LoopbackQueue.TryDequeue",
+        "Reclave.Transport.LoopbackQueue.TryEnqueue -> System.Buffers.ArrayPool`1.get_Shared",
+        "Reclave.Transport.LoopbackQueue.TryDequeue -> System.Buffers.ArrayPool`1.get_Shared",
         // ReviewV9 I9-3: the waits of the network layer (HelloWait, LoadTimeout, SendStall, the rcon
         // lock) are real seconds by design; they close sessions, the tick never reads them, and the
         // tests give their own clock (ServerNetworkOptions.Clock).
-        "Reclave.Engine.Server.ServerNetwork..ctor",
-        "Reclave.Engine.Server.ServerNetwork.get_Now",
+        "Reclave.Engine.Server.ServerNetwork..ctor -> System.Diagnostics.Stopwatch.StartNew",
+        "Reclave.Engine.Server.ServerNetwork.get_Now -> System.Diagnostics.Stopwatch.get_Elapsed",
         // The number a client has to send back must be unguessable; the simulation never sees it.
-        "Reclave.Engine.Server.ServerNetwork.Challenge",
+        "Reclave.Engine.Server.ServerNetwork.Challenge -> System.Security.Cryptography.RandomNumberGenerator.GetBytes",
         // The name of a temporary file beside the one being written.
-        "Reclave.Engine.PlayerPreferences.Save",
-        "Reclave.Formats.Registry.CampaignSave.Save",
+        "Reclave.Engine.PlayerPreferences.Save -> System.Guid.NewGuid",
+        "Reclave.Formats.Registry.CampaignSave.Save -> System.Guid.NewGuid",
         // The name a player without one gets, once, in the window; it is saved with the settings.
-        "Reclave.Game.Client.FrontendWindow.OpenMultiplayer",
+        "Reclave.Game.Client.FrontendWindow.OpenMultiplayer -> System.Random..ctor",
     ];
 
     /// <summary>Rule 4b: nothing scanned takes a shared clock or pool; anything the IL walk cannot resolve fails loudly.</summary>
     [Fact]
     public void RuntimeTakesNoSharedClocksOrPools() =>
-        Assert.Equal("", string.Join('\n', SharedStateUsers(Runtime.Concat([typeof(Protocol.NetWriter).Assembly, typeof(Formats.Registry.RegistryNode).Assembly, typeof(Transport.IConnection).Assembly]).SelectMany(assembly => assembly.GetTypes()).Where(type => !IsCoverageTracker(type)))
-            .Where(user => !SharedStateExcuses.Contains(user.Split(" -> ")[0]))));
+        AssertNone(SharedStateUsers(Runtime.Concat([typeof(Protocol.NetWriter).Assembly, typeof(Formats.Registry.RegistryNode).Assembly, typeof(Transport.IConnection).Assembly]).SelectMany(assembly => assembly.GetTypes()).Where(type => !IsCoverageTracker(type)))
+            .Where(user => !SharedStateExcuses.Contains(user)));
 
     // tests/coverage.ps1 runs the tests over assemblies coverlet has rewritten: it adds a tracker
     // type to each, whose WriteHits and WriteLog stamp its log with DateTime.UtcNow. The tracker is
