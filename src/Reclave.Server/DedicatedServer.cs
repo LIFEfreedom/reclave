@@ -144,7 +144,15 @@ internal sealed class DedicatedServer : IDisposable
     }
 
     /// <summary>Waits for <see cref="Run"/> to have said its goodbyes, at most <paramref name="timeout"/>.</summary>
-    public bool WaitStopped(TimeSpan timeout) => _stopped.Wait(timeout);
+    public bool WaitStopped(TimeSpan timeout)
+    {
+        try { return _stopped.Wait(timeout); }
+        catch (ObjectDisposedException)
+        {
+            // A signal that came as the process was leaving: the server went before the wait began.
+            return true;
+        }
+    }
 
     /// <summary>
     /// One frame after <paramref name="seconds"/> of real time: the posted commands, then what the

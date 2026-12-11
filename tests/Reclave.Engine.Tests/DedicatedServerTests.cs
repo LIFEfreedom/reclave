@@ -88,6 +88,16 @@ public class DedicatedServerTests
         }
     }
 
+    // ReviewV12 C12-10: the handler of a closing terminal waited for an event already disposed.
+    [Fact]
+    public void ASignalAfterTheServerWentNeitherThrowsNorWaits()
+    {
+        var server = Make(new ServerNetworkOptions(), out _, out _);
+        server.Dispose();
+        server.Post("quit");
+        Assert.True(server.WaitStopped(TimeSpan.FromSeconds(10)));
+    }
+
     [Fact]
     public void TheConsoleAndRconChangeTheWorldWithAndWithoutPlayersAndPauseIt()
     {
