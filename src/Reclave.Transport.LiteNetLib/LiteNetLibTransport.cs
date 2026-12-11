@@ -209,13 +209,18 @@ internal sealed class LiteNetLibEndpoint : IDisposable
             {
                 // ReviewV7 N7-2: a full pending queue refuses at the door instead of queueing without
                 // limit; ReviewV6 #269: one address (one /64 of a foreign IPv6 host) must not fill it either.
+                // ReviewV11 F11-2: the library's own refusal is reliable — a peer kept for ten seconds
+                // and some thirty packets to an address that may be forged. One packet does: a client
+                // it did not reach asks again and is refused again.
                 var group = GroupOf(request.RemoteEndPoint.Address);
-                if (!Admits(group)) { request.Reject(); return; }
-                // AcceptIfKey hands back the peer: its address is known only here, before the handshake.
-                if (request.AcceptIfKey(Options.Key) is { } peer)
+                if (!Admits(group) || !request.Data.TryGetString(out var key) || key != Options.Key)
                 {
-                    Hold(peer.Id, request.RemoteEndPoint, group);
+                    request.RejectForce(new byte[1]); // without data it would say nothing at all
+                    return;
                 }
+
+                // Accept hands back the peer: its address is known only here, before the handshake.
+                Hold(request.Accept().Id, request.RemoteEndPoint, group);
             }
             else
             {

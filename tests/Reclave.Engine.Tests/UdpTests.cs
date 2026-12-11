@@ -429,6 +429,31 @@ public class UdpTests
         }
     }
 
+    // ReviewV11 F11-2: a refused request whose sender never answers (its address is forged) got the
+    // refusal again and again for ten seconds.
+    [Fact]
+    public void ARefusalIsOnePacket()
+    {
+        using var listener = new LiteNetLibListener(0, IPAddress.Loopback, new LiteNetLibOptions { Key = "another program" });
+        using var ear = new System.Net.Sockets.UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        using var connector = new LiteNetLibConnector((IPEndPoint)ear.Client.LocalEndPoint!);
+        ear.Client.ReceiveTimeout = 10_000;
+        IPEndPoint? from = null;
+        var request = ear.Receive(ref from);
+        using var forged = new System.Net.Sockets.UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        forged.Send(request, new IPEndPoint(IPAddress.Loopback, listener.Port));
+        var answers = 0;
+        var watch = Stopwatch.StartNew();
+        while (watch.Elapsed.TotalSeconds < 2)
+        {
+            listener.Poll();
+            while (forged.Available > 0) { forged.Receive(ref from); answers++; }
+            Thread.Sleep(1);
+        }
+
+        Assert.Equal(1, answers);
+    }
+
     // ReviewV6 #269: one address (many ports) must not fill the pending queue on its own.
     [Fact]
     public void PendingAcceptsPerAddressStayBounded()
