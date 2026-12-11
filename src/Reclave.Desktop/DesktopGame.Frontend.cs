@@ -27,11 +27,14 @@ internal sealed partial class DesktopGame
             client.Registry.GetInt(ClientRegistry.Main, "CAMPAIGNPHASE"), ready)) { RefreshSaves(); }
     }
 
-    private void RefreshSaves()
+    private void RefreshSaves() => ReadSaves();
+
+    private IReadOnlyList<CampaignSaveEntry> ReadSaves()
     {
         var saves = _saveCatalog!.Read();
         _frontend!.SetSaves(saves, _saveCatalog.Error);
         if (_saveCatalog.Error.Length > 0) { Console.WriteLine("Каталог сохранений: " + _saveCatalog.Error); }
+        return saves;
     }
 
     private void HandleFrontend(KeyboardState keys, MouseState mouse)
@@ -127,8 +130,7 @@ internal sealed partial class DesktopGame
                 case "load":
                     StartMenuCampaign(action.Argument, null); break;
                 case "continue":
-                    RefreshSaves(); var saves = _saveCatalog!.Read();
-                    if (saves.FirstOrDefault(save => !save.Broken) is not { Path.Length: > 0 } latest) { _frontend!.Error = _frontend.Format("§LREMAKE_NOSAVES"); }
+                    if (ReadSaves().FirstOrDefault(save => !save.Broken) is not { Path.Length: > 0 } latest) { _frontend!.Error = _frontend.Format("§LREMAKE_NOSAVES"); }
                     else { StartMenuCampaign(latest.Path, null); }
                     break;
                 case "delete":
