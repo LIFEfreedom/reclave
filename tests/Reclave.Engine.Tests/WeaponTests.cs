@@ -595,6 +595,30 @@ public sealed class WeaponTests
         Assert.Equal(70, character.State.Mana);
     }
 
+    // ReviewV10 H-10: the golem appeared SUMMON_MAXRANGE ahead whatever stood there, behind a wall too.
+    // GC:100C27F0: SUMMON_MARGIN before the first obstacle, and not at all nearer than SUMMON_MINRANGE.
+    [Theory]
+    [InlineData(1000, 0, 120f)]
+    [InlineData(100, 0, 70f)]
+    [InlineData(100, 60, null)]
+    public void ACompanionAppearsBeforeTheWall(int wall, int from, float? at)
+    {
+        var (world, player, character) = Harness([
+            TestWorld.Node("weapon_staff", ("RPGCLASS", "staffsummon"), ("ITEMTYPE", "0"), ("SUMMON", "golem"),
+                ("SUMMON_MANACOST", "40"), ("SUMMON_THRESHOLD", "0.05"), ("SUMMON_DELAY", "0.05"), ("SUMMON_MAXCOMPISAR", "1"),
+                ("SUMMON_MINRANGE", "50"), ("SUMMON_MAXRANGE", "150"), ("SUMMON_MARGIN", "30")),
+        ], [TestWorld.Node("golem", ("CLASSNAME", "Null"))], wall, ("WEAPON_STAFF", ""));
+        Assert.True(world.Physics.Place(character.Index, Matrix4x4.CreateTranslation(from, 0, 1)));
+        for (var tick = 0; tick < 10; tick++) { Send(world, player, ControlButtons.Attack); }
+        for (var tick = 0; tick < 20; tick++) { Send(world, player, ControlButtons.None); }
+        var golem = world.Objects.SingleOrDefault(obj => obj.TemplateName == "golem");
+        Assert.Equal(at is null ? 100 : 60, character.State.Mana);
+        if (at is null) { Assert.Null(golem); return; }
+        var place = world.WorldMatrix(golem!.Index).Translation;
+        Assert.Equal(at.Value, place.X, 1f);
+        Assert.InRange(place.Z, 1, 10);
+    }
+
     private static (ServerWorld World, Player Player, CharacterObject Character) StaffShieldScene(
         string kind, (string Key, string Value)[]? keys = null)
     {
@@ -1261,12 +1285,12 @@ public sealed class WeaponTests
     }
 
     [Fact]
-    public void SummoningStaffShortPressAttacksButLongHoldWithoutFloorFails()
+    public void SummoningStaffShortPressAttacksButLongHoldBeforeAWallFails()
     {
         var (world, player, _) = Harness([
             TestWorld.Node("weapon_staff", ("RPGCLASS", "staffsummon"), ("ITEMTYPE", "0"),
                 ("ATTACK", "shot"), ("SUMMON", "Character"), ("SUMMON_THRESHOLD", "0.1"),
-                ("SUMMON_MAXRANGE", "400"), ("SUMMONFAIL", "Ext_Model")),
+                ("SUMMON_MINRANGE", "200"), ("SUMMON_MAXRANGE", "400"), ("SUMMONFAIL", "Ext_Model")),
         ], ("WEAPON_STAFF", ""));
 
         Press(world, player);

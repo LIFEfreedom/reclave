@@ -750,10 +750,25 @@ public sealed partial class CharacterObject
 
         var aim = AimMatrix();
         var forward = new Vector3(aim.M11, aim.M12, aim.M13);
-        var distance = Math.Max(weapon.SummonMinimumRange, weapon.SummonMaximumRange);
+        // GC:100C27F0: the margin before whatever stands ahead, no nearer than the least range, and down
+        // from there to the ground. A refusal shows its effect at the obstacle.
+        var distance = weapon.SummonMaximumRange - weapon.SummonMargin;
+        var obstacle = CollisionInfo.Create();
+        if (World.Physics.IntersectLine(aim.Translation, aim.Translation + (forward * distance), CollisionFlags.Projectile,
+                CollisionFlags.World | CollisionFlags.PhysModel | CollisionFlags.PhysObject | CollisionFlags.Character,
+                MediumFlags.Solid | MediumFlags.PhysSolid, Index, true, ref obstacle) && obstacle.IsHit)
+        {
+            distance = Vector3.Distance(aim.Translation, obstacle.Point) - weapon.SummonMargin;
+            if (distance < weapon.SummonMinimumRange)
+            {
+                CreateEffect(weapon.SummonFail, EffectMatrix(obstacle.Point + (obstacle.Plane.Normal * 5), obstacle.Plane.Normal), Index);
+                return;
+            }
+        }
+
         var wanted = aim.Translation + (forward * distance);
         var hit = CollisionInfo.Create();
-        if (!World.Physics.IntersectLine(wanted + (Vector3.UnitZ * distance), wanted - (Vector3.UnitZ * distance * 2),
+        if (!World.Physics.IntersectLine(wanted, wanted - (Vector3.UnitZ * weapon.SummonMaximumRange * 2),
                 CollisionFlags.None, CollisionFlags.World | CollisionFlags.PhysModel,
                 MediumFlags.Solid | MediumFlags.PhysSolid, Index, true, ref hit) || !hit.IsHit)
         {
@@ -766,7 +781,7 @@ public sealed partial class CharacterObject
             return;
         }
 
-        var matrix = EffectMatrix(hit.Point + (hit.Plane.Normal * weapon.SummonMargin), forward);
+        var matrix = EffectMatrix(hit.Point + (Vector3.UnitZ * 5), forward with { Z = 0 });
         var companion = World.Create(weapon.Summon, matrix, Index);
         if (companion < 0)
         {
