@@ -375,7 +375,7 @@ public sealed class ResourceManager
         {
             return read();
         }
-        catch (Exception e) when (e is InvalidDataException or IOException or EndOfStreamException)
+        catch (Exception e) when (e is InvalidDataException or IOException or UnauthorizedAccessException)
         {
             Log?.Invoke($"Resource skipped ({typeof(T).Name}): {e.Message}");
             return null;
