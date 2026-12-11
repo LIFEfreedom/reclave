@@ -8,6 +8,7 @@ internal sealed class FlareRenderer(GraphicsDevice device) : IDisposable
 {
     private readonly SpriteBatch _sprites = new(device);
     private OpenGlDepth? _depth;
+    private RenderTargetBinding[] _targets = [];
 
     /// <summary>Куда уходят коды чужих ошибок GL и своя ошибка чтения глубины, по разу.</summary>
     public Action<string>? Log { get; set; }
@@ -16,7 +17,10 @@ internal sealed class FlareRenderer(GraphicsDevice device) : IDisposable
     {
         var drawn = 0;
         var viewport = device.Viewport;
-        var targets = device.GetRenderTargets();
+        // Into the kept array, not a new one a frame.
+        if (_targets.Length != device.RenderTargetCount) { _targets = new RenderTargetBinding[device.RenderTargetCount]; }
+        device.GetRenderTargets(_targets);
+        var targets = _targets;
         var targetHeight = targets.Length > 0 && targets[0].RenderTarget is RenderTarget2D target
             ? target.Height : device.PresentationParameters.BackBufferHeight;
         // ReviewV4 R4-5: an index loop — foreach over IReadOnlyList boxes the enumerator.
