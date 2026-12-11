@@ -9,6 +9,8 @@ public sealed class CheckpointObject : TriggerObject
 {
     private readonly Dictionary<string, List<SimpleMessage>> _messages = new(StringComparer.Ordinal);
     private ushort _dialogue;
+    // The sender of the impulse 1 that came during the delay after a revival; -1 when none waits.
+    private int _waitingSender = -1;
     public int Cost { get; private set; } = 50;
     public int ReactiveDelay { get; private set; } = 60;
     public bool IsActive { get; private set; }
@@ -81,11 +83,15 @@ public sealed class CheckpointObject : TriggerObject
         {
             if (message.Param0 == 1)
             {
-                if (message.Sender > 0) { Trigger(message.Sender); }
-                // ReviewV4 W4-4: Sender -1 (дефолт/не задан) — no-op, как у оригинала.
-                else if (message.Sender == 0) { TriggerParty(); }
+                // Coop (decisions.md 68): the level opens a spent checkpoint again by one impulse, 3.1 s after
+                // the first revival; a second one in the meantime prolongs the delay, so the impulse waits.
+                if (!IsActive && World.Tick <= ReactiveTick && message.Sender >= 0)
+                { _waitingSender = message.Sender; Core.Flags &= ~ObjectFlags.NoRefresh; }
+                else { Open(message.Sender); }
+                return 1;
             }
-            else if (IsActive) { Send("MSG_DEACTIVATE", ResolveDeactivator(message.Sender)); IsActive = false; }
+            _waitingSender = -1;
+            if (IsActive) { Send("MSG_DEACTIVATE", ResolveDeactivator(message.Sender)); IsActive = false; }
             return 1;
         }
         if (message.Code == 0x13C)
@@ -96,6 +102,23 @@ public sealed class CheckpointObject : TriggerObject
             return 1;
         }
         return base.OnMessage(message);
+    }
+
+    private void Open(int sender)
+    {
+        if (sender > 0) { Trigger(sender); }
+        // ReviewV4 W4-4: Sender -1 (дефолт/не задан) — no-op, как у оригинала.
+        else if (sender == 0) { TriggerParty(); }
+    }
+
+    protected override void OnRefresh()
+    {
+        base.OnRefresh();
+        if (_waitingSender < 0) { return; }
+        if (World.Tick <= ReactiveTick) { Core.Flags &= ~ObjectFlags.NoRefresh; return; }
+        var sender = _waitingSender;
+        _waitingSender = -1;
+        Open(sender);
     }
 
     // ReviewV5 #262 (W5-5): the original checkpoint handler (1006E760) turns a 0 sender
@@ -117,5 +140,6 @@ public sealed class CheckpointObject : TriggerObject
     {
         base.WriteSimulationState(writer);
         writer.Write(Cost); writer.Write(ReactiveDelay); writer.Write(IsActive); writer.Write(ReactiveTick); writer.Write(_dialogue);
+        writer.Write(_waitingSender);
     }
 }

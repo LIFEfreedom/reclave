@@ -1850,6 +1850,66 @@ public sealed class CampaignServerTests
         harness.Frame(); Assert.Equal(3, game.CampaignPhase); Assert.Equal(-1, game.LevelResult);
     }
 
+    // ReviewV10 W-3: the levels open a spent checkpoint again themselves, by one impulse of a path that the
+    // revival starts (ch_cam, 3.1 s). A second death in the meantime moved the delay past that impulse.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(20)]
+    [InlineData(59)]
+    public void TwoDeathsInARowLeaveTheCheckpointToTheLevelsScript(int gap)
+    {
+        using var harness = Create(clients: 2);
+        var (game, actors, checkpoint) = CheckpointWithItsScript(harness);
+        actors[0].Die(-1, DamageType.None);
+        harness.Frame(gap);
+        actors[1].Die(-1, DamageType.None);
+        Assert.All(actors, actor => Assert.False(actor.IsDead));
+        Assert.All(game.Records.Values, record => Assert.Equal(ObjectReference.None, record.Checkpoint));
+        harness.Frame(60);
+        Assert.False(checkpoint.IsActive);
+        harness.Frame(4);
+        Assert.True(checkpoint.IsActive);
+        Assert.All(game.Records.Values, record => Assert.Equal(checkpoint.Index, record.Checkpoint.Index));
+        Assert.Equal(80, game.PartyCoins);
+    }
+
+    // Another checkpoint reached during the delay is the active one: the waiting impulse must not take it over.
+    [Fact]
+    public void AnotherCheckpointCancelsTheImpulseThatWaitsForTheDelay()
+    {
+        using var harness = Create(clients: 2);
+        var (game, actors, first) = CheckpointWithItsScript(harness);
+        var second = Assert.IsType<CheckpointObject>(harness.World[harness.World.Create(TestWorld.Node("second",
+            ("CLASSNAME", "Trigger_Checkpoint"), ("COST", "10"), ("ORIGIN", "80,0,0")))]);
+        actors[0].Die(-1, DamageType.None);
+        harness.Frame(50);
+        actors[1].Die(-1, DamageType.None);
+        harness.Frame(20); // The script's impulse has come and waits.
+        harness.World.Send(second.Index, new ObjectMessage(ObjectMessages.Impulse, 1, Sender: actors[0].Index));
+        Assert.True(second.IsActive);
+        harness.Frame(80);
+        Assert.True(second.IsActive); Assert.False(first.IsActive);
+        Assert.All(game.Records.Values, record => Assert.Equal(second.Index, record.Checkpoint.Index));
+    }
+
+    private static (GameObject Game, CharacterObject[] Actors, CheckpointObject Checkpoint) CheckpointWithItsScript(Harness harness)
+    {
+        var game = StartMission(harness, 1);
+        Assert.True(harness.WaitFor(() => !harness.World.PausedForLoading)); harness.Frame(4);
+        var actors = game.Records.Values.OrderBy(r => r.Client).Select(r => Assert.IsType<CharacterObject>(harness.World[r.Object])).ToArray();
+        Assert.Equal(2, actors.Length);
+        harness.World.Create(TestWorld.Node("ch_cam", ("CLASSNAME", "Attach"), ("TARGETNAME", "ch_cam"), ("ORIGIN", "0,0,50"),
+            ("FLAGS", "AutoReset"), ("TIMEDMESSAGE", "3.1;0x110;cptrg;1;")));
+        var checkpoint = Assert.IsType<CheckpointObject>(harness.World[harness.World.Create(TestWorld.Node("cptrg",
+            ("CLASSNAME", "Trigger_Checkpoint"), ("TARGETNAME", "cptrg"), ("COST", "10"), ("ORIGIN", "40,0,0"),
+            ("MSG_SPAWN0", "0x110;ch_cam;1;")))]);
+        game.State.CoinLimit = 100;
+        harness.World.Send(actors[0].Index, new ObjectMessage(GameMessages.AddCoins, 100));
+        harness.World.Send(checkpoint.Index, new ObjectMessage(ObjectMessages.Impulse, 1, Sender: actors[0].Index));
+        Assert.True(checkpoint.IsActive);
+        return (game, actors, checkpoint);
+    }
+
     [Theory]
     [InlineData(false, 1, 10)]
     [InlineData(true, 1, 10)]
