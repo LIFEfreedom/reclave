@@ -5,6 +5,23 @@ namespace Reclave.Engine.Tests;
 
 public sealed class PlayerPreferencesTests
 {
+    [Theory]
+    [InlineData("\"Ann\"")]
+    [InlineData("\"Ann")]
+    [InlineData("Ann = \"the Red\"")]
+    public void APlayerNameKeepsItsQuotesThroughASave(string name)
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            var preferences = new PlayerPreferences();
+            preferences.SetPlayerName(name);
+            preferences.Save(path);
+            Assert.Equal(name, PlayerPreferences.Load(path).PlayerName);
+        }
+        finally { File.Delete(path); }
+    }
+
     [Fact]
     public void ThePlayerNameIsTheSystemUserOrARandomPlayerAndSurvivesASave()
     {

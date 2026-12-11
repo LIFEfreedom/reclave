@@ -218,7 +218,8 @@ public sealed partial class PlayerPreferences
             var contents = line[(separator + 1)..].Trim().Trim('"');
             if (name == "REMAKE_PLAYERNAME")
             {
-                var player = CleanPlayerName(contents);
+                // Written as it is: quotes at its ends belong to the name (ReviewV10 F-5).
+                var player = CleanPlayerName(line[(separator + 1)..]);
                 if (player.Length > 0) { PlayerName = player; }
                 continue;
             }
