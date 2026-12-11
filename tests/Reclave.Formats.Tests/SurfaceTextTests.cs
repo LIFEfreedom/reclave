@@ -57,31 +57,26 @@ public sealed class SurfaceTextTests
     {
         // ReviewV9 F9-5: every keyframe split every value again - 4096 keyframes of 16 layers over
         // values of 4096 parts each were 5 * 10^8 parts. At the limit the layers' many parts cost
-        // about what the same keyframes of one-part layers cost.
+        // about what the same keyframes of one-part layers cost (a few times the bytes: the parts themselves) — counted in bytes, which do
+        // not depend on how busy the machine is.
         var many = EntityText.Parse(ManyParts(4096, 16));
         var one = EntityText.Parse(ManyParts(4096, 16, inLayers: false));
         Surface? surface = null;
-        TimeSpan Best(RegistryNode text)
+        long Allocated(RegistryNode text)
         {
-            var best = TimeSpan.MaxValue;
-            for (var run = 0; run < 3; run++)
-            {
-                var clock = System.Diagnostics.Stopwatch.StartNew();
-                surface = Assert.Single(SurfaceText.Read(text));
-                best = clock.Elapsed < best ? clock.Elapsed : best;
-            }
-
-            return best;
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            surface = Assert.Single(SurfaceText.Read(text));
+            return GC.GetAllocatedBytesForCurrentThread() - before;
         }
 
-        var floor = Best(one);
-        var elapsed = Best(many);
+        var floor = Allocated(one);
+        var bytes = Allocated(many);
 
         var frames = surface!.Sequences[0].KeyFrames;
         Assert.Equal(4096, frames.Count);
         Assert.All(frames[4095].Layers, layer => Assert.Equal(0xFF505050u, layer.Color));
         Assert.Equal([0.5f, 0.5f], frames[4095].Layers[15].Operations[0].Parameters);
-        Assert.True(elapsed < (floor * 3) + TimeSpan.FromMilliseconds(100), $"took {elapsed}, with one part a layer {floor}");
+        Assert.True(bytes < floor * 10, $"allocated {bytes}, with one part a layer {floor}");
     }
 
     // ReviewV10 F-1: the operations were outside the limit, and a value of one part was parsed again for
