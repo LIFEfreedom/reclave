@@ -34,6 +34,7 @@ public sealed partial class SceneRenderer
         foreach (var file in _bspFiles.Values) { file?.Pages.Dispose(); }
         _bspFiles.Clear(); _skies.Clear(); _unknown.Clear();
         _portalView = null; _portalModel = null; _portalBoxes.Clear();
+        _fogModel = null; _fogVolumes = null; _fogGeometry.Clear();
         _localModels.Clear(); _surfaceOverrides.Clear();
         _worldMesh = null; _sky = null; _world = null; _localModelWorldNumber = -1; _lightWorld = "";
         _instances.Clear(); _procedurals.Clear(); _billboards.Clear(); _stale.Clear();
