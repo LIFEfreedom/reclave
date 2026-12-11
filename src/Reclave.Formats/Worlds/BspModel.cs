@@ -252,10 +252,26 @@ public sealed class BspModel
             var seen = new HashSet<int> { 1 };
             var stack = new Stack<(int Node, int Depth)>();
             stack.Push((1, 0));
+
+            // ReviewV10 F-2: who walks the tree takes every face of every leaf it comes to, so ranges
+            // that overlap, or a leaf under many nodes, are billions of faces in a small file. In the
+            // game's 7428 models the leaves never list more faces than FACEINDICES holds.
+            long leafFaces = nodes[1].IsLeaf ? nodes[1].FaceCount : 0;
             void PushChild(int child, int depth)
             {
-                if (child == 0 || nodes[child].IsLeaf)
+                if (child == 0)
                 {
+                    return;
+                }
+
+                if (nodes[child].IsLeaf)
+                {
+                    leafFaces += nodes[child].FaceCount;
+                    if (leafFaces > faceIndices.Length)
+                    {
+                        throw new InvalidDataException($"The leaves list more faces than the {faceIndices.Length} FACEINDICES.");
+                    }
+
                     return;
                 }
 

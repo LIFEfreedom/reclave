@@ -281,20 +281,53 @@ public sealed class WorldTests
         Assert.Throws<InvalidDataException>(() => World.Read(file));
     }
 
-    // A world with caller-supplied BSP nodes over two planes (z = 212, then x = 0); every
-    // InnerNode below splits on plane 1 (x = 0). Node 0 is the solid leaf, medium 0 is air.
-    private static byte[] WorldWithNodes(params byte[][] nodes)
+    // ReviewV10 F-2: the leaves' ranges of FACEINDICES could overlap, or one leaf hang under many nodes,
+    // and the client linked every face of each: an .xw of 649 KB took 30 s.
+    [Theory]
+    [InlineData(1, 1, true)]
+    [InlineData(2, 2, false)]
+    public void Read_RejectsLeavesThatListMoreFacesThanThereAre(int first, int second, bool reads)
     {
+        using var file = DataFile.Read(new MemoryStream(WorldWithNodes(2, 2, [
+            LeafNode(),
+            InnerNode(front: 2, back: 3),
+            LeafNode(first, 0),
+            LeafNode(second, reads ? first : 0)])));
+        if (reads) { Assert.Equal(2, Assert.Single(World.Read(file).Models).FaceIndices.Count); return; }
+        Assert.Equal("The leaves list more faces than the 2 FACEINDICES.", Assert.Throws<InvalidDataException>(() => World.Read(file)).Message);
+    }
+
+    [Fact]
+    public void Read_RejectsALeafUnderManyNodes()
+    {
+        using var file = DataFile.Read(new MemoryStream(WorldWithNodes(2, 2, [
+            LeafNode(),
+            InnerNode(front: 2, back: 3),
+            InnerNode(front: 3, back: 0),
+            LeafNode(2, 0)])));
+        Assert.Throws<InvalidDataException>(() => World.Read(file));
+    }
+
+    private static byte[] WorldWithNodes(params byte[][] nodes) => WorldWithNodes(0, 0, nodes);
+
+    // A world with caller-supplied BSP nodes over two planes (z = 212, then x = 0); every
+    // InnerNode below splits on plane 1 (x = 0). Node 0 is the solid leaf, medium 0 is air. The faces
+    // are triangles, each with its own three VERTEXINDICES; FACEINDICES names the first one.
+    private static byte[] WorldWithNodes(int faces, int faceIndices, byte[][] nodes, int sharedIndices = 0)
+    {
+        var indices = sharedIndices > 0 ? sharedIndices : faces * 3;
         var model = TestNode.Dir(
             "BSPMODEL",
             0,
             TestNode.Leaf("VERSION", [], userData0: BspModel.Version),
-            TestNode.Leaf("VERTICES", [], userData0: 0),
-            TestNode.Leaf("VERTEXINDICES", [], userData0: 0),
+            TestNode.Leaf("VERTICES", Floats(0, 0, 212, 1, 0, 212, 0, 1, 212), userData0: 3),
+            TestNode.Leaf("VERTEXINDICES", Ints([.. Enumerable.Range(0, indices).Select(i => i % 3)]), userData0: indices),
             TestNode.Leaf("PLANES", Floats(0, 0, 1, -212, 1, 0, 0, 0), userData0: 2),
-            TestNode.Leaf("MAPPINGS", [], userData0: 0),
-            TestNode.Leaf("FACES", [], userData0: 0, userData1: 0x200),
-            TestNode.Leaf("SURFACES", [], userData0: 0),
+            TestNode.Leaf("MAPPINGS", Floats(0.25f, 0, 0, 0, 0, -0.25f, 0, 0), userData0: 1),
+            TestNode.Leaf("FACES", [.. Enumerable.Range(0, faces).SelectMany(i =>
+                (byte[])[.. Ints(-1, sharedIndices > 0 ? 0 : i * 3), .. Shorts(3, 0, 0, 0, 0, 0, 0, 0, 0, 0)])], userData0: faces, userData1: 0x200),
+            TestNode.Leaf("SURFACES", SurfaceBuilder.Surface("WALL", SurfaceFlags.Lighting, [[new TestLayer("WALL_TEX")]]), userData0: 1),
+            TestNode.Leaf("FACEINDICES", Ints(new int[faceIndices]), userData0: faceIndices),
             TestNode.Leaf("BSPNODES", [.. nodes.SelectMany(node => node)], userData0: nodes.Length),
             TestNode.Leaf("MEDIUMS", [.. Ints(0x103), .. Floats(0), .. Ints(0x8300), .. new byte[92]], userData0: 1));
         return DataFileBuilder.Build(
@@ -303,8 +336,8 @@ public sealed class WorldTests
             TestNode.Leaf("OBJECTATTRIBS", [.. Node("", "", 1), .. Node("CLASSNAME", "WORLDSPAWN", 0)], userData0: 1));
     }
 
-    private static byte[] LeafNode() =>
-        [.. Shorts(0, 0, 0, 0), .. Ints(0), .. Shorts(0, 0)];
+    private static byte[] LeafNode(int faces = 0, int firstFace = 0) =>
+        [.. Shorts(0, faces, 0, 0), .. Ints(firstFace), .. Shorts(0, 0)];
 
     private static byte[] InnerNode(int front, int back) =>
         [.. Shorts(1, front, back, 0), .. Ints(0), .. Shorts(0, 0)];
