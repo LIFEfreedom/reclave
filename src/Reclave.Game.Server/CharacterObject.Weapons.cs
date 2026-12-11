@@ -727,6 +727,14 @@ public sealed partial class CharacterObject
         _companions.Add((World.Reference(companion), weapon));
     }
 
+    /// <summary>A player's new body leads the companions of the old one, which have it as their owner by now.</summary>
+    internal void TakeCompanions(CharacterObject previous)
+    {
+        _companions.AddRange(previous._companions);
+        previous._companions.Clear();
+        PruneCompanions();
+    }
+
     private void FireCompanion(RpgWeapon weapon)
     {
         if (string.IsNullOrEmpty(weapon.Summon))

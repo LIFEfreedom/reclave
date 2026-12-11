@@ -798,7 +798,9 @@
     компаньонами отсекается, а попадание компаньона фильтр урона считает попаданием записи призывателя,
     так что к нему применяется `FRIENDLYFIRE`; убийство компаньоном — тоже убийство записи призывателя
     (ReviewV10 H-2). Снаряды и эффекты, которые ещё летят, когда игрок получает новое тело, переходят к
-    нему: их урон и убийства остаются за его записью (ReviewV11 H11-1).
+    нему: их урон и убийства остаются за его записью (ReviewV11 H11-1). Компаньон тоже служит новому
+    телу призывателя, а не нападает на него (ReviewV10 H-3; тест
+    `MatchModeTests.ACompanionKnowsItsSummonersNewBody`).
     Тесты `MatchModeTests.ACompanionFightsForItsSummoner`,
     `MatchModeTests.ACompanionsKillIsItsSummoners`,
     `MatchModeTests.ABlowThatLandsAfterTheShootersRespawnIsStillHis`.

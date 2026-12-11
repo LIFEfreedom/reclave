@@ -635,6 +635,26 @@ public sealed class MatchModeTests
         Assert.Equal((1, 0), (game.Records[2].Deaths, game.Records[2].Frags));
     }
 
+    // ReviewV10 H-3: the new body of the summoner had no companions, and his golem turned on him.
+    [Fact]
+    public void ACompanionKnowsItsSummonersNewBody()
+    {
+        var (harness, game) = Start(Mode("DM", ("NORESPAWN", "0")), [("Ann", "Light"), ("Bob", "Light")]);
+        using var _ = harness;
+        var golem = Golem(harness, Character(harness, game, 0));
+        for (var life = 0; life < 2; life++)
+        {
+            Rules(game).Respawn(game.Records[0]);
+            var ann = Character(harness, game, 0);
+            Assert.Same(ann, golem.Camp);
+            Assert.False(golem.Brain.Knowledge.Enemy(ann));
+            Assert.True(golem.Brain.Knowledge.Enemy(Character(harness, game, 1)));
+            var health = ann.State.Health;
+            harness.World.Send(ann.Index, new ObjectMessage(GameMessages.Damage, Sender: golem.Index, Data: new DamageInfo(10, DamageType.None)));
+            Assert.Equal(health, ann.State.Health);
+        }
+    }
+
     private static CharacterObject Golem(Harness harness, CharacterObject summoner)
     {
         var index = harness.World.Create("Player_Paladin", Matrix4x4.CreateTranslation(-60, 0, 0), summoner.Index);

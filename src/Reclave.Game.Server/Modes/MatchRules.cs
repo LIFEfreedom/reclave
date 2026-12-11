@@ -350,6 +350,7 @@ internal abstract partial class MatchRules
 
         var at = SpawnPosition(record);
         var previous = ObjectReference.None;
+        var previousBody = World[player.Object] as CharacterObject;
         if (World[player.Object] is { IsDestroyed: false } old && old.Index != ServerWorld.GameObjectIndex)
         {
             previous = World.Reference(old.Index);
@@ -369,6 +370,7 @@ internal abstract partial class MatchRules
         player.SetFlagsOf(index, GameObject.OwnFlags);
         // The old body's shots and effects still fly: their hits and kills are this record's.
         World.PassOwned(previous, index);
+        if (previousBody is not null && World[index] is CharacterObject body) { body.TakeCompanions(previousBody); }
         if (World[index] is CharacterObject { IsSpectator: false })
         {
             // The remake gives every player's character the team −4, an enemy of all: the original
