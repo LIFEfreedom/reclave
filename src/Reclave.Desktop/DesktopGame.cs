@@ -171,6 +171,8 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
             // ReviewV9 R9-1: no MSAA. MonoGame 3.8.5+ honours the request (16 samples for the window and
             // the colour-correction frame); 3.8.4 silently gave none, the picture and cost #31 settled on.
             PreferMultiSampling = false,
+            // The stencil is for the silhouettes of occluded allies (SceneRenderer.Highlight).
+            PreferredDepthStencilFormat = DepthFormat.Depth24Stencil8,
         };
         // Melee trace capture starts with the server (LoadContent).
         Content.RootDirectory = Path.Combine(AppContext.BaseDirectory, "Content");
@@ -1116,7 +1118,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         LogScreenshotHud("before");
         var width = GraphicsDevice.PresentationParameters.BackBufferWidth;
         var height = GraphicsDevice.PresentationParameters.BackBufferHeight;
-        using var target = new RenderTarget2D(GraphicsDevice, width, height, false, SurfaceFormat.Color, DepthFormat.Depth24, 4, RenderTargetUsage.DiscardContents);
+        using var target = new RenderTarget2D(GraphicsDevice, width, height, false, SurfaceFormat.Color, DepthFormat.Depth24Stencil8, 4, RenderTargetUsage.DiscardContents);
         TextureBindings.Invalidate(GraphicsDevice);
         if (_options.TraceHud)
         {

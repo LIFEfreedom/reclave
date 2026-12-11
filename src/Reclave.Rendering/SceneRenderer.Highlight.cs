@@ -58,6 +58,9 @@ public sealed partial class SceneRenderer
         _device.DepthStencilState = _behindWorld ??= new DepthStencilState
         {
             DepthBufferEnable = true, DepthBufferWriteEnable = false, DepthBufferFunction = CompareFunction.Greater,
+            // Каждая точка силуэта красится один раз: части тела перекрывают друг друга, и полупрозрачный
+            // цвет ложился на них дважды и трижды (ReviewV10 R-5). Цель без трафарета рисует как прежде.
+            StencilEnable = true, StencilFunction = CompareFunction.NotEqual, ReferenceStencil = 1, StencilPass = StencilOperation.Replace,
         };
         _device.RasterizerState = RasterizerState.CullCounterClockwise;
         foreach (var instance in _highlighted)

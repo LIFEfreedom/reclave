@@ -84,7 +84,7 @@ public sealed class DisplayColorCorrection : IDisposable
         {
             _frame?.Dispose();
             _frame = new RenderTarget2D(_device, _viewport.Width, _viewport.Height, false,
-                SurfaceFormat.Color, DepthFormat.Depth24, samples, RenderTargetUsage.DiscardContents);
+                SurfaceFormat.Color, DepthFormat.Depth24Stencil8, samples, RenderTargetUsage.DiscardContents);
             TextureBindings.Invalidate(_device);
         }
         _device.SetRenderTarget(_frame);

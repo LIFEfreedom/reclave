@@ -675,7 +675,7 @@ public sealed partial class SceneRenderer : IRenderSink, IClientPrecache, IDispo
         DropShadowGeometry = (DropShadowGeometry.Requests, _geometry.VertexCount - shadowVertices);
         var fog = _settings.Fog ? _fog : default;
         var viewProjection = _view.View * _view.Projection;
-        _device.Clear(ClearOptions.Target | ClearOptions.DepthBuffer,
+        _device.Clear(ClearOptions.Target | ClearOptions.DepthBuffer | ClearOptions.Stencil,
             clearColor ?? (fog.Enabled ? new Color(fog.Color) : new Color(24, 24, 28)), 1, 0);
         if (_settings.Sky && _sky is not null)
         {
