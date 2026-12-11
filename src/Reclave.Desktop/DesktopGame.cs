@@ -197,13 +197,26 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         // ReviewV2 №164: гость кампании открывает паузу вместо MENU.
         _frontend.IsGuest = _options.Connect is not null;
         _frontend.SetPreferences(_preferences);
-        var displayModes = DisplayModes.Read(Window.Handle, out var displayMode);
         var maximumAnisotropy = GraphicsMeasurement.MaximumAnisotropy();
-        _frontend.SetVideoModes(displayModes, displayMode, maximumAnisotropy);
-        var displays = DisplayModes.Displays();
-        _frontend.SetDisplays(displays, DisplayModes.DisplayIndex(Window.Handle), WindowDisplayMode.Windowed);
-        Console.WriteLine("Дисплеи: " + string.Join("; ", displays.Select(display => display.Name)));
-        Console.WriteLine($"Видеокаталог: {displayModes.Count}; текущий {displayMode.Width}x{displayMode.Height}@{displayMode.RefreshRate}; предел анизотропии {maximumAnisotropy}.");
+        try
+        {
+            var displayModes = DisplayModes.Read(Window.Handle, out var displayMode);
+            var displays = DisplayModes.Displays();
+            _frontend.SetVideoModes(displayModes, displayMode, maximumAnisotropy);
+            _frontend.SetDisplays(displays, DisplayModes.DisplayIndex(Window.Handle), WindowDisplayMode.Windowed);
+            Console.WriteLine("Дисплеи: " + string.Join("; ", displays.Select(display => display.Name)));
+            Console.WriteLine($"Видеокаталог: {displayModes.Count}; текущий {displayMode.Width}x{displayMode.Height}@{displayMode.RefreshRate}; предел анизотропии {maximumAnisotropy}.");
+        }
+        catch (InvalidOperationException e)
+        {
+            // ReviewV12 C12-3: без списка режимов играть можно, в окне, которое уже открыто.
+            var size = GraphicsDevice.PresentationParameters;
+            var only = new VideoMode(size.BackBufferWidth, size.BackBufferHeight, 0);
+            _frontend.SetVideoModes([only], only, maximumAnisotropy);
+            _frontend.SetDisplays([new VideoDisplay(0, "1", only, [only])], 0, WindowDisplayMode.Windowed);
+            _savedVideoModeApplied = true;
+            Console.WriteLine("Режимы экрана не получены: " + e.Message);
+        }
         _saveCatalog = new CampaignSaveCatalog(CampaignDefinition.Load(files.FindFile(@"Registry\Campaign.xrg")!),
             Path.Combine(_sbz1, "Save"), _options.SaveRoot ?? Path.Combine(UserDirectory.Root, "Save"));
         _frontend.RefreshSaves = RefreshSaves;

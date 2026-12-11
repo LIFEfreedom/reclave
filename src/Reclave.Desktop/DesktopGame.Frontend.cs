@@ -51,7 +51,11 @@ internal sealed partial class DesktopGame
         }
         // SDL применяет fullscreen-режим лишь видимому окну; LoadContent ещё слишком рано.
         if (!_savedVideoModeApplied && DisplayModes.Visible(Window.Handle))
-        { _savedVideoModeApplied = true; ApplySavedVideoMode(); }
+        {
+            _savedVideoModeApplied = true;
+            try { ApplySavedVideoMode(); }
+            catch (InvalidOperationException e) { Console.WriteLine("Сохранённый видеорежим не применён: " + e.Message); }
+        }
         // Реальные10 секунд не зависят от ограничения GameTime при длинном разрыве кадра.
         if (_videoRollback is not null && window.VideoModeConfirmationOpen
             && System.Diagnostics.Stopwatch.GetElapsedTime(_videoConfirmationStarted).TotalSeconds >= 10
