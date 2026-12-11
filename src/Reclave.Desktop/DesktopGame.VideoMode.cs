@@ -44,17 +44,35 @@ internal sealed partial class DesktopGame
             DisplayModes.WindowMode(Window.Handle), _windowedSize);
     }
 
+    /// <summary>
+    /// Размер backbuffer: у эксклюзивного режима свой, без рамки — весь экран, а оконный от выбранного
+    /// режима не зависит и лишь помещается между панелями рабочего стола.
+    /// </summary>
+    internal static Point VideoSize(VideoMode mode, WindowDisplayMode output, Point windowed, DisplayModes.SdlBounds bounds) => output switch
+    {
+        WindowDisplayMode.Windowed => new(Math.Min(windowed.X, Math.Max(1, bounds.Width - 32)), Math.Min(windowed.Y, Math.Max(1, bounds.Height - 64))),
+        WindowDisplayMode.Borderless => new(bounds.Width, bounds.Height),
+        _ => new(mode.Width, mode.Height),
+    };
+
+    /// <summary>Сохранённый режим, если он есть у дисплея; иначе режим рабочего стола.</summary>
+    internal static VideoMode SavedMode(string? setting, VideoDisplay display)
+    {
+        if (setting is null) { return display.DesktopMode; }
+        var values = setting.Split(' ').Select(value => int.Parse(value, CultureInfo.InvariantCulture)).ToArray();
+        var saved = new VideoMode(values[0], values[1], values[3]);
+        if (display.Modes.Contains(saved)) { return saved; }
+        Console.WriteLine("Сохранённый видеорежим недоступен: " + setting);
+        return display.DesktopMode;
+    }
+
     private void SetDeviceVideoMode(VideoMode mode, int display, WindowDisplayMode output)
     {
         var manager = GraphicsManager;
         if (!manager.IsFullScreen) { _windowedSize = new Point(Window.ClientBounds.Width, Window.ClientBounds.Height); }
         if (manager.IsFullScreen) { manager.IsFullScreen = false; manager.ApplyChanges(); }
         var bounds = DisplayModes.Bounds(display, usable: output == WindowDisplayMode.Windowed);
-        // Оконный размер независим от выбранного эксклюзивного видеорежима.
-        var width = output == WindowDisplayMode.Windowed ? Math.Min(_windowedSize.X, Math.Max(1, bounds.Width - 32))
-            : output == WindowDisplayMode.Borderless ? bounds.Width : mode.Width;
-        var height = output == WindowDisplayMode.Windowed ? Math.Min(_windowedSize.Y, Math.Max(1, bounds.Height - 64))
-            : output == WindowDisplayMode.Borderless ? bounds.Height : mode.Height;
+        var (width, height) = VideoSize(mode, output, _windowedSize, bounds);
         manager.PreferredBackBufferWidth = width; manager.PreferredBackBufferHeight = height; manager.ApplyChanges();
         Window.Position = new Point(bounds.X + (bounds.Width - width) / 2, bounds.Y + (bounds.Height - height) / 2);
         if (output == WindowDisplayMode.Fullscreen) { DisplayModes.Select(Window.Handle, mode); }
@@ -122,14 +140,7 @@ internal sealed partial class DesktopGame
         var display = displays.FirstOrDefault(value => value.Index == _preferences.DisplayIndex)
             ?? displays.First(value => value.Index == DisplayModes.DisplayIndex(Window.Handle));
         var output = _preferences.DisplayMode ?? (_preferences.VideoMode is null ? WindowDisplayMode.Windowed : WindowDisplayMode.Fullscreen);
-        var mode = display.DesktopMode;
-        if (_preferences.VideoMode is { } setting)
-        {
-            var values = setting.Split(' ').Select(value => int.Parse(value, CultureInfo.InvariantCulture)).ToArray();
-            var saved = new VideoMode(values[0], values[1], values[3]);
-            if (display.Modes.Contains(saved)) { mode = saved; }
-            else { Console.WriteLine("Сохранённый видеорежим недоступен: " + setting); }
-        }
+        var mode = SavedMode(_preferences.VideoMode, display);
         if (_preferences.VideoMode is null && _preferences.DisplayMode is null && _preferences.DisplayIndex is null) { return; }
         CaptureVideoState();
         try { SetDeviceVideoMode(mode, display.Index, output); }
