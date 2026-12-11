@@ -17,7 +17,7 @@ internal static partial class Program
         var classes = new ServerClassRegistry();
         GameServerClasses.Register(classes);
         var world = new ServerWorld(classes, files, new ServerOptions { PauseUntilLoaded = false, Seed = 1 });
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         int maps = 0, cases = 0, destroyed = 0, explosions = 0, failed = 0, most = 0;
         foreach (var file in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {

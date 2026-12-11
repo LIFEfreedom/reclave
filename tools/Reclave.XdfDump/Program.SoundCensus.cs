@@ -51,7 +51,7 @@ internal static partial class Program
         var references = new List<SoundReference>();
 
         // Levels: the raw OBJECTATTRIBS of every world, before templates (they are counted as registries).
-        var worlds = Path.Combine(sbz1, "Worlds");
+        var worlds = At(sbz1, "Worlds");
         var worldCount = 0;
         foreach (var path in FilesOf(worlds, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
@@ -89,7 +89,7 @@ internal static partial class Program
 
         // Dialogues: the items each file writes itself, without its parents.
         var dialogueFiles = 0;
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Dialogues"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(At(sbz1, "Dialogues"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
         {
             var root = RegistryText.Load(path);
             if (root.Children.Count == 0 || !string.Equals(root.Children[0].Key, "DIALOGUE", StringComparison.OrdinalIgnoreCase))

@@ -66,8 +66,8 @@ internal static class ViewerCli
         }
 
         // The viewer runs only on an original install: everything it shows is read from there.
-        var worldsDirectory = Path.Combine(options.GameDirectory, "Sbz1", "Worlds");
-        if (!File.Exists(Path.Combine(options.GameDirectory, "Sbz1", "CompiledTextures.xtc")) || !Directory.Exists(worldsDirectory))
+        var worldsDirectory = At(options.GameDirectory, "Sbz1", "Worlds");
+        if (!File.Exists(At(options.GameDirectory, "Sbz1", "CompiledTextures.xtc")) || !Directory.Exists(worldsDirectory))
         {
             exitCode = Fail(host, $"No Enclave install at '{options.GameDirectory}' (expected Sbz1\\CompiledTextures.xtc and Sbz1\\Worlds). Use --game.");
             return true;
@@ -92,6 +92,10 @@ internal static class ViewerCli
         exitCode = 0;
         return false;
     }
+
+    /// <summary>A file or folder of the game, whose names differ in case from one copy to another (ReviewV12 T12-5).</summary>
+    internal static string At(string game, params string[] parts) =>
+        DataPath.Find(game, string.Join('/', parts)) ?? Path.Combine([game, .. parts]);
 
     // ReviewV7 D7-6: a failure before the window opens still has to reach the user -
     // the borrowed console when there is one, the box when there is not (mirrors the game).

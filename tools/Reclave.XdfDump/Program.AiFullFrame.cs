@@ -468,7 +468,7 @@ internal static partial class Program
         {
             _world = world;
             _random = random;
-            _registry = RegistryText.Load(Path.Combine(world.Files.Sbz1Directory, "registry", "Sv.xrg"));
+            _registry = RegistryText.Load(At(world.Files.Sbz1Directory, "registry", "Sv.xrg"));
             var start = new ProcessStartInfo(python) { UseShellExecute = false, CreateNoWindow = true,
                 RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
             start.ArgumentList.Add("-u"); start.ArgumentList.Add(stand);

@@ -16,7 +16,7 @@ internal static partial class Program
 {
     private static int SceneSeed(string directory, string id, string output)
     {
-        var definition = CampaignDefinition.Load(Path.Combine(directory, "Registry", "Campaign.xrg"));
+        var definition = CampaignDefinition.Load(At(directory, "Registry", "Campaign.xrg"));
         Require(definition.Challenge(id)?.GetValue("TYPE")?.Equals("cutscene", StringComparison.OrdinalIgnoreCase) == true,
             "Нет исходного ролика " + id);
         var state = definition.NewGame(id.StartsWith("d_", StringComparison.OrdinalIgnoreCase) ? "Dark" : "Light", 1);
@@ -72,7 +72,7 @@ internal static partial class Program
             }
             scenes.Add((JsonNode)row);
         }
-        foreach (var path in FilesOf(Path.Combine(directory, "Videos"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(At(directory, "Videos"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
         {
             var book = new StorybookData(RegistryText.Load(path)); var videoPath = files.FindFile(@"Videos\" + book.Video + ".bik")!;
             var info = BinkInfo.Load(videoPath); var intervals = new JsonArray();
@@ -87,7 +87,7 @@ internal static partial class Program
                 ["Frames"] = info.Frames, ["Duration"] = info.Duration, ["AudioID"] = info.SelectAudio(1)?.Id,
                 ["CreditsKind"] = book.CreditsKind, ["Subtitles"] = intervals });
         }
-        var worlds = Path.Combine(directory, "Worlds");
+        var worlds = At(directory, "Worlds");
         foreach (var path in FilesOf(worlds, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(worlds, path), null);

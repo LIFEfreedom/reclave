@@ -20,7 +20,7 @@ internal static partial class Program
 
     private static int CollisionCheck(string sbz1)
     {
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         var stats = new SortedDictionary<string, int>(StringComparer.Ordinal);
         void Count(string key, int add = 1) => stats[key] = stats.GetValueOrDefault(key) + add;
         var build = new Stopwatch();

@@ -10,10 +10,10 @@ internal static partial class Program
 {
     private static int DialogueCheck(string sbz1)
     {
-        var directory = Path.Combine(sbz1, "Dialogues");
+        var directory = At(sbz1, "Dialogues");
         var catalog = SoundCatalog.Load(sbz1);
         var localization = TextLocalization.Load(new ResourceManager(sbz1));
-        var font = XfcFont.Open(Path.Combine(sbz1, "Fonts", "Clairvaux.xfc"));
+        var font = XfcFont.Open(At(sbz1, "Fonts", "Clairvaux.xfc"));
         var glyphs = 0;
         int loaded = 0, failed = 0, items = 0, sounds = 0, texts = 0, chained = 0;
         var missing = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);

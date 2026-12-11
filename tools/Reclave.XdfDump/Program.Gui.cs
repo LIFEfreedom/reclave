@@ -13,7 +13,7 @@ internal static partial class Program
     private static int CreditsSeed(string directory, string campaign, string output)
     {
         if (campaign is not ("Light" or "Dark")) { throw new ArgumentException("Кампания титров: Light или Dark."); }
-        var definition = CampaignDefinition.Load(Path.Combine(directory, "Registry", "Campaign.xrg"));
+        var definition = CampaignDefinition.Load(At(directory, "Registry", "Campaign.xrg"));
         var state = definition.NewGame(campaign, 1);
         var id = campaign == "Light" ? "l_endcredits" : "d_endcredits";
         if (definition.Challenge(id)?.GetValue("TYPE") != "cutscene") { throw new InvalidDataException("Нет финального ролика кампании."); }
@@ -28,14 +28,14 @@ internal static partial class Program
         var count = 0;
         foreach (var name in new[] { "P3Wnd", "P3Inv0" })
         {
-            var root = RegistryText.Load(Path.Combine(directory, "Gui", name + ".xrg"));
+            var root = RegistryText.Load(At(directory, "Gui", name + ".xrg"));
             var windows = root.FindAll("WINDOW").ToList();
             foreach (var window in windows) { var gui = new GuiWindow(window); gui.MoveFocus(1); gui.MoveFocus(-1); }
             Console.WriteLine($"{name}: {windows.Count} деревьев разобраны; ввод/рисование специальных классов здесь не проверяются.");
             count += windows.Count;
         }
-        using var textures = TextureContainer.Open(Path.Combine(directory, "CompiledTextures.xtc"));
-        var definition = CampaignDefinition.Load(Path.Combine(directory, "Registry", "Campaign.xrg"));
+        using var textures = TextureContainer.Open(At(directory, "CompiledTextures.xtc"));
+        var definition = CampaignDefinition.Load(At(directory, "Registry", "Campaign.xrg"));
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "GUI_GenericLocation" };
         foreach (var campaign in new[] { "light", "dark" })
         {
@@ -56,7 +56,7 @@ internal static partial class Program
             _ = ImageDecoder.ToRgba(textures.ReadMip(info, 0));
         }
         // Диагностика совпадающего имени материала: операции XSU могут отличаться от GUI-контекста.
-        var surfaces = SurfaceContainer.ReadCompiled(Path.Combine(directory, "surfaces", "CompiledSurfaces.xsu"));
+        var surfaces = SurfaceContainer.ReadCompiled(At(directory, "surfaces", "CompiledSurfaces.xsu"));
         foreach (var surface in surfaces.Where(s => s.Name.Equals("GUI_MAP01", StringComparison.OrdinalIgnoreCase)))
         {
             foreach (var layer in surface.Sequences.SelectMany(s => s.KeyFrames).SelectMany(f => f.Layers))

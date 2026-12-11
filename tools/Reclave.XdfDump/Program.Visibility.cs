@@ -17,7 +17,7 @@ internal static partial class Program
 {
     private static int PvsCheck(string sbz1)
     {
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         var stats = new SortedDictionary<string, long>(StringComparer.Ordinal);
         void Count(string key, long add = 1) => stats[key] = stats.GetValueOrDefault(key) + add;
         var problems = new List<string>();
@@ -268,7 +268,7 @@ internal static partial class Program
         }
 
         var resources = new ResourceManager(sbz1);
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             foreach (var obj in World.Open(path).Objects)
             {

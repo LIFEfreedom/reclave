@@ -25,7 +25,7 @@ internal static partial class Program
         var templates = TemplateLibrary.Load(sbz1);
         var classes = new ServerClassRegistry();
         GameServerClasses.Register(classes);
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         var origin = new Vector3(100000, 100000, 100000);
         int worlds = 0, coins = 0, potions = 0, used = 0;
         foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))

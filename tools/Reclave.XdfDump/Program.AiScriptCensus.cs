@@ -19,12 +19,12 @@ internal static partial class Program
         var records = new List<AiScriptRecord>();
         var unhandled = new List<UnhandledAiImpulse>();
         var worlds = 0;
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             using var file = DataFile.Open(path);
             var objects = file.Find("OBJECTATTRIBS") is { } attributes
                 ? RegistryBinary.ReadTrees(file.ReadData(attributes), attributes.UserData0).SelectMany(templates.Spawn).ToArray() : [];
-            var name = Path.GetRelativePath(Path.Combine(sbz1, "Worlds"), path);
+            var name = Path.GetRelativePath(At(sbz1, "Worlds"), path);
             worlds++;
             foreach (var obj in objects) { ScanAiCommands(name, obj, objects, records); }
             var registry = new ServerClassRegistry(); GameServerClasses.Register(registry);

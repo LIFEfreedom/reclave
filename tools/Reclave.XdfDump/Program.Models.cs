@@ -54,7 +54,7 @@ internal static partial class Program
         var rpgTemplates = TemplateLibrary.Load(sbz1, "rpgtemplates");
         var census = new ModelCensusBuilder(sbz1, objectTemplates);
 
-        var worldsDirectory = Path.Combine(sbz1, "Worlds");
+        var worldsDirectory = At(sbz1, "Worlds");
         foreach (var path in FilesOf(worldsDirectory, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var world = Path.ChangeExtension(Path.GetRelativePath(worldsDirectory, path), null);
@@ -531,9 +531,9 @@ internal static partial class Program
 
         private static HashSet<string> Files(string sbz1, string directory, string pattern)
         {
-            var root = Path.Combine(sbz1, directory);
+            var root = At(sbz1, directory);
             return Directory.Exists(root)
-                ? Directory.EnumerateFiles(root, pattern, SearchOption.AllDirectories)
+                ? DataPath.EnumerateFiles(root, pattern, recursive: true)
                     .Select(path => Path.ChangeExtension(Path.GetRelativePath(root, path), null).Replace('/', '\\') + (pattern == "*.xw" ? ".xw" : ""))
                     .ToHashSet(StringComparer.OrdinalIgnoreCase)
                 : new HashSet<string>(StringComparer.OrdinalIgnoreCase);

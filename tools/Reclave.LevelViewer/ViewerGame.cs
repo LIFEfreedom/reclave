@@ -70,14 +70,14 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
 
     protected override void LoadContent()
     {
-        _container = TextureContainer.Open(Path.Combine(_options.GameDirectory, "Sbz1", "CompiledTextures.xtc"));
+        _container = TextureContainer.Open(ViewerCli.At(_options.GameDirectory, "Sbz1", "CompiledTextures.xtc"));
         _textures = new TextureCache(GraphicsDevice, _container);
         _white = new Texture2D(GraphicsDevice, 1, 1);
         _white.SetData(new[] { Color.White });
         _effect = new LayerEffect(Content.Load<Effect>("Layer"));
         _layers = new LayerRenderer(GraphicsDevice, _effect, _white) { LightmapsOnly = _options.LightmapsOnly };
-        _templates = TemplateLibrary.Load(Path.Combine(_options.GameDirectory, "Sbz1"));
-        _items = TemplateLibrary.Load(Path.Combine(_options.GameDirectory, "Sbz1"), "rpgtemplates");
+        _templates = TemplateLibrary.Load(ViewerCli.At(_options.GameDirectory, "Sbz1"));
+        _items = TemplateLibrary.Load(ViewerCli.At(_options.GameDirectory, "Sbz1"), "rpgtemplates");
         LoadWorld(_options.Camera);
     }
 
@@ -173,18 +173,18 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
         var probe = new LightProbe(world.Models.Count > 0 ? world.Models[0] : null);
         if (_options.Models)
         {
-            _mesh.Add(ModelScene.Build(GraphicsDevice, world, _templates!, Path.Combine(_options.GameDirectory, "Sbz1", "Models"), _textures!, _white!, _states, probe, out instances));
+            _mesh.Add(ModelScene.Build(GraphicsDevice, world, _templates!, ViewerCli.At(_options.GameDirectory, "Sbz1", "Models"), _textures!, _white!, _states, probe, out instances));
         }
 
         if (_options.Characters)
         {
             _characters = CharacterScene.Build(
-                GraphicsDevice, world, Path.GetFileName(_world), _templates!, _items!, Path.Combine(_options.GameDirectory, "Sbz1"), _textures!, _white!, _states, probe);
+                GraphicsDevice, world, Path.GetFileName(_world), _templates!, _items!, ViewerCli.At(_options.GameDirectory, "Sbz1"), _textures!, _white!, _states, probe);
         }
 
         var skyObject = world.Objects.FirstOrDefault(o => string.Equals(o.GetValue("CLASSNAME"), "SKY_INDOOR", StringComparison.OrdinalIgnoreCase));
         // worldsky falls back to Sky_Default without SKY_NAME (GameClasses.dll 10028E80).
-        _sky = SkyRenderer.Load(Path.Combine(_options.GameDirectory, "Sbz1", "skies"), skyObject is null ? null : skyObject.GetValue("SKY_NAME") ?? "Sky_Default", _textures!, _white!, _states);
+        _sky = SkyRenderer.Load(ViewerCli.At(_options.GameDirectory, "Sbz1", "skies"), skyObject is null ? null : skyObject.GetValue("SKY_NAME") ?? "Sky_Default", _textures!, _white!, _states);
         _fog = FogKeys(skyObject);
         List<MeshBatch> characterBatches = [.. _characters?.Batches ?? []];
         Console.WriteLine(string.Create(CultureInfo.InvariantCulture,

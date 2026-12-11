@@ -151,7 +151,7 @@ internal static partial class Program
         var messages = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var watch = Stopwatch.StartNew();
         InterestMeasure? interestTotal = null;
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(root, path), null);

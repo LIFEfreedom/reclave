@@ -479,7 +479,7 @@ internal static partial class Program
         var templates = TemplateLibrary.Load(sbz1);
         var finals = new Dictionary<string, (int Objects, SortedSet<string> Chains)>(StringComparer.OrdinalIgnoreCase);
         var objects = 0;
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             using var file = DataFile.Open(path);
             var entry = file.Find("OBJECTATTRIBS");
@@ -523,13 +523,13 @@ internal static partial class Program
         Reclave.Game.Server.GameServerClasses.Register(registry);
         var census = new DeliveryCensus();
         var censusFiles = new Reclave.Engine.ResourceManager(sbz1, templates);
-        var models = Path.Combine(sbz1, "Models");
+        var models = At(sbz1, "Models");
         int worlds = 0, objects = 0, instances = 0, created = 0, fromBlocks = 0, notCreated = 0, failed = 0;
         int overridingBlocks = 0, addedBlocks = 0, rotatedBspModels = 0, modelFiles = 0, missingModels = 0;
         var classes = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var blockClasses = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var keptTemplateValues = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             using var file = DataFile.Open(path);
             var entry = file.Find("OBJECTATTRIBS");
@@ -587,8 +587,8 @@ internal static partial class Program
                 var partOrdinal = 0;
                 foreach (var s in spawned)
                 {
-                    census.Add(Path.ChangeExtension(Path.GetRelativePath(Path.Combine(sbz1, "Worlds"), path), null), s, registry, sourceOrdinal, partOrdinal++);
-                    census.AddPrefab(Path.ChangeExtension(Path.GetRelativePath(Path.Combine(sbz1, "Worlds"), path), null), s, registry, censusFiles, $"{sourceOrdinal}.{partOrdinal - 1}");
+                    census.Add(Path.ChangeExtension(Path.GetRelativePath(At(sbz1, "Worlds"), path), null), s, registry, sourceOrdinal, partOrdinal++);
+                    census.AddPrefab(Path.ChangeExtension(Path.GetRelativePath(At(sbz1, "Worlds"), path), null), s, registry, censusFiles, $"{sourceOrdinal}.{partOrdinal - 1}");
                     created++;
                     classes[s.ClassName] = classes.GetValueOrDefault(s.ClassName) + 1;
                     if (s.Keys.Key != o.Key)
@@ -600,7 +600,7 @@ internal static partial class Program
                     if (s.ClassName.ToUpperInvariant() is "MODEL" or "ANIMMODEL" or "ENGINE_PATH" &&
                         s.Keys.GetValue("MODEL")?.Trim() is { Length: > 0 } model && !model.Contains(':'))
                     {
-                        if (File.Exists(Path.Combine(models, model + ".xmd")))
+                        if (File.Exists(At(models, model + ".xmd")))
                         {
                             modelFiles++;
                         }
@@ -871,13 +871,13 @@ internal static partial class Program
     private static int SurfaceCheck(string sbz1)
     {
         var all = new List<Surface>();
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             all.AddRange(World.Open(path).Models.SelectMany(model => model.Surfaces));
         }
 
         var worldSurfaces = all.Count;
-        all.AddRange(SurfaceContainer.ReadCompiled(Path.Combine(sbz1, "surfaces", "CompiledSurfaces.xsu")));
+        all.AddRange(SurfaceContainer.ReadCompiled(At(sbz1, "surfaces", "CompiledSurfaces.xsu")));
         var counts = new SortedDictionary<string, int>(StringComparer.Ordinal);
         void Count(string key) => counts[key] = counts.GetValueOrDefault(key) + 1;
         var records = 0;
@@ -907,10 +907,14 @@ internal static partial class Program
     /// <summary>The files a check reads. A folder without one is a wrong path, not a check passed (ReviewV11 T11-6).</summary>
     private static List<string> FilesOf(string root, string pattern, bool recursive = false)
     {
-        var files = Directory.EnumerateFiles(root, pattern, recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly).ToList();
+        var files = DataPath.EnumerateFiles(root, pattern, recursive).ToList();
         Require(files.Count > 0, $"No {pattern} under {root}");
         return files;
     }
+
+    /// <summary>A file or folder of the game, whose names differ in case from one copy to another (ReviewV12 T12-5).</summary>
+    private static string At(string root, params string[] parts) =>
+        DataPath.Find(root, string.Join('/', parts)) ?? Path.Combine([root, .. parts]);
 
     private static int Fail(string message)
     {

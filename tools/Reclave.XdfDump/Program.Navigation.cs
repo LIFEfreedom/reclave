@@ -14,7 +14,7 @@ internal static partial class Program
     private static int NavGridCheck(string sbz1)
     {
         var worlds = 0; var grids = 0; var legacy = 0; var graphs = 0; long tiles = 0, planes = 0, nodes = 0, edges = 0;
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             using var file = DataFile.Open(path); worlds++;
             if (file.Find("NAVIGATIONGRID") is { } directory)
@@ -42,7 +42,7 @@ internal static partial class Program
 
     private static (NavigationGrid Grid, NavigationGraph? Graph) ReadNavigation(string sbz1, string level)
     {
-        using var file = DataFile.Open(Path.Combine(sbz1, "Worlds", Path.HasExtension(level) ? level : level + ".xw"));
+        using var file = DataFile.Open(At(sbz1, "Worlds", Path.HasExtension(level) ? level : level + ".xw"));
         var grid = NavigationGrid.Read(file, file.Find("NAVIGATIONGRID") ?? throw new InvalidDataException($"Нет сетки {level}."));
         var graph = file.Find("NAVIGATIONGRAPH") is { } directory ? NavigationGraph.Read(file, directory) : null;
         return (grid, graph);

@@ -57,10 +57,10 @@ internal static partial class Program
         var keys = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var behaviours = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var types = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             using var file = DataFile.Open(path);
-            var map = new AiMapCensus(Path.GetRelativePath(Path.Combine(sbz1, "Worlds"), path), file.Find("NAVIGATIONGRID") is not null, file.Find("NAVIGATIONGRAPH") is not null);
+            var map = new AiMapCensus(Path.GetRelativePath(At(sbz1, "Worlds"), path), file.Find("NAVIGATIONGRID") is not null, file.Find("NAVIGATIONGRAPH") is not null);
             var spawned = new List<(SpawnedObject Object, bool FromBlock)>();
             if (file.Find("OBJECTATTRIBS") is { } attributes)
             {
@@ -108,8 +108,8 @@ internal static partial class Program
         }
         Require(maps.Count > 0, "ai-check: не найден ни один мир");
         Require(maps.Sum(m => m.Ai.Count) > 0, "ai-check: нет объектов ИИ; пустая перепись не считается проверкой");
-        var registry = RegistryText.Load(Path.Combine(sbz1, "registry", "Sv.xrg"));
-        var aiTemplates = RegistryText.Load(Path.Combine(sbz1, "registry", "Tpl_AICharacters.xrg")).Children
+        var registry = RegistryText.Load(At(sbz1, "registry", "Sv.xrg"));
+        var aiTemplates = RegistryText.Load(At(sbz1, "registry", "Tpl_AICharacters.xrg")).Children
             .Select(node =>
             {
                 var expanded = templates.Evaluate(node);

@@ -84,7 +84,7 @@ internal static partial class Program
             }
         }
 
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         var names = FilesOf(root, "*.xw", recursive: true)
             .Order(StringComparer.OrdinalIgnoreCase)
             .Select(path => Path.ChangeExtension(Path.GetRelativePath(root, path), null))

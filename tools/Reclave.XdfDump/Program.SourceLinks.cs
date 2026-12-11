@@ -15,7 +15,7 @@ internal static partial class Program
         var files = new ResourceManager(sbz1);
         var classes = new ServerClassRegistry(); GameServerClasses.Register(classes);
         var worlds = new JsonArray(); var inputs = new JsonArray(); var transitionMentions = new JsonArray(); var binaryRegistries = new JsonArray();
-        var worldRoot = Path.Combine(sbz1, "Worlds");
+        var worldRoot = At(sbz1, "Worlds");
         var transitionNames = new[] { "Trigger_ChangeWorld", "Trigger_TransitZone" };
         foreach (var path in FilesOf(worldRoot, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {

@@ -25,7 +25,7 @@ internal static partial class Program
 
         int worlds = 0, characters = 0, levelItems = 0, meleeOnly = 0, mixed = 0, part2Only = 0, noWeapons = 0,
             withShield = 0, failedWorlds = 0;
-        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
+        foreach (var path in FilesOf(At(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             try
             {

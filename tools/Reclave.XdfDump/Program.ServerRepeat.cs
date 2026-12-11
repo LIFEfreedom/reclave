@@ -15,7 +15,7 @@ internal static partial class Program
         var templates = TemplateLibrary.Load(sbz1);
         var files = new ResourceManager(sbz1, templates);
         var classes = new ServerClassRegistry(); GameServerClasses.Register(classes);
-        var root = Path.Combine(sbz1, "Worlds");
+        var root = At(sbz1, "Worlds");
         using var hashes = new StreamWriter(output);
         hashes.WriteLine("world,tick,sha256");
         int worlds = 0, snapshots = 0;

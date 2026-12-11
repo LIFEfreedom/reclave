@@ -69,7 +69,7 @@ internal static partial class Program
 
     private static int VideoCheck(string directory)
     {
-        var videos = Path.Combine(directory, "Videos");
+        var videos = At(directory, "Videos");
         var count = 0; var audible = 0; var idOne = 0; var tracks = 0; var subtitles = 0; var books = 0; var repaired = 0;
         foreach (var path in FilesOf(videos, "*.bik"))
         {
@@ -79,7 +79,7 @@ internal static partial class Program
         foreach (var path in FilesOf(videos, "*.xrg"))
         {
             var book = new StorybookData(RegistryText.Load(path)); books++; subtitles += book.Subtitles.Count;
-            if (!File.Exists(Path.Combine(videos, book.Video + ".bik"))) { throw new InvalidDataException("Нет видео: " + book.Video); }
+            if (!File.Exists(At(videos, book.Video + ".bik"))) { throw new InvalidDataException("Нет видео: " + book.Video); }
             if (book.RepairedDecimal) { repaired++; }
         }
         Console.WriteLine($"Video: {count} Bink1, со звуком {audible}, дорожек {tracks}, выбран ID1 {idOne}; сторибуков {books}, субтитров {subtitles}, исправлений десятичного времени {repaired}.");
