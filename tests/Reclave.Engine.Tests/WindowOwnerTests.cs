@@ -18,7 +18,7 @@ public sealed partial class WindowOwnerTests
         var window = CreateWindow("owner-probe", 0, 0, 64, 64, 8);
         try
         {
-            Assert.True(window != 0, "SDL_CreateWindow failed");
+            Assert.True(window != 0, "SDL_CreateWindow failed: " + Marshal.PtrToStringUTF8(GetError()));
             var owner = DisplayModes.WindowOwner(window);
             Assert.True(owner != 0);
             Assert.True(owner != window);
@@ -27,7 +27,7 @@ public sealed partial class WindowOwnerTests
         finally
         {
             if (window != 0) { DestroyWindow(window); }
-            Quit();
+            Quit(0x20);
         }
     }
 
@@ -44,14 +44,15 @@ public sealed partial class WindowOwnerTests
             DisplayModes.PreventFullscreenMinimize();
             Assert.Equal("0", Marshal.PtrToStringUTF8(GetHint("SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS")));
         }
-        finally { Quit(); }
+        finally { Quit(0x20); }
     }
 
     [LibraryImport("SDL2", EntryPoint = "SDL_GetHint", StringMarshalling = StringMarshalling.Utf8)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     private static partial nint GetHint(string name);
 
-    [LibraryImport("SDL2", EntryPoint = "SDL_Init")]
+    // Counted, unlike SDL_Quit: that one closes the video of GraphicsHost too, which lives in this process.
+    [LibraryImport("SDL2", EntryPoint = "SDL_InitSubSystem")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     private static partial int Init(uint flags);
 
@@ -63,9 +64,13 @@ public sealed partial class WindowOwnerTests
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     private static partial void DestroyWindow(nint window);
 
-    [LibraryImport("SDL2", EntryPoint = "SDL_Quit")]
+    [LibraryImport("SDL2", EntryPoint = "SDL_QuitSubSystem")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial void Quit();
+    private static partial void Quit(uint flags);
+
+    [LibraryImport("SDL2", EntryPoint = "SDL_GetError")]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    private static partial nint GetError();
 
     [LibraryImport("user32.dll", EntryPoint = "IsWindow")]
     [return: MarshalAs(UnmanagedType.Bool)]
