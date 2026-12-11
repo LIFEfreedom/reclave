@@ -543,6 +543,20 @@ public partial class RuleTests
         Assert.Equal(["tests/Reclave.Engine.Tests/RuleTests.cs"], FileRelativeTargets("[x]: tests/Reclave.Engine.Tests/RuleTests.cs"));
         Assert.Equal(["tests/Reclave.Engine.Tests/RuleTests.cs"], RootRelativeTargets("see tests/Reclave.Engine.Tests/RuleTests.cs, next"));
         Assert.Equal(["tools/stage59-play.ps1"], RootRelativeTargets("run tools/stage59-play.ps1."));
+        // ReviewV12 T12-8: a title after the target, a path under .github, a folder merely called bin or
+        // obj, and a comment in a block of code that looked like a heading.
+        Assert.Equal(["a.md"], FileRelativeTargets("[x](a.md \"The title\")"));
+        Assert.Equal([".github/" + "workflows/none.yml"], RootRelativeTargets("see .github/" + "workflows/none.yml."));
+        Assert.True(IsIgnoredScratch("src/Reclave.Engine/bin/Release"));
+        Assert.False(IsIgnoredScratch("docs/" + "obj/missing.md"));
+        var fenced = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(fenced, "# Real\n```sh\n# not-one\n```\n## Last\n");
+            Assert.Equal(["last", "real"], ExpandedAnchors(fenced).Order(StringComparer.Ordinal));
+        }
+        finally { File.Delete(fenced); }
+
         Assert.Empty(RootRelativeTargets("see a...b and x-"));
         Assert.Empty(FileRelativeTargets("[IO.Directory]::CreateDirectory($x)"));
         Assert.Equal(("a.md", "frag"), SplitAnchor("a.md#frag"));
@@ -613,7 +627,8 @@ public partial class RuleTests
     {
         var path = relative.Replace(Path.DirectorySeparatorChar, '/');
         if (ScratchFolders.Any(folder => path == folder || path.StartsWith(folder + "/", StringComparison.Ordinal))) { return true; }
-        if (path.Split('/').Any(part => part is "bin" or "obj")) { return true; }
+        // Build output lies in bin and obj of a project's folder; elsewhere the name is an ordinary one.
+        if (path.Split('/') is [("src" or "tools" or "tests"), _, ("bin" or "obj"), ..]) { return true; }
         // ReviewV6 I6-7 + ReviewV7 I7-7: the dump extensions .gitignore names are
         // scratch wherever they sit; a tracked .idc or .md is a real target.
         return path.EndsWith(".asm", StringComparison.Ordinal) || path.EndsWith(".dll.c", StringComparison.Ordinal)
@@ -877,8 +892,14 @@ public partial class RuleTests
     {
         var set = new HashSet<string>(StringComparer.Ordinal);
         var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var fenced = false;
         var slugs = File.ReadLines(file)
-            .Where(line => line.StartsWith('#'))
+            .Where(line =>
+            {
+                // A '#' inside a fenced block of code is a comment, not a heading.
+                if (line.TrimStart() is var trimmed && (trimmed.StartsWith("```", StringComparison.Ordinal) || trimmed.StartsWith("~~~", StringComparison.Ordinal))) { fenced = !fenced; }
+                return !fenced && line.StartsWith('#');
+            })
             .Select(line => Slug(line.TrimStart('#').Trim()))
             .Concat(IdAnchor().Matches(File.ReadAllText(file)).Select(match => match.Groups[1].Value));
         foreach (var slug in slugs)
@@ -903,13 +924,14 @@ public partial class RuleTests
     [GeneratedRegex(@"(?:[\u0420\u0421][\u0402\u0403\u201A\u0453\u201E\u2026\u2020\u2021\u20AC\u2030\u0409\u2039\u040A\u040C\u040B\u040F\u0452\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u0098\u2122\u0459\u203A\u045A\u045C\u045B\u045F\u00A0\u040E\u045E\u0408\u00A4\u0490\u00A6\u00A7\u0401\u00A9\u0404\u00AB\u00AC\u00AD\u00AE\u0407\u00B0\u00B1\u0406\u0456\u0491\u00B5\u00B6\u00B7\u0451\u2116\u0454\u00BB\u0458\u0405\u0455\u0457]){2,}")]
     private static partial Regex MojibakeRun();
 
-    [GeneratedRegex(@"\]\(([^)\s]+)\)")]
+    // A link in Markdown, with or without a title after its target.
+    [GeneratedRegex(@"\]\(([^)\s]+)(?:\s+(?:""[^""]*""|'[^']*'))?\s*\)")]
     private static partial Regex LinkTarget();
 
     [GeneratedRegex(@"(?m)^\s{0,3}\[[^\]]+\]:(?!:)\s*(\S+)")]
     private static partial Regex ReferenceTarget();
 
-    [GeneratedRegex(@"(?<![\w/.-])(?:docs|analysis|tools|src|tests)/[^\s""'`<>()\[\]]+")]
+    [GeneratedRegex(@"(?<![\w/.-])(?:docs|analysis|tools|src|tests|\.github)/[^\s""'`<>()\[\]]+")]
     private static partial Regex BarePath();
 
     [GeneratedRegex(@"^\d+(-\d+)?(,\d+)*$")]
