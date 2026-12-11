@@ -85,7 +85,10 @@ public sealed partial class CampaignWindow
         _scoreboardClock = now;
         if (Phase == 8 && _equipmentFadeQueued) { _equipmentFadeQueued = false; return "equip_fadecharacter 1"; }
         if (Phase == 8 && _equipmentReadyQueued && !_equipmentReadySent)
-        { _equipmentReadyQueued = false; _equipmentReadySent = true; return "cmd equipnext"; }
+        { _equipmentReadyQueued = false; _equipmentReadySent = true; _equipmentReadySentAt = now; return "cmd equipnext"; }
+        // ReviewV10 C-11: сервер мог отбросить готовность, а повтор уже готового ничего не меняет.
+        if (Phase == 8 && _equipmentReadySent && !EquipmentReady && now - _equipmentReadySentAt >= EquipmentPredictionSeconds)
+        { _equipmentReadySentAt = now; return "cmd equipnext"; }
         if (Phase == 12 && CapturesInput && CanAdvance && _worldReady && !_loadingInfoSent)
         { _loadingInfoSent = true; return "cmd loadinginforeceived"; }
         if (Phase != 10) { ResetScoreboardTransition(); return null; }

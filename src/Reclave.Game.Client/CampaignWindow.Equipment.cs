@@ -37,6 +37,8 @@ public sealed partial class CampaignWindow
     // «Войти в игру» and «Отменить» share a row: a second Enter of the same press does not leave the game.
     private const double LeaveDelaySeconds = 1;
     private double _equipmentWaitingSince = double.NegativeInfinity;
+    // When equipnext was sent last: a readiness the server has not confirmed is sent again.
+    private double _equipmentReadySentAt;
     public IReadOnlyList<MenuVideo> CampaignVideos
     {
         get

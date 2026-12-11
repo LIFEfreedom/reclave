@@ -381,6 +381,41 @@ public class InputTests
         Assert.Equal(ClientRules.TextBurst + 2, Said());
     }
 
+    // ReviewV11 C11-2: a guest's game commands have a credit of their own, and a flood of them is still cut.
+    [Fact]
+    public void AGuestsGameCommandsHaveACreditApartFromChat()
+    {
+        using var harness = new Harness(0, new ServerNetworkOptions { Clock = () => TimeSpan.Zero }, Level(), trusted: false);
+        var client = harness.Connect("a", As("a"));
+        var heard = new List<string>();
+        client.ConsoleOutput = heard.Add;
+        harness.Load();
+        int Told() => heard.Count(line => line.StartsWith("Too many messages", StringComparison.Ordinal));
+        for (var i = 0; i < ClientRules.GameCommandBurst; i++) { client.GameCommand("cmd nothing"); }
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(0, Told());
+
+        // Past it they are dropped, and the sender hears so once; chat still has its own credit.
+        for (var i = 0; i < 20; i++) { client.GameCommand("cmd nothing"); }
+        client.Say("hello");
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(1, Told());
+        Assert.Contains("a: hello", heard);
+
+        // Two ticks give one command back, and no more.
+        harness.Frame(ClientRules.GameCommandTicks);
+        client.GameCommand("cmd nothing");
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(1, Told());
+        client.GameCommand("cmd nothing");
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(2, Told());
+    }
+
     [Fact]
     public void RconNeedsTheServersPassword()
     {

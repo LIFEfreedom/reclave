@@ -47,6 +47,16 @@ public static class ClientRules
 
     public const int TextTicks = 10;
 
+    /// <summary>
+    /// Game commands (the equipment screen's buys, sales and heroes, the readiness, the arena's menus) a
+    /// guest may send at once; one more comes back every <see cref="GameCommandTicks"/> ticks, ten a
+    /// second: faster than a hand presses, for the window shows what was pressed and a dropped command
+    /// leaves the hero with another item (docs/decisions.md 63). The host's own session has no limit.
+    /// </summary>
+    public const int GameCommandBurst = 40;
+
+    public const int GameCommandTicks = 2;
+
     /// <summary>RATE at most, bytes a second.</summary>
     public const int MaxRate = 10_000_000;
 

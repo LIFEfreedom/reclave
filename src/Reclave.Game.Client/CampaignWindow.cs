@@ -191,7 +191,7 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
             // Remake, coop: the others are still choosing. The hero stays, the window stays on the
             // equipment screen and waits; the departure video belongs to the one who starts the game.
             _ammoGroup = 0; EquipmentScreen = CampaignEquipmentScreen.Equipment;
-            _equipmentReadyQueued = false; _equipmentReadySent = true; _equipmentWaitingSince = _scoreboardClock;
+            _equipmentReadyQueued = false; _equipmentReadySent = true; _equipmentReadySentAt = _equipmentWaitingSince = _scoreboardClock;
             _equipmentRow = EquipmentTypes.Length; _focusMode = false; CancelPointer(); EnsureLayout();
             return "cmd equipnext";
         }

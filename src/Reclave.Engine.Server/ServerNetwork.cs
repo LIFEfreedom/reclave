@@ -286,16 +286,12 @@ public sealed class ClientSession
     // The pause the client was told of last.
     internal bool? SentPause { get; set; }
 
-    // Chat lines and rcon commands it may still send, counted from this tick and this time; whether it
-    // was told it talks too much, and that cheats are not its to use.
-    internal int TextCredit { get; set; } = ClientRules.TextBurst;
+    // Chat lines, rcon commands and variables it may still send, and apart from them game commands.
+    internal MessageCredit TextCredit { get; } = new(ClientRules.TextBurst, ClientRules.TextTicks);
 
-    internal int TextTick { get; set; }
+    internal MessageCredit GameCommandCredit { get; } = new(ClientRules.GameCommandBurst, ClientRules.GameCommandTicks);
 
-    internal TimeSpan TextAt { get; set; }
-
-    internal bool Hushed { get; set; }
-
+    // Whether it was told that cheats are not its to use.
     internal bool ToldCheats { get; set; }
 
     // Lines for its console from the game: they go with the next message built for it.
@@ -628,7 +624,7 @@ public sealed class ServerNetwork : IDisposable
     {
         var id = _freeSessionIds.Count > 0 ? TakeSmallestFreeId() : _nextSessionId++;
 
-        var session = new ClientSession(id, connection) { Trusted = trusted, TextTick = world.Tick, TextAt = Now, AcceptedAt = Now, AddressKey = AddressOf(connection) };
+        var session = new ClientSession(id, connection) { Trusted = trusted, AcceptedAt = Now, AddressKey = AddressOf(connection) };
         _sessions.Add(session);
         // ReviewV3 №183: the newcomer hears one reason, the first that fires. ReviewV6 #284
         // (N6-4, owner's decision of 2026-11-12): its address's caps are checked before the
@@ -924,7 +920,7 @@ public sealed class ServerNetwork : IDisposable
                     throw new ProtocolException($"A variable value of {longest} characters.");
                 }
 
-                if (Spends(session))
+                if (Spends(session, session.TextCredit))
                 {
                     var taken = session.SetVariables(ClientRules.Clean(variables));
                     session.Player?.SetVariables(taken);
@@ -936,7 +932,7 @@ public sealed class ServerNetwork : IDisposable
             case MessageType.Say when session.Welcomed:
                 // 0x15: the game object decides who hears it; the line only of what prints.
                 var say = Protocol.Say.Read(data);
-                if (Talks(session, say.Text) && ClientRules.Printable(say.Text, ClientRules.MaxText) is { Length: > 0 } line)
+                if (Talks(session, say.Text, session.TextCredit) && ClientRules.Printable(say.Text, ClientRules.MaxText) is { Length: > 0 } line)
                 {
                     world.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.Chat, session.Id, say.Team ? 1 : 0, Data: line));
                 }
@@ -946,9 +942,10 @@ public sealed class ServerNetwork : IDisposable
                 // A command can cross a world change on the way - a guest's click while the host
                 // changes the map, the client's own cutscene_next when a video ends. It is still read,
                 // length-checked and paid for, but only a session in the game passes it on; a loading
-                // session drops it, as Controls for a world the server has left are dropped.
+                // session drops it, as Controls for a world the server has left are dropped. The host's
+                // own player has nobody to flood, so its presses are never dropped (ReviewV11 C11-2).
                 var gameCommand = Protocol.GameCommand.Read(data);
-                if (Talks(session, gameCommand.Text) && session.State == SessionState.InGame
+                if (Talks(session, gameCommand.Text, session.Trusted ? null : session.GameCommandCredit) && session.State == SessionState.InGame
                     && ClientRules.Printable(gameCommand.Text, ClientRules.MaxText) is { Length: > 0 } gameText)
                 {
                     world.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientGameCommand, session.Id, Data: gameText));
@@ -958,7 +955,7 @@ public sealed class ServerNetwork : IDisposable
                 break;
             case MessageType.Command when session.Welcomed:
                 var command = Protocol.Command.Read(data);
-                if (Talks(session, command.Text))
+                if (Talks(session, command.Text, session.TextCredit))
                 {
                     Rcon(session, command with { Text = ClientRules.Printable(command.Text, ClientRules.MaxText) });
                 }
@@ -1199,45 +1196,24 @@ public sealed class ServerNetwork : IDisposable
         session.Outbox.Write(writer.Written);
     }
 
-    // A chat line or an rcon command: longer than the limit is a protocol error; past the credit it is dropped.
-    private bool Talks(ClientSession session, string text)
+    // A chat line, an rcon or a game command: longer than the limit is a protocol error; past the credit,
+    // if it has one, it is dropped.
+    private bool Talks(ClientSession session, string text, MessageCredit? credit)
     {
         if (text.Length > ClientRules.MaxText)
         {
             throw new ProtocolException($"A line of {text.Length} characters.");
         }
 
-        return Spends(session);
+        return credit is null || Spends(session, credit);
     }
 
-    // The client's credit for lines, commands and variables: past it a message is dropped, and the
-    // client hears it once until the credit comes back — one a TextTicks ticks, up to TextBurst. The
-    // ticks stop with the world and its time does not, so the larger of the two counts (ReviewV12 E12-1).
-    private bool Spends(ClientSession session)
+    // Past the credit a message is dropped, and the client hears it once until the credit comes back.
+    private bool Spends(ClientSession session, MessageCredit credit)
     {
-        var passed = (int)Math.Clamp((Now - session.TextAt).TotalSeconds * TickTime.PerSecond, world.Tick - session.TextTick, int.MaxValue);
-        if (passed >= ClientRules.TextTicks)
-        {
-            session.TextCredit = Math.Min(ClientRules.TextBurst, session.TextCredit + (passed / ClientRules.TextTicks));
-            var rest = passed % ClientRules.TextTicks;
-            session.TextTick = world.Tick - rest;
-            session.TextAt = Now - TimeSpan.FromSeconds(rest * (double)TickTime.Seconds);
-        }
-
-        if (session.TextCredit == 0)
-        {
-            if (!session.Hushed)
-            {
-                session.Hushed = true;
-                Tell(session, "Too many messages: wait a moment.");
-            }
-
-            return false;
-        }
-
-        session.TextCredit--;
-        session.Hushed = false;
-        return true;
+        if (credit.Spend(world.Tick, Now, out var first)) { return true; }
+        if (first) { Tell(session, "Too many messages: wait a moment."); }
+        return false;
     }
 
     // rcon (the original's 0x13): with the server's password only, and only if it has one; `map

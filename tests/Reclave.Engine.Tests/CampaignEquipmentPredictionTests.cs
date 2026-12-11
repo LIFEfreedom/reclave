@@ -99,6 +99,24 @@ public sealed class CampaignEquipmentPredictionTests
         Assert.False(view.EquipmentWaiting);
     }
 
+    // ReviewV10 C-11: the window waited for good for an answer to a readiness the server had dropped.
+    [Fact]
+    public void AReadinessTheServerDoesNotConfirmIsSentAgain()
+    {
+        var (view, registry) = Window();
+        registry.Set(0, "EQUIPMENTWAITING", 1); view.Synchronize(registry, 1); view.Update(10, registry);
+        OpenEquipmentList(view);
+        Assert.Equal("equip_fadecharacter 1", view.Update(10, registry));
+        Assert.Equal("cmd equipnext", view.ReadyCommand());
+        Assert.Null(view.Update(10 + CampaignWindow.EquipmentPredictionSeconds - 0.1, registry));
+        Assert.Equal("cmd equipnext", view.Update(10 + CampaignWindow.EquipmentPredictionSeconds + 0.1, registry));
+        Assert.Null(view.Update(10 + CampaignWindow.EquipmentPredictionSeconds + 0.2, registry));
+        Assert.True(view.EquipmentWaiting);
+
+        registry.Set(0, "EQUIPMENTREADY", 1); view.Synchronize(registry, 1);
+        Assert.Null(view.Update(60, registry));
+    }
+
     [Fact]
     public void TheLastReadyPlayerLeavesWithTheDepartureVideo()
     {

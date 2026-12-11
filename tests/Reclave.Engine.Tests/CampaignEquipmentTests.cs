@@ -118,7 +118,7 @@ public sealed class CampaignEquipmentTests
         Assert.Equal(before, progress.PlayerItems(0)); Assert.Equal(100, progress.Gold);
     }
 
-    internal static Harness Harness(int clients = 2, bool udp = false)
+    internal static Harness Harness(int clients = 2, bool udp = false, bool trusted = true)
     {
         var actors = RegistryText.Parse("""
             *Player_paladin { *CLASSNAME Character *RPGOBJECT char { *ITEM0 item_expensive } }
@@ -129,7 +129,36 @@ public sealed class CampaignEquipmentTests
         var files = new ResourceManager(Path.Combine(Path.GetTempPath(), "campaign-shop-no-install"), TemplateLibrary.FromNodes(actors.Children), Templates());
         foreach (var name in new[] { "Campaign", "Mission" })
         { files.AddWorld(name, TestBsp.RoomWorld([("CLASSNAME", "WorldSpawn"), ("BSPMODELINDEX", "0")], [("CLASSNAME", "Info_Player_Start")])); }
-        return new Harness(clients, files: files, level: [], world: "Initial", udp: udp);
+        return new Harness(clients, files: files, level: [], world: "Initial", udp: udp, trusted: trusted);
+    }
+
+    // ReviewV11 C11-2, ReviewV10 C-11: the commands shared the eight chat lines' credit, so a player who
+    // leafed through the items fast lost some of them without a word, and the readiness with them.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void EveryPressOnTheEquipmentScreenReachesTheServer(bool trusted)
+    {
+        using var harness = Harness(trusted: trusted); harness.Load();
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        game.StartCampaign(Definition(), "light", 1); harness.Load();
+        harness.Clients[0].GameCommand("challenge mission"); harness.Frame(0); harness.Load(); harness.Frame(4);
+        Assert.Equal(8, game.CampaignPhase);
+
+        // Five presses a second for eight seconds, then a burst faster than any hand.
+        var sent = 0;
+        void Press() => harness.Clients[0].GameCommand(sent++ % 2 == 0 ? "equip_buy item_upgrade" : "equip_buy item_basic");
+        for (var i = 0; i < 40; i++) { Press(); harness.Frame(4); }
+        Assert.Equal(sent, game.Records[0].EquipmentCommands);
+        // The queue of the process takes sixteen messages a frame: the rest come in the next ones.
+        for (var i = 0; i < 21; i++) { Press(); }
+        harness.Clients[0].GameCommand("cmd equipnext"); harness.Frame(0); harness.Frame(4);
+        Assert.Equal(sent, game.Records[0].EquipmentCommands);
+        Assert.Contains("item_upgrade", game.Campaign!.PlayerItems(0));
+        Assert.True(game.Records[0].EquipmentReady);
+        Assert.Equal(8, game.CampaignPhase);
+        harness.Clients[1].GameCommand("cmd equipnext"); harness.Frame(4);
+        Assert.Equal(12, game.CampaignPhase);
     }
 
     [Fact]
