@@ -128,8 +128,8 @@ public sealed class AiWeapon(AiCore core, RpgWeapon item)
         if (_holdStarted >= 0 && target is not null)
         {
             var duration = World.Tick - _holdStarted;
-            var required = _holdDuration > 0 ? _holdDuration : Math.Clamp(Item.ChargeStart + (int)(Math.Max(0, _bowVelocity) / 150 * (Item.ChargeHold - Item.ChargeStart)),
-                Math.Max(Item.QuickShotReleaseTime + 1, Item.ChargeStart), Math.Max(Item.ChargeStart, Item.ChargeHold));
+            var required = _holdDuration > 0 ? _holdDuration
+                : AiWeaponRules.BowHold(Item.QuickShotReleaseTime, Item.ChargeStart, Item.ChargeHold, _bowVelocity);
             var hold = duration < required && Usable && InRange(target);
             core.Devices.Item(0, null, hold); _pressed = hold;
             if (!hold) { _holdStarted = -1; AttackCounter = 0; }

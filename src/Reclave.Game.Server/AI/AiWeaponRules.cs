@@ -45,6 +45,15 @@ public static class AiWeaponRules
         rest = separator < 0 ? [] : rest[(separator + 1)..];
         return field;
     }
+    /// <summary>
+    /// How long a bow is drawn, in ticks, by the speed the shot needs. The keys of the item may put
+    /// the quick shot after the full draw (ReviewV12 W12-2): the lower bound then holds.
+    /// </summary>
+    public static int BowHold(int quickShot, int chargeStart, int chargeHold, float velocity)
+    {
+        var least = Math.Max(quickShot + 1, chargeStart);
+        return Math.Clamp(chargeStart + (int)(Math.Max(0, velocity) / 150 * (chargeHold - chargeStart)), least, Math.Max(least, chargeHold));
+    }
     public static bool Melee(int weaponClass) => weaponClass is >= 1 and <= 11;
     public static bool Ranged(int weaponClass) => weaponClass is >= 13 and <= 38;
     public static int InitialScore(int weaponClass) => weaponClass is 2 or 34 ? 0 : Ranged(weaponClass) ? 10 : Melee(weaponClass) ? 5 : 0;

@@ -14,6 +14,15 @@ namespace Reclave.Engine.Tests;
 
 public sealed class AiCombatTests
 {
+    // ReviewV12 W12-2: the last row threw, its lower bound above the upper one.
+    [Theory]
+    [InlineData(4, 10, 30, 75f, 20)]
+    [InlineData(4, 10, 30, 600f, 30)]
+    [InlineData(14, 10, 30, 0f, 15)]
+    [InlineData(40, 10, 30, 75f, 41)]
+    public void ABowIsDrawnBetweenItsQuickShotAndItsFullDraw(int quickShot, int start, int hold, float velocity, int ticks) =>
+        Assert.Equal(ticks, AiWeaponRules.BowHold(quickShot, start, hold, velocity));
+
     [Fact]
     public void StandFastOnlyPreferenceStillClosesDistanceAndRepeatsRealMeleeHits()
     {
