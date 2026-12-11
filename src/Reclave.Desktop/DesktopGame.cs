@@ -206,7 +206,8 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         Console.WriteLine($"Видеокаталог: {displayModes.Count}; текущий {displayMode.Width}x{displayMode.Height}@{displayMode.RefreshRate}; предел анизотропии {maximumAnisotropy}.");
         _saveCatalog = new CampaignSaveCatalog(CampaignDefinition.Load(files.FindFile(@"Registry\Campaign.xrg")!),
             Path.Combine(_sbz1, "Save"), _options.SaveRoot ?? Path.Combine(UserDirectory.Root, "Save"));
-        if (_options.Menu) { RefreshSaves(); _frontend.Open(_options.Intro ? "INTRO" : "MENU"); }
+        _frontend.RefreshSaves = RefreshSaves;
+        if (_options.Menu) { _frontend.Open(_options.Intro ? "INTRO" : "MENU"); }
         _files = files;
         Window.TextInput += OnTextInput;
         if (_options.Connect is null) { CreateServer(files); }
@@ -265,7 +266,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         if (Pressed(keys, Keys.Escape))
         {
             if (_frontend!.HandleCampaignBack(_menuCampaignPending, _campaignWindow))
-            { if (_frontend.Name == "MENU") { RefreshSaves(); } }
+            { }
             else if (_frontend.CapturesInput) { if (_frontend.Cancel() is { } cancelled) { FrontendCommand(cancelled); } }
             else if (_arena?.Visible == true && _arena.Back()) { }
             else if (_campaignWindow?.Back(out var equipmentBack) == true) { if (equipmentBack is not null) { _session!.GameCommand(equipmentBack); } }

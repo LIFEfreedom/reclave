@@ -38,7 +38,6 @@ internal sealed partial class DesktopGame
     {
         var window = _frontend!;
         window.IsNetworkHost = _udp is not null;
-        var previousWindow = window.Name;
         if (!_preferences.DarkCampaignUnlocked && (window.DarkCampaignUnlocked
             || _client?.Registry.Channel(2).Find("GAMESTATE")?.GetValue("DARKCAMPAIGNUNLOCKED") == "1"))
         {
@@ -107,7 +106,6 @@ internal sealed partial class DesktopGame
             { window.Error = "Не удалось сохранить имя игрока: " + e.Message; Console.WriteLine(window.Error); }
         }
         UpdateLanSearch();
-        if (window.Name == "LOADGAME" && previousWindow != "LOADGAME") { RefreshSaves(); }
         // Сетевой клиент забирает лишь собственный ввод; общий мир останавливает только локальный хост.
         if (_server is { } server && _session!.State == SessionState.InGame)
         {

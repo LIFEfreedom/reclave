@@ -310,6 +310,44 @@ public sealed class FrontendWindowTests
     }
 
     [Fact]
+    public void TheMenuReadsTheSavesAgainHoweverItIsReached()
+    {
+        // ReviewV10 C-3: после титров и отмены кооператива список оставался прежним, и новая игра молча
+        // перезаписывала сохранение, сделанное за это время.
+        var frontend = Window(); IReadOnlyList<CampaignSaveEntry> disk = [];
+        frontend.RefreshSaves = () => frontend.SetSaves(disk);
+        frontend.Open("MENU"); Assert.False(frontend.HasLoadableSave);
+        disk = [new("Game", "played", "Light", 1, 0)];
+        frontend.Close(); frontend.Open("MENU"); Assert.True(frontend.HasLoadableSave);
+        frontend.Open("SELECTDIFFICULTY"); var difficulty = frontend.DifficultyAnimation!;
+        frontend.CompleteMenuVideo(difficulty.Background, 1); frontend.Select("EASY");
+        frontend.CompleteMenuVideo(difficulty.Background, 2);
+        Assert.Equal("Game1", frontend.SaveName);
+        disk = [.. disk, new("Other", "later", "Light", 1, 0)];
+        frontend.Open("LOADGAME");
+        frontend.CompleteMenuVideo(frontend.LoadAnimation!.Background, 3); frontend.Navigate(1, horizontal: false);
+        Assert.Null(frontend.Confirm());
+        Assert.Equal(new FrontendAction("load", "later"), frontend.CompleteMenuVideo(frontend.LoadAnimation.Background, 4));
+    }
+
+    [Fact]
+    public void ANewGameNeverTakesANameThatAppearedSinceTheMenuWasOpened()
+    {
+        var frontend = Window(); IReadOnlyList<CampaignSaveEntry> disk = [];
+        frontend.RefreshSaves = () => frontend.SetSaves(disk);
+        frontend.Open("SELECTDIFFICULTY"); var difficulty = frontend.DifficultyAnimation!;
+        frontend.CompleteMenuVideo(difficulty.Background, 1); frontend.Select("EASY");
+        // Имя по умолчанию выбирается по каталогу на этот миг, а не на миг открытия окна.
+        disk = [new("Game", "first", "Light", 1, 0)];
+        frontend.CompleteMenuVideo(difficulty.Background, 2); Assert.Equal("Game1", frontend.SaveName);
+        var game = frontend.NewGameAnimation!; frontend.CompleteMenuVideo(game.Background, 3);
+        // То же с «Готово»: игра появилась, пока окно имени было открыто.
+        disk = [.. disk, new("Game1", "second", "Light", 1, 0)];
+        frontend.Select("EDIT_5");
+        Assert.True(frontend.DialogOpen); Assert.Equal(NewGameAnimation.Stage.Typing, game.Current);
+    }
+
+    [Fact]
     public void NewGameBackKeepsTheNameAndMouseChoosesDifficultyAndSide()
     {
         var frontend = Window();

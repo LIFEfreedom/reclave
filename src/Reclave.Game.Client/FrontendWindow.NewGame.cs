@@ -52,7 +52,7 @@ public sealed partial class FrontendWindow
         _data?.FindAll("WINDOW").Where(w => w.GetValue("TPKC") is not null && w.GetValue("RGN") is not null) ?? [];
 
     /// <summary>Конец выхода <c>GUI_Difficulty_2</c> (состояние 1): <c>cg_menu "NEWGAME"</c> с новым именем по умолчанию.</summary>
-    private void FinishDifficulty() { SaveName = UniqueSaveName(); Open("NEWGAME"); }
+    private void FinishDifficulty() { RefreshSaves?.Invoke(); SaveName = UniqueSaveName(); Open("NEWGAME"); }
 
     private FrontendAction? SelectDifficulty(string id)
     {
@@ -187,6 +187,7 @@ public sealed partial class FrontendWindow
     {
         _sounds.Enqueue("menu_ok");
         if (SaveName.Trim().Length == 0) { _sounds.Enqueue("gui_error"); return; }
+        RefreshSaves?.Invoke();
         if (SaveExists(SaveName))
         { OpenDialog("§LMENU_NEWGAME_GAMEEXISTS§p0" + SaveName.Trim() + "§pq", new FrontendAction("overwritegame")); return; }
         BeginCampaignChoice();

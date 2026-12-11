@@ -100,6 +100,11 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         TextLocalization.Load(files), () => Reclave.Formats.Videos.CreditsText.Load(
             files.FindFile("GameWorld.dll") ?? throw new InvalidDataException("Нет GameWorld.dll для PC-титров.")));
 
+    /// <summary>
+    /// Игра перечитывает каталог и зовёт <see cref="SetSaves"/>. Окно само просит об этом там, где решает по
+    /// списку: каталог меняется, пока меню закрыто (ReviewV10 C-3).
+    /// </summary>
+    public Action? RefreshSaves { get; set; }
     public void SetSaves(IReadOnlyList<CampaignSaveEntry> saves, string error = "")
     {
         _saves = saves; _saveError = error;
@@ -351,6 +356,8 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         DifficultyAnimation = null;
         NewGameAnimation = null;
         _menuFocus = null;
+        // Вход не через игру (титры, отмена кооператива) раньше оставлял список прежним.
+        if (name is "MENU" or "LOADGAME" or MultiplayerWindow) { RefreshSaves?.Invoke(); }
         if (MenuAnimation is not null)
         {
             foreach (var button in _data.FindAll("WINDOW").Where(w => w.GetValue("ID") is null))
