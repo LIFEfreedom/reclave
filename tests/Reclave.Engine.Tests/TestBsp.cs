@@ -151,9 +151,10 @@ internal static class TestBsp
             nodes.Add([k, count + k, k < count ? k + 1 : 0, k - 1, 0, 0, 0]);
         }
 
+        // Each leaf lists every face in a range of its own, as the leaves of the game's worlds do.
         for (var k = 1; k <= count; k++)
         {
-            nodes.Add([0, faces.Count, Air, k, 0, 0, 0]);
+            nodes.Add([0, faces.Count, Air, k, (k - 1) * faces.Count, 0, 0]);
         }
 
         var indices = faces.SelectMany(face => face.Indices).ToArray();
@@ -190,7 +191,7 @@ internal static class TestBsp
             TestNode.Leaf("MAPPINGS", Floats(0.25f, 0, 0, 0, 0, -0.25f, 0, 0), userData0: 1),
             TestNode.Leaf("SURFACES", surfaces, userData0: 3),
             TestNode.Leaf("BSPNODES", [.. nodes.SelectMany(n => (byte[])[.. Shorts(n[0], n[1], n[2], n[3]), .. Ints(n[4]), .. Shorts(n[5], n[6])])], userData0: nodes.Count, userData1: 0x200),
-            TestNode.Leaf("FACEINDICES", Ints([.. Enumerable.Range(0, faces.Count)]), userData0: faces.Count),
+            TestNode.Leaf("FACEINDICES", Ints([.. Enumerable.Range(0, count * faces.Count).Select(i => i % faces.Count)]), userData0: count * faces.Count),
             TestNode.Leaf("MEDIUMS", mediums, userData0: 5));
     }
 
@@ -571,12 +572,13 @@ internal static class TestBsp
             leaves = kept;
         }
 
+        var leafCount = 0;
         foreach (var n in nodes.Skip(1))
         {
             if (n[0] == 0)
             {
                 n[1] = faces.Count;
-                n[4] = 0;
+                n[4] = leafCount++ * faces.Count;
             }
         }
 
@@ -614,7 +616,7 @@ internal static class TestBsp
             TestNode.Leaf("MAPPINGS", Floats(0.25f, 0, 0, 0, 0, -0.25f, 0, 0), userData0: 1),
             TestNode.Leaf("SURFACES", surfaces, userData0: 3),
             TestNode.Leaf("BSPNODES", [.. nodes.SelectMany(n => (byte[])[.. Shorts(n[0], n[1], n[2], n[3]), .. Ints(n[4]), .. Shorts(n[5], n[6])])], userData0: nodes.Count, userData1: 0x200),
-            TestNode.Leaf("FACEINDICES", Ints([.. Enumerable.Range(0, faces.Count)]), userData0: faces.Count),
+            TestNode.Leaf("FACEINDICES", Ints([.. Enumerable.Range(0, leafCount * faces.Count).Select(i => i % faces.Count)]), userData0: leafCount * faces.Count),
             TestNode.Leaf("MEDIUMS", mediums, userData0: 5));
     }
 
