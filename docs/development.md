@@ -80,7 +80,8 @@ dotnet run --project src/Reclave.Desktop -- --world Wilderness_II
 Без флагов открывается главное меню (`--menu`); один мир напрямую — `--world`, кампания — `--campaign Light|Dark` (`--difficulty 0|1|2`), продолжение — `--load-campaign <файл>`, запись — `--save-campaign <файл>`. Все ключи — `reclave --help`, полный разбор — в [DesktopOptions](../src/Reclave.Desktop/DesktopOptions.cs).
 
 В `reclave` — бинды оригинала: WASD — ход, мышь — взгляд, пробел — прыжок, C — присед, кнопки
-мыши — атака, G — режим камеры, F12 — снимок в Pictures\Reclave (`--screenshots <папка>`). Отладочные
+мыши — атака, G — режим камеры, F12 — снимок в папку `Reclave` среди изображений пользователя
+(`%UserProfile%\Pictures`, в Linux `~/Pictures`; `--screenshots <папка>` — в другую). Отладочные
 клавиши: F2 — свободная камера (WASD, правая кнопка мыши, Shift — быстрее), F3 — предсказание,
 F5/F6/F7 — лайтмапы, небо и туман, P — пауза сервера, PageUp/PageDown — соседний уровень. Они
 действуют, когда мир запущен через `--world`; в кампании, сетевом режиме и чужой игре — только с

@@ -443,8 +443,9 @@
       без игроков это тысяча пробуждений в секунду. Замер: без игроков 0–16 мс процессора за 10 с, с
       двумя игроками в Csd01 — 0,9 % одного ядра;
     - установка: `--game`, `RECLAVE_GAME`, путь, который игра сохранила при поиске
-      (`LocalAppData\Reclave\game-path.txt`), текущая папка и папка программы. Поиска по реестру Steam и
-      GOG, как у игры, нет: `GameLocator` принадлежит `Desktop`. Проверка — `Sbz1\Worlds` и
+      (`game-path.txt` в папке настроек: `%LocalAppData%\Reclave`, в Linux `~/.local/share/Reclave`),
+      текущая папка и папка программы. Поиска Steam и GOG (в Windows по реестру, в Linux по обычным
+      папкам), как у игры, нет: `GameLocator` принадлежит `Desktop`. Проверка — `Sbz1\Worlds` и
       `Sbz1\registry\Sv.xrg`, без `CompiledTextures.xtc` и `Waves_*.xwc`: серверная сторона их не читает;
     - имя в ответе на поиск в LAN — `--name`, по умолчанию «<имя машины>'s server»;
     - читы только по `--cheats-remote`: доверенного слушателя (очереди хоста) нет;

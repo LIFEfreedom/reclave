@@ -64,6 +64,9 @@ dotnet test Reclave.slnx
 dotnet publish src/Reclave.Desktop -c Release -r win-x64
 ```
 
+В Linux — то же с `-r linux-x64`; публикуется только под ту систему, на которой идёт сборка
+([подробности](docs/development.md#сборка-под-linux)).
+
 Изменения, которые видно в игре, проверяйте на ресурсах оригинала. Ключи запуска и проверочные
 маршруты описаны в [docs/development.md](docs/development.md).
 
