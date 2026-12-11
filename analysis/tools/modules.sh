@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Inventory of the engine modules: exports and RTTI class names -> work/exports_*.txt, work/rtti_*.txt
-# Usage: tools/modules.sh "<Enclave install dir>"
+# Usage: analysis/tools/modules.sh "<Enclave install dir>"
 set -euo pipefail
 G="${1:-/c/Program Files (x86)/Steam/steamapps/common/Enclave}"
 W="$(cd "$(dirname "$0")/.." && pwd)/work"

@@ -428,6 +428,10 @@ public partial class RuleTests
             File.WriteAllText(Path.Combine(tool, "Bad.cs"), "namespace Reclave.Engine;" + "\n");
             Directory.CreateDirectory(Path.Combine(root, "tests", "Reclave.Tests"));
             Assert.Equal(2, ProductNamespaceOffenders(root).Count);
+            File.WriteAllText(Path.Combine(tool, "None.cs"), "using System;\ninternal static class None;\n");
+            File.WriteAllText(Path.Combine(tool, "Program.cs"), "return 0;\n");
+            Assert.Contains("None.cs: no namespace", ProductNamespaceOffenders(root));
+            Assert.Equal(3, ProductNamespaceOffenders(root).Count);
         }
         finally { Directory.Delete(root, true); }
     }
@@ -445,7 +449,15 @@ public partial class RuleTests
             foreach (var file in Directory.GetFiles(project, "*.cs", SearchOption.AllDirectories))
             {
                 if (file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")) { continue; }
-                foreach (var line in File.ReadLines(file))
+                // ReviewV12 T12-9: a type without a namespace belongs to no assembly's. Only the file of
+                // top-level statements has none.
+                var text = File.ReadLines(file).ToList();
+                if (!text.Any(line => line.StartsWith("namespace ", StringComparison.Ordinal)) && text.Any(line => TopLevelType().IsMatch(line)))
+                {
+                    offenders.Add($"{Path.GetFileName(file)}: no namespace");
+                }
+
+                foreach (var line in text)
                 {
                     if (DeclaredNamespace(line) is { } ns && !AssemblyOwnsNamespace(name, ns, assemblies))
                     {
@@ -460,6 +472,9 @@ public partial class RuleTests
 
     // The product rule itself: every product top counts (ReviewV6 #290, #250 rest).
     internal static List<string> ProductNamespaceOffenders(string root) => NamespaceOffenders(root, ProductTops);
+
+    [GeneratedRegex(@"^(?:(?:public|internal|file|static|sealed|abstract|partial|readonly|ref|unsafe) )*(?:class|struct|interface|enum|record|delegate) ")]
+    private static partial Regex TopLevelType();
 
     // File-scoped declaration only; the codebase has no block-scoped namespaces.
     internal static string? DeclaredNamespace(string line) =>
@@ -494,7 +509,7 @@ public partial class RuleTests
         var scanned = 0;
         var verifiedFile = 0;
         var verifiedRoot = 0;
-        foreach (var file in LiveTextFiles(root).Where(file => file.EndsWith(".md", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".cs", StringComparison.Ordinal) || file.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase)))
+        foreach (var file in LiveTextFiles(root).Where(file => LinkedExtensions.Contains(Path.GetExtension(file))))
         {
             var directory = Path.GetDirectoryName(file)!;
             // ReviewV6 I6-7: the owner is the repo-relative path - README.md files differ.
@@ -533,6 +548,8 @@ public partial class RuleTests
         Assert.Contains(Path.Combine(root, "README.md"), LiveTextFiles(root));
         Assert.True(LiveTextFiles(root).Any(file => file.EndsWith(".ps1")), "No tools scripts scanned.");
     }
+
+    private static readonly HashSet<string> LinkedExtensions = new(StringComparer.OrdinalIgnoreCase) { ".md", ".cs", ".ps1", ".yml", ".sh", ".py" };
 
     /// <summary>Self-check: the link matchers see markdown, reference and bare targets, split anchors and line suffixes.</summary>
     [Fact]
@@ -1562,6 +1579,11 @@ public partial class RuleTests
                 && attribute.ConstructorArguments.Any(argument => Equals(argument.Value, UdpCollection.Name))))
             .Select(type => type.Name).Order(StringComparer.Ordinal).ToList();
         Assert.Equal(expected.Order(StringComparer.Ordinal), collected);
+        // ReviewV12 T12-9: the text above knows our own names for a socket; what the compiled test classes
+        // call tells of the rest.
+        var openers = SocketOpeners(assembly).ToList();
+        Assert.Contains(nameof(UdpLossTests), openers);
+        AssertNone(openers.Except(collected));
         var definitionType = Assert.Single(typeof(UdpTests).Assembly.GetTypes(),
             type => type.GetCustomAttributesData().Any(attribute => attribute.AttributeType == typeof(CollectionDefinitionAttribute)
                 && attribute.ConstructorArguments.Any(argument => Equals(argument.Value, UdpCollection.Name))));
@@ -1571,6 +1593,22 @@ public partial class RuleTests
         var definition = Assert.IsType<CollectionDefinitionAttribute>(Assert.Single(
             definitionType.GetCustomAttributes(typeof(CollectionDefinitionAttribute), inherit: false)));
         Assert.True(definition.DisableParallelization);
+    }
+
+    // The test classes whose own code, closures included, makes a socket or one of our owners of one.
+    private static IEnumerable<string> SocketOpeners(Assembly assembly)
+    {
+        HashSet<string> sockets = [.. new[]
+        {
+            typeof(System.Net.Sockets.Socket), typeof(System.Net.Sockets.UdpClient), typeof(System.Net.Sockets.TcpClient), typeof(System.Net.Sockets.TcpListener),
+            typeof(Transport.LiteNetLib.LiteNetLibListener), typeof(Transport.LiteNetLib.LiteNetLibConnector), typeof(Transport.LiteNetLib.LanDiscovery), typeof(Reclave.Server.DedicatedServer),
+        }.Select(type => type.FullName!)];
+        static Type Outer(Type type) => type.DeclaringType is { } outer ? Outer(outer) : type;
+        return CallUsers(assembly.GetTypes().Where(type => Outer(type) is { IsPublic: true } test && test.GetMethods().Any(method => method.IsDefined(typeof(FactAttribute), inherit: false))),
+                (owner, member) => member.IsConstructor && sockets.Contains(owner),
+                // A harness opens one only when told to; the rule of the text sees who tells it.
+                method => !method.GetParameters().Any(parameter => parameter.Name == "udp"))
+            .Select(user => user.Split(" -> ")[0]["Reclave.Engine.Tests.".Length..].Split('.', '+')[0]).Distinct();
     }
 
     /// <summary>Rule 1–3 again, from the project files: every src project references only the layers it may.</summary>
@@ -1834,7 +1872,9 @@ public partial class RuleTests
 
     // What each scanned method calls above, as Caller -> Owner.Callee; entries starting with '!'
     // are methods the walk could not resolve, and fail the check on purpose.
-    private static List<string> SharedStateUsers(IEnumerable<Type> types)
+    private static List<string> SharedStateUsers(IEnumerable<Type> types) => CallUsers(types, IsSharedState);
+
+    private static List<string> CallUsers(IEnumerable<Type> types, Func<string, MethodBase, bool> wanted, Func<MethodBase, bool>? scanned = null)
     {
         List<string> users = [];
         List<string> unparsed = [];
@@ -1844,8 +1884,8 @@ public partial class RuleTests
             foreach (var method in methods)
             {
                 var code = method.GetMethodBody()?.GetILAsByteArray();
-                if (code is null) { continue; }
-                ScanCalls(method, code, users, unparsed);
+                if (code is null || scanned?.Invoke(method) == false) { continue; }
+                ScanCalls(method, code, wanted, users, unparsed);
             }
         }
 
@@ -1853,7 +1893,7 @@ public partial class RuleTests
         return users;
     }
 
-    private static void ScanCalls(MethodBase method, byte[] code, List<string> users, List<string> unparsed)
+    private static void ScanCalls(MethodBase method, byte[] code, Func<string, MethodBase, bool> wanted, List<string> users, List<string> unparsed)
     {
         var declaring = method.DeclaringType;
         var caller = $"{declaring!.FullName}.{method.Name}";
@@ -1878,7 +1918,7 @@ public partial class RuleTests
                         && called.DeclaringType is { } owner)
                     {
                         var definition = owner.IsGenericType ? owner.GetGenericTypeDefinition() : owner;
-                        if (IsSharedState(definition.FullName ?? "", called))
+                        if (wanted(definition.FullName ?? "", called))
                         {
                             users.Add($"{caller} -> {definition.FullName}.{called.Name}");
                         }

@@ -2,7 +2,7 @@
 
 Needs IDA's dumps in analysis/ida/ (MODULE.dll.c, MODULE.dll.asm) and, for `slot` and `vtable`,
 our batch export in analysis/work/ida/ (MODULE.dll.vtables.tsv, .funcs.tsv, .strings.tsv and the
-module copy itself; tools/ida_export.py).
+module copy itself; analysis/tools/ida_export.py).
 
   python classes.py MODULE mrtc                 MRTC registrations: record, class, object size, flags,
                                                 create function, MRTC parent, client statics
