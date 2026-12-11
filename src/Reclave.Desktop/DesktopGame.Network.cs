@@ -32,6 +32,7 @@ internal sealed partial class DesktopGame
 
     private LanDiscovery? _lanSearch;
     private double _lanAskedAt, _lanStartedAt;
+    private bool _lanFailed;
     private readonly Dictionary<string, (LanGame Game, double Seen)> _lanFound = [];
 
     private string PlayerName => _options.Name ?? (_preferences.PlayerName.Length > 0 ? _preferences.PlayerName : Environment.UserName);
@@ -304,12 +305,15 @@ internal sealed partial class DesktopGame
         if (!window.LanSearchActive)
         {
             if (_lanSearch is not null) { _lanSearch.Dispose(); _lanSearch = null; _lanFound.Clear(); }
+            _lanFailed = false;
             return;
         }
+        if (_lanFailed) { return; }
         if (_lanSearch is null)
         {
+            // Не вышло — до следующего открытия списка больше не пробуем: иначе сокет и ошибка каждый кадр.
             try { _lanSearch = new LanDiscovery(); }
-            catch (InvalidOperationException e) { window.Error = window.Reason(e); return; }
+            catch (InvalidOperationException e) { _lanFailed = true; window.Error = window.Reason(e); return; }
             _lanStartedAt = _now; _lanAskedAt = double.NegativeInfinity; _lanFound.Clear();
         }
         if (_now - _lanAskedAt >= 2) { _lanSearch.Broadcast(ServerInfo.Request()); _lanAskedAt = _now; }
