@@ -811,6 +811,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         {
             _playRoute?.Dispose();
             RestoreVideoMode();
+            SaveOptionsOnExit();
             // Goodbyes first: the server hears why its client left, the other players why the game ended.
             _session?.Disconnect("Quit.");
             _network?.Shutdown("The host quit.");

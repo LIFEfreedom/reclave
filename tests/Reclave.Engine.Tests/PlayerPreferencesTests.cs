@@ -5,6 +5,27 @@ namespace Reclave.Engine.Tests;
 
 public sealed class PlayerPreferencesTests
 {
+    // ReviewV12 C12-6: the exit writes the options only when one changed since the last write.
+    [Fact]
+    public void ChangedTellsOfAnOptionNotYetWritten()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            var settings = PlayerPreferences.Load(path);
+            Assert.False(settings.Changed);
+            settings.MusicVolume = 0.25f;
+            Assert.True(settings.Changed);
+            settings.Save(path);
+            Assert.False(settings.Changed);
+            settings.SetHostPort(29000);
+            Assert.True(settings.Changed);
+            settings.SetHostPort(PlayerPreferences.DefaultHostPort);
+            Assert.False(settings.Changed);
+        }
+        finally { File.Delete(path); }
+    }
+
     // ReviewV10 I-11: each copy wrote the whole file as it knew it, over what the other had changed.
     [Fact]
     public void TwoCopiesOfTheGameKeepEachOthersSettings()

@@ -185,6 +185,9 @@ public sealed partial class PlayerPreferences
         (_known, _knownPath) = (own, path);
     }
 
+    /// <summary>Something differs from what was last read from the file or written to it.</summary>
+    public bool Changed => _known is not { } known || Values() is var own && (own.Count != known.Count || own.Any(pair => known.GetValueOrDefault(pair.Key) != pair.Value));
+
     // What this copy of the game had when it last read or wrote the file, and that file.
     private Dictionary<string, string>? _known;
     private string? _knownPath;

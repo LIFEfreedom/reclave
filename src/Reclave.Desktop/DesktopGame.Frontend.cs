@@ -227,6 +227,15 @@ internal sealed partial class DesktopGame
         Console.WriteLine($"Меню: {progress.Name}, сложность {progress.Difficulty}, сохранение {destination}.");
     }
 
+    // ReviewV12 C12-6: настройки пишет выход из их окна; закрытие игры прямо из него их теряло.
+    private void SaveOptionsOnExit()
+    {
+        if (!_preferences.Changed) { return; }
+        try { _preferences.Save(_preferencesPath); Console.WriteLine("Настройки сохранены при выходе."); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
+        { Console.WriteLine("Не удалось сохранить настройки: " + e.Message); }
+    }
+
     private void ApplyMenuOption(string name)
     {
         if (!int.TryParse(name, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id)) { return; }
