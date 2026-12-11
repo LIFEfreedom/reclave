@@ -34,7 +34,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build
         run: |
@@ -42,11 +42,11 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc nasm make xz-utils curl ca-certificates ${{ matrix.packages }}
           bash tools/ffmpeg/build-minimal.sh ffmpeg-out ${{ matrix.target }}
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ffmpeg-${{ matrix.target }}
           path: ffmpeg-out
-          retention-days: 1
+          retention-days: 7
 
   windows:
     name: Windows x64
@@ -56,12 +56,12 @@ jobs:
     outputs:
       label: ${{ steps.name.outputs.label }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # RuleTests run git show on the commit named in .git-blame-ignore-revs.
           fetch-depth: 0
 
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
@@ -100,7 +100,7 @@ jobs:
         shell: pwsh
         run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ffmpeg-win-x64
           path: ffmpeg-out
@@ -137,7 +137,7 @@ jobs:
           Get-ChildItem -Recurse $stage | Select-Object FullName, Length | Format-Table -AutoSize
 
       - name: Keep the archive
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.name.outputs.name }}
           path: ${{ steps.name.outputs.name }}.zip
@@ -145,12 +145,12 @@ jobs:
 
       # The effect is compiled with DirectX's compiler, here natively; the Linux job takes the result.
       - name: Keep the content for the Linux build
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: content
           path: publish/Content
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
 
   linux:
     name: Linux x64
@@ -160,9 +160,9 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
@@ -175,12 +175,12 @@ jobs:
         shell: pwsh
         run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish -Rid linux-x64 -NoContent
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: content
           path: content
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ffmpeg-linux-x64
           path: ffmpeg-out
@@ -190,10 +190,11 @@ jobs:
           NAME: reclave-${{ needs.windows.outputs.label }}-linux-x64
         run: |
           bash .github/package-linux.sh "$RUNNER_TEMP/$NAME" publish content ffmpeg-out
-          tar -C "$RUNNER_TEMP" -czf "$NAME.tar.gz" "$NAME"
+          # Owned by root and dated by the commit, not by the runner's account and the minute of the run.
+          tar -C "$RUNNER_TEMP" --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$(git log -1 --format=%ct)" -czf "$NAME.tar.gz" "$NAME"
 
       - name: Keep the archive
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reclave-${{ needs.windows.outputs.label }}-linux-x64
           path: reclave-${{ needs.windows.outputs.label }}-linux-x64.tar.gz
@@ -209,13 +210,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: reclave-*
           merge-multiple: true
           path: out
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ffmpeg-win-x64
           path: ffmpeg-out
