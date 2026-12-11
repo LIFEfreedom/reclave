@@ -47,6 +47,14 @@ public sealed class DesktopOptionsTests
         Assert.Throws<ArgumentException>(() => DesktopOptions.Parse(["--world", "Eam4", "--mode", "DM", "--mode-key", "timelimit"]));
     }
 
+    [Theory]
+    [InlineData("192.168.001.010", "192.168.1.10:28000")]
+    [InlineData("010.000.000.009:29000", "10.0.0.9:29000")]
+    [InlineData("127.0.0.1", "127.0.0.1:28000")]
+    [InlineData("[::1]:29000", "[::1]:29000")]
+    public void AnAddressWithLeadingZerosIsDecimal(string typed, string expected) =>
+        Assert.Equal(expected, DesktopOptions.ParseAddress(typed).ToString());
+
     [Fact]
     public void ScreenshotsOverrideTheDefaultFolder()
     {

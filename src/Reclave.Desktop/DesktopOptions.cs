@@ -253,6 +253,15 @@ internal sealed class DesktopOptions
 
     public static IPEndPoint ParseAddress(string value)
     {
+        // ReviewV12 C12-5: .NET reads a number with a leading zero as octal, so 192.168.001.010 was
+        // 192.168.1.8; people write such addresses in decimal.
+        var end = value.IndexOf(':', StringComparison.Ordinal) is var at and >= 0 ? at : value.Length;
+        var numbers = value[..end].Split('.');
+        if (numbers.Length == 4 && numbers.All(number => number.Length > 0 && number.All(char.IsAsciiDigit)))
+        {
+            value = string.Join('.', numbers.Select(number => number.TrimStart('0') is { Length: > 0 } trimmed ? trimmed : "0")) + value[end..];
+        }
+
         if (IPEndPoint.TryParse(value, out var endpoint))
         {
             return endpoint.Port == 0 ? new IPEndPoint(endpoint.Address, LiteNetLibOptions.DefaultPort) : endpoint;
