@@ -14,17 +14,36 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
 
     // Сохранения установки, «удалённые» в меню: ремейк их не стирает, а только не показывает.
     private string HiddenPath => Path.Combine(LocalRoot, "HiddenOriginalSaves.txt");
-    private string OriginalPrefix => Path.TrimEndingDirectorySeparator(Path.GetFullPath(originalRoot)) + Path.DirectorySeparatorChar;
+
+    // ReviewV10 I-10: --save-root может быть ссылкой (junction) на папку сохранений установки или лежать за
+    // такой ссылкой; строки путей тогда разные, а файлы одни, и «Удалить» стирало бы файлы установки.
+    private bool InInstall(string path) =>
+        (RealPath(path) + Path.DirectorySeparatorChar).StartsWith(RealPath(originalRoot) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Полный путь, в котором каждая существующая ссылка заменена её целью.</summary>
+    internal static string RealPath(string path)
+    {
+        var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        if (Path.GetDirectoryName(full) is not { } parent) { return full; }
+        var real = Path.Combine(RealPath(parent), Path.GetFileName(full));
+        try
+        {
+            FileSystemInfo entry = Directory.Exists(real) ? new DirectoryInfo(real) : new FileInfo(real);
+            return entry.Exists && entry.LinkTarget is not null && entry.ResolveLinkTarget(returnFinalTarget: true) is { } target
+                ? RealPath(target.FullName) : real;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return real; }
+    }
 
     public IReadOnlyList<CampaignSaveEntry> Read()
     {
         Error = "";
         List<CampaignSaveEntry> entries = [];
         var hidden = Hidden();
-        foreach (var root in new[] { LocalRoot, Path.GetFullPath(originalRoot) }.Distinct(StringComparer.OrdinalIgnoreCase))
+        foreach (var root in new[] { LocalRoot, Path.GetFullPath(originalRoot) }.DistinctBy(RealPath, StringComparer.OrdinalIgnoreCase))
         {
             if (!Directory.Exists(root)) { continue; }
-            var original = root.Equals(Path.GetFullPath(originalRoot), StringComparison.OrdinalIgnoreCase);
+            var original = RealPath(root).Equals(RealPath(originalRoot), StringComparison.OrdinalIgnoreCase);
             try
             {
                 foreach (var path in Slots(root).OrderByDescending(File.GetLastWriteTimeUtc))
@@ -64,15 +83,14 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
     public (int Deleted, int Hidden) Delete(string name)
     {
         var local = Path.TrimEndingDirectorySeparator(LocalRoot) + Path.DirectorySeparatorChar;
-        if (local.StartsWith(OriginalPrefix, StringComparison.OrdinalIgnoreCase))
-        { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
+        if (InInstall(LocalRoot)) { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
         var deleted = 0;
         if (Directory.Exists(LocalRoot))
         {
             foreach (var path in Slots(LocalRoot).Where(p => SlotName(p).Equals(name, StringComparison.OrdinalIgnoreCase)).ToArray())
             {
                 var full = Path.GetFullPath(path);
-                if (!full.StartsWith(local, StringComparison.OrdinalIgnoreCase)) { continue; }
+                if (!full.StartsWith(local, StringComparison.OrdinalIgnoreCase) || InInstall(full)) { continue; }
                 File.Delete(full); deleted++;
                 // Каталог слота удаляется, только если в нём больше ничего нет.
                 if (Path.GetDirectoryName(full) is { } folder && !folder.Equals(Path.TrimEndingDirectorySeparator(LocalRoot), StringComparison.OrdinalIgnoreCase)
@@ -145,8 +163,7 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         // Имя из одних точек увело бы слот из его каталога.
         if (!Path.TrimEndingDirectorySeparator(LocalRoot).Equals(Path.GetDirectoryName(Path.GetDirectoryName(destination)), StringComparison.OrdinalIgnoreCase))
         { throw new RemakeException("REMAKE_RESERVEDNAME", name); }
-        var original = Path.TrimEndingDirectorySeparator(Path.GetFullPath(originalRoot)) + Path.DirectorySeparatorChar;
-        if (destination.StartsWith(original, StringComparison.OrdinalIgnoreCase)) { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
+        if (InInstall(destination)) { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
         return destination;
     }
 }

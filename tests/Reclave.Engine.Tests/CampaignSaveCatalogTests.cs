@@ -136,6 +136,42 @@ public sealed class CampaignSaveCatalogTests
         finally { Directory.Delete(root, true); }
     }
 
+    // ReviewV10 I-10: only the strings of the paths were compared, and through a link to the install's
+    // saves «Delete» erased the install's own file.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ALinkToTheInstallsSavesIsTheInstall(bool slot)
+    {
+        var root = Temporary();
+        try
+        {
+            var definition = CampaignTests.Definition(); var original = Path.Combine(root, "original"); var local = Path.Combine(root, "local");
+            var installed = Path.Combine(original, "Game", "gamestate.xrg");
+            CampaignSave.Save(installed, definition.NewGame("Light", 1));
+            if (slot) { Directory.CreateDirectory(local); }
+            if (!Link(slot ? Path.Combine(local, "Game") : local, slot ? Path.Combine(original, "Game") : original)) { return; }
+
+            var catalog = new CampaignSaveCatalog(definition, original, local);
+            if (slot) { Assert.Equal((0, 1), catalog.Delete("Game")); }
+            else { Assert.Throws<RemakeException>(() => catalog.Delete("Game")); }
+            Assert.True(File.Exists(installed));
+            Assert.Throws<RemakeException>(() => catalog.NewPath("Game"));
+            if (!slot) { Assert.True(Assert.Single(catalog.Read()).Original); }
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    // A junction needs no rights on Windows, a symbolic link does.
+    private static bool Link(string path, string target)
+    {
+        if (!OperatingSystem.IsWindows()) { Directory.CreateSymbolicLink(path, target); return true; }
+        using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", ["/c", "mklink", "/J", path, target])
+        { CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true })!;
+        process.WaitForExit();
+        return process.ExitCode == 0;
+    }
+
     [Fact]
     public void LoadWritesToTheSlotNamedLikeTheGame()
     {
