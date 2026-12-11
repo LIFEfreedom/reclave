@@ -1132,11 +1132,32 @@ public class EnginePathObject : HookObject
     private bool GuardianTrap => string.Equals(Name, "trapped_s", StringComparison.OrdinalIgnoreCase)
         && World.WorldName.Equals("The_Guardian", StringComparison.OrdinalIgnoreCase);
 
+    // Where the trap was sprung and the barrier's y; null until then.
+    private (Matrix4x4 At, float Wall)? _guardianTrap;
+
+    /// <summary>
+    /// Where a player enters once the trap of The_Guardian is shut (ReviewV10 W-6): beside a living one
+    /// past the barrier, else where it was sprung — the starts lie before the barrier, with no way on.
+    /// Null before that and in every other world.
+    /// </summary>
+    internal static Matrix4x4? EntryPastGuardianTrap(ServerWorld world)
+    {
+        if (world.Objects.OfType<EnginePathObject>().FirstOrDefault(path => path._guardianTrap is not null)?._guardianTrap is not { } trap) { return null; }
+        foreach (var index in world.PlayerObjects)
+        {
+            if (world[index] is CharacterObject { IsDestroyed: false, IsDead: false, IsSpectator: false, IsWaitingToSpawn: false, IsWaitingForPlace: false }
+                && world.WorldMatrix(index) is var at && at.Translation.Y >= trap.Wall) { return Matrix4x4.CreateTranslation(at.Translation); }
+        }
+
+        return trap.At;
+    }
+
     private void GatherBeforeGuardianTrap(int activator)
     {
         if (World[activator] is not CharacterObject { PlayerNumber: >= 0 } leader
             || World.FindRandom("trapped_gfx") is not { } barrier) { return; }
         var wall = World.WorldMatrix(barrier.Index).Translation.Y;
+        _guardianTrap = (Matrix4x4.CreateTranslation(World.WorldMatrix(leader.Index).Translation), wall);
         foreach (var index in World.PlayerObjects)
         {
             if (index == leader.Index || World[index] is not CharacterObject

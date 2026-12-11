@@ -423,6 +423,7 @@ public sealed partial class GameObject : ServerObject<GameState>
 
         var starts = World.Objects.Where(obj => obj.ClassName.Equals("Info_Player_Start", StringComparison.OrdinalIgnoreCase) && !obj.IsDestroyed).ToList();
         var at = starts.Count == 0 ? Matrix4x4.Identity : World.WorldMatrix(starts[World.Random(starts.Count)].Index);
+        if ((Campaign is null || CampaignPhase == 2) && EnginePathObject.EntryPastGuardianTrap(World) is { } pastTrap) { at = pastTrap; }
         at.Translation += Vector3.UnitZ;
         PrepareCampaignPlayer(record);
         var template = Campaign is null || CampaignPhase is 2 or 8

@@ -32,13 +32,17 @@ public sealed class GuardianTrapTests
         [("CLASSNAME", "Engine_Path"), ("TARGETNAME", "trapped_s"), ("ORIGIN", "0,80,40")],
     ];
 
-    internal static (Harness Harness, CharacterObject[] Players) Start(string world, params (string Key, string Value)[][] extra)
+    internal static (Harness Harness, CharacterObject[] Players) Start(string world, params (string Key, string Value)[][] extra) =>
+        Start(world, match: true, extra);
+
+    private static (Harness Harness, CharacterObject[] Players) Start(string world, bool match, params (string Key, string Value)[][] extra)
     {
         var files = new ResourceManager(Path.Combine(Path.GetTempPath(), "guardian-trap-no-install"), Templates());
         files.AddWorld(world, TestBsp.Level(100, 200, [], [.. Objects, .. extra]));
         var mode = GameModes.Make(Templates(), "DM", RegistryText.Parse("*roundcountdown 0"),
             RegistryText.Parse("*gameclass EnclaveDM\n*defaultrespawntime 10"));
-        var harness = new Harness(0, files: files, level: [], world: "Initial", serverOptions: mode.Options());
+        var harness = new Harness(0, files: files, level: [], world: "Initial",
+            serverOptions: match ? mode.Options() : new ServerOptions { GameClass = "GameCampaign" });
         harness.World.ChangeWorld(world);
         foreach (var name in (string[])["Ann", "Bob", "Cid"])
         { harness.Connect(name, new ClientSessionOptions { Variables = [new("NAME", name)], Build = "tests" }); }
@@ -75,6 +79,34 @@ public sealed class GuardianTrapTests
         Assert.False(players[1].IsWaitingForPlace);
         // Past the barrier already: stays where he is.
         Assert.Equal(cid, At(harness, players[2]));
+    }
+
+    // ReviewV10 W-6: who came in after the trap stood at the starts, before the barrier, for good.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AfterTheTrapAPlayerEntersPastTheBarrier(bool alone)
+    {
+        var (harness, players) = Start("The_Guardian", match: false);
+        using var _ = harness;
+        Fire(harness, players[0]);
+        if (alone)
+        {
+            // Nobody alive past the barrier: where the trap was sprung.
+            foreach (var player in players) { player.Die(-1, DamageType.None); }
+        }
+
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        // Often enough not to come out past the barrier by the luck of a random start.
+        for (var entry = 0; entry < 8; entry++)
+        {
+            game.Records[1].RespawnRequested = true;
+            harness.Frame(3);
+            var bob = Assert.IsType<CharacterObject>(harness.World[game.Records[1].Object]);
+            Assert.NotSame(players[1], bob);
+            Assert.False(bob.IsDead);
+            Assert.True(At(harness, bob).Y > 0, $"Bob entered at {At(harness, bob)}");
+        }
     }
 
     [Fact]
