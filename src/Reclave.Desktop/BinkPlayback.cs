@@ -21,6 +21,7 @@ internal sealed class BinkPlayback : IDisposable
     private readonly VideoPcmTimeline? _audioTime;
     private DecodedVideoChunk? _pendingAudio;
     private bool _audioRejected;
+    private long _audioRetryAfter;
     public Texture2D? FrameTexture => _frame >= 0 ? _texture : null;
     public double Seconds { get; private set; }
     public double FrameSeconds => _frame < 0 ? -1 : _decoder.StartSeconds + _frame / _decoder.Info.FrameRate;
@@ -89,7 +90,8 @@ internal sealed class BinkPlayback : IDisposable
 
     private void OpenAudio()
     {
-        if (_audioRejected || _audioDevice?.Update() == false || _audio is not null || _decoder.AudioTrack is not { } track) { return; }
+        if (_audioRejected || _audioDevice?.Update() == false || _audio is not null || _decoder.AudioTrack is not { } track
+            || System.Diagnostics.Stopwatch.GetTimestamp() < _audioRetryAfter) { return; }
         // ReviewV5 #258 (R5-2) + ReviewV6 #287 + ReviewV7 R7-6: the decoder already
         // resampled the track into the supported format (BinkDecoder.PlaybackFormat
         // clamps the rate into 8000-48000 and the channels into 1-2), so a track that
@@ -100,7 +102,11 @@ internal sealed class BinkPlayback : IDisposable
             _audio = new DynamicSoundEffectInstance(format.Rate, format.Channels == 1 ? AudioChannels.Mono : AudioChannels.Stereo);
             _audioDevice?.Track(_audio);
         }
-        catch (NoAudioHardwareException) { }
+        catch (NoAudioHardwareException)
+        {
+            // ReviewV12 C12-8: без устройства исключение шло каждый кадр ролика; проба раз в секунду, как у SoundSystem.
+            _audioRetryAfter = System.Diagnostics.Stopwatch.GetTimestamp() + System.Diagnostics.Stopwatch.Frequency;
+        }
         catch (ArgumentException error)
         {
             HostLog.WriteLine($"Video: audio track {track.Id} was rejected by the device, playing silent: {error.Message}");
