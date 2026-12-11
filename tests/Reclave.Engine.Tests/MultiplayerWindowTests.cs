@@ -223,15 +223,15 @@ public sealed class MultiplayerWindowTests
     {
         var games = LanGame.WithoutDuplicates(
         [
-            new LanGame("192.168.1.8:28000", "LIFEf's server", "DM", "Eam2", 1, 16, true),
-            new LanGame("[fe80::3cd5:97d7:3b85:2abe%10]:28000", "LIFEf's server", "DM", "Eam2", 1, 16, true),
+            new LanGame("192.0.2.8:28000", "Player's server", "DM", "Eam2", 1, 16, true),
+            new LanGame("[fe80::2%10]:28000", "Player's server", "DM", "Eam2", 1, 16, true),
             // Another game of the same name on another IPv4 address stays.
-            new LanGame("192.168.1.9:28000", "LIFEf's server", "DM", "Eam2", 0, 16, true),
+            new LanGame("192.0.2.9:28000", "Player's server", "DM", "Eam2", 0, 16, true),
             // A host seen over IPv6 only stays, and so does an IPv6 game on another port.
             new LanGame("[fe80::1%10]:28000", "IPv6 only", "DM", "Eam3", 1, 16, true),
-            new LanGame("[fe80::3cd5:97d7:3b85:2abe%10]:28123", "LIFEf's server", "DM", "Eam2", 1, 16, true),
+            new LanGame("[fe80::2%10]:28123", "Player's server", "DM", "Eam2", 1, 16, true),
         ]);
-        Assert.Equal(["192.168.1.8:28000", "192.168.1.9:28000", "[fe80::1%10]:28000", "[fe80::3cd5:97d7:3b85:2abe%10]:28123"],
+        Assert.Equal(["192.0.2.8:28000", "192.0.2.9:28000", "[fe80::1%10]:28000", "[fe80::2%10]:28123"],
             games.Select(game => game.Address));
     }
 
