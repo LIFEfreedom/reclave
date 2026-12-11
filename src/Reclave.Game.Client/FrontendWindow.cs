@@ -265,6 +265,7 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         // GW:10047640: 229/233 возвращают в MENU из любого состояния выбора сложности.
         if (DifficultyAnimation is not null) { Open(_back); return null; }
         if (!AnimationReady) { return null; } if (Scroller is { } scroller) { return RunScrollerScript(scroller.CancelScript); }
+        if (_mpConnecting) { return CancelConnecting(); }
         Back(); return null;
     }
     public FrontendAction? Update(double now, bool movieComplete = false)

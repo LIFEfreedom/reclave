@@ -100,17 +100,31 @@ public sealed partial class FrontendWindow
     public void ShowMultiplayerError(string reason)
     {
         if (Name != MultiplayerWindow) { Open(MultiplayerWindow); }
-        _mpView = MultiplayerView.Join; RefreshMultiplayer();
+        _mpView = MultiplayerView.Join; _mpConnecting = false; RefreshMultiplayer();
         Status = ""; Error = text.Format("§LREMAKE_CONNECTFAILED", reason);
     }
 
     /// <summary>Хост начал подключение: окно показывает «Соединение...» до входа в игру.</summary>
-    public void ShowConnecting() { Error = ""; Status = text.Format("§LMENU_CONNECTING"); }
+    public void ShowConnecting()
+    {
+        Error = ""; Status = text.Format("§LMENU_CONNECTING");
+        _mpConnecting = Name == MultiplayerWindow;
+    }
+
+    // Идёт подключение: окно принимает только отказ от него — Escape или «Назад».
+    private bool _mpConnecting;
+
+    private FrontendAction CancelConnecting()
+    {
+        _mpConnecting = false; Status = ""; _sounds.Enqueue("menu_ok");
+        return new FrontendAction("canceljoin");
+    }
 
     private void ResetMultiplayer()
     {
         _mpView = MultiplayerView.None; _mpHostChoice = -1; _mpArenaMode = ""; _mpMap = -1; _mpIpOpen = false;
         _mpEditing = ""; _mpNameDraft = ""; _mpPortDraft = ""; _lanGames = []; _lanSearched = false; Status = "";
+        _mpConnecting = false;
     }
 
     private void OpenMultiplayer()
@@ -262,6 +276,7 @@ public sealed partial class FrontendWindow
 
     private FrontendAction? SelectMultiplayer(string id)
     {
+        if (_mpConnecting) { return id == "BACK" ? CancelConnecting() : null; }
         // Щелчок мимо поля завершает ввод: имя и порт сохраняются, IP остаётся набранным, но не подключает;
         // неверный порт не запускает арену.
         if (TextEditing && id != EditingNode())

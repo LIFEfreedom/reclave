@@ -168,6 +168,10 @@ internal sealed partial class DesktopGame
                     _frontend!.ShowConnecting();
                     _pendingNetwork = () => JoinGame(address);
                     break;
+                case "canceljoin":
+                    // Ещё не начатое подключение просто снимается, начатое уступает место своей игре.
+                    _pendingNetwork = _menuJoin ? CancelMenuJoin : null;
+                    break;
             }
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)

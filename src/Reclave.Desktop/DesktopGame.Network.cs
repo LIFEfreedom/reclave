@@ -269,6 +269,13 @@ internal sealed partial class DesktopGame
         Console.WriteLine($"Мультиплеер: подключение к {endpoint}.");
     }
 
+    private void CancelMenuJoin()
+    {
+        _menuJoin = false;
+        SwitchNetwork(null);
+        Console.WriteLine("Мультиплеер: подключение отменено.");
+    }
+
     /// <summary>
     /// Сессия чужой игры закрылась (не подключились, сервер ушёл): своя игра возвращается, окно
     /// «Мультиплеер» показывает причину. Возвращает false, если подключение было не из окна.

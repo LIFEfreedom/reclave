@@ -339,6 +339,27 @@ public sealed class MultiplayerWindowTests
         Assert.False(window.HostingCoop);
     }
 
+    // ReviewV10 C-4: while the window said «Connecting...», Esc went to the main menu and the game was
+    // still joined behind it.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BackDuringTheConnectionCancelsIt(bool click)
+    {
+        var window = Multiplayer();
+        Click(window, Left(1));
+        window.ShowConnecting();
+        Assert.NotEmpty(window.Status);
+        Click(window, Left(0));
+        Assert.Equal(FrontendWindow.MultiplayerView.Join, window.MultiplayerMode);
+
+        Assert.Equal(new FrontendAction("canceljoin"), click ? Click(window, new Vector2(320, 434)) : window.Cancel());
+        Assert.Equal(FrontendWindow.MultiplayerWindow, window.Name);
+        Assert.Equal("", window.Status);
+        Assert.Null(window.Cancel());
+        Assert.Equal("*VIDEO_GUI_Options_01B", window.OptionsAnimation!.Background.Surface);
+    }
+
     [Fact]
     public void AFailedConnectionReopensTheJoinListWithTheReason()
     {
