@@ -264,7 +264,7 @@ public sealed class ResourceManager
         return _worlds.TryGetValue(name, out var world) && world is not null || FindFile(WorldPath(file)) is not null;
     }
 
-    /// <summary>Читает карту по требованию; проверка наличия HasWorld не загружает её данные.</summary>
+    /// <summary>Читает карту по требованию, null — её нет или файл испорчен; проверка наличия HasWorld не загружает её данные.</summary>
     public World? GetWorld(string file)
     {
         file = Path.HasExtension(file) ? file : file + ".xw";

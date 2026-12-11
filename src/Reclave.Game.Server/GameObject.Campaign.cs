@@ -102,7 +102,7 @@ public sealed partial class GameObject
                 }
                 CompleteCampaignCutscene(); return true;
             case 12:
-                if (_mission?.GetValue("MAP") is not { Length: > 0 } map || !World.Files.HasWorld(map)) { return false; }
+                if (_mission?.GetValue("MAP") is not { Length: > 0 } map || World.Files.GetWorld(map) is null) { return false; }
                 Campaign.MarkStarted(_mission.Key);
                 CampaignPhase = 9;
                 _campaignMusic = (_mission.GetValue("MUSIC_ATMOSPHERE") ?? "") + ";" + (_mission.GetValue("MUSIC_BATTLE") ?? "");

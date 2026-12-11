@@ -380,7 +380,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         if (server is not null && debugKeys && (DebugPressed(keys, Keys.PageDown) || DebugPressed(keys, Keys.PageUp)))
         {
             // The host's console: `map <name>`.
-            if (SelectWorld(DebugPressed(keys, Keys.PageDown)) is { } world)
+            if (SelectWorld(DebugPressed(keys, Keys.PageDown)) is { } world && _files!.GetWorld(world) is not null)
             {
                 server.RequestWorldChange(world);
             }

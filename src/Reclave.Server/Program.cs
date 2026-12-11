@@ -41,7 +41,7 @@ if (game is null)
 
 Console.WriteLine("game data: " + game);
 var files = new ResourceManager(DataPath.Find(game, "Sbz1")!) { Log = Console.WriteLine };
-if (!files.HasWorld(options.World))
+if (files.GetWorld(options.World) is null)
 {
     Console.Error.WriteLine($"No world '{options.World}' under {Path.Combine(game, "Sbz1", "Worlds")}.");
     return 1;

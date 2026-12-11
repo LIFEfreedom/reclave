@@ -246,14 +246,14 @@ public sealed class ServerWorld
     /// </summary>
     public void ChangeWorld(string name, IReadOnlyList<RegistryNode>? objects = null)
     {
-        if (objects is null && !_files.HasWorld(name)) { throw new InvalidOperationException($"No world '{name}' under {_files.Sbz1Directory}."); }
+        // Read before the old world closes (ReviewV12 E12-2): a broken file leaves the game where it was.
+        objects ??= _files.GetWorld(name)?.Objects ?? throw new InvalidOperationException($"No world '{name}' under {_files.Sbz1Directory}.");
         var oldGame = this[GameObjectIndex];
         oldGame?.OnMessage(new ObjectMessage(ObjectMessages.WorldClosing));
 
         Close();
         WorldUnloading?.Invoke();
         _files.ReleaseWorldResources(name);
-        objects ??= _files.GetWorld(name)?.Objects ?? throw new InvalidOperationException($"No world '{name}' under {_files.Sbz1Directory}.");
         WorldName = Path.ChangeExtension(name, null);
         Navigation = NavigationWorld.Create(this);
         WorldNumber++;
@@ -323,7 +323,7 @@ public sealed class ServerWorld
         this[GameObjectIndex]?.OnMessage(new ObjectMessage(ObjectMessages.WorldLoaded));
     }
 
-    /// <summary>Хост освобождает графику закрытой карты до чтения следующей.</summary>
+    /// <summary>Хост освобождает графику закрытой карты до загрузки следующей.</summary>
     public event Action? WorldUnloading;
 
     /// <summary>Asks for a world change; it happens after the current tick (or now, outside one).</summary>

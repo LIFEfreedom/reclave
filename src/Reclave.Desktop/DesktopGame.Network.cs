@@ -232,7 +232,7 @@ internal sealed partial class DesktopGame
         }
         if (!FrontendWindow.ArenaMapsFor(parts[0]).Any(map => map.World.Equals(parts[1], StringComparison.OrdinalIgnoreCase)))
         { throw new ArgumentException($"Карта {parts[1]} не для режима {parts[0]}."); }
-        if (!_files!.HasWorld(parts[1])) { throw new RemakeException("REMAKE_NOMAP", parts[1]); }
+        if (_files!.GetWorld(parts[1]) is null) { throw new RemakeException("REMAKE_NOMAP", parts[1]); }
         var mode = GameModes.Load(_files, parts[0], _options.ModeKeys);
         OpenUdp(endpoint);
         _server.UseGame(mode.GameClass, mode.Keys);

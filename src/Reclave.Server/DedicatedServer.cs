@@ -261,7 +261,7 @@ internal sealed class DedicatedServer : IDisposable
             case null:
                 return;
             case "MAP" when parts.Length == 2:
-                if (!World.Files.HasWorld(parts[1]))
+                if (World.Files.GetWorld(parts[1]) is null)
                 {
                     _output($"No world '{parts[1]}'.");
                     return;
