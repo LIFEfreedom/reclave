@@ -797,8 +797,11 @@
     призывателя, его компаньонов и товарищей по команде TeamDM, урон между призывателем и его
     компаньонами отсекается, а попадание компаньона фильтр урона считает попаданием записи призывателя,
     так что к нему применяется `FRIENDLYFIRE`; убийство компаньоном — тоже убийство записи призывателя
-    (ReviewV10 H-2). Тесты `MatchModeTests.ACompanionFightsForItsSummoner`,
-    `MatchModeTests.ACompanionsKillIsItsSummoners`.
+    (ReviewV10 H-2). Снаряды и эффекты, которые ещё летят, когда игрок получает новое тело, переходят к
+    нему: их урон и убийства остаются за его записью (ReviewV11 H11-1).
+    Тесты `MatchModeTests.ACompanionFightsForItsSummoner`,
+    `MatchModeTests.ACompanionsKillIsItsSummoners`,
+    `MatchModeTests.ABlowThatLandsAfterTheShootersRespawnIsStillHis`.
 
 42. **Без окна выбора вход сразу «Enter game»** (окно появилось позже — пункт 44)
     (№27). У оригинала новый игрок

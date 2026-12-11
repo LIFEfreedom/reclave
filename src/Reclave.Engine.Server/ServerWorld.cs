@@ -490,6 +490,17 @@ public sealed class ServerWorld
     public ObjectReference Reference(int index) =>
         this[index] is { IsDestroyed: false } obj ? new ObjectReference(index, obj.Generation) : ObjectReference.None;
 
+    /// <summary>
+    /// Gives the objects of one owner, gone by now or not, to another: a player's new body goes on with
+    /// what the old one had in the air.
+    /// </summary>
+    public void PassOwned(ObjectReference from, int to)
+    {
+        if (from.Index <= 0) { return; }
+        var owner = Reference(to);
+        foreach (var obj in Objects) { if (obj.OwnerReference == from) { obj.OwnerReference = owner; } }
+    }
+
     /// <summary>The referenced object's current index, or −1 after destruction or slot reuse.</summary>
     public int Resolve(ObjectReference reference) =>
         this[reference.Index] is { IsDestroyed: false } obj && obj.Generation == reference.Generation ? reference.Index : -1;

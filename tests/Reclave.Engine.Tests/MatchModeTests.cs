@@ -612,6 +612,29 @@ public sealed class MatchModeTests
         Assert.Equal(1, game.Records[0].Frags);
     }
 
+    // ReviewV11 H11-1: what a player had shot was nobody's once he had a new body: its victim died as a
+    // suicide, and in TeamDM FRIENDLYFIRE 0 did not spare the team.
+    [Fact]
+    public void ABlowThatLandsAfterTheShootersRespawnIsStillHis()
+    {
+        var (harness, game) = Start(Mode("TeamDM", ("FRIENDLYFIRE", "0"), ("NORESPAWN", "0")), [("Ann", "Light"), ("Bob", "Light"), ("Cid", "Dark")]);
+        using var _ = harness;
+        var first = Character(harness, game, 0);
+        var shot = harness.World[harness.World.Create(TestWorld.Node("shot", ("CLASSNAME", "Null")), Matrix4x4.Identity, first.Index)]!;
+        Assert.Equal(first.Index, shot.Owner);
+        Rules(game).Respawn(game.Records[0]);
+        var second = Character(harness, game, 0);
+        Assert.NotSame(first, second);
+        Assert.Equal(second.Index, shot.Owner);
+
+        var bob = Character(harness, game, 1); var health = bob.State.Health;
+        harness.World.Send(bob.Index, new ObjectMessage(GameMessages.Damage, Sender: shot.Owner, Data: new DamageInfo(10, DamageType.None)));
+        Assert.Equal(health, bob.State.Health);
+        harness.World.Send(game.Records[2].Object, new ObjectMessage(GameMessages.Damage, Sender: shot.Owner, Data: new DamageInfo(3000, DamageType.None)));
+        Assert.Equal(1, game.Records[0].Frags);
+        Assert.Equal((1, 0), (game.Records[2].Deaths, game.Records[2].Frags));
+    }
+
     private static CharacterObject Golem(Harness harness, CharacterObject summoner)
     {
         var index = harness.World.Create("Player_Paladin", Matrix4x4.CreateTranslation(-60, 0, 0), summoner.Index);
