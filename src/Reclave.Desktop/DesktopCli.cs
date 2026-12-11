@@ -109,7 +109,7 @@ internal static class DesktopCli
         public void ShowBox(string message) => HostLog.ShowBox(message);
     }
 
-    // The LAN search (stage 6 gets the GAMESCAN window): a broadcast to the game's port, the answers for
+    // The LAN search (the window «Multiplayer» has its own): a broadcast to the game's port, the answers for
     // a while, one line a server.
     private static int Search(double seconds)
     {
