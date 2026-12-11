@@ -423,7 +423,8 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         }
         if (server is not null && !_frontend!.CapturesInput && DebugPressed(keys, Keys.F9))
         {
-            DumpAiDiagnostics(server);
+            try { DumpAiDiagnostics(server); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Console.WriteLine("AI diagnostics: " + e.Message); }
         }
 
         // The input of the frame (100E5970): the binds while playing, nothing while looking around.
