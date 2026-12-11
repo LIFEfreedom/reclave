@@ -59,7 +59,6 @@ internal sealed partial class DesktopGame
         // The host's own queue is the trusted one.
         _loopback = new LoopbackListener();
         _network.AddListener(_loopback, trusted: true);
-        if (_options.Host is { } host) { OpenUdp(host); }
     }
 
     private string ServerTitle() => $"{PlayerName}'s server";
@@ -170,7 +169,17 @@ internal sealed partial class DesktopGame
     {
         StopNetwork();
         var files = _files!;
-        if (server is null) { CreateServer(files); }
+        RemakeException? portBusy = null;
+        if (server is null)
+        {
+            CreateServer(files);
+            // Порт --host мог занять другой процесс: своя игра всё равно возвращается, закрытая для других.
+            if (_options.Host is { } host)
+            {
+                try { OpenUdp(host); }
+                catch (RemakeException e) { portBusy = e; Console.WriteLine("Сеть: " + e.Message); }
+            }
+        }
         CreateClient(files);
         _renderer!.UnloadWorld();
         _renderer.RegisterModels(_client!.Models);
@@ -183,6 +192,7 @@ internal sealed partial class DesktopGame
         }
         _frontend!.IsGuest = server is not null;
         Connect(server);
+        if (portBusy is not null) { _frontend.Error = _frontend.Reason(portBusy); }
     }
 
     private void StopNetwork()

@@ -210,7 +210,11 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         if (_options.Menu) { _frontend.Open(_options.Intro ? "INTRO" : "MENU"); }
         _files = files;
         Window.TextInput += OnTextInput;
-        if (_options.Connect is null) { CreateServer(files); }
+        if (_options.Connect is null)
+        {
+            CreateServer(files);
+            if (_options.Host is { } host) { OpenUdp(host); }
+        }
         CreateClient(files);
         _renderer = new SceneRenderer(GraphicsDevice, Content.Load<Effect>("Layer"), files, _settings) { Log = Console.WriteLine, LoadingFrame = PresentLoadingScreen };
         _renderMeter = new RenderAllocMeter(_renderer);
