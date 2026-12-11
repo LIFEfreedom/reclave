@@ -361,6 +361,10 @@ public sealed class CampaignEquipmentTests
         Assert.NotEqual(0, other.Core.Model0);
         Assert.Equal(0, harness.Clients[0].World[hero.Index]!.Core.Model0);
         Assert.False(game.FadeCampaignCharacter(0, "x"));
+        // ReviewV10 C-5: the other one still chooses, so the hero comes back for the waiting screen.
+        harness.Clients[0].GameCommand("cmd equipnext"); harness.Frame(4);
+        Assert.Equal(8, game.CampaignPhase);
+        Assert.Equal(body, harness.Clients[0].World[hero.Index]!.Core.Model0);
         game.LoadCampaign(game.Campaign!); harness.Load(); harness.Frame(4);
         Assert.Equal(5, game.CampaignPhase);
         Assert.All(harness.Clients, client => Assert.Equal(0, client.World.Registry.GetInt(0, "EQUIPCHARACTERSHOWN")));

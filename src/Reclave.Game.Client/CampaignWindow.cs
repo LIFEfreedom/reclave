@@ -96,6 +96,9 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
         if (Phase == 8 && EquipmentReady && EquipmentScreen is CampaignEquipmentScreen.Items or CampaignEquipmentScreen.Ammo)
         { _ammoGroup = 0; EquipmentScreen = CampaignEquipmentScreen.Equipment; }
         else if (Phase == 8 && EquipmentReady && EquipmentScreen == CampaignEquipmentScreen.Character) { OpenEquipmentScreen(); }
+        // A guest joined during the departure video: the mission waits for him, and so does the window.
+        else if (Phase == 8 && EquipmentReady && EquipmentOthersWaiting > 0 && EquipmentScreen == CampaignEquipmentScreen.Outro)
+        { _equipmentReadyQueued = false; EquipmentScreen = CampaignEquipmentScreen.Equipment; }
         EquipmentCharacterShown = registry.GetInt(0, "EQUIPCHARACTERSHOWN") != 0;
         // Ошибка прежней записи остаётся в реестре до удачной, поэтому ответ — новая неудача, а не сама ошибка (X-3).
         var saveFailures = registry.GetInt(0, "CAMPAIGNSAVEFAILURES");

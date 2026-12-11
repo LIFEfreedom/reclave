@@ -150,6 +150,24 @@ public sealed class CampaignPurchaseInputTests
         Assert.Null(view.Update(4, registry));
     }
 
+    // ReviewV10 C-5: a guest joined during the departure video of the last player to choose, the mission
+    // did not start, and the window stayed on the video's last frame.
+    [Fact]
+    public void AGuestWhoJoinsDuringTheDepartureVideoBringsTheWaitingScreen()
+    {
+        var (view, registry) = Window();
+        EnterEquipment(view);
+        Assert.Equal("equip_fadecharacter 1", view.Update(0, registry));
+        Assert.Equal("equip_fadecharacter 0", view.ConfirmCommand());
+        registry.Set(0, "EQUIPMENTWAITING", 1); view.Synchronize(registry, 0);
+        Assert.Equal(CampaignEquipmentScreen.Outro, view.EquipmentScreen);
+        view.CompleteEquipmentVideo(view.CampaignVideos[^1]);
+        Assert.Equal("cmd equipnext", view.Update(2, registry));
+        registry.Set(0, "EQUIPMENTREADY", 1); view.Synchronize(registry, 0);
+        Assert.True(view.EquipmentWaiting);
+        Assert.DoesNotContain(view.CampaignVideos, video => video.Surface == "*VIDEO_Gui_CharBird_02C");
+    }
+
     [Theory]
     [InlineData(45, "stock", "equip_buy stock")]
     [InlineData(298, "", "equip_sell owned")]

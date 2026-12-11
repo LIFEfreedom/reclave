@@ -462,6 +462,8 @@ public sealed class PlayerRecord(int client)
     public bool EquipmentReady { get; internal set; }
     /// <summary>ReviewV4 #228 (W5-2): when this record's own equipment wait began (-1: not waiting).</summary>
     public int EquipmentWaitStart { get; internal set; } = -1;
+    /// <summary>The model the hero had before the departure video hid him (equip_fadecharacter 0).</summary>
+    internal int FadedModel { get; set; }
     /// <summary>How many equipment commands of the client the game object has taken, published as EQUIPCOMMANDS.</summary>
     public int EquipmentCommands { get; internal set; }
     public ObjectReference Checkpoint { get; internal set; } = ObjectReference.None;

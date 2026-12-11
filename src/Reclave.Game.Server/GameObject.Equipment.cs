@@ -55,8 +55,17 @@ public sealed partial class GameObject
             return true;
         }
         if (World[record.Object] is not CharacterObject { IsDestroyed: false } character) { return false; }
+        if (character.Core.Model0 != 0) { record.FadedModel = character.Core.Model0; }
         character.Core.SetModel(0, 0);
         return true;
+    }
+
+    // The departure did not come: a guest joined during its video, or the save failed.
+    private void ShowFadedCharacter(PlayerRecord record)
+    {
+        if (record.FadedModel != 0 && World[record.Object] is CharacterObject { IsDestroyed: false, Core.Model0: 0 } character)
+        { character.Core.SetModel(0, record.FadedModel); }
+        record.FadedModel = 0;
     }
 
     /// <summary>
@@ -153,6 +162,7 @@ public sealed partial class GameObject
         record.EquipmentWaitStart = -1;
         RefreshEquipmentWait();
         FinishCampaignEquipment();
+        if (CampaignPhase == 8) { ShowFadedCharacter(record); }
         PublishCampaign();
         return true;
     }
