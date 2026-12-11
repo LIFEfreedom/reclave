@@ -256,7 +256,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         if (_pad.IsConnected)
         {
             var uiKeys = keys.GetPressedKeys().ToList();
-            var padGui = _frontend!.CapturesInput || _campaignWindow?.CapturesInput == true || CutscenePresentation.Cinematic(_client!);
+            var padGui = DesktopGamePad.Menu(_frontend!, _campaignWindow, _arena) || CutscenePresentation.Cinematic(_client!);
             foreach (var code in DesktopGamePad.GuiPresses(_pad, _previousPad))
             {
                 if (DesktopGamePad.GuiKey(code, padGui) is { } guiKey) { uiKeys.Add(guiKey); }

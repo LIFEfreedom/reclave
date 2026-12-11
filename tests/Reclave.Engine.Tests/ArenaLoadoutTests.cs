@@ -186,6 +186,18 @@ public sealed class ArenaLoadoutTests
         Assert.Null(window.TakeCommand());
     }
 
+    // ReviewV10 C-12: a gamepad's cross and A reached the menus and the campaign's screens, not this window.
+    [Fact]
+    public void AGamepadChoosesTheHero()
+    {
+        var frontend = new FrontendWindow(RegistryText.Parse("*WINDOW MENU { *CLASSNAME P3Menu }"), new TextLocalization([]));
+        var window = Window(Catalog());
+        Assert.False(Desktop.DesktopGamePad.Menu(frontend, null, null));
+        Assert.True(Desktop.DesktopGamePad.Menu(frontend, null, window));
+        window.Close();
+        Assert.False(Desktop.DesktopGamePad.Menu(frontend, null, window));
+    }
+
     // ReviewV10 C-2: the list hung from its selected row, so pointing at a row scrolled it, tick after tick.
     [Fact]
     public void PointingAtARowOfALongListDoesNotScrollIt()

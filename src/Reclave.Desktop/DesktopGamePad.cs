@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework.Input;
+using Reclave.Game.Client;
 
 namespace Reclave.Desktop;
 
@@ -11,6 +12,10 @@ internal static class DesktopGamePad
         foreach (var code in new[] { 224, 225, 226, 227, 228, 229, 232, 233 })
         { if (GuiDown(state, code) && !GuiDown(previous, code)) { yield return code; } }
     }
+
+    /// <summary>Открыто окно, которым управляют кнопки GUI: меню, экран кампании или выбор героя арены.</summary>
+    public static bool Menu(FrontendWindow frontend, CampaignWindow? campaign, ArenaLoadoutWindow? arena) =>
+        frontend.CapturesInput || campaign?.CapturesInput == true || arena?.Visible == true;
 
     public static Keys? GuiKey(int code, bool menu) => code switch
     {
