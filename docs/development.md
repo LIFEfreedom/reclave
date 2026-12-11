@@ -88,8 +88,9 @@ F5/F6/F7 — лайтмапы, небо и туман, P — пауза серв
 0,1 с и дрожанием 0,05 с. Остальные ключи — `reclave --help`.
 
 Для записываемой ручной проверки отдельной миссии есть
-[запускатель 5.9.8](../tools/stage59-play.ps1); сборка пакета, журналы и маршруты —
-в ручном отчёте.
+[запускатель 5.9.8](../tools/stage59-play.ps1). Он берёт Release-сборку этого репозитория
+(`dotnet build src/Reclave.Desktop -c Release`) или программу из `-Desktop <exe>`; без `-World`
+печатает список миров.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-play.ps1 -World Celadia_Village_L
@@ -98,7 +99,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-play.ps1 -Worl
 Окно фатальной ошибки не показывается, когда stdout или stderr перенаправлены; принудительно — `RECLAVE_NO_MESSAGEBOX=1` (выставлен в `tools/stage59-play.ps1`).
 
 Запускается один мир со стартовым снаряжением, без кампании вокруг него;
-для роликов используется описанный в отчёте диагностический вход камеры.
+ролик отдельно показывает `--cutscene` (подробности — `reclave --help`).
 
 ## Сетевая игра
 
@@ -160,8 +161,7 @@ dotnet run --project src/Reclave.Server -- --game "<папка Enclave>" --world
 [модель доверия](../analysis/engine/network.md#модель-доверия-lan-среди-своих-решение-владельца-2026-11-12).
 
 Для локальной проверки шага 5.9.9 [запускатель](../tools/stage59-udp.ps1) открывает две копии
-одной Native AOT сборки: хост и UDP-клиент. Сборка пакета, маршруты и журналы описаны
-в проверке UDP.
+одной сборки: хост и UDP-клиент. Сборку он выбирает так же, как запускатель одной миссии.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-udp.ps1 -World Deserted_Temple
@@ -203,11 +203,10 @@ HUD, реплики/челюсть, камеры роликов и эффект�
 dotnet run --project tools/Reclave.XdfDump -- ai-check "C:\Program Files (x86)\Steam\steamapps\common\Enclave\Sbz1" --vectors analysis/work/ai/golden-stage55 --motion --combat --scripts
 ~~~
 
-Ограничения и фактическая проверка — в отчёте 5.5;
-этап принят пользователем после проверки Celadia_Village_L 2026-10-04.
-Мелкие недочёты и остальные ручные проверки перенесены;
-маршрут запуска сохранён.
-Исследовательский корпус, ресурсы и логи остаются локальными.
+Что сверено с оригиналом и с какими ограничениями — в
+[разборе ИИ](../analysis/gameplay/ai.md#сверка-полного-такта).
+Исследовательский корпус, ресурсы и логи остаются локальными: без них работают те проверки, которым
+хватает установленной игры.
 
 Проверка навигационных таблиц всех миров и сверка с локальным исследовательским корпусом
 (`grid.jsonl`, `graph.jsonl`, `requests.jsonl`; ресурсы оригинала и корпус не включены в Git):
@@ -225,7 +224,7 @@ dotnet run --project tools/Reclave.XdfDump -- nav-check "C:\Program Files (x86)\
 У запроса одно активное следование: `New` и повторный `Follow` очищают прежнее.
 Отзыв места отменяет ленивый поиск; следование может возобновить его после выдачи места.
 Сетки `0x100` распознаются, но поиск по ним не исполняется.
-Подробности и результаты — в плане 5.3.
+Результаты — в [итоге части 5.3](history.md#итог-этапа-5-часть-3).
 
 Проверка цепочки сервер → очередь → клиент на всех мирах установки:
 
@@ -246,7 +245,8 @@ dotnet run --project tools/Reclave.XdfDump -- net-check "C:\Program Files (x86)\
 ```
 
 Покрытие Engine.Tests и Formats.Tests (coverlet) с таблицей по сборкам в `TestResults/coverage/summary.md`;
-CI делает то же отдельным шагом. База и слепые зоны — в отдельном документе:
+CI делает то же отдельным шагом. Ниже числа занижены там, где код исполняет только живой запуск:
+ролики, переключение видеорежима, звук на настоящем устройстве:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/coverage.ps1 -NoBuild

@@ -422,8 +422,7 @@ GetNextPos(pos) → (точка, режим, присесть, дошёл):     
 [`nav-check-native-final.log`](../work/nav/nav-check-native-final.log),
 план и результаты 5.3.
 В аудите 5.9.7 подтверждено наличие `NavigationTests.PhaseTwoSearchesFromTheRequestStart`
-и журналов отрицательных проб `phase-two`/`graph-zero`; полный текущий прогон указан
-в отчёте аудита.
+и журналов отрицательных проб `phase-two`/`graph-zero`.
 
 ## Странности оригинала
 
