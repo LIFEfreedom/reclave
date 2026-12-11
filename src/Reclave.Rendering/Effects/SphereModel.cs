@@ -39,6 +39,9 @@ public sealed class SphereModel : ProceduralModel
     public static readonly ImmutableArray<string> FlagNames =
         ["clampcolors", "bendnormals", "fadepoles", "postscale", "shade", "flatshade", "worldrot", "cullsort", "fadeedges"];
 
+    /// <summary>The most rings and sides a name may ask for (docs/decisions.md, 67): the game has 20.</summary>
+    public const int MaxParts = 128;
+
     private const int ClampColors = 1;
     private const int BendNormals = 2;
     private const int FadePoles = 4;
@@ -151,8 +154,8 @@ public sealed class SphereModel : ProceduralModel
                     _surfacePriority = hash < 0 ? 0 : Float(value[(hash + 1)..]) * 0.01f;
                 }
                 break;
-            case "SEG": Segments = KeyFlags.Number(value); break;
-            case "SID": Sides = KeyFlags.Number(value); break;
+            case "SEG": Segments = Math.Min(KeyFlags.Number(value), MaxParts); break;
+            case "SID": Sides = Math.Min(KeyFlags.Number(value), MaxParts); break;
             case "RA0": _radius0 = Float(value); break;
             case "RA1": _radius1 = Float(value); break;
             case "DU" when _expand: _duration = Float(value); break;

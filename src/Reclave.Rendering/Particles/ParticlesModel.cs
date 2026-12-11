@@ -223,15 +223,17 @@ public sealed partial class ParticlesModel : ProceduralModel
 
     // 1011DF40: the cells from the newest back, PP particles each; a particle of a faded-out group is
     // not born. Its seed is cell + 100·k + anim0, its time of birth the cell's start plus up to TCS of
-    // the cell by its first random number.
+    // the cell by its first random number. The newest MostBirths of them: the rest of a system that asks
+    // for more is not born (docs/decisions.md, 67).
     private void Births(ParticleWorkspace workspace, short anim0)
     {
         var p = Parameters;
         var spread = (float)((double)p.TimeCellSpread * p.TimeCell);
-        for (var j = 0; j < workspace.Cells; j++)
+        var births = p.ParticlesPerCell > 0 ? ParticleParameters.MostBirths : 0;
+        for (var j = 0; j < workspace.Cells && births > 0; j++)
         {
             var cell = workspace.Cell - j;
-            for (var k = 0; k < p.ParticlesPerCell; k++)
+            for (var k = 0; k < p.ParticlesPerCell && births > 0; k++, births--)
             {
                 var id = k + (p.ParticlesPerCell * cell);
                 if ((workspace.LodMask & id) != 0)

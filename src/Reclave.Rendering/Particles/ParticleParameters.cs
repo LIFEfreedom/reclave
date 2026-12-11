@@ -206,6 +206,14 @@ public sealed class ParticleParameters
     /// <summary>+108: the number after that separator, a draw priority offset of 0.01 each.</summary>
     public float SurfacePriority;
 
+    /// <summary>
+    /// The most births a system goes through in a frame and the most particles it draws, whatever its name
+    /// asks for (docs/decisions.md, 67): the game's systems need 60 200 and 1500.
+    /// </summary>
+    public const int MostBirths = 65536;
+
+    public const int MostParticles = 4096;
+
     /// <summary>+100 MP: the most particles a frame draws.</summary>
     public int MaxParticles = 500;
 
@@ -435,7 +443,7 @@ public sealed class ParticleParameters
                 Surface = separator < 0 ? value : value[..separator];
                 SurfacePriority = separator < 0 ? 0 : ObjectPlacement.ParseFloat(value[(separator + 1)..]);
                 break;
-            case "MP": MaxParticles = KeyFlags.Number(value); break;
+            case "MP": MaxParticles = Math.Min(KeyFlags.Number(value), MostParticles); break;
             case "TS": TimeScale = Float(value); break;
             case "TO": TimeOffset = Float(value); break;
             case "DU": Duration = Float(value); break;

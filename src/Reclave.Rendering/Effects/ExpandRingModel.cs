@@ -78,7 +78,7 @@ public sealed class ExpandRingModel : ProceduralModel
         {
             case "SU": case "SURFACE":
                 var parts = parameter.Value.Split('#'); _surface = parts[0]; _drawOrder = parts.Length > 1 ? ObjectPlacement.ParseFloat(parts[1]) * 0.01f : 0; break;
-            case "MP": case "MAXPARTICLES": _maxParticles = (int)value; break;
+            case "MP": case "MAXPARTICLES": _maxParticles = Math.Min((int)value, ParticleParameters.MostParticles); break;
             case "DU": case "DURATION": _life = value; break;
             case "DUN": case "DURATIONNOISE": _lifeNoise = value; break;
             case "OF": case "OFFSET": _offset = value; break;
@@ -157,9 +157,11 @@ public sealed class ExpandRingModel : ProceduralModel
         if ((_flags & 16) != 0) fade *= 1 - time / _ringDuration;
         var count = X87.Cell((float)((_life + _lifeNoise * 0.5) / _cell)) + 2;
         var last = X87.Cell((float)(time / (double)_cell));
-        for (var c = 0; c < count; c++)
+        // Not more births than a Particles system goes through (docs/decisions.md, 67).
+        var births = _perCell > 0 ? ParticleParameters.MostBirths : 0;
+        for (var c = 0; c < count && births > 0; c++)
         {
-            for (var j = 0; j < _perCell; j++)
+            for (var j = 0; j < _perCell && births > 0; j++, births--)
             {
                 var seed = last + animation.Anim0 - c + j * 100;
                 if (MFloatRandom.GetRand(seed) > _emitProbability) continue;
