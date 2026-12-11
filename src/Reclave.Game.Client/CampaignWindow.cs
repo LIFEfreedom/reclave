@@ -14,6 +14,7 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
     private int _stateVersion = -1;
     private int _selection;
     private int _itemSelection;
+    private int _itemFirst;
     private bool _worldReady = true;
     private bool _loadingInfoSent;
     private string _windowName = "";

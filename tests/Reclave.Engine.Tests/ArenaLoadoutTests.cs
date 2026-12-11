@@ -186,6 +186,33 @@ public sealed class ArenaLoadoutTests
         Assert.Null(window.TakeCommand());
     }
 
+    // ReviewV10 C-2: the list hung from its selected row, so pointing at a row scrolled it, tick after tick.
+    [Fact]
+    public void PointingAtARowOfALongListDoesNotScrollIt()
+    {
+        var blades = Enumerable.Range(0, 10).Select(i => "blade" + i).ToArray();
+        var campaign = Campaign.Replace("*dagger \"\"", string.Join(' ', blades.Select(blade => $"*{blade} \"\"")), StringComparison.Ordinal);
+        var rpg = Rpg + string.Concat(blades.Select(blade => $"\n*{blade} {{ *RPGCLASS melee *ITEMTYPE 0x009 *PRICE 30 }}"));
+        var window = Window(new ArenaLoadouts(new CampaignDefinition(RegistryText.Parse(campaign)),
+            TemplateLibrary.FromNodes(RegistryText.Parse(Characters).Children), TemplateLibrary.FromNodes(RegistryText.Parse(rpg).Children)));
+        window.Horizontal(1); window.Confirm(); window.Confirm();
+        window.CompleteVideo(Assert.Single(window.Videos, video => video.Surface == "*VIDEO_Gui_CharBird_02B"));
+        window.Move(1); window.Confirm();
+        Assert.Equal(ArenaLoadoutScreen.Items, window.Screen);
+        while (Shown().Last() != "blade9") { window.Move(1); }
+        string[] end = ["blade3", "blade4", "blade5", "blade6", "blade7", "blade8", "blade9"];
+        Assert.Equal(end, Shown());
+        for (var i = 0; i < 4; i++) { window.Hover(new Vector2(100, 65 + 25)); Assert.Equal(end, Shown()); }
+        window.Confirm();
+        Assert.Contains("blade4", window.Choice.Items);
+
+        string[] Shown()
+        {
+            var overlay = new Overlay(); window.Render(overlay, 0);
+            return [.. overlay.Labels.Where(label => label.StartsWith("ITEMNAME_BLADE", StringComparison.Ordinal)).Select(label => label["ITEMNAME_".Length..].ToLowerInvariant())];
+        }
+    }
+
     [Fact]
     public void TheWindowOffersOnlyTheTwoCampaignsSides()
     {

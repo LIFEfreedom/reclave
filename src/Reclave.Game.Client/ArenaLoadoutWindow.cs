@@ -25,7 +25,7 @@ public sealed class ArenaLoadoutWindow(ArenaLoadouts catalog, TextLocalization t
     private readonly Dictionary<ArenaSide, int> _heroes = [];
     private readonly Dictionary<string, string> _models = new(StringComparer.OrdinalIgnoreCase);
     private MenuVideo _characterVideo, _equipmentVideo, _departureVideo;
-    private int _videoVersion, _sideRow, _row, _itemRow, _ammoGroup, _ammoParentRow;
+    private int _videoVersion, _sideRow, _row, _itemRow, _itemFirst, _ammoGroup, _ammoParentRow;
     private ArenaLoadoutScreen _itemsReturn = ArenaLoadoutScreen.Equipment;
     private float _textPhase;
     private bool _equipmentOpened;
@@ -206,7 +206,7 @@ public sealed class ArenaLoadoutWindow(ArenaLoadouts catalog, TextLocalization t
                 if (GroupRow) { OpenAmmo(); break; }
                 _itemsReturn = Screen;
                 _itemRow = Math.Max(0, TypeItems(CurrentType).ToList().FindIndex(item => item?.Id == ChosenItem(CurrentType)?.Id));
-                Screen = ArenaLoadoutScreen.Items; break;
+                _itemFirst = 0; Screen = ArenaLoadoutScreen.Items; break;
             case ArenaLoadoutScreen.Items:
                 Choose(CurrentType, TypeItems(CurrentType)[_itemRow]);
                 Screen = _itemsReturn; break;
@@ -306,9 +306,16 @@ public sealed class ArenaLoadoutWindow(ArenaLoadouts catalog, TextLocalization t
     private (int First, int Count) ItemWindow()
     {
         var items = TypeItems(CurrentType).Count;
-        var first = Math.Max(0, _itemRow - 6);
-        return (first, Math.Min(items - first, 7));
+        _itemFirst = KeepVisible(_itemFirst, _itemRow, items);
+        return (_itemFirst, Math.Min(items - _itemFirst, ListRows));
     }
+
+    /// <summary>The rows a list of items shows at once, here and on the campaign's equipment screen.</summary>
+    internal const int ListRows = 7;
+
+    /// <summary>The first row shown: it moves only as far as the selected one needs, so the pointer never scrolls.</summary>
+    internal static int KeepVisible(int first, int selected, int count) =>
+        Math.Clamp(Math.Clamp(first, Math.Max(0, selected - ListRows + 1), Math.Max(0, selected)), 0, Math.Max(0, count - ListRows));
 
     private static Vector4 RowBounds(int row) => new(40, 58 + row * 25, 268, 25);
     private static Vector4 ArrowBounds(int row, bool right) => new(right ? 290 : 38, 60 + row * 25, 18, 22);

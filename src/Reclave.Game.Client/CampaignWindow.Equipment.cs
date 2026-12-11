@@ -229,8 +229,11 @@ public sealed partial class CampaignWindow
         }
         if (_equipmentRow == EquipmentTypes.Length) { return ReadyCommand(); }
         if (SelectedAmmoGroup) { OpenAmmoGroup(); return null; }
-        EquipmentScreen = CampaignEquipmentScreen.Items; EnsureLayout(); return null;
+        _itemFirst = 0; EquipmentScreen = CampaignEquipmentScreen.Items; EnsureLayout(); return null;
     }
+
+    private int FirstItem(IReadOnlyList<RegistryNode?> items, int selected) =>
+        _itemFirst = ArenaLoadoutWindow.KeepVisible(_itemFirst, selected, items.Count);
 
     private static Vector4 EquipmentArrowBounds(int row, bool right) => new(right ? 290 : 38, 60 + row * 25, 18, 22);
 
@@ -249,8 +252,8 @@ public sealed partial class CampaignWindow
         if (EquipmentScreen == CampaignEquipmentScreen.Items)
         {
             var items = TypeItems(CurrentEquipmentType); var selected = items.ToList().FindIndex(item => (item?.Key ?? "") == SelectedItem);
-            var first = Math.Max(0, selected - 6);
-            for (var i = first; i < Math.Min(items.Count, first + 7); i++)
+            var first = FirstItem(items, selected);
+            for (var i = first; i < Math.Min(items.Count, first + ArenaLoadoutWindow.ListRows); i++)
             { Add("equipment-item:" + items[i]?.Key, new Vector4(40, 58 + (i - first) * 25, 268, 25)); }
         }
         else
@@ -358,8 +361,9 @@ public sealed partial class CampaignWindow
             var slots = EquipmentSlots;
             var types = slots.Select(slot => slot.Type).ToArray();
             var items = EquipmentScreen == CampaignEquipmentScreen.Items ? TypeItems(CurrentEquipmentType) : [];
-            var selected = items.ToList().FindIndex(item => (item?.Key ?? "") == SelectedItem); var first = Math.Max(0, selected - 6);
-            var count = EquipmentScreen == CampaignEquipmentScreen.Items ? Math.Min(items.Count - first, 7) : types.Length;
+            var selected = items.ToList().FindIndex(item => (item?.Key ?? "") == SelectedItem);
+            var first = EquipmentScreen == CampaignEquipmentScreen.Items ? FirstItem(items, selected) : 0;
+            var count = EquipmentScreen == CampaignEquipmentScreen.Items ? Math.Min(items.Count - first, ArenaLoadoutWindow.ListRows) : types.Length;
             for (var row = 0; row < count; row++)
             {
                 var group = EquipmentScreen != CampaignEquipmentScreen.Items && (types[row] & 0x8000) != 0;

@@ -182,6 +182,36 @@ public sealed class CampaignPurchaseInputTests
         Assert.Equal(selected, view.SelectedItem);
     }
 
+    // ReviewV10 C-2: the list hung from its selected row, so pointing at a row scrolled it.
+    [Fact]
+    public void PointingAtARowOfALongListDoesNotScrollIt()
+    {
+        var (view, registry) = Window();
+        var items = new RegistryNode("EQUIPMENT", "");
+        for (var i = 0; i < 10; i++)
+        { items.Add(TestWorld.Node("item" + i, ("TYPE", "256"), ("PRICE", "100"), ("NAME", "item" + i), ("OWNED", "0"), ("AVAILABLE", "1"))); }
+        registry.Channel(3).SetChild(0, items); registry.Touch(3); view.Synchronize(registry, 0);
+        EnterEquipment(view); view.MoveSelection(1); view.ConfirmCommand();
+        Assert.Equal(CampaignEquipmentScreen.Items, view.EquipmentScreen);
+        while (view.SelectedItem != "item9") { view.MoveSelection(1); }
+        string[] end = ["item3", "item4", "item5", "item6", "item7", "item8", "item9"];
+        Assert.Equal(end, Shown());
+        for (var i = 0; i < 4; i++)
+        {
+            view.Hover(new Vector2(100, 65 + 25));
+            Assert.Equal(end, Shown());
+            Assert.Equal("item4", view.SelectedItem);
+        }
+        view.MoveSelection(-2);
+        Assert.Equal("item2", view.SelectedItem); Assert.Equal("item2", Shown()[0]);
+
+        string[] Shown()
+        {
+            var overlay = new Overlay(); view.Render(registry, overlay, 0);
+            return [.. overlay.Labels.Where(label => label.Position.Y < 240 && label.Text.StartsWith("item", StringComparison.Ordinal)).OrderBy(label => label.Position.Y).Select(label => label.Text).Distinct()];
+        }
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
