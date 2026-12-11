@@ -62,6 +62,10 @@
 
 Нужны .NET 11 SDK и установленная Enclave. Установка ищется сама: переменная `RECLAVE_GAME`,
 папка программы, реестр Steam и GOG; иначе — `--game <папка>`.
+Дисковую версию (издание «Акеллы» 2007 года) находят по трём ключам, которые пишет её установщик в
+`HKLM\SOFTWARE\WOW6432Node` (в 32-битной Windows — в `HKLM\SOFTWARE`): `Starbreeze\Enclave`, значение
+`InstallPath`; `Akella Games\Enclave`, значение `Path`; `Microsoft\Windows\CurrentVersion\App
+Paths\enclave.exe`, значение `Path`.
 Шейдер собирается конвейером MonoGame в сборке `Rendering`; инструмент `dotnet-mgcb` подтягивается
 сам (`.config/dotnet-tools.json`). В Linux компилятору шейдера нужен Wine или готовый `Layer.xnb` —
 см. [«Сборка под Linux»](#сборка-под-linux).
