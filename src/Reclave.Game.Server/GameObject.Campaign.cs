@@ -76,6 +76,8 @@ public sealed partial class GameObject
         _campaignSpecialAwards = 0;
         _campaignSaveError = "";
         ResetCoopStats();
+        // The ending credits are over: one who joins from here on does not get them over the mission.
+        _campaignCreditsKind = _campaignCreditsScene = 0;
         _campaignCutscenes.Clear();
         if (_mission.GetValue("TYPE")?.Equals("cutscene", StringComparison.OrdinalIgnoreCase) == true)
         { _campaignCutscenes.Enqueue(id); _cutsceneReturn = 5; }

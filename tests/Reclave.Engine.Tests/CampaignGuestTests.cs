@@ -102,6 +102,29 @@ public sealed class CampaignGuestTests
         Assert.Equal("MENU", host.Name);
     }
 
+    // ReviewV11 C11-3: the credits end in the main menu, and the host's menu is no place for a guest; they
+    // end for him too when the host goes on to another mission.
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void TheEndingCreditsReturnAGuestToTheCampaign(bool guest, bool missionChosen)
+    {
+        var window = new FrontendWindow(RegistryText.Parse("""
+            *WINDOW CREDITS_LIGHT { *CLASSNAME P3MenuScroller *SCROLL_CANCEL_SCRIPT "stream_stop 1; cg_menu \"menu\"" }
+            *WINDOW MENU { *CLASSNAME P3MainMenu }
+            """), new TextLocalization([])) { IsGuest = guest };
+        var registry = new ClientRegistry();
+        registry.Set(0, "CAMPAIGNPHASE", 5); registry.Set(0, "MAINMENU_ENDCREDITS", 1); registry.Set(0, "ENDCREDITSSCENE", 9);
+        window.SynchronizeCampaignCredits(registry);
+        Assert.Equal("CREDITS_LIGHT", window.Name);
+        if (missionChosen) { registry.Set(0, "MAINMENU_ENDCREDITS", 0); registry.Set(0, "ENDCREDITSSCENE", 0); }
+        else { window.Cancel(); }
+        window.SynchronizeCampaignCredits(registry);
+        Assert.Equal(guest ? "" : "MENU", window.Name);
+        Assert.Equal("", window.CreditsMusic);
+    }
+
     [Fact]
     public void GuestBackInMenuClosesWindow()
     {

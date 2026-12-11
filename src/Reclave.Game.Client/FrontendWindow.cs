@@ -118,7 +118,12 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         else if (menu != _campaignMenuSequence && registry.GetInt(0, "CAMPAIGNPHASE") == 5)
         { if (!IsGuest) { Open("MENU"); } _campaignMenuSequence = menu; }
         var kind = registry.GetInt(0, "MAINMENU_ENDCREDITS");
-        if (kind == 0) { _campaignCreditsScene = -1; return; }
+        if (kind == 0)
+        {
+            // The host went on to another mission: a guest still at the credits goes with him.
+            if (_campaignCreditsScene > 0 && IsGuest && Scroller is not null) { Close(); }
+            _campaignCreditsScene = -1; return;
+        }
         var scene = registry.GetInt(0, "ENDCREDITSSCENE");
         if (kind is not (1 or 2) || scene <= 0 || scene == _campaignCreditsScene || registry.GetInt(0, "CAMPAIGNPHASE") == 6) { return; }
         Open(kind == 1 ? "CREDITS_LIGHT" : "CREDITS_DARK");
@@ -700,6 +705,8 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
             else if (command.StartsWith("cg_menu ", StringComparison.OrdinalIgnoreCase))
             {
                 var target = command[8..].Trim().Trim('"');
+                // The main menu is the host's; a guest goes back to the campaign.
+                if (IsGuest && target.Equals("MENU", StringComparison.OrdinalIgnoreCase)) { Close(); continue; }
                 if (target.Equals("MENU", StringComparison.OrdinalIgnoreCase) || target.StartsWith("CREDITS_", StringComparison.OrdinalIgnoreCase))
                 {
                     try { Open(target); }

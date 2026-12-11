@@ -1598,9 +1598,11 @@ public sealed class CampaignServerTests
     }
 
     [Theory]
-    [InlineData("End_Credits_L", 1)]
-    [InlineData("End_Credits_D", 2)]
-    public void CompletedCreditsStorybookPublishesOneEventToEveryClientAndNewCampaignClearsIt(string video, int kind)
+    [InlineData("End_Credits_L", 1, false)]
+    [InlineData("End_Credits_D", 2, false)]
+    // ReviewV11 C11-3: one who joined a later mission got the credits over it.
+    [InlineData("End_Credits_L", 1, true)]
+    public void CompletedCreditsStorybookPublishesOneEventToEveryClientAndTheNextStepClearsIt(string video, int kind, bool missionChosen)
     {
         var directory = Path.Combine(Path.GetTempPath(), "reclave-credits-" + Guid.NewGuid().ToString("N"));
         var videos = Path.Combine(directory, "Videos"); Directory.CreateDirectory(videos);
@@ -1612,8 +1614,8 @@ public sealed class CampaignServerTests
             Assert.Equal(kind, new Reclave.Formats.Videos.StorybookData(RegistryText.Load(path)).CreditsKind);
             var definition = new CampaignDefinition(RegistryText.Parse("""
                 *campaigns { *Light {} }
-                *challenges { *book { *TYPE cutscene *CUTSCENE_STORYBOOKID book } }
-                *newgame_light { *CAMPAIGN Light { *book } *GOLD 0 *CHARACTERS { *paladin { *AVAILABLE 1 *ITEMS {} } } }
+                *challenges { *book { *TYPE cutscene *CUTSCENE_STORYBOOKID book } *l_m1 { *TYPE mission *CHARACTER paladin { *MAP Dungeon } } }
+                *newgame_light { *CAMPAIGN Light { *book {} *l_m1 {} } *GOLD 0 *CHARACTERS { *paladin { *AVAILABLE 1 *ITEMS {} } } }
                 """));
             var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
             game.StartCampaign(definition, "Light", 1); harness.Load(); harness.Frame(4);
@@ -1627,7 +1629,9 @@ public sealed class CampaignServerTests
             Assert.All(harness.World.Players.Where(p => p is not null), p => Assert.Equal(kind, p!.Registry.GetInt(0, "MAINMENU_ENDCREDITS")));
             Assert.All(harness.Clients, c => { Assert.Equal(kind, c.World.Registry.GetInt(0, "MAINMENU_ENDCREDITS")); Assert.Equal(scene, c.World.Registry.GetInt(0, "ENDCREDITSSCENE")); });
             Assert.False(game.AdvanceCampaign(0, 6));
-            game.StartCampaign(definition, "Light", 1); harness.Frame(0); harness.Load(); harness.Frame(4);
+            if (missionChosen) { Assert.True(game.SelectCampaignChallenge(0, "l_m1")); }
+            else { game.StartCampaign(definition, "Light", 1); }
+            harness.Frame(0); harness.Load(); harness.Frame(4);
             Assert.All(harness.Clients, c => Assert.Equal(0, c.World.Registry.GetInt(0, "MAINMENU_ENDCREDITS")));
         }
         finally { File.Delete(path); Directory.Delete(videos); Directory.Delete(directory); }
