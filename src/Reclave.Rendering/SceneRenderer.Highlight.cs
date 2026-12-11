@@ -29,6 +29,13 @@ public sealed partial class SceneRenderer
     private Vector4 CurrentHighlight => _settings.AllyHighlight && _highlight.W > 0 ? _highlight : Vector4.Zero;
 
     /// <summary>
+    /// Прозрачная поверхность с постоянным приоритетом (вода, спрайт, след на стене) смешивается с тем, что
+    /// под ней, и потому ждёт отложенные тела: нарисованная раньше, она не закрывает их погружённую
+    /// часть (ReviewV10 R-1). Без отложенных тел порядок кадра от этого не меняется.
+    /// </summary>
+    private static bool WaitsForBodies(in GeometryBatch batch) => batch.Material is { Transparent: true };
+
+    /// <summary>
     /// Силуэты отложенных подсвеченных моделей, затем обычные непрозрачные проходы всех отложенных —
     /// и подсвеченных, и прочих персонажей, чьи тела союзника не заслоняют.
     /// </summary>

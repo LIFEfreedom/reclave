@@ -742,11 +742,18 @@ public sealed partial class SceneRenderer : IRenderSink, IClientPrecache, IDispo
             _opaqueDynamic.Sort(Compare);
             foreach (var queued in _opaqueDynamic)
             {
+                if (WaitsForBodies(batches[queued.Dynamic])) { continue; }
                 DrawDynamic(batches[queued.Dynamic], vertices, indices, baseVertex, baseIndex, fog);
             }
         }
 
         DrawHighlighted(fog, view);
+        foreach (var queued in _opaqueDynamic)
+        {
+            if (!WaitsForBodies(batches[queued.Dynamic])) { continue; }
+            DrawDynamic(batches[queued.Dynamic], vertices, indices, baseVertex, baseIndex, fog);
+        }
+
         DrawFogVolumes();
         _translucent.Sort(Compare);
         foreach (var queued in _translucent)
