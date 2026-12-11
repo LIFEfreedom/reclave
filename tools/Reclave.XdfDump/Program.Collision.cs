@@ -26,7 +26,7 @@ internal static partial class Program
         var build = new Stopwatch();
         var queries = new Stopwatch();
         var starts = new List<string>();
-        foreach (var path in Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(root, path), null);
             var world = World.Open(path);

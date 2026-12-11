@@ -20,7 +20,7 @@ internal static partial class Program
         var distanceCases = new JsonArray();
         var clientClasses = new ClientClassRegistry(); GameClientClasses.Register(clientClasses);
         var worldRoot = Path.Combine(directory, "Worlds");
-        foreach (var path in Directory.EnumerateFiles(worldRoot, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(worldRoot, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.GetRelativePath(worldRoot, path);
             var file = files.GetWorld(name)!;

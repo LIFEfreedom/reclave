@@ -28,7 +28,7 @@ internal static partial class Program
         var root = Path.Combine(sbz1, "Worlds");
         var origin = new Vector3(100000, 100000, 100000);
         int worlds = 0, coins = 0, potions = 0, used = 0;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(root, path), null);
             if (only is not null && !name.Replace('\\', '/').Equals(only, StringComparison.OrdinalIgnoreCase)) continue;

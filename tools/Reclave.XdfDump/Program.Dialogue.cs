@@ -17,7 +17,7 @@ internal static partial class Program
         var glyphs = 0;
         int loaded = 0, failed = 0, items = 0, sounds = 0, texts = 0, chained = 0;
         var missing = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        foreach (var path in Directory.EnumerateFiles(directory, "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(directory, "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.GetFileNameWithoutExtension(path);
             try

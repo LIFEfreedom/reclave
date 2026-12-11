@@ -269,7 +269,7 @@ internal static partial class Program
         var stats = new SortedDictionary<string, (int Files, long Bytes)>(StringComparer.Ordinal);
         int parsed = 0, failed = 0, skipped = 0;
         Span<byte> head = stackalloc byte[16];
-        foreach (var path in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(root, "*", recursive: true))
         {
             if (Path.GetFileName(path).StartsWith("._", StringComparison.Ordinal))
             {
@@ -428,7 +428,7 @@ internal static partial class Program
     private static int XrgCheck(string root)
     {
         int parsed = 0, failed = 0, binary = 0, nodes = 0;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xrg", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(root, "*.xrg", recursive: true))
         {
             var bytes = File.ReadAllBytes(path);
             var utf16 = bytes.AsSpan().StartsWith((ReadOnlySpan<byte>)[0xFF, 0xFE]);
@@ -479,7 +479,7 @@ internal static partial class Program
         var templates = TemplateLibrary.Load(sbz1);
         var finals = new Dictionary<string, (int Objects, SortedSet<string> Chains)>(StringComparer.OrdinalIgnoreCase);
         var objects = 0;
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             using var file = DataFile.Open(path);
             var entry = file.Find("OBJECTATTRIBS");
@@ -529,7 +529,7 @@ internal static partial class Program
         var classes = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var blockClasses = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var keptTemplateValues = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             using var file = DataFile.Open(path);
             var entry = file.Find("OBJECTATTRIBS");
@@ -636,7 +636,7 @@ internal static partial class Program
         long litFaces = 0, sizeMatches = 0, outsideLuxels = 0, splineVertices = 0, splineTriangles = 0;
         long pathWorlds = 0, pathElements = 0, pathSequences = 0, pathKeys = 0;
         var worst = 0f;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(root, "*.xw", recursive: true))
         {
             try
             {
@@ -759,7 +759,7 @@ internal static partial class Program
         int skies = 0, surfaceFiles = 0, surfaces = 0, missing = 0;
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var parsed = new Dictionary<string, int>(StringComparer.Ordinal);
-        foreach (var path in Directory.EnumerateFiles(root, "Surf_Sky_*.xtx"))
+        foreach (var path in FilesOf(root, "Surf_Sky_*.xtx"))
         {
             foreach (var surface in SurfaceText.Load(path))
             {
@@ -790,7 +790,7 @@ internal static partial class Program
             }
         }
 
-        foreach (var path in Directory.EnumerateFiles(root, "Sky_*.xrg"))
+        foreach (var path in FilesOf(root, "Sky_*.xrg"))
         {
             SkyDefinition sky;
             try
@@ -838,7 +838,7 @@ internal static partial class Program
     {
         int files = 0, failed = 0;
         long levels = 0, clusters = 0, vertices = 0, triangles = 0;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xmd", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(root, "*.xmd", recursive: true))
         {
             if (Path.GetFileName(path).StartsWith("._", StringComparison.Ordinal))
             {
@@ -871,7 +871,7 @@ internal static partial class Program
     private static int SurfaceCheck(string sbz1)
     {
         var all = new List<Surface>();
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             all.AddRange(World.Open(path).Models.SelectMany(model => model.Surfaces));
         }
@@ -902,6 +902,14 @@ internal static partial class Program
         }
 
         return 0;
+    }
+
+    /// <summary>The files a check reads. A folder without one is a wrong path, not a check passed (ReviewV11 T11-6).</summary>
+    private static List<string> FilesOf(string root, string pattern, bool recursive = false)
+    {
+        var files = Directory.EnumerateFiles(root, pattern, recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly).ToList();
+        Require(files.Count > 0, $"No {pattern} under {root}");
+        return files;
     }
 
     private static int Fail(string message)

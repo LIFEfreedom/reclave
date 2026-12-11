@@ -17,7 +17,7 @@ internal static partial class Program
         var worlds = new JsonArray(); var inputs = new JsonArray(); var transitionMentions = new JsonArray(); var binaryRegistries = new JsonArray();
         var worldRoot = Path.Combine(sbz1, "Worlds");
         var transitionNames = new[] { "Trigger_ChangeWorld", "Trigger_TransitZone" };
-        foreach (var path in Directory.EnumerateFiles(worldRoot, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(worldRoot, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.GetRelativePath(worldRoot, path);
             var source = files.GetWorld(name)!;
@@ -82,7 +82,7 @@ internal static partial class Program
             }
             worlds.Add((JsonNode)new JsonObject { ["World"] = name, ["ExpandedCount"] = expanded.Length, ["Ai"] = ai, ["Parents"] = parents, ["CheckpointLinks"] = checkpoints, ["Transitions"] = transitions, ["UnavailableObjects"] = unavailable, ["Masks"] = masks });
         }
-        foreach (var path in Directory.EnumerateFiles(sbz1, "*.xrg", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(sbz1, "*.xrg", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var bytes = File.ReadAllBytes(path);
             if (!bytes.AsSpan().StartsWith((ReadOnlySpan<byte>)[0xFF, 0xFE]) && bytes.AsSpan().Contains((byte)0))
@@ -97,7 +97,7 @@ internal static partial class Program
             foreach (var transition in transitionNames.Where(t => node.Value.Contains(t, StringComparison.OrdinalIgnoreCase)))
             { transitionMentions.Add((JsonNode)new JsonObject { ["File"] = Path.GetRelativePath(sbz1, path), ["Key"] = key, ["Value"] = node.Value, ["Class"] = transition }); }
         }
-        foreach (var path in Directory.EnumerateFiles(sbz1, "*", SearchOption.AllDirectories).Where(p => Path.GetExtension(p).Equals(".xrg", StringComparison.OrdinalIgnoreCase)
+        foreach (var path in FilesOf(sbz1, "*", recursive: true).Where(p => Path.GetExtension(p).Equals(".xrg", StringComparison.OrdinalIgnoreCase)
             || Path.GetExtension(p).Equals(".xw", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.OrdinalIgnoreCase))
         { using var stream = File.OpenRead(path); inputs.Add((JsonNode)new JsonObject { ["Path"] = Path.GetFullPath(path), ["SHA256"] = Convert.ToHexString(SHA256.HashData(stream)) }); }
         Require(worlds.Count > 0 && inputs.Count > worlds.Count, "source links: пустая перепись");

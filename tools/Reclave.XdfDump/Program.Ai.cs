@@ -55,7 +55,7 @@ internal static partial class Program
         var keys = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var behaviours = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var types = new SortedDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             using var file = DataFile.Open(path);
             var map = new AiMapCensus(Path.GetRelativePath(Path.Combine(sbz1, "Worlds"), path), file.Find("NAVIGATIONGRID") is not null, file.Find("NAVIGATIONGRAPH") is not null);

@@ -55,7 +55,7 @@ internal static partial class Program
         var census = new ModelCensusBuilder(sbz1, objectTemplates);
 
         var worldsDirectory = Path.Combine(sbz1, "Worlds");
-        foreach (var path in Directory.EnumerateFiles(worldsDirectory, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(worldsDirectory, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var world = Path.ChangeExtension(Path.GetRelativePath(worldsDirectory, path), null);
             using var file = DataFile.Open(path);

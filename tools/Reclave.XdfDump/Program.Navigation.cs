@@ -14,7 +14,7 @@ internal static partial class Program
     private static int NavGridCheck(string sbz1)
     {
         var worlds = 0; var grids = 0; var legacy = 0; var graphs = 0; long tiles = 0, planes = 0, nodes = 0, edges = 0;
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             using var file = DataFile.Open(path); worlds++;
             if (file.Find("NAVIGATIONGRID") is { } directory)
@@ -105,6 +105,7 @@ internal static partial class Program
                 && result.First == expected.GetProperty("first").GetInt32(), label + ": cost/first");
             count++;
         }
+        Require(count > 0, $"Пустой эталон {path}");
         Console.WriteLine(Invariant($"nav-check grid: {count}/{count}, {portions} порций, максимум {maxExpanded} раскрытий; худшая порция {maxMs:F3} мс"));
     }
 
@@ -148,6 +149,7 @@ internal static partial class Program
             }
             count++;
         }
+        Require(count > 0, $"Пустой эталон {path}");
         Console.WriteLine(Invariant($"nav-check graph: {count}/{count}"));
     }
     private static void CheckGraphRun(GraphSearch graph, JsonElement row, string label)
@@ -277,6 +279,7 @@ internal static partial class Program
                 count++;
             }
         }
+        Require(count > 0, $"Пустой эталон {path}");
         Console.WriteLine(Invariant($"nav-check requests: {count}/{count}, худший New/Update {maxMs:F3} мс, максимум {maxGridExpanded} раскрытий сетки за вызов (с записью трассы)"));
     }
     private static int TimedRequestStep(PathfindingWorld world, RequestReplay replay, bool start, ref double maxMs, ref long maxGridExpanded)

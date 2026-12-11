@@ -152,7 +152,7 @@ internal static partial class Program
         var watch = Stopwatch.StartNew();
         InterestMeasure? interestTotal = null;
         var root = Path.Combine(sbz1, "Worlds");
-        foreach (var path in Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(root, path), null);
             if (only is not null && !name.Replace('\\', '/').Equals(only, StringComparison.OrdinalIgnoreCase))

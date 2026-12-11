@@ -19,7 +19,7 @@ internal static partial class Program
         using var hashes = new StreamWriter(output);
         hashes.WriteLine("world,tick,sha256");
         int worlds = 0, snapshots = 0;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(root, path), null);
             if (only is not null && !name.Replace('\\', '/').Equals(only, StringComparison.OrdinalIgnoreCase)) { continue; }

@@ -53,7 +53,7 @@ internal static partial class Program
         // Levels: the raw OBJECTATTRIBS of every world, before templates (they are counted as registries).
         var worlds = Path.Combine(sbz1, "Worlds");
         var worldCount = 0;
-        foreach (var path in Directory.EnumerateFiles(worlds, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(worlds, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             worldCount++;
             foreach (var obj in World.Open(path).Objects)
@@ -65,7 +65,7 @@ internal static partial class Program
 
         // Registries: every text .xrg outside Dialogues, every node.
         var registryFiles = 0;
-        foreach (var path in Directory.EnumerateFiles(sbz1, "*.xrg", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(sbz1, "*.xrg", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var relative = Path.GetRelativePath(sbz1, path);
             if (relative.StartsWith("Dialogues", StringComparison.OrdinalIgnoreCase))
@@ -89,7 +89,7 @@ internal static partial class Program
 
         // Dialogues: the items each file writes itself, without its parents.
         var dialogueFiles = 0;
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Dialogues"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Dialogues"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
         {
             var root = RegistryText.Load(path);
             if (root.Children.Count == 0 || !string.Equals(root.Children[0].Key, "DIALOGUE", StringComparison.OrdinalIgnoreCase))

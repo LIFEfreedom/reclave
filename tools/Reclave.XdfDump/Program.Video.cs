@@ -71,12 +71,12 @@ internal static partial class Program
     {
         var videos = Path.Combine(directory, "Videos");
         var count = 0; var audible = 0; var idOne = 0; var tracks = 0; var subtitles = 0; var books = 0; var repaired = 0;
-        foreach (var path in Directory.EnumerateFiles(videos, "*.bik"))
+        foreach (var path in FilesOf(videos, "*.bik"))
         {
             var info = BinkInfo.Load(path); count++; tracks += info.Audio.Count;
             if (info.SelectAudio(1) is { } selected) { audible++; if (selected.Id == 1) { idOne++; } }
         }
-        foreach (var path in Directory.EnumerateFiles(videos, "*.xrg"))
+        foreach (var path in FilesOf(videos, "*.xrg"))
         {
             var book = new StorybookData(RegistryText.Load(path)); books++; subtitles += book.Subtitles.Count;
             if (!File.Exists(Path.Combine(videos, book.Video + ".bik"))) { throw new InvalidDataException("Нет видео: " + book.Video); }

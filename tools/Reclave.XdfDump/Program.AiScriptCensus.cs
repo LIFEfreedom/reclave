@@ -19,7 +19,7 @@ internal static partial class Program
         var records = new List<AiScriptRecord>();
         var unhandled = new List<UnhandledAiImpulse>();
         var worlds = 0;
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             using var file = DataFile.Open(path);
             var objects = file.Find("OBJECTATTRIBS") is { } attributes

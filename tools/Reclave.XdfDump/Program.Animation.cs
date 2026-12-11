@@ -11,7 +11,7 @@ internal static partial class Program
     {
         var sets = new SortedDictionary<string, AnimationSet>(StringComparer.OrdinalIgnoreCase);
         var failed = 0;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xsa", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(root, "*.xsa", recursive: true))
         {
             try
             {
@@ -133,7 +133,7 @@ internal static partial class Program
     {
         int lists = 0, cells = 0, valid = 0;
         var bad = new List<string>();
-        foreach (var path in Directory.EnumerateFiles(root, "*.xrg"))
+        foreach (var path in FilesOf(root, "*.xrg"))
         {
             var name = Path.GetFileNameWithoutExtension(path);
             var list = AnimationList.Load(root, name);
@@ -174,7 +174,7 @@ internal static partial class Program
         var characters = new List<XmdModel>();
         double worstSum = 0;
         int trackIsNode = 0, noTrack = 0;
-        foreach (var path in Directory.EnumerateFiles(root, "*.xmd", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(root, "*.xmd", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             if (Path.GetFileName(path).StartsWith("._", StringComparison.Ordinal))
             {

@@ -72,7 +72,7 @@ internal static partial class Program
             }
             scenes.Add((JsonNode)row);
         }
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(directory, "Videos"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(Path.Combine(directory, "Videos"), "*.xrg").Order(StringComparer.OrdinalIgnoreCase))
         {
             var book = new StorybookData(RegistryText.Load(path)); var videoPath = files.FindFile(@"Videos\" + book.Video + ".bik")!;
             var info = BinkInfo.Load(videoPath); var intervals = new JsonArray();
@@ -88,7 +88,7 @@ internal static partial class Program
                 ["CreditsKind"] = book.CreditsKind, ["Subtitles"] = intervals });
         }
         var worlds = Path.Combine(directory, "Worlds");
-        foreach (var path in Directory.EnumerateFiles(worlds, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(worlds, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(worlds, path), null);
             var original = files.GetWorld(name)!;

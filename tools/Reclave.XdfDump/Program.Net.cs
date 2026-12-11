@@ -85,7 +85,7 @@ internal static partial class Program
         }
 
         var root = Path.Combine(sbz1, "Worlds");
-        var names = Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories)
+        var names = FilesOf(root, "*.xw", recursive: true)
             .Order(StringComparer.OrdinalIgnoreCase)
             .Select(path => Path.ChangeExtension(Path.GetRelativePath(root, path), null))
             .Where(name => only is null || name.Replace('\\', '/').Equals(only, StringComparison.OrdinalIgnoreCase))

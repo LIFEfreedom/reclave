@@ -24,7 +24,7 @@ internal static partial class Program
         var notes = new List<string>();
         var levels = new List<(string Name, int Leaves, double SeenLeaves, double SeenObjects)>();
         var fogWorlds = new List<(string Name, string Models, int Portals, int Faces, int FogMediums)>();
-        foreach (var path in Directory.EnumerateFiles(root, "*.xw", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(root, "*.xw", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.ChangeExtension(Path.GetRelativePath(root, path), null);
             var world = World.Open(path);
@@ -268,7 +268,7 @@ internal static partial class Program
         }
 
         var resources = new ResourceManager(sbz1);
-        foreach (var path in Directory.EnumerateFiles(Path.Combine(sbz1, "Worlds"), "*.xw", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(Path.Combine(sbz1, "Worlds"), "*.xw", recursive: true))
         {
             foreach (var obj in World.Open(path).Objects)
             {
@@ -301,7 +301,7 @@ internal static partial class Program
             }
         }
 
-        foreach (var path in Directory.EnumerateFiles(sbz1, "*.xrg", SearchOption.AllDirectories))
+        foreach (var path in FilesOf(sbz1, "*.xrg", recursive: true))
         {
             RegistryNode root;
             try
@@ -323,7 +323,7 @@ internal static partial class Program
         string[] skipped = [".bik", ".avi", ".xwc", ".xtc", ".xtx", ".asm", ".c", ".i64", ".id0", ".id1", ".id2", ".nam", ".til"];
         var files = 0;
         var hits = new List<string>();
-        foreach (var path in Directory.EnumerateFiles(sbz1, "*", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var path in FilesOf(sbz1, "*", recursive: true).Order(StringComparer.OrdinalIgnoreCase))
         {
             if (skipped.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase))
             {
