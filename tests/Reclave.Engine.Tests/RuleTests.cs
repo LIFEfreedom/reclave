@@ -1703,15 +1703,22 @@ public partial class RuleTests
         ("System.DateTimeOffset", "get_Now"),
         ("System.DateTimeOffset", "get_UtcNow"),
         ("System.TimeProvider", "get_System"),
+        ("System.Guid", "NewGuid"),
+        ("System.Guid", "CreateVersion7"),
+        // A string seeds its hash anew in every process, and a call of it is compiled as one of Object.
+        ("System.Object", "GetHashCode"),
     ];
 
     // ReviewV9 I9-3: the wall clock of Stopwatch in any form — StartNew, a constructor, Elapsed,
     // GetElapsedTime, GetTimestamp — is the budget rule 7 forbids in a tick; only its constants are not.
     private static readonly HashSet<string> StopwatchConstants = ["get_Frequency", "get_IsHighResolution"];
 
-    private static bool IsSharedState(string owner, string member) =>
-        SharedStateCalls.Contains((owner, member))
-        || (owner == "System.Diagnostics.Stopwatch" && !StopwatchConstants.Contains(member));
+    // ReviewV11 T11-3: a Random without a seed and the system's random numbers are no better than Random.Shared.
+    private static bool IsSharedState(string owner, MethodBase member) =>
+        SharedStateCalls.Contains((owner, member.Name))
+        || (owner == "System.Diagnostics.Stopwatch" && !StopwatchConstants.Contains(member.Name))
+        || owner == "System.Security.Cryptography.RandomNumberGenerator"
+        || (owner == "System.Random" && member.IsConstructor && member.GetParameters().Length == 0);
 
     // Calls the scan forgives, each with its reason: a save file stamps the user's wall clock,
     // and that stamp never feeds the simulation back.
@@ -1728,12 +1735,20 @@ public partial class RuleTests
         // tests give their own clock (ServerNetworkOptions.Clock).
         "Reclave.Engine.Server.ServerNetwork..ctor",
         "Reclave.Engine.Server.ServerNetwork.get_Now",
+        // The number a client has to send back must be unguessable; the simulation never sees it.
+        "Reclave.Engine.Server.ServerNetwork.Challenge",
+        // The name of a temporary file beside the one being written.
+        "Reclave.Engine.PlayerPreferences.Save",
+        "Reclave.Formats.Registry.CampaignSave.Save",
+        // The name a player without one gets, once, in the window; it is saved with the settings.
+        "Reclave.Game.Client.FrontendWindow.OpenMultiplayer",
     ];
 
     /// <summary>Rule 4b: nothing scanned takes a shared clock or pool; anything the IL walk cannot resolve fails loudly.</summary>
     [Fact]
     public void RuntimeTakesNoSharedClocksOrPools() =>
-        Assert.DoesNotContain(SharedStateUsers(Runtime.Concat([typeof(Protocol.NetWriter).Assembly, typeof(Formats.Registry.RegistryNode).Assembly, typeof(Transport.IConnection).Assembly]).SelectMany(assembly => assembly.GetTypes()).Where(type => !IsCoverageTracker(type))), user => !SharedStateExcuses.Contains(user.Split(" -> ")[0]));
+        Assert.Equal("", string.Join('\n', SharedStateUsers(Runtime.Concat([typeof(Protocol.NetWriter).Assembly, typeof(Formats.Registry.RegistryNode).Assembly, typeof(Transport.IConnection).Assembly]).SelectMany(assembly => assembly.GetTypes()).Where(type => !IsCoverageTracker(type)))
+            .Where(user => !SharedStateExcuses.Contains(user.Split(" -> ")[0]))));
 
     // tests/coverage.ps1 runs the tests over assemblies coverlet has rewritten: it adds a tracker
     // type to each, whose WriteHits and WriteLog stamp its log with DateTime.UtcNow. The tracker is
@@ -1753,6 +1768,10 @@ public partial class RuleTests
         Assert.Contains(users, user => user.Contains(nameof(BclSample.Grouped) + " -> System.Diagnostics.Stopwatch.GetTimestamp"));
         Assert.Contains(users, user => user.Contains(nameof(BclSample.Offset) + " -> System.DateTimeOffset.get_UtcNow"));
         Assert.Contains(users, user => user.Contains(nameof(BclSample.Since) + " -> System.Diagnostics.Stopwatch.GetElapsedTime"));
+        Assert.Contains(users, user => user.Contains(nameof(BclSample.Unseeded) + " -> System.Random..ctor"));
+        Assert.Contains(users, user => user.Contains(nameof(BclSample.Named) + " -> System.Guid.NewGuid"));
+        Assert.Contains(users, user => user.Contains(nameof(BclSample.Drawn) + " -> System.Security.Cryptography.RandomNumberGenerator.GetBytes"));
+        Assert.Contains(users, user => user.Contains(nameof(BclSample.Hashed) + " -> System.Object.GetHashCode"));
         Assert.DoesNotContain(users, user => user.Contains(nameof(BclSample.Seeded)));
         Assert.DoesNotContain(users, user => user.Contains(nameof(BclSample.Rate)));
         Assert.DoesNotContain(users, user => user.StartsWith('!'));
@@ -1804,7 +1823,7 @@ public partial class RuleTests
                         && called.DeclaringType is { } owner)
                     {
                         var definition = owner.IsGenericType ? owner.GetGenericTypeDefinition() : owner;
-                        if (IsSharedState(definition.FullName ?? "", called.Name))
+                        if (IsSharedState(definition.FullName ?? "", called))
                         {
                             users.Add($"{caller} -> {definition.FullName}.{called.Name}");
                         }
@@ -1872,6 +1891,15 @@ public partial class RuleTests
         public static int Shared() => Random.Shared.Next();
 
         public static int Seeded() => new Random(7).Next();
+
+        // ReviewV11 T11-3: the sources the ban did not know.
+        public static int Unseeded() => new Random().Next();
+
+        public static Guid Named() => Guid.NewGuid();
+
+        public static byte[] Drawn() => System.Security.Cryptography.RandomNumberGenerator.GetBytes(8);
+
+        public static int Hashed(string name) => name.GetHashCode();
 
         public static long Stamped() => DateTime.UtcNow.Ticks;
 
