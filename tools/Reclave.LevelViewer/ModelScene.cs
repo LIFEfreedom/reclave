@@ -1,3 +1,4 @@
+using Reclave.Formats.DataFiles;
 using Reclave.Formats.Models;
 using Reclave.Formats.Registry;
 using Reclave.Formats.Surfaces;
@@ -41,10 +42,11 @@ internal static class ModelScene
                 continue;
             }
 
-            var path = Path.Combine(modelsDirectory, name + ".xmd");
+            var path = name + ".xmd";
             if (!models.TryGetValue(path, out var model))
             {
-                model = File.Exists(path) ? TryOpen(path) : null;
+                // The data separates folders with '\' and names files in any case (ReviewV12 R12-2).
+                model = DataPath.Find(modelsDirectory, path) is { } file ? TryOpen(file) : null;
                 models[path] = model;
             }
 
