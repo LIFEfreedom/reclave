@@ -100,8 +100,8 @@ public sealed class LeafDripperModel : ProceduralModel
         LastLeaves = leaf.Count;
     }
 
-    // 10102610 and 10102A50.
-    private sealed class Leaf(DynamicGeometry geometry, float time, float life, float drop)
+    // 10102610 and 10102A50. A value: one is made in every frame of every dripper.
+    private struct Leaf(DynamicGeometry geometry, float time, float life, float drop)
     {
         public int Count { get; private set; }
 

@@ -323,6 +323,22 @@ public sealed class LevelModelTests
         Assert.Equal(512, Create<LeafDripperModel>("LeafDripper", "Leaf02").BoundRadius(new ModelAnimation { Colors3 = 0x20040100 }));
     }
 
+    // ReviewV10 R-3.
+    [Fact]
+    public void AFrameOfLeavesAllocatesNothing()
+    {
+        var leaves = Create<LeafDripperModel>("LeafDripper");
+        var geometry = new DynamicGeometry { View = Camera };
+        var (silent, report) = FrameAllocationTests.Measure(() =>
+        {
+            geometry.Clear();
+            geometry.Begin(null, default, 0);
+            leaves.Build(geometry, new ModelAnimation { Time0 = 4.75f, Attribute0 = 128, Colors3 = 0x20040100 }, Matrix4x4.Identity);
+            geometry.End();
+        });
+        Assert.True(silent, report);
+    }
+
     [Fact]
     public void DustCloudPuffsAreTheOriginalsBitForBit()
     {
