@@ -77,6 +77,19 @@ public sealed class CampaignEquipmentTests
         Assert.Throws<InvalidDataException>(() => shop.Validate(progress, allHeroes));
     }
 
+    // ReviewV12 H12-3: such an item, picked up and kept, threw when the mission was won.
+    [Fact]
+    public void AnItemReadsItsNumbersAsTheServersItemDoes()
+    {
+        var templates = TemplateLibrary.FromNodes(RegistryText.Parse("""
+            *item_odd { *RPGCLASS melee *ITEMTYPE "0x0 sword" *PRICE "40 gold" *NUMITEMS many *FLAGS keepaftermission }
+            """).Children);
+        var item = new CampaignEquipment(templates).Item("item_odd")!;
+        var rpg = Assert.IsType<RpgMelee>(new RpgFactory(templates).Create("item_odd"));
+        Assert.Equal((0, 40, 0), (item.Type, item.Price, item.Quantity));
+        Assert.Equal((rpg.ItemType, rpg.Price), (item.Type, item.Price));
+    }
+
     [Fact]
     public void PurchaseReplacesTypeUsesOldPriceAndSellingRefundsWithoutChangingWealth()
     {

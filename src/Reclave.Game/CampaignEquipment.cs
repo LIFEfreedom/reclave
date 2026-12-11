@@ -1,4 +1,5 @@
 using System.Globalization;
+using Reclave.Engine;
 using Reclave.Formats.Registry;
 
 namespace Reclave.Game;
@@ -96,9 +97,8 @@ public sealed class CampaignEquipment(TemplateLibrary templates)
         return "Player_" + progress.PlayerCharacter(slot) + (level > 0 ? "A" + level.ToString(CultureInfo.InvariantCulture) : "");
     }
 
-    private static int Number(string? value) => string.IsNullOrWhiteSpace(value) ? 0 :
-        value.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? int.Parse(value.AsSpan(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)
-        : int.Parse(value, CultureInfo.InvariantCulture);
+    // ReviewV12 H12-3: read as the item in the hero's hands is; a parse of its own threw at the victory.
+    private static int Number(string? value) => KeyFlags.Number(value ?? "");
 }
 
 /// <summary>Ошибочные имена оригинальных ресурсов, уже поддерживаемые RPG ремейка.</summary>
