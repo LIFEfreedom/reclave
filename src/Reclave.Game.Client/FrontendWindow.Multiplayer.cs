@@ -101,7 +101,7 @@ public sealed partial class FrontendWindow
     {
         if (Name != MultiplayerWindow) { Open(MultiplayerWindow); }
         _mpView = MultiplayerView.Join; _mpConnecting = false; RefreshMultiplayer();
-        Status = ""; Error = text.Format("§LREMAKE_CONNECTFAILED", reason);
+        Status = ""; Error = text.Format("§LREMAKE_CONNECTFAILED", text.Reason(reason));
     }
 
     /// <summary>Хост начал подключение: окно показывает «Соединение...» до входа в игру.</summary>

@@ -130,7 +130,7 @@ public sealed class CampaignSaveCatalogTests
             // Скрыт путь установки, а не имя: новая игра с тем же именем снова видна.
             CampaignSave.Save(catalog.NewPath("Game"), state);
             Assert.Equal(["Game", "Other"], catalog.Read().Select(entry => entry.Name).Order(StringComparer.Ordinal));
-            Assert.Throws<ArgumentException>(() => new CampaignSaveCatalog(definition, original, Path.Combine(original, "remake")).Delete("Game"));
+            Assert.ThrowsAny<ArgumentException>(() => new CampaignSaveCatalog(definition, original, Path.Combine(original, "remake")).Delete("Game"));
             Assert.True(File.Exists(installed));
         }
         finally { Directory.Delete(root, true); }
@@ -150,7 +150,7 @@ public sealed class CampaignSaveCatalogTests
             // Сохранение установки и слот прежних версий Имя-<GUID> продолжаются в Save\<имя>.
             Assert.Equal(mine, catalog.LoadPath(Path.Combine(original, "Game", "gamestate.xrg")));
             Assert.Equal(mine, catalog.LoadPath(Path.Combine(local, "Game-" + Guid.NewGuid().ToString("N"), "gamestate.xrg")));
-            Assert.Throws<ArgumentException>(() => new CampaignSaveCatalog(definition, local, local).LoadPath(mine));
+            Assert.ThrowsAny<ArgumentException>(() => new CampaignSaveCatalog(definition, local, local).LoadPath(mine));
         }
         finally { Directory.Delete(root, true); }
     }
@@ -175,7 +175,7 @@ public sealed class CampaignSaveCatalogTests
             CampaignSave.Save(slot, definition.NewGame("Light", 1));
             Assert.Equal(slot, catalog.LoadPath(slot));
             Assert.Equal([name, name], catalog.Read().Select(found => found.Name));
-            Assert.Throws<ArgumentException>(() => catalog.NewPath(name));
+            Assert.ThrowsAny<ArgumentException>(() => catalog.NewPath(name));
         }
         finally { Directory.Delete(root, true); }
     }

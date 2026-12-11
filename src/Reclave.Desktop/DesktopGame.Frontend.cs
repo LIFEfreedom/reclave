@@ -44,7 +44,7 @@ internal sealed partial class DesktopGame
             _preferences.DarkCampaignUnlocked = true;
             try { _preferences.Save(_preferencesPath); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
-            { window.Error = "Не удалось сохранить разблокировку: " + e.Message; Console.WriteLine(window.Error); }
+            { window.Error = window.Format("§LREMAKE_OPTIONSSAVEFAILED", window.Reason(e)); Console.WriteLine("Не удалось сохранить разблокировку: " + e.Message); }
         }
         // SDL применяет fullscreen-режим лишь видимому окну; LoadContent ещё слишком рано.
         if (!_savedVideoModeApplied && DisplayModes.Visible(Window.Handle))
@@ -103,7 +103,7 @@ internal sealed partial class DesktopGame
         {
             try { _preferences.Save(_preferencesPath); Console.WriteLine($"Имя игрока: {_preferences.PlayerName}."); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
-            { window.Error = "Не удалось сохранить имя игрока: " + e.Message; Console.WriteLine(window.Error); }
+            { window.Error = window.Format("§LREMAKE_OPTIONSSAVEFAILED", window.Reason(e)); Console.WriteLine("Не удалось сохранить имя игрока: " + e.Message); }
         }
         UpdateLanSearch();
         // Сетевой клиент забирает лишь собственный ввод; общий мир останавливает только локальный хост.
@@ -145,7 +145,7 @@ internal sealed partial class DesktopGame
                     var saved = false;
                     try { _preferences.Save(_preferencesPath); saved = true; Console.WriteLine("Настройки сохранены после InfoScreen."); }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
-                    { _frontend!.Error = _frontend.Format("§LREMAKE_OPTIONSSAVEFAILED", e.Message); }
+                    { _frontend!.Error = _frontend.Format("§LREMAKE_OPTIONSSAVEFAILED", _frontend.Reason(e)); Console.WriteLine("Не удалось сохранить настройки: " + e.Message); }
                     finally { _frontend!.CompleteOptionsSave(saved); }
                     break;
                 case "quit": Exit(); break;
@@ -175,17 +175,20 @@ internal sealed partial class DesktopGame
             }
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
-        { _frontend!.Error = e.Message; Console.WriteLine("Меню: " + e.Message + (e.InnerException is { } inner ? " " + inner.Message : "")); }
+        {
+            _frontend!.Error = e is RemakeException ? _frontend.Reason(e) : _frontend.Format("§LREMAKE_ACTIONFAILED", _frontend.Reason(e));
+            Console.WriteLine("Меню: " + e.Message + (e.InnerException is { } inner ? " " + inner.Message : ""));
+        }
     }
 
     private void StartMenuCampaign(string? source, string? campaign)
     {
         if (_server is null)
-        { throw new ArgumentException("Новая игра и загрузка доступны ведущему игры."); }
+        { throw new RemakeException("REMAKE_HOSTONLY"); }
         var files = _client!.Files!;
         var definition = CampaignDefinition.Load(files.FindFile(@"Registry\Campaign.xrg")!);
         if (source is null && campaign!.Equals("Dark", StringComparison.OrdinalIgnoreCase) && !_frontend!.DarkCampaignAllowed)
-        { throw new InvalidDataException("Тёмная кампания ещё не открыта."); }
+        { throw new RemakeException("REMAKE_DARKLOCKED"); }
         var progress = new CampaignProgress(definition, source is null ? definition.NewGame(campaign!, _frontend!.Difficulty) : CampaignSave.Load(source));
         new CampaignEquipment(files.RpgTemplates).Validate(progress, files.Templates);
         if (_server[ServerWorld.GameObjectIndex] is not GameObject game) { throw new InvalidDataException("В мире нет объекта игры."); }
@@ -196,7 +199,7 @@ internal sealed partial class DesktopGame
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             udp?.Dispose();
-            throw new IOException("Не удалось записать локальное сохранение. Проверьте доступ к каталогу.", e);
+            throw new RemakeException("REMAKE_SAVEFAILED", e);
         }
         if (udp is not null) { AcceptUdp(udp); }
         game.CampaignSavePath = destination;

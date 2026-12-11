@@ -461,12 +461,12 @@ public sealed class FrontendWindowTests
             // Слот как в оригинале: Save\<имя>, без суффикса; одноимённая игра пишется туда же.
             var first = catalog.NewPath("Game"); Assert.Equal(first, catalog.NewPath(" Game "));
             Assert.Equal(Path.Combine(Path.GetFullPath(local), "Game", "gamestate.xrg"), first);
-            Assert.Throws<ArgumentException>(() => catalog.NewPath("nul")); Assert.Throws<ArgumentException>(() => catalog.NewPath("COM1"));
+            Assert.ThrowsAny<ArgumentException>(() => catalog.NewPath("nul")); Assert.ThrowsAny<ArgumentException>(() => catalog.NewPath("COM1"));
             Assert.EndsWith(Path.Combine("COM10", "gamestate.xrg"), catalog.NewPath("COM10"));
             CampaignSave.Save(first, CampaignSave.Load(path)); Assert.Equal(before, File.ReadAllBytes(path));
-            Assert.Throws<ArgumentException>(() => catalog.NewPath("../escape"));
-            Assert.Throws<ArgumentException>(() => catalog.NewPath(""));
-            Assert.Throws<ArgumentException>(() => new CampaignSaveCatalog(definition, original, original).NewPath("Game"));
+            Assert.ThrowsAny<ArgumentException>(() => catalog.NewPath("../escape"));
+            Assert.ThrowsAny<ArgumentException>(() => catalog.NewPath(""));
+            Assert.ThrowsAny<ArgumentException>(() => new CampaignSaveCatalog(definition, original, original).NewPath("Game"));
         }
         finally { if (Directory.Exists(directory)) { Directory.Delete(directory, recursive: true); } }
     }

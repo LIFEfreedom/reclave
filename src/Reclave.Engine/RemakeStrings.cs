@@ -64,6 +64,18 @@ public static class RemakeStrings
             ["REMAKE_VIDEOMODEFAILED"] = ("Video mode not applied: §p0", "Видеорежим не применён: §p0", "Videomodus nicht angewendet: §p0"),
             ["REMAKE_SAVEDVIDEOMODEFAILED"] = ("Saved video mode not applied: §p0", "Сохранённый видеорежим не применён: §p0", "Gespeicherter Videomodus nicht angewendet: §p0"),
             ["REMAKE_NEXTSPAWN"] = ("The new hero appears at the next respawn", "Новый герой появится при следующем возрождении", "Der neue Held erscheint beim nächsten Wiedereinstieg"),
+            ["REMAKE_SEELOG"] = ("the reason is in the log", "причина записана в журнал", "der Grund steht im Protokoll"),
+            ["REMAKE_ACTIONFAILED"] = ("Action failed: §p0", "Действие не выполнено: §p0", "Aktion fehlgeschlagen: §p0"),
+            ["REMAKE_VIDEOFAILED"] = ("Video unavailable. Enter: continue.", "Видео недоступно. Enter: продолжить.", "Video nicht verfügbar. Enter: weiter."),
+            ["REMAKE_MOVIEFAILED"] = ("Video unavailable.", "Видео недоступно.", "Video nicht verfügbar."),
+            ["REMAKE_HOSTONLY"] = ("Only the host of the game can do this.", "Это может только ведущий игры.", "Das kann nur der Gastgeber des Spiels."),
+            ["REMAKE_DARKLOCKED"] = ("The dark campaign is not unlocked yet.", "Тёмная кампания ещё не открыта.", "Die dunkle Kampagne ist noch nicht freigeschaltet."),
+            ["REMAKE_BADSAVENAME"] = ("Enter a game name: 1 to 24 Latin letters, digits, spaces, '-' or '_'.", "Имя игры должно содержать 1–24 латинских буквы, цифры, пробелы, '-' или '_'.", "Spielname: 1 bis 24 lateinische Buchstaben, Ziffern, Leerzeichen, '-' oder '_'."),
+            ["REMAKE_RESERVEDNAME"] = ("The name '§p0' cannot be used for a folder.", "Имя «§p0» не годится для каталога.", "Der Name '§p0' ist als Ordnername nicht möglich."),
+            ["REMAKE_SAVESINSIDEINSTALL"] = ("The folder of the saves is inside the saves of the original game.", "Каталог ремейка находится внутри исходных сохранений.", "Der Speicherordner liegt in den Spielständen des Originalspiels."),
+            ["REMAKE_PORTFAILED"] = ("Cannot open UDP port §p0: it may be in use.", "Не удалось открыть UDP-порт §p0: возможно, он занят.", "UDP-Port §p0 lässt sich nicht öffnen: Er ist vielleicht belegt."),
+            ["REMAKE_ALREADYOPEN"] = ("The game is already open to others on port §p0.", "Игра уже открыта другим на порту §p0.", "Das Spiel ist bereits auf Port §p0 für andere offen."),
+            ["REMAKE_NOMAP"] = ("The install has no map §p0.", "В установке нет карты §p0.", "Die Installation enthält keine Karte §p0."),
         }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Все ключи ремейка.</summary>

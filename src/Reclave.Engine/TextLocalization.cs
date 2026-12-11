@@ -65,6 +65,17 @@ public sealed class TextLocalization
         });
     }
 
+    /// <summary>
+    /// The text of an error for the screen. Exceptions speak Russian, and the system's own may speak the
+    /// language of Windows, while the font of the other editions has no Cyrillic: a message it cannot draw
+    /// becomes a pointer to the log.
+    /// </summary>
+    public string Reason(Exception error) => error is RemakeException known ? Format("§L" + known.Key, known.Parameters) : Reason(error.Message);
+
+    /// <inheritdoc cref="Reason(Exception)"/>
+    public string Reason(string message) => Language == RemakeStrings.Russian || !message.Any(c => c is >= '\u0400' and <= '\u04ff')
+        ? message : Format("§LREMAKE_SEELOG");
+
     public string Format(string value, params string[] parameters)
     {
         value = Decode(value);

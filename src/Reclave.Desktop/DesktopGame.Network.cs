@@ -72,14 +72,14 @@ internal sealed partial class DesktopGame
     /// <summary>Занимает порт; до <see cref="AcceptUdp"/> сервер никого с него не принимает.</summary>
     private LiteNetLibListener ListenUdp(IPEndPoint? endpoint = null)
     {
-        if (_network is null) { throw new ArgumentException("Открыть игру другим может только ведущий."); }
+        if (_network is null) { throw new RemakeException("REMAKE_HOSTONLY"); }
         endpoint ??= _options.Host ?? new IPEndPoint(IPAddress.Any, LiteNetLibOptions.DefaultPort);
         try
         {
             return new LiteNetLibListener(endpoint.Port, endpoint.Address.Equals(IPAddress.Any) ? null : endpoint.Address,
                 new LiteNetLibOptions { MaxIncomingMessage = ClientRules.MaxMessage }) { Answer = _network.Answer };
         }
-        catch (InvalidOperationException e) { throw new IOException(e.Message, e); }
+        catch (InvalidOperationException e) { throw new RemakeException("REMAKE_PORTFAILED", e, endpoint.Port.ToString(System.Globalization.CultureInfo.InvariantCulture)); }
     }
 
     private void AcceptUdp(LiteNetLibListener udp)
@@ -228,11 +228,11 @@ internal sealed partial class DesktopGame
             if (!FrontendWindow.ValidPort(parts[2], out var port)) { throw new ArgumentException("Неверный порт арены: " + parts[2]); }
             endpoint = new IPEndPoint(_options.Host?.Address ?? IPAddress.Any, port);
             if (_udp is not null && _udp.Port != port)
-            { throw new ArgumentException($"Игра уже открыта другим на порту {_udp.Port}."); }
+            { throw new RemakeException("REMAKE_ALREADYOPEN", _udp.Port.ToString(System.Globalization.CultureInfo.InvariantCulture)); }
         }
         if (!FrontendWindow.ArenaMapsFor(parts[0]).Any(map => map.World.Equals(parts[1], StringComparison.OrdinalIgnoreCase)))
         { throw new ArgumentException($"Карта {parts[1]} не для режима {parts[0]}."); }
-        if (!_files!.HasWorld(parts[1])) { throw new InvalidDataException("Нет карты " + parts[1] + "."); }
+        if (!_files!.HasWorld(parts[1])) { throw new RemakeException("REMAKE_NOMAP", parts[1]); }
         var mode = GameModes.Load(_files, parts[0], _options.ModeKeys);
         OpenUdp(endpoint);
         _server.UseGame(mode.GameClass, mode.Keys);
@@ -309,7 +309,7 @@ internal sealed partial class DesktopGame
         if (_lanSearch is null)
         {
             try { _lanSearch = new LanDiscovery(); }
-            catch (InvalidOperationException e) { window.Error = e.Message; return; }
+            catch (InvalidOperationException e) { window.Error = window.Reason(e); return; }
             _lanStartedAt = _now; _lanAskedAt = double.NegativeInfinity; _lanFound.Clear();
         }
         if (_now - _lanAskedAt >= 2) { _lanSearch.Broadcast(ServerInfo.Request()); _lanAskedAt = _now; }

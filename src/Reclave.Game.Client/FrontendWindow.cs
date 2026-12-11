@@ -64,6 +64,9 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
     /// английского издания без кириллицы, поэтому видимый текст никогда не пишется литералом.
     /// </summary>
     public string Format(string key, params string[] parameters) => text.Format(key, parameters);
+
+    /// <summary>What went wrong, in words the edition's font can draw.</summary>
+    public string Reason(Exception error) => text.Reason(error);
     public string Status { get; set; } = "";
     /// <summary>ReviewV2 №164: гость кампании (--connect); ему недоступны главное меню и действия ведущего.</summary>
     public bool IsGuest { get; set; }

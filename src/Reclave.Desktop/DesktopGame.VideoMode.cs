@@ -30,8 +30,8 @@ internal sealed partial class DesktopGame
         catch (Exception e)
         {
             RestoreVideoMode(); _frontend!.RejectVideoMode();
-            _frontend.Error = _frontend.Format("§LREMAKE_VIDEOMODEFAILED", e.Message);
-            Console.WriteLine(_frontend.Error);
+            _frontend.Error = _frontend.Format("§LREMAKE_VIDEOMODEFAILED", _frontend.Reason(e));
+            Console.WriteLine("Видеорежим не применён: " + e.Message);
         }
     }
 
@@ -122,8 +122,8 @@ internal sealed partial class DesktopGame
         try { SetDeviceVideoMode(mode, display.Index, output); }
         catch (Exception e)
         {
-            RestoreVideoMode(); _frontend!.Error = _frontend.Format("§LREMAKE_SAVEDVIDEOMODEFAILED", e.Message);
-            Console.WriteLine(_frontend.Error); return;
+            RestoreVideoMode(); _frontend!.Error = _frontend.Format("§LREMAKE_SAVEDVIDEOMODEFAILED", _frontend.Reason(e));
+            Console.WriteLine("Сохранённый видеорежим не применён: " + e.Message); return;
         }
         _videoRollback = null;
         _frontend!.SetDisplays(displays, display.Index, output);

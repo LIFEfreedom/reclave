@@ -1,3 +1,4 @@
+using Reclave.Engine;
 using Reclave.Formats.Registry;
 using Reclave.Game;
 using Reclave.Game.Client;
@@ -64,7 +65,7 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
     {
         var local = Path.TrimEndingDirectorySeparator(LocalRoot) + Path.DirectorySeparatorChar;
         if (local.StartsWith(OriginalPrefix, StringComparison.OrdinalIgnoreCase))
-        { throw new ArgumentException("Каталог ремейка находится внутри исходных сохранений."); }
+        { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
         var deleted = 0;
         if (Directory.Exists(LocalRoot))
         {
@@ -130,7 +131,7 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
     {
         name = name.Trim();
         if (name.Length is 0 or > 24 || name.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not (' ' or '-' or '_')))
-        { throw new ArgumentException("Имя игры должно содержать 1–24 латинских буквы, цифры, пробелы, '-' или '_'."); }
+        { throw new RemakeException("REMAKE_BADSAVENAME"); }
         return SlotPath(name);
     }
 
@@ -139,13 +140,13 @@ internal sealed class CampaignSaveCatalog(CampaignDefinition definition, string 
         // Имена устройств Windows (CON, NUL, COM1…) нельзя дать каталогу.
         var device = name.ToUpperInvariant();
         if (device is "CON" or "PRN" or "AUX" or "NUL" || device.Length == 4 && device[..3] is "COM" or "LPT" && device[3] is >= '1' and <= '9')
-        { throw new ArgumentException("Имя «" + name + "» зарезервировано Windows."); }
+        { throw new RemakeException("REMAKE_RESERVEDNAME", name); }
         var destination = Path.GetFullPath(Path.Combine(LocalRoot, name, "gamestate.xrg"));
         // Имя из одних точек увело бы слот из его каталога.
         if (!Path.TrimEndingDirectorySeparator(LocalRoot).Equals(Path.GetDirectoryName(Path.GetDirectoryName(destination)), StringComparison.OrdinalIgnoreCase))
-        { throw new ArgumentException("Имя «" + name + "» не годится для каталога."); }
+        { throw new RemakeException("REMAKE_RESERVEDNAME", name); }
         var original = Path.TrimEndingDirectorySeparator(Path.GetFullPath(originalRoot)) + Path.DirectorySeparatorChar;
-        if (destination.StartsWith(original, StringComparison.OrdinalIgnoreCase)) { throw new ArgumentException("Каталог ремейка находится внутри исходных сохранений."); }
+        if (destination.StartsWith(original, StringComparison.OrdinalIgnoreCase)) { throw new RemakeException("REMAKE_SAVESINSIDEINSTALL"); }
         return destination;
     }
 }

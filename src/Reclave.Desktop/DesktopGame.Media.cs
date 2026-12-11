@@ -84,7 +84,7 @@ internal sealed partial class DesktopGame
                     Console.WriteLine((frontend.Cinematic ? "Видео фронтенда: " : "Видео титров: ") + id);
                 }
                 catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or Win32Exception)
-                { frontend.Error = "Видео недоступно. Enter: продолжить."; Console.WriteLine((frontend.Cinematic ? "Фронтенд: " : "Титры: ") + e.Message); }
+                { frontend.Error = frontend.Format("§LREMAKE_VIDEOFAILED"); Console.WriteLine((frontend.Cinematic ? "Фронтенд: " : "Титры: ") + e.Message); }
             }
         }
         frontend.CreditsBorderY = _client!.Files!.Presentation.BorderY;
@@ -93,7 +93,7 @@ internal sealed partial class DesktopGame
         {
             _renderer!.Overlay.SetVideoFrame("*VIDEO_" + id, movie.FrameTexture);
             if (movie.Error is { } error && frontend.Error.Length == 0)
-            { frontend.Error = "Видео недоступно. Enter: продолжить."; Console.WriteLine((frontend.Cinematic ? "Фронтенд: " : "Титры: ") + error); }
+            { frontend.Error = frontend.Format("§LREMAKE_VIDEOFAILED"); Console.WriteLine((frontend.Cinematic ? "Фронтенд: " : "Титры: ") + error); }
         }
         if (frontend.Update(_now, _creditsMovie?.Complete == true) is { } action) { FrontendCommand(action); }
     }
@@ -229,7 +229,7 @@ internal sealed partial class DesktopGame
                     Console.WriteLine("Видео сторибука: " + id + ", " + _storybookData.Video + ".");
                 }
                 catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or Win32Exception)
-                { _movieError = "Видео недоступно. Можно продолжить."; Console.WriteLine("Видео: " + e.Message); }
+                { _movieError = _frontend!.Format("§LREMAKE_MOVIEFAILED"); Console.WriteLine("Видео: " + e.Message); }
             }
         }
         if (_storybookData?.CreditsKind > 0)
@@ -245,7 +245,7 @@ internal sealed partial class DesktopGame
         if (_storybookMovie is not { } movie) { return; }
         movie.Update(_now, VideoSoundVolume, _frontend!.CapturesInput || _paused || _session!.ServerPaused, StorybookSeconds());
         if (movie.Error is { } error && _movieError is null)
-        { _movieError = "Видео недоступно. Можно продолжить."; Console.WriteLine("Видео: " + error); }
+        { _movieError = _frontend!.Format("§LREMAKE_MOVIEFAILED"); Console.WriteLine("Видео: " + error); }
         if (movie.Complete && !_frontend!.CapturesInput && _campaignWindow?.CanAdvance == true && _now - _storybookSentAt >= 1)
         {
             _storybookSentAt = _now;

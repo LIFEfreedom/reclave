@@ -41,6 +41,30 @@ public sealed class RemakeStringsTests
         }
     }
 
+    // ReviewV10 I-2: the menu showed the Russian text of an exception, an empty line in the English font.
+    [Fact]
+    public void AnErrorReachesTheScreenInTheEditionsLanguage()
+    {
+        var english = new TextLocalization([], cp1251: false); var russian = new TextLocalization([]);
+        var known = new RemakeException("REMAKE_PORTFAILED", "28000");
+        Assert.Equal("Cannot open UDP port 28000: it may be in use.", english.Reason(known));
+        Assert.Equal("Не удалось открыть UDP-порт 28000: возможно, он занят.", russian.Reason(known));
+        Assert.Equal(known.Message, russian.Reason(known));
+        Assert.Equal("the reason is in the log", english.Reason(new InvalidDataException("Неверный уровень сохранения.")));
+        Assert.Equal("Неверный уровень сохранения.", russian.Reason(new InvalidDataException("Неверный уровень сохранения.")));
+        Assert.Equal("Access denied.", english.Reason(new IOException("Access denied.")));
+    }
+
+    // The same rule over the host's sources: neither a Russian literal nor a bare message goes to the screen.
+    [Fact]
+    public void TheHostShowsNoTextOutsideTheTable()
+    {
+        var host = Path.Combine(RuleTests.RepositoryRoot(), "src", "Reclave.Desktop");
+        var shown = Directory.EnumerateFiles(host, "*.cs").SelectMany(File.ReadLines)
+            .Where(line => System.Text.RegularExpressions.Regex.IsMatch(line, @"(\.Error|_movieError) = (""|\w+\.Message)(?!"")")).ToArray();
+        Assert.Empty(shown);
+    }
+
     [Fact]
     public void ServerSendsKeysWithInlineParametersNotText()
     {
