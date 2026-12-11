@@ -64,8 +64,9 @@ public sealed class ArenaLoadouts
     {
         var key = (side, hero.ToUpperInvariant());
         if (_items.TryGetValue(key, out var items)) { return items; }
-        var character = (NewGame(side)?.Find("CHARACTERS")?.Children ?? []).FirstOrDefault(c => c.Key.Equals(hero, StringComparison.OrdinalIgnoreCase));
-        var names = (character?.Find("ITEMS")?.Children ?? []).Concat(character?.Find("AVAILABLEITEMS")?.Children ?? []).Select(c => c.Key);
+        // ReviewV10 H-8: the name comes from a client, so one the campaign lacks is not kept.
+        if ((NewGame(side)?.Find("CHARACTERS")?.Children ?? []).FirstOrDefault(c => c.Key.Equals(hero, StringComparison.OrdinalIgnoreCase)) is not { } character) { return []; }
+        var names = (character.Find("ITEMS")?.Children ?? []).Concat(character.Find("AVAILABLEITEMS")?.Children ?? []).Select(c => c.Key);
         items = [.. names.Select(_equipment.Item).OfType<CampaignItem>().Where(item => item.Type >> 8 != 2 || item.Quantity <= 3)
             .DistinctBy(item => item.Id, StringComparer.OrdinalIgnoreCase)];
         _items[key] = items;
