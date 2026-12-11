@@ -81,6 +81,32 @@ public partial class RuleTests
     public void RuntimeAssembliesHaveNoMutableStatics() =>
         Assert.Empty(MutableStatics(Runtime.Concat([typeof(Protocol.NetWriter).Assembly, typeof(Formats.Registry.RegistryNode).Assembly]).SelectMany(assembly => assembly.GetTypes())).Select(field => $"{field.DeclaringType!.FullName}.{field.Name}"));
 
+    /// <summary>
+    /// Rule 4 for the client's assemblies and the transport (ReviewV12 T12-6): the game and its tests may have
+    /// several of each in one process. A readonly array of plain values is a table there, and passes.
+    /// </summary>
+    [Fact]
+    public void ClientAssembliesHaveNoMutableStatics() =>
+        AssertNone(MutableStatics(new[]
+            {
+                typeof(Transport.IConnection).Assembly, typeof(Transport.LiteNetLib.LiteNetLibListener).Assembly, typeof(Audio.SoundSystem).Assembly,
+                typeof(Rendering.SceneRenderer).Assembly, typeof(Reclave.Media.BinkDecoder).Assembly, typeof(Reclave.Diagnostics.MeasurementEnvironment).Assembly,
+            }.SelectMany(assembly => assembly.GetTypes())
+                .Where(type => !IsCoverageTracker(type) && !type.IsDefined(typeof(System.CodeDom.Compiler.GeneratedCodeAttribute))), arrays: true)
+            .Select(field => $"{field.DeclaringType!.FullName}.{field.Name}").Except(ClientStaticExcuses));
+
+    private static readonly string[] ClientStaticExcuses =
+    [
+        // Filled where it is declared and only read: a table of names, and the layout of a vertex.
+        "Reclave.Diagnostics.AiRandomTrace.Sites",
+        "Reclave.Rendering.LayerVertex.VertexDeclaration",
+        // What is loaded once a process: the libraries the process has asked for.
+        "Reclave.Rendering.SdlLibrary.Registered",
+        // What is computed from a model, kept as long as the model itself; the same for whoever asks.
+        "Reclave.Rendering.Wallmarks.Bounds",
+        "Reclave.Rendering.Wallmarks.Curved",
+    ];
+
     /// <summary>The check sees the fields the compiler puts behind static auto-properties and events, and lets constant structs be.</summary>
     [Fact]
     public void MutableStaticsIncludeAutoPropertiesAndEvents() =>
@@ -1669,12 +1695,12 @@ public partial class RuleTests
 
     // Static fields that could change, those behind auto-properties and events included; only types
     // the compiler makes (lambda caches and the like) are left out.
-    private static List<FieldInfo> MutableStatics(IEnumerable<Type> types) =>
+    private static List<FieldInfo> MutableStatics(IEnumerable<Type> types, bool arrays = false) =>
     [
         .. types
             .Where(type => !type.IsDefined(typeof(CompilerGeneratedAttribute)))
             .SelectMany(type => type.GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-            .Where(field => !field.IsLiteral && (!field.IsInitOnly || !HoldsForGood(field.FieldType))),
+            .Where(field => !field.IsLiteral && (!field.IsInitOnly || !HoldsForGood(arrays && field.FieldType.IsArray ? field.FieldType.GetElementType()! : field.FieldType))),
     ];
 
     // What a static readonly field keeps unchanged: numbers, enums, the immutable types above with
