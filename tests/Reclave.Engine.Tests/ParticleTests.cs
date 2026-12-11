@@ -347,6 +347,47 @@ public sealed class ParticleTests
         }
     }
 
+    // ReviewV11 R11-2: the box of the history was in the axes DR turns, and the renderer took it in the
+    // carrier's: the trails of QueenBlast and AssemblyBlast blinked, drawn or dropped by the turn.
+    [Theory]
+    [InlineData("MP=125,TS=2,DU=2,VE=40,VEN=5,DR=9 -9 0,SZ0=30,SZ1=30,SPA=0.05,SPB=0.05,OFB=0.25,FL=qd", 0)]
+    [InlineData("MP=125,TS=2,DU=2,VE=40,VEN=5,SZ0=30,SZ1=30,SPA=0.05,SPB=0.05,OFB=0.25,FL=qd", 0.4f)]
+    [InlineData("MP=125,TS=2,DU=2,VE=40,VEN=5,SZ0=30,SZ1=30,SPA=0.05,SPB=0.05,OFB=0.25,FL=qd+wr", 0.4f)]
+    public void TheBoxHoldsEveryParticleOfATurningTrail(string parameters, float turn)
+    {
+        var (frame, model) = Frame(parameters);
+        var history = (ParticleHistory)model.CreateInstance(default)!;
+        var batches = Capture(frame);
+        for (var tick = 1; tick <= 60; tick++)
+        {
+            var matrix = Matrix4x4.CreateRotationZ(tick * turn) * Matrix4x4.CreateTranslation(tick * 25, 0, 0);
+            var shaped = matrix; var time = tick * 0.05f;
+            model.Shape(ref shaped, ref time);
+            history.Push(shaped, time, 1);
+            var animation = new ModelAnimation { Time0 = tick * 0.05f, Instance = history };
+            var box = model.Box(animation, matrix);
+            batches.Clear();
+            model.Render(frame, animation, matrix);
+            Assert.True(Matrix4x4.Invert(matrix, out var inverse));
+            Assert.All(batches.SelectMany(batch => batch.Positions), position =>
+            {
+                var local = Vector3.Transform(position, inverse);
+                Assert.True(box.Min.X <= local.X && local.X <= box.Max.X && box.Min.Y <= local.Y && local.Y <= box.Max.Y
+                    && box.Min.Z <= local.Z && local.Z <= box.Max.Z, $"tick {tick}: {local} outside {box}");
+            });
+        }
+    }
+
+    [Fact]
+    public void TheBoxOfAStillEmitterIsThatOfTheModel()
+    {
+        var (_, model) = Frame("MP=100,VE=40,DI=up");
+        var history = (ParticleHistory)model.CreateInstance(default)!;
+        var matrix = Matrix4x4.CreateTranslation(100, 200, 300);
+        for (var tick = 1; tick <= 30; tick++) { history.Push(matrix, tick * 0.05f, 1); }
+        Assert.Equal(model.Box(new ModelAnimation(), matrix), model.Box(new ModelAnimation { Instance = history }, matrix));
+    }
+
     [Fact]
     public void TheRegistryKnowsTheClass()
     {

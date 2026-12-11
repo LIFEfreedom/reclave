@@ -1,5 +1,6 @@
 using System.Numerics;
 using Reclave.Engine.Client;
+using Reclave.Engine.Physics;
 
 namespace Reclave.Rendering;
 
@@ -10,7 +11,7 @@ namespace Reclave.Rendering;
 /// the carrier's flag — written once a client tick by the carrier (10112650) and every frame by the
 /// drawing (1011E060 → 100E9ED0), read at a particle's time of birth. A new record is made when the
 /// time has moved on by more than <see cref="Step"/> (the life / 15), otherwise the newest is
-/// overwritten. Also keeps the box of its positions in the axes of the newest matrix (+1124).
+/// overwritten. The box of its positions (+1124) is taken anew for each drawing (<see cref="Span"/>).
 /// </summary>
 public sealed class ParticleHistory : IModelInstance
 {
@@ -19,10 +20,6 @@ public sealed class ParticleHistory : IModelInstance
 
     private readonly ParticlesModel? _model;
     private readonly Record[] _records = new Record[Capacity];
-    private Matrix4x4 _inverse;
-    private Vector3 _boxMin;
-    private Vector3 _boxMax;
-    private bool _boxDirty;
 
     // +1152, +1156: the head the last comparison saw and how many heads in a row were the same.
     private int _lastHead;
@@ -53,8 +50,30 @@ public sealed class ParticleHistory : IModelInstance
     /// <summary>+1120: records kept.</summary>
     public int Count { get; private set; }
 
-    /// <summary>+1124…+1147: the box of the positions in the newest matrix's axes; empty (0) after a reset until a record is made.</summary>
-    public (Vector3 Min, Vector3 Max) Box => _boxDirty ? (Vector3.Zero, Vector3.Zero) : (_boxMin, _boxMax);
+    /// <summary>
+    /// The box of the positions in the axes of <paramref name="matrix"/>, its origin included, and whether
+    /// any record is turned otherwise than it.
+    /// </summary>
+    public (Vector3 Min, Vector3 Max, bool Turned) Span(in Matrix4x4 matrix)
+    {
+        var inverse = PhysicsWorld.RigidInverse(matrix);
+        var rotation = ToQuaternion(matrix);
+        var (min, max, turned) = (Vector3.Zero, Vector3.Zero, false);
+        for (var i = 0; i < Count; i++)
+        {
+            ref readonly var record = ref _records[(Head - i + Capacity) % Capacity];
+            if (record.Position != matrix.Translation)
+            {
+                var local = Vector3.Transform(record.Position, inverse);
+                min = Vector3.Min(min, local);
+                max = Vector3.Max(max, local);
+            }
+
+            turned |= record.Rotation != rotation;
+        }
+
+        return (min, max, turned);
+    }
 
     /// <summary>A record by its place in the ring.</summary>
     public ref readonly Record this[int index] => ref _records[index];
@@ -111,7 +130,6 @@ public sealed class ParticleHistory : IModelInstance
             Push(matrix, 0, flag, insertStart: false);
         }
 
-        _inverse = InverseOrthonormal(matrix);
         if (Count < 2)
         {
             Head = (Head + 1) % Capacity;
@@ -122,7 +140,6 @@ public sealed class ParticleHistory : IModelInstance
             record.Time = time;
             record.Velocity = Vector3.Zero;
             record.Flag = flag;
-            AddToBox(record.Position);
             Tail = Head - Count + 1;
             if (Tail < 0)
             {
@@ -135,19 +152,9 @@ public sealed class ParticleHistory : IModelInstance
             var elapsed = (float)(time - (double)_records[before].Time);
             if (elapsed > Step)
             {
-                var committed = Head;
-                _records[committed].Time = time;
+                _records[Head].Time = time;
                 Head = (Head + 1) % Capacity;
-                if (Count >= Capacity)
-                {
-                    _boxDirty = true;
-                }
-                else
-                {
-                    Count++;
-                    AddToBox(_records[committed].Position);
-                }
-
+                Count = Math.Min(Count + 1, Capacity);
                 Tail = Head - Count + 1;
                 if (Tail < 0)
                 {
@@ -167,12 +174,6 @@ public sealed class ParticleHistory : IModelInstance
                 head.Velocity = (head.Position - _records[before].Position) * scale;
             }
 
-            if (_boxDirty)
-            {
-                RebuildBox();
-            }
-
-            AddToBox(head.Position);
         }
 
         if (Head != _lastHead)
@@ -291,7 +292,6 @@ public sealed class ParticleHistory : IModelInstance
         Count = 0;
         _lastHead = -1;
         _same = 0;
-        _boxDirty = true;
     }
 
     private (Record A, Record B, float W) Between(float time)
@@ -303,49 +303,7 @@ public sealed class ParticleHistory : IModelInstance
         return (a, b, (float)((time - (double)a.Time) / ((double)b.Time - a.Time)));
     }
 
-    // 100EAED0: a position into the box, in the newest matrix's axes.
-    private void AddToBox(Vector3 position)
-    {
-        var local = Vector3.Transform(position, _inverse);
-        if (_boxDirty)
-        {
-            _boxMin = _boxMax = local;
-            _boxDirty = false;
-            return;
-        }
-
-        _boxMin = Vector3.Min(_boxMin, local);
-        _boxMax = Vector3.Max(_boxMax, local);
-    }
-
-    // 100EB040: the box again from all records.
-    private void RebuildBox()
-    {
-        _boxDirty = true;
-        var index = Head;
-        for (var i = 0; i < Count; i++)
-        {
-            AddToBox(_records[index].Position);
-            index--;
-            if (index < 0)
-            {
-                index += Capacity;
-            }
-        }
-    }
-
     private static Vector3 Lerp(Vector3 a, Vector3 b, float w) => ((b - a) * w) + a;
-
-    // 1001F2E0: the inverse of a rotation and translation.
-    private static Matrix4x4 InverseOrthonormal(in Matrix4x4 m)
-    {
-        var r = Matrix4x4.Transpose(m with { M41 = 0, M42 = 0, M43 = 0, M14 = 0, M24 = 0, M34 = 0, M44 = 1 });
-        var t = m.Translation;
-        r.M41 = -((m.M13 * t.Z) + (t.X * m.M11) + (m.M12 * t.Y));
-        r.M42 = -((m.M22 * t.Y) + (t.X * m.M21) + (m.M23 * t.Z));
-        r.M43 = -((m.M32 * t.Y) + (t.X * m.M31) + (t.Z * m.M33));
-        return r;
-    }
 
     /// <summary>
     /// 10020020: the quaternion of a matrix's rotation, with the original's indexing of a row-major

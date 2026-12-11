@@ -38,19 +38,30 @@ public sealed partial class ParticlesModel : ProceduralModel
         (Parameters.Flags & ParticleFlags.NoHistory) != 0 ? null : new ParticleHistory(Parameters.HistoryStep, this);
 
     /// <summary>
-    /// Slot 14, 101169D0: the box of the history's positions in the emitter's axes when there is one,
-    /// widened by where a particle can get from its emitter (the server's box, Р15 row 10).
+    /// Slot 14, 101169D0: where a particle can get from its emitter (the server's box, Р15 row 10), about
+    /// every place the history has the emitter at. Unlike the original's (ReviewV11 R11-2), in the axes of
+    /// <paramref name="matrix"/> and not in those DR or WR turn it to, which made such trails blink; and
+    /// since a particle flies off as its emitter was turned at its birth, a turned one reaches as far
+    /// in every direction.
     /// </summary>
-    public override Box3 Box(in ModelAnimation animation)
+    public override Box3 Box(in ModelAnimation animation, in Matrix4x4 matrix)
     {
-        var box = base.Box(animation);
+        var box = Box(animation);
+        var turns = Parameters.Rotate != Vector3.Zero || (Parameters.Flags & ParticleFlags.WorldRotation) != 0;
+        var (min, max) = (Vector3.Zero, Vector3.Zero);
         if (animation.Instance is ParticleHistory history)
         {
-            var (min, max) = history.Box;
-            box = new Box3(box.Min + Vector3.Min(min, Vector3.Zero), box.Max + Vector3.Max(max, Vector3.Zero));
+            (min, max, var turned) = history.Span(matrix);
+            turns |= turned;
         }
 
-        return box;
+        if (turns)
+        {
+            var reach = new Vector3(Vector3.Max(Vector3.Abs(box.Min), Vector3.Abs(box.Max)).Length());
+            box = new Box3(-reach, reach);
+        }
+
+        return new Box3(box.Min + min, box.Max + max);
     }
 
     /// <summary>
