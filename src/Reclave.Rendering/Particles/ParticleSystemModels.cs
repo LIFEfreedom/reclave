@@ -51,7 +51,8 @@ public static class ParticleSystemTables
 /// The base of the ParticleSystem presets (CXR_Model_ParticleSystem, GameClasses.dll 10130380,
 /// drawing 1012B580): sprites of the texture P_Soft1 in raster mode 5, without depth writes, at the
 /// transparent priority of the model. The original also fades them by a fog volume at the model's
-/// point (+31, none drawn at 255); the remake has no fog volumes, so that fade is 0.
+/// point (+31, none drawn at 255); the remake draws the volumes (<see cref="FogVolumes"/>) without
+/// this fade: it is 0.
 /// </summary>
 public abstract class ParticleSystemModel : ProceduralModel
 {
@@ -61,7 +62,7 @@ public abstract class ParticleSystemModel : ProceduralModel
     private SurfaceMaterial? _material;
     private IProceduralMaterials? _materials;
 
-    // +31: the fog volume's alpha at the model.
+    // +31: the fog volume's alpha at the model, not taken from the volumes.
     private protected const int Fog = 0;
 
     /// <summary>

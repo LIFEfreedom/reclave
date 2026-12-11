@@ -52,7 +52,7 @@ public readonly record struct GeometryView(Numerics.Vector3 Eye, Numerics.Vector
 /// The opaque base priority is 0; the transparent one is 16 − depth / far of <see cref="Point"/>, so
 /// farther transparent batches draw first. <see cref="Offset"/> adds what the model adds — a
 /// particle surface's SU#n · 0.01 and DRAWORDER · 0.001. Portal leaf priorities are not ported (the
-/// remake has no portals yet, №30/№32): they are 0.
+/// remake's portals only choose what is drawn): they are 0.
 /// </summary>
 public readonly record struct DrawPriority(bool Transparent, float Offset, Numerics.Vector3 Point)
 {

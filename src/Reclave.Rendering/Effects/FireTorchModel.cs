@@ -17,7 +17,7 @@ namespace Reclave.Rendering;
 /// carrier's. On an item in hand those are its ATTACHANGLES about Y and Z (a torch's 0.25 and 0: 15
 /// tongues from seed 0) and the slot's state, 0 unless the item's animation set one — so the
 /// original's tongues are 0 high and only waver sideways; a torch's visible flame is its Particles.
-/// The flickering light (101275E0, R and I) is step 8 of part 5.7.
+/// The flickering light (101275E0, R and I) is <see cref="RenderLights"/>.
 /// </summary>
 public sealed class FireTorchModel : FireModel
 {
@@ -28,10 +28,10 @@ public sealed class FireTorchModel : FireModel
     /// <summary>+152: the attach point of the carrier's skeleton the fire burns at.</summary>
     public int Point { get; private set; } = 1;
 
-    /// <summary>+156: the light's radius (step 8).</summary>
+    /// <summary>+156: the light's radius.</summary>
     public float LightRadius { get; private set; } = 256;
 
-    /// <summary>+160: the light's intensity (step 8); 0 without a parameter string, as the constructor leaves it.</summary>
+    /// <summary>+160: the light's intensity; 0 without a parameter string, as the constructor leaves it.</summary>
     public float LightIntensity { get; private set; }
 
     public override void RenderLights(ProceduralFrame frame, in ModelAnimation animation, in Matrix4x4 matrix)

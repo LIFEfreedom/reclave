@@ -78,7 +78,7 @@ public sealed class WaterTileModel : ProceduralModel
         // Priority 15 for a transparent version of the surface, else 0, both before the transparent
         // effects of the frame (16 − depth / far).
         // A lit version (flag 1) takes the light of the scene around the tile into its vertices
-        // (10166360, 1016C2B0 diffuse, 1016D550 specular). The scene's light list comes with step 8
+        // (10166360, 1016C2B0 diffuse, 1016D550 specular): the moving ones come from frame.Lights.
         // Запечённый свет берётся пробой в каждой вершине сетки (решения, п. 23): плитка в 2048
         // единиц с одной пробой в центре чернела целиком, когда центр попадал в тёмную точку
         // дерева (лава Outland_Wastes); цвет центра остаётся только для мира без пробы.

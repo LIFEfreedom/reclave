@@ -15,7 +15,7 @@ namespace Reclave.Rendering;
 /// greatest heights instead (the bases then fill the rectangle's ellipse, highest in the middle) and
 /// COLORS0…2 the colours of the base, the middle and the tip. The frame is 10125A00 with its tongue
 /// 10125740, in the order and precision of the original's x87 code; the light (10124030, COLORS3 bit
-/// 0x10000) is step 8 of part 5.7.
+/// 0x10000) is <see cref="RenderLights"/>.
 /// </summary>
 public class FireModel : ProceduralModel
 {

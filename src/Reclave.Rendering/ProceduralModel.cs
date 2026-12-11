@@ -33,7 +33,7 @@ public sealed class ProceduralFrame(DynamicGeometry geometry, IProceduralMateria
     internal List<FlareRequest> Flares { get; } = [];
 }
 
-/// <summary>A light a model asks for (CXR_Model_Custom 1003C430): where, its colour and radius. Drawing it is step 8 of part 5.7.</summary>
+/// <summary>A light a model asks for (CXR_Model_Custom 1003C430): where, its colour and radius. <see cref="DynamicLights"/> takes it.</summary>
 public readonly record struct FlickerLight(Vector3 Position, Vector3 Color, float Radius);
 
 /// <summary>
