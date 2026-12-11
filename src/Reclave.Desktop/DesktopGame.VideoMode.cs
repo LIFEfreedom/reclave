@@ -72,9 +72,22 @@ internal sealed partial class DesktopGame
         Console.WriteLine($"Видеорежим применён: display={display + 1}, {output}, backbuffer {width}x{height}.");
     }
 
+    // Откат идёт и после ошибки, и при закрытии игры: его собственный отказ не должен ни уронить меню,
+    // ни пропустить прощание с сетью и остановку звука (ReviewV12 C12-2).
     private void RestoreVideoMode()
     {
         if (_videoRollback is not { } previous) { return; }
+        try { RestoreVideoMode(previous); }
+        catch (Exception e)
+        {
+            _videoRollback = null;
+            if (_frontend is { } frontend) { frontend.Error = frontend.Format("§LREMAKE_VIDEOMODEFAILED", frontend.Reason(e)); }
+            Console.WriteLine("Видеорежим не восстановлен: " + e.Message);
+        }
+    }
+
+    private void RestoreVideoMode(in VideoState previous)
+    {
         var manager = GraphicsManager;
         manager.IsFullScreen = false; manager.ApplyChanges();
         var bounds = DisplayModes.Bounds(previous.Display);
