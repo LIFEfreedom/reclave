@@ -187,6 +187,9 @@ internal sealed partial class DesktopGame
         }
     }
 
+    // Класс объекта игры кампании, с ним ServerOptions создаёт сервер без --mode.
+    private static readonly string CampaignGame = new ServerOptions().GameClass;
+
     private void StartMenuCampaign(string? source, string? campaign)
     {
         if (_server is null)
@@ -208,6 +211,14 @@ internal sealed partial class DesktopGame
             throw new RemakeException("REMAKE_SAVEFAILED", e);
         }
         if (udp is not null) { AcceptUdp(udp); }
+        if (!_server.GameClass.Equals(CampaignGame, StringComparison.OrdinalIgnoreCase) && files.HasWorld("Campaign"))
+        {
+            // ReviewV11 C11-4: в объекте игры матча (--mode) кампания начиналась как DM с её миссиями.
+            _server.UseGame(CampaignGame, null);
+            _network!.GameType = "Campaign";
+            _server.ChangeWorld("Campaign");
+            game = (GameObject)_server[ServerWorld.GameObjectIndex]!;
+        }
         game.CampaignSavePath = destination;
         _menuCampaignVersion = _client.Registry.Version(2);
         _menuCampaignPending = true;
