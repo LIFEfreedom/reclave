@@ -120,7 +120,10 @@ public sealed partial class SoundSystem : ISoundOutput, IMusicOutput, IDisposabl
     public void PlayUi(string sound)
     {
         if (SoundSubstitutes.Find(_catalog, sound) is { } found)
-        { Start(ClientChannel, found.Container, found.Sound, 1, false, default, loop: false); }
+        {
+            // ReviewV10 I-12: меню паузы само стоит над остановленной игрой, его кнопки звучат и тогда.
+            if (Start(ClientChannel, found.Container, found.Sound, 1, false, default, loop: false) is { } voice) { voice.Interface = true; }
+        }
     }
 
     // A line cuts the object's line still speaking (GC:10155460); the voice stays where it started.
@@ -196,7 +199,7 @@ public sealed partial class SoundSystem : ISoundOutput, IMusicOutput, IDisposabl
             {
                 UpdateAmplitude(voice);
                 Pump(voice);
-                if (paused && voice.Instance.State == SoundState.Playing) { voice.Instance.Pause(); }
+                if (paused && !voice.Interface && voice.Instance.State == SoundState.Playing) { voice.Instance.Pause(); }
                 else if (!paused && voice.Instance.State == SoundState.Paused) { voice.Instance.Resume(); }
                 Place(voice);
             }
@@ -651,6 +654,7 @@ public sealed partial class SoundSystem : ISoundOutput, IMusicOutput, IDisposabl
         public long Order { get; init; }
 
         public bool Positioned { get; init; }
+        public bool Interface { get; set; }
         public bool Mono { get; init; }
         public bool Native3D { get; set; }
         public AudioEmitter Emitter { get; } = new();

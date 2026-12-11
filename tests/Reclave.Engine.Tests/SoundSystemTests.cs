@@ -385,23 +385,40 @@ public class SoundSystemTests
         Assert.False(system.NoteMusicFailure());
     }
 
+    // ReviewV10 I-12: the pause menu stops the game, and its own buttons were cut with it.
+    [Fact]
+    public void AButtonOfThePauseMenuSoundsInThePause()
+    {
+        const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
+        var path = Path.Combine(Path.GetTempPath(), "reclave-button-" + Guid.NewGuid() + ".xwc");
+        try
+        {
+            using var system = new SoundSystem(Music(path), _ => "SND:theme") { Volume = 0 };
+            if (!system.Device.Update()) { return; }
+            system.PlayUi("theme");
+            system.PlayOwn("theme", default);
+            var channels = (System.Collections.IEnumerable)typeof(SoundSystem).GetField("_channels", Hidden)!.GetValue(system)!;
+            var voices = channels.Cast<System.Collections.IEnumerable>().SelectMany(channel => channel.Cast<object>()).ToArray();
+            Assert.Equal(2, voices.Length);
+            var instances = voices.Select(voice => (Microsoft.Xna.Framework.Audio.SoundEffectInstance)voice.GetType().GetProperty("Instance", Hidden)!.GetValue(voice)!).ToArray();
+            foreach (var instance in instances) { instance.Play(); }
+            system.Update(default, System.Numerics.Vector3.UnitX, paused: true);
+            Assert.NotEqual(Microsoft.Xna.Framework.Audio.SoundState.Paused, instances[0].State);
+            Assert.Equal(Microsoft.Xna.Framework.Audio.SoundState.Paused, instances[1].State);
+        }
+        finally { File.Delete(path); }
+    }
+
     [Fact]
     public void MusicKeepsNoneOfThePcmItHasPlayed()
     {
         // ReviewV11 C11-1: only the speech on a channel reads its amplitude. Music queued every buffer for
         // it and nobody took them back: ~0.6 GB an hour a track.
         var path = Path.Combine(Path.GetTempPath(), "reclave-music-" + Guid.NewGuid() + ".xwc");
-        var ogg = Convert.FromBase64String(MonoOgg);
-        File.WriteAllBytes(path, [.. new byte[WaveInfo.StreamOffset], .. ogg]);
+        const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
         try
         {
-            WaveInfo[] waves = [new("theme", 0, WaveInfo.StreamOffset + ogg.Length, 1102, (22050u << 14) | (1u << 6) | 2u)];
-            SoundDescription[] sounds = [new("theme", ["theme"], 100, 10, 0, 0, 1, 1, 0, 1, 0, 0, 0)];
-            const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
-            var container = (WaveContainer)typeof(WaveContainer).GetConstructor(Hidden, [typeof(string), typeof(WaveInfo[]), typeof(SoundDescription[])])!
-                .Invoke([path, waves, sounds]);
-            var catalog = (SoundCatalog)typeof(SoundCatalog).GetConstructor(Hidden, [typeof(IReadOnlyList<WaveContainer>)])!.Invoke([new[] { container }]);
-            using var system = new SoundSystem(catalog, _ => "") { MusicVolume = 0 };
+            using var system = new SoundSystem(Music(path), _ => "") { MusicVolume = 0 };
             if (!system.Device.Update()) { return; }
             system.UpdateMusic("theme;", 0);
             var limit = System.Diagnostics.Stopwatch.StartNew();
@@ -418,6 +435,19 @@ public class SoundSystemTests
             Assert.Null(voice.GetType().GetProperty("Amplitude", Hidden)!.GetValue(voice));
         }
         finally { File.Delete(path); }
+    }
+
+    // A catalogue of one streamed sound, "theme", in a file of its own.
+    private static SoundCatalog Music(string path)
+    {
+        const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
+        var ogg = Convert.FromBase64String(MonoOgg);
+        File.WriteAllBytes(path, [.. new byte[WaveInfo.StreamOffset], .. ogg]);
+        WaveInfo[] waves = [new("theme", 0, WaveInfo.StreamOffset + ogg.Length, 1102, (22050u << 14) | (1u << 6) | 2u)];
+        SoundDescription[] sounds = [new("theme", ["theme"], 100, 10, 0, 0, 1, 1, 0, 1, 0, 0, 0)];
+        var container = (WaveContainer)typeof(WaveContainer).GetConstructor(Hidden, [typeof(string), typeof(WaveInfo[]), typeof(SoundDescription[])])!
+            .Invoke([path, waves, sounds]);
+        return (SoundCatalog)typeof(SoundCatalog).GetConstructor(Hidden, [typeof(IReadOnlyList<WaveContainer>)])!.Invoke([new[] { container }]);
     }
 
     [Fact]
