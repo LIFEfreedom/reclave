@@ -308,6 +308,19 @@ public sealed class WorldTests
         Assert.Throws<InvalidDataException>(() => World.Read(file));
     }
 
+    // ReviewV11 F11-1: each face is built from its own corners; 1000 faces over one range of indices
+    // in an .xw of 287 KB took 782 MB, and 10 000 of them all the memory.
+    [Theory]
+    [InlineData(2, 0, true)]
+    [InlineData(2, 6, true)]
+    [InlineData(2, 5, false)]
+    public void Read_RejectsFacesThatMultiplyTheirIndices(int faces, int sharedIndices, bool reads)
+    {
+        using var file = DataFile.Read(new MemoryStream(WorldWithNodes(faces, 0, [], sharedIndices)));
+        if (reads) { Assert.Equal(faces, Assert.Single(World.Read(file).Models).Faces.Count); return; }
+        Assert.Equal("The faces have 6 corners over 5 VERTEXINDICES.", Assert.Throws<InvalidDataException>(() => World.Read(file)).Message);
+    }
+
     private static byte[] WorldWithNodes(params byte[][] nodes) => WorldWithNodes(0, 0, nodes);
 
     // A world with caller-supplied BSP nodes over two planes (z = 212, then x = 0); every

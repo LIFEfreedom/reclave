@@ -214,6 +214,12 @@ public sealed class BspPortals
             }
         }
 
+        // Like the faces (ReviewV11 F11-1): the portals' polygons do not multiply VERTEXINDICES.
+        if (portals.Sum(portal => (long)portal.VertexCount) > vertexIndexCount)
+        {
+            throw new InvalidDataException($"The portals have more corners than the {vertexIndexCount} VERTEXINDICES.");
+        }
+
         foreach (var portal in portals)
         {
             if (portal.FirstIndex < 0 || portal.VertexCount < 3 || (long)portal.FirstIndex + portal.VertexCount > vertexIndexCount ||

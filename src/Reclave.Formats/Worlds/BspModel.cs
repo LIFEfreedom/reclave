@@ -197,6 +197,9 @@ public sealed class BspModel
             }
         }
 
+        // ReviewV11 F11-1: every face is built from its own corners, so faces that share one long range
+        // of VERTEXINDICES multiply it. In the game's 7428 models their sum is at most the indices.
+        long corners = 0;
         foreach (var face in faces)
         {
             if (face.FirstIndex < 0 || face.VertexCount < 3 || (long)face.FirstIndex + face.VertexCount > indices.Length ||
@@ -204,6 +207,13 @@ public sealed class BspModel
             {
                 throw new InvalidDataException("Face references out of range.");
             }
+
+            corners += face.VertexCount;
+        }
+
+        if (corners > indices.Length)
+        {
+            throw new InvalidDataException($"The faces have {corners} corners over {indices.Length} VERTEXINDICES.");
         }
 
         var splineBrushes = directory.Find("SPLINEBRUSHES")?.FindAll("SPLINEBRUSH").Select(brush => SplineBrush.Read(file, brush)).ToArray() ?? [];
