@@ -22,7 +22,7 @@ public sealed partial class GameObject
         public bool TookPart { get; set; }
     }
 
-    /// <summary>The players of the current mission by client, in the order they entered it.</summary>
+    /// <summary>The players of the current mission by client, one who left by a negative number.</summary>
     private readonly Dictionary<int, CoopStats> _coopStats = [];
 
     internal IReadOnlyDictionary<int, CoopStats> CoopStatistics => _coopStats;
@@ -40,6 +40,13 @@ public sealed partial class GameObject
         _coopStats.Clear();
         foreach (var record in _records.Values.OrderBy(r => r.Place).ThenBy(r => r.Client))
         { _coopStats[record.Client] = new CoopStats(record.Name) { Deaths = deaths.GetValueOrDefault(record.Client), TookPart = record.Entered }; }
+    }
+
+    // The number of a client who left is given to the next one, who starts a row of their own.
+    private void LeaveCoopStats(int client)
+    {
+        if (!_coopStats.Remove(client, out var stats) || !stats.TookPart) { return; }
+        _coopStats[Math.Min(_coopStats.Keys.DefaultIfEmpty().Min(), 0) - 1] = stats;
     }
 
     private CoopStats? CoopPlayer(int character)

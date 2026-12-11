@@ -59,6 +59,28 @@ public sealed class CoopStatsTests
         Assert.Empty(game.CoopStatistics);
     }
 
+    // ReviewV10 H-5: a client's number is given again, and the new guest went on with the row of the one who left.
+    [Fact]
+    public void ANewGuestDoesNotContinueTheStatisticsOfTheOneWhoLeft()
+    {
+        using var harness = CampaignServerTests.Create(); var game = CampaignServerTests.StartMission(harness, 1);
+        Assert.True(harness.WaitFor(() => !harness.World.PausedForLoading)); harness.Frame(4);
+        game.State.CoinLimit = 100;
+        harness.World.Send(Heroes(harness, game)[1].Index, new ObjectMessage(GameMessages.AddCoins, 30));
+        harness.Clients[1].Disconnect("bye"); harness.Frame(4);
+        Assert.Single(game.Records);
+        harness.Clients.RemoveAt(1);
+        harness.Connect("Newcomer"); harness.Load(); harness.Frame(4);
+        Assert.Equal([0, 1], game.Records.Keys.Order());
+        harness.World.Send(Heroes(harness, game)[1].Index, new ObjectMessage(GameMessages.AddCoins, 5));
+        Heroes(harness, game)[0].Die(-1, DamageType.None); harness.Frame(); harness.Frame(22);
+        Assert.Equal(10, game.CampaignPhase);
+
+        var rows = Rows(harness);
+        Assert.Equal(["0", "-1", "1"], rows.Select(r => r.GetValue("CLIENT")));
+        Assert.Equal(["0", "30", "5"], rows.Select(r => r.GetValue("COINS")));
+    }
+
     [Fact]
     public void SinglePlayerScoreboardHasNoStatisticsPage()
     {

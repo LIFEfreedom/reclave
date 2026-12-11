@@ -290,6 +290,7 @@ public sealed partial class GameObject : ServerObject<GameState>
                         if (body is CharacterObject hero) { KeepMissionItems(hero); }
                         World.Destroy(body.Index);
                     }
+                    LeaveCoopStats(message.Param0);
                 }
                 FinishCampaignEquipment(); PublishCampaign();
                 if (CampaignPhase == 8) { RefreshEquipmentWait(); }
