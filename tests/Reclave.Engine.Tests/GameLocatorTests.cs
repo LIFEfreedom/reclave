@@ -14,6 +14,8 @@ public sealed class GameLocatorTests
                 "0"
                 {
                     "path"    "C:\\Program Files (x86)\\Steam"
+                    "label"   "path"
+                    "contentid" "1234567890"
                     "apps"    { "253980" "2260546173" }
                 }
                 "1"

@@ -298,11 +298,15 @@ internal static class GameLocator
         var libraries = new List<string>();
         for (var i = 0; i + 1 < tokens.Count; i++)
         {
+            // A key with its value, or the name of a block: a value is never taken for a key.
+            if (tokens[i] is "{" or "}" || tokens[i + 1] is "{" or "}") { continue; }
             if (tokens[i].Equals("path", StringComparison.OrdinalIgnoreCase)
                 || tokens[i].All(char.IsDigit) && Path.IsPathFullyQualified(tokens[i + 1]))
             {
                 libraries.Add(tokens[i + 1]);
             }
+
+            i++;
         }
 
         return libraries;
