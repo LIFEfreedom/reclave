@@ -5,6 +5,29 @@ namespace Reclave.Engine.Tests;
 
 public sealed class PlayerPreferencesTests
 {
+    // ReviewV10 I-11: each copy wrote the whole file as it knew it, over what the other had changed.
+    [Fact]
+    public void TwoCopiesOfTheGameKeepEachOthersSettings()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            new PlayerPreferences().Save(path);
+            var first = PlayerPreferences.Load(path); var second = PlayerPreferences.Load(path);
+            first.MusicVolume = 0.25f; first.SetPlayerName("Ann"); first.SetBinding("KB_JUMP", "V"); first.Save(path);
+            second.SoundVolume = 0.5f; second.SetHostPort(29000); second.Save(path);
+            var read = PlayerPreferences.Load(path);
+            Assert.Equal((0.25f, "Ann", "V"), (read.MusicVolume, read.PlayerName, read.Binding("KB_JUMP")));
+            Assert.Equal((0.5f, 29000), (read.SoundVolume, read.HostPort));
+
+            // Its own later change still wins, a return to the default too.
+            second.SetHostPort(PlayerPreferences.DefaultHostPort); second.MusicVolume = 1; second.Save(path);
+            read = PlayerPreferences.Load(path);
+            Assert.Equal((PlayerPreferences.DefaultHostPort, 1f, "Ann"), (read.HostPort, read.MusicVolume, read.PlayerName));
+        }
+        finally { File.Delete(path); }
+    }
+
     [Theory]
     [InlineData("\"Ann\"")]
     [InlineData("\"Ann")]

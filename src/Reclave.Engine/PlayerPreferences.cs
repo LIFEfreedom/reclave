@@ -142,6 +142,7 @@ public sealed partial class PlayerPreferences
         var result = new PlayerPreferences { _originalDirectory = originalDirectory is null ? null : Path.GetFullPath(originalDirectory), Log = log };
         if (originalDirectory is not null && Formats.DataFiles.DataPath.Find(originalDirectory, "User.cfg") is { } original) { result.Read(original); }
         result.Read(path);
+        (result._known, result._knownPath) = (result.Values(), Path.GetFullPath(path));
         return result;
     }
 
@@ -173,6 +174,39 @@ public sealed partial class PlayerPreferences
         { throw new ArgumentException("Настройки ремейка нельзя записывать в каталог оригинала."); }
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        var own = Values();
+        var merged = Merge(own, path);
+        try
+        {
+            File.WriteAllLines(temporary, merged.Select(pair => pair.Key + "=" + pair.Value), new UTF8Encoding(false));
+            File.Move(temporary, path, overwrite: true);
+        }
+        finally { if (File.Exists(temporary)) { File.Delete(temporary); } }
+        (_known, _knownPath) = (own, path);
+    }
+
+    // What this copy of the game had when it last read or wrote the file, and that file.
+    private Dictionary<string, string>? _known;
+    private string? _knownPath;
+
+    // ReviewV10 I-11: a second copy of the game writes the same file. Only what changed here since it was
+    // read is written over it; the rest stays as the file has it now.
+    private Dictionary<string, string> Merge(Dictionary<string, string> own, string path)
+    {
+        if (_known is not { } known || !path.Equals(_knownPath, StringComparison.OrdinalIgnoreCase) || !File.Exists(path)) { return own; }
+        var file = new PlayerPreferences { _originalDirectory = _originalDirectory };
+        if (_originalDirectory is { } directory && Formats.DataFiles.DataPath.Find(directory, "User.cfg") is { } original) { file.Read(original); }
+        if (!file.Read(path)) { return own; }
+        var theirs = file.Values();
+        return own.Keys.Union(theirs.Keys, StringComparer.OrdinalIgnoreCase)
+            .Select(name => (Name: name, Value: (own.GetValueOrDefault(name) == known.GetValueOrDefault(name) ? theirs : own).GetValueOrDefault(name)))
+            .Where(pair => pair.Value is not null)
+            .ToDictionary(pair => pair.Name, pair => pair.Value!, StringComparer.OrdinalIgnoreCase);
+    }
+
+    // The lines of the file, by name.
+    private Dictionary<string, string> Values()
+    {
         var lines = new List<string>
         {
             "SND_VOLUMESFX=" + SoundVolume.ToString("R", CultureInfo.InvariantCulture),
@@ -194,13 +228,13 @@ public sealed partial class PlayerPreferences
         if (Overbright != DefaultOverbright) { lines.Add("VID_OVERBRIGHT=" + Overbright.ToString("R", CultureInfo.InvariantCulture)); }
         lines.AddRange(OptionLines());
         lines.AddRange(_bindings.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => pair.Key + "=" + pair.Value));
-        try { File.WriteAllLines(temporary, lines, new UTF8Encoding(false)); File.Move(temporary, path, overwrite: true); }
-        finally { if (File.Exists(temporary)) { File.Delete(temporary); } }
+        return lines.Select(line => line.Split('=', 2)).ToDictionary(pair => pair[0], pair => pair[1], StringComparer.OrdinalIgnoreCase);
     }
 
-    private void Read(string path)
+    // False when there is no file or it cannot be read.
+    private bool Read(string path)
     {
-        if (!File.Exists(path)) { return; }
+        if (!File.Exists(path)) { return false; }
         // ReviewV2 №172: файл может стать нечитаемым между проверкой и чтением (блокировка,
         // права) — тогда настройки по умолчанию и запись в журнал, а не падение запуска.
         List<string> lines;
@@ -208,7 +242,7 @@ public sealed partial class PlayerPreferences
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             Log?.Invoke($"Настройки не прочитаны: {path} ({e.Message}); используются значения по умолчанию.");
-            return;
+            return false;
         }
         foreach (var line in lines)
         {
@@ -270,6 +304,8 @@ public sealed partial class PlayerPreferences
                 case "VID_OVERBRIGHT": Overbright = Math.Clamp(value, 1, 4); break;
             }
         }
+
+        return true;
     }
 
     // ReviewV6 #287 (R6-4): UsesBinding runs per debug key per frame - cache the
