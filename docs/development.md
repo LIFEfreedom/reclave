@@ -60,8 +60,10 @@
 
 ## Запуск
 
-Нужны .NET 11 SDK и установленная Enclave. Установка ищется сама: переменная `RECLAVE_GAME`,
-папка программы, реестр Steam и GOG; иначе — `--game <папка>`.
+Нужны .NET 11 SDK и установленная Enclave. Установка ищется сама: переменная `RECLAVE_GAME`, папка,
+найденная в прошлый раз (`game-path.txt` рядом с настройками), текущая папка, папка программы, реестр
+Steam со всеми библиотеками, реестр GOG и дисковой версии, обычные папки GOG; в Linux вместо реестра —
+папки Steam, GOG и Heroic. Если не нашлась — `--game <папка>`.
 Дисковую версию (издание «Акеллы» 2007 года) находят по трём ключам, которые пишет её установщик в
 `HKLM\SOFTWARE\WOW6432Node` (в 32-битной Windows — в `HKLM\SOFTWARE`): `Starbreeze\Enclave`, значение
 `InstallPath`; `Akella Games\Enclave`, значение `Path`; `Microsoft\Windows\CurrentVersion\App
@@ -137,11 +139,11 @@ dotnet run --project src/Reclave.Desktop -- --connect 127.0.0.1 --name Bob --tea
 `--connect` ([решение](decisions.md#выбрано-пользователем), п. 30):
 
 ```bash
-dotnet run --project src/Reclave.Server -- --world Csd01 --host 28000 --name "LAN party" --rcon-password secret
+dotnet run --project src/Reclave.Server -- --game "<папка Enclave>" --world Csd01 --host 28000 --name "LAN party" --rcon-password secret
 ```
 
 Ключи — `reclave-server --help`: `--game` (иначе `RECLAVE_GAME`, путь, найденный игрой, текущая
-папка), `--world`, `--host [адрес:]порт`, `--name` — имя в поиске `--find`, `--rcon-password`,
+папка, папка сервера; Steam и GOG сервер не ищет), `--world`, `--host [адрес:]порт`, `--name` — имя в поиске `--find`, `--rcon-password`,
 `--cheats-remote`. Текстуры и волны серверу не нужны. Консоль: `map <мир>`, `pause [0|1]`, `status`,
 `quit`; Ctrl+C тоже выходит, и все игроки слышат «The host quit.». Пока никто не загрузил мир, сервер
 стоит на паузе и процессор не занимает.

@@ -64,10 +64,11 @@ That is all on Windows. On Linux, MonoGame's effect compiler needs Wine; without
 ([details](docs/development.md#сборка-под-linux), in Russian). The dedicated server and the tests need
 neither.
 
-The original install is found automatically: the `RECLAVE_GAME` variable, the program's folder, the
-Steam and GOG registries and the registry keys of the disc install; on Linux, the Steam libraries and
-the usual GOG and Heroic folders. If it is not found, pass `--game <Enclave folder>`, the one with
-`Sbz1` in it. Without flags the main menu opens; `--help` lists all options.
+The original install is found automatically: the `RECLAVE_GAME` variable, the folder found by an
+earlier run, the current folder and the program's own, the Steam and GOG registries and the registry
+keys of the disc install; on Linux, the Steam libraries and the usual GOG and Heroic folders. If it is
+not found, pass `--game <Enclave folder>`, the one with `Sbz1` in it. Without flags the main menu
+opens; `--help` lists all options.
 
 Network play: the host starts a game, the others connect by address. Everyone needs the same build of
 the remake and the same files of the original; the host listens on UDP port 28000. Network play is
@@ -86,8 +87,11 @@ The dedicated server runs without a window, graphics or sound, and all players c
 `--connect`; its console takes `map <world>`, `pause`, `status`, `quit`:
 
 ```bash
-dotnet run --project src/Reclave.Server -- --world Csd01 --name "LAN party"
+dotnet run --project src/Reclave.Server -- --game "<Enclave folder>" --world Csd01 --name "LAN party"
 ```
+
+The server does not search Steam and GOG itself. Without `--game` it takes `RECLAVE_GAME`, the folder
+the game found on this machine, the current folder or its own.
 
 The tests do not need the installed game:
 
