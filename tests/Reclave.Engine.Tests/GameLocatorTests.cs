@@ -149,6 +149,10 @@ public sealed class GameLocatorTests
         // A missing ~/.local/share gives an empty path by default: the logs and the saves went to the current folder.
         Assert.True(Path.IsPathFullyQualified(UserDirectory.Root));
         Assert.Equal("Reclave", Path.GetFileName(UserDirectory.Root));
+
+        // ReviewV12 E12-3: no HOME, no folder at all.
+        Assert.Equal(Path.Combine(AppContext.BaseDirectory, "Reclave"), UserDirectory.Under(""));
+        Assert.Equal(Path.Combine(Path.GetTempPath(), "Reclave"), UserDirectory.Under(Path.GetTempPath()));
     }
 
     [Fact]
