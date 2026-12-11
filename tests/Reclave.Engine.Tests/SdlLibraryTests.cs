@@ -28,6 +28,7 @@ public sealed class SdlLibraryTests
     {
         // No window and no GL context in a test: the answer is 0, but the library has been found.
         SdlLibrary.Register();
+        SdlLibrary.Register(typeof(SdlLibrary).Assembly); // Outside Windows a second resolver would throw.
         Assert.Equal(0, SdlLibrary.CurrentContext());
     }
 }

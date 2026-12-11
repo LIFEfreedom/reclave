@@ -14,16 +14,25 @@ public static partial class SdlLibrary
     /// <summary>The name our imports use.</summary>
     internal const string ImportName = "SDL2";
 
+    private static readonly HashSet<Assembly> Registered = [];
+
     /// <summary>
     /// Makes the "SDL2" imports of this assembly and of <paramref name="importers"/> find the library;
-    /// a host calls it once, before its game starts. On Windows the name is the file's already.
+    /// a host calls it before its game starts; a second call adds only what is new. On Windows the name
+    /// is the file's already.
     /// </summary>
     public static void Register(params Assembly[] importers)
     {
         ArgumentNullException.ThrowIfNull(importers);
         if (OperatingSystem.IsWindows()) { return; }
-        NativeLibrary.SetDllImportResolver(typeof(SdlLibrary).Assembly, Resolve);
-        foreach (var importer in importers) { NativeLibrary.SetDllImportResolver(importer, Resolve); }
+        lock (Registered)
+        {
+            // An assembly takes one resolver and throws at the second.
+            foreach (var importer in importers.Prepend(typeof(SdlLibrary).Assembly).Where(Registered.Add))
+            {
+                NativeLibrary.SetDllImportResolver(importer, Resolve);
+            }
+        }
     }
 
     /// <summary>An OpenGL function of the current context, or 0 when the driver has none of that name.</summary>
