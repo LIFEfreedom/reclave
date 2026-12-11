@@ -568,14 +568,24 @@ public class CharacterTests
         var world = LavaWorld();
         var npc = Rig.Npc(world, "-16,0,30", LavaSkin);
         var rig = Rig.ForPlayer(world, "16,0,30", LavaSkin);
-        for (var tick = 0; tick < 200 && !npc.IsDead; tick++)
-        {
-            rig.Tick(ControlRecord.Move(Vector3.Zero));
-        }
-
-        // First in the report, the NPC took every tick while alive; its corpse must not go on.
+        // First in the report; the hero would be dead too if the lava had to kill it.
+        npc.Die(-1, DamageType.None);
         Assert.True(npc.IsDead);
         AssertRestingPlayerIsHurt(rig);
+    }
+
+    // ReviewV12 W12-3: the first in the report took the tick, and the second stood in the lava unharmed.
+    [Fact]
+    public void ADamageVolumeHurtsEveryoneInItTheSame()
+    {
+        var world = LavaWorld();
+        var npc = Rig.Npc(world, "-16,0,30", LavaSkin);
+        var rig = Rig.ForPlayer(world, "16,0,30", LavaSkin);
+        var (first, second) = (npc.State.Health, rig.Character.State.Health);
+        for (var tick = 0; tick < 25; tick++) { rig.Tick(ControlRecord.Move(Vector3.Zero)); }
+        Assert.False(npc.IsDead);
+        Assert.True(npc.State.Health < first);
+        Assert.Equal(first - npc.State.Health, second - rig.Character.State.Health);
     }
 
     [Fact]

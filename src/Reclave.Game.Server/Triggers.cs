@@ -332,7 +332,8 @@ public sealed class TriggerDestroyObject : TriggerObject
 
 /// <summary>
 /// <c>trigger_damage</c> (GameClasses.dll 1006BAE0, 1006B580, 1006B6C0): damages whoever is reported
-/// in it, DAMAGE per hit at HITSPERSECOND — on ticks divisible by the interval, one object a tick;
+/// in it, DAMAGE per hit at HITSPERSECOND — on ticks divisible by the interval, each object once a
+/// tick (the original: one object a tick, so of two players in a fire one was never hurt);
 /// HITSPERSECOND −1 hits every notification with 1 000 000, which the 16-bit amount makes 16 960.
 /// </summary>
 public sealed class TriggerDamageObject : TriggerObject
@@ -341,17 +342,21 @@ public sealed class TriggerDamageObject : TriggerObject
     // BSP centre fallback (a PhysSolid leaf with no face on it — the clip bottom under the lava
     // of Kam-Zara) lets none out: whoever fell in was hurt only while falling, then stood in the
     // volume unharmed and could not climb out. DAMAGE is per second, so the volume polls its
-    // occupants like an ACTIVE trigger does; the shared tick mark keeps it to one hit a tick.
+    // occupants like an ACTIVE trigger does; the mark of the tick and of whom it hurt keeps it to
+    // one hit a tick for each.
     protected override void OnRefresh() => PollOccupants();
 
     private short _damage = 20;
     private short _interval = 1;
     private short _type = (short)DamageType.Fire;
     private short _lastTick;
+    private readonly List<int> _hurt = [];
 
     public override void WriteSimulationState(BinaryWriter writer)
     {
         base.WriteSimulationState(writer); writer.Write(_lastTick);
+        writer.Write(_hurt.Count);
+        foreach (var index in _hurt) { writer.Write(index); }
     }
 
     public TriggerDamageObject()
@@ -401,25 +406,28 @@ public sealed class TriggerDamageObject : TriggerObject
         {
             // The mark is 16 bits wide and the tick is not: past tick 32767 they compare only
             // as 16-bit values, or the mark never matches and every report hits.
-            if (unchecked((short)tick) == _lastTick || tick % _interval != 0)
+            if (tick % _interval != 0)
             {
                 return 0;
             }
 
+            if (unchecked((short)tick) != _lastTick)
+            {
+                _hurt.Clear();
+                _lastTick = unchecked((short)tick);
+            }
+
+            if (_hurt.Contains(message.Param0))
+            {
+                return 0;
+            }
+
+            _hurt.Add(message.Param0);
             amount = _interval * _damage * 0.05;
         }
 
-        // The poll (decision 28) reports items and corpses too, and nothing hurts them: only a
-        // living character takes the tick, or one lying first would shield whoever stands with
-        // it. Read before the hit, which may kill. Notifications keep the original's rule.
-        var takesTheTick = message.Code != GameMessages.TriggerTouch || World[message.Param0] is CharacterObject { IsDead: false };
         var damage = new DamageInfo(unchecked((ushort)(int)amount), (DamageType)_type);
         World.Send(message.Param0, new ObjectMessage(GameMessages.Damage, 0, 0, Index, Data: damage));
-        if (takesTheTick)
-        {
-            _lastTick = unchecked((short)tick);
-        }
-
         return 0;
     }
 }
