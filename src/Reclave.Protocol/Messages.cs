@@ -245,11 +245,16 @@ public sealed record Welcome(int ClientId, string ServerName, string GameType)
     public static Welcome Read(ReadOnlySpan<byte> data)
     {
         var reader = new NetReader(data);
-        return new Welcome(reader.ReadVarInt32(), reader.ReadString(), reader.ReadString());
+        var welcome = new Welcome(reader.ReadVarInt32(), reader.ReadString(), reader.ReadString());
+        return reader.End ? welcome : throw new ProtocolException($"{reader.Remaining} bytes after Welcome.");
     }
 }
 
-/// <summary>The server refused the client; the layout never changes, like Hello's schema hash.</summary>
+/// <summary>
+/// The server refused the client; the layout never changes, like Hello's schema hash. A server of
+/// another build may send more after it, and its reason is still read: the one message that lets
+/// bytes follow.
+/// </summary>
 [WireFormat]
 public sealed record Reject(RejectReason Reason, string Text)
 {
@@ -282,7 +287,8 @@ public sealed record Disconnect(string Reason)
     public static Disconnect Read(ReadOnlySpan<byte> data)
     {
         var reader = new NetReader(data);
-        return new Disconnect(reader.ReadString());
+        var disconnect = new Disconnect(reader.ReadString());
+        return reader.End ? disconnect : throw new ProtocolException($"{reader.Remaining} bytes after Disconnect.");
     }
 }
 
@@ -455,7 +461,7 @@ public static class ResourcesMessage
             entries.Add(new ResourceEntry(reader.ReadVarInt32(), reader.ReadByte(), reader.ReadString()));
         }
 
-        return entries;
+        return reader.End ? entries : throw new ProtocolException($"{reader.Remaining} bytes after Resources.");
     }
 }
 
