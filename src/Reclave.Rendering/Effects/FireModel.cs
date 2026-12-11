@@ -115,7 +115,8 @@ public class FireModel : ProceduralModel
         var time = animation.Time0;
         var noiseTime = (float)(time * (double)NoiseRate);
         var weights = CatmullRom((float)(noiseTime - (double)X87.Cell(noiseTime)));
-        if (3 * tongues > MaxPoints)
+        // 3 · tongues > 256, without the overflow that let a number from a world pass (ReviewV12 R12-4).
+        if (tongues > MaxPoints / 3)
         {
             return 0;
         }

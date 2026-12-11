@@ -88,6 +88,7 @@ public sealed class LevelModelTests
         Assert.Equal(45, fire.Tongues(Camera, LevelFire(1, tongues: 0), Matrix4x4.Identity, points));
         Assert.Equal(255, fire.Tongues(Camera, LevelFire(1, tongues: 85), Matrix4x4.Identity, points));
         Assert.Equal(0, fire.Tongues(Camera, LevelFire(1, tongues: 86), Matrix4x4.Identity, points));
+        Assert.Equal(0, fire.Tongues(Camera, LevelFire(1, tongues: 1431655808), Matrix4x4.Identity, points)); // · 3 is 128 in 32 bits.
     }
 
     [Fact]
