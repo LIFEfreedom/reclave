@@ -186,7 +186,16 @@ internal sealed partial class DesktopGame
         while (frontend.TakeSound() is { } sound) { _sound?.PlayUi(sound); Console.WriteLine("Звук меню: " + sound + "."); }
     }
 
+    private string? _ffmpeg;
+
+    // Найденный запоминается: поиск идёт по PATH и Program Files, а ролики меню сменяются на каждом экране.
     private string? FindFfmpeg()
+    {
+        if (_ffmpeg is null || !File.Exists(_ffmpeg)) { _ffmpeg = SearchFfmpeg(); }
+        return _ffmpeg;
+    }
+
+    private string? SearchFfmpeg()
     {
         if (_options.Ffmpeg is { } configured) { return Path.GetFullPath(configured); }
         var name = OperatingSystem.IsWindows() ? "ffmpeg.exe" : "ffmpeg";
