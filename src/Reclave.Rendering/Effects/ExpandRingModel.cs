@@ -154,6 +154,8 @@ public sealed class ExpandRingModel : ProceduralModel
         if (history is null) _noHistory = true;
         history?.Push(matrix, time, 0);
         var fade = _fadeIn <= 0 ? 1f : Math.Min(1, Math.Min(time / _fadeIn, animation.Time1 <= 0 ? 1 : (animation.Time1 - time) / _fadeIn));
+        // GC:1003BFD0: not below 0, or the tick after the end is drawn at full alpha (ReviewV12 R12-5).
+        fade = Math.Max(0, fade);
         if ((_flags & 16) != 0) fade *= 1 - time / _ringDuration;
         var count = X87.Cell((float)((_life + _lifeNoise * 0.5) / _cell)) + 2;
         var last = X87.Cell((float)(time / (double)_cell));

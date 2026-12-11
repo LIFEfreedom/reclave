@@ -34,6 +34,17 @@ public sealed class ProceduralModelLimitTests
     public void TheLeastSizeOfAnExplosionHasItsBounds() =>
         Assert.Equal(65536, new ExplosionModel().BoundRadius(new ModelAnimation { Anim1 = short.MinValue }));
 
+    // ReviewV12 R12-5: the alpha of the tick after the end wrapped around to 255.
+    [Fact]
+    public void ARingPastItsEndIsTransparent()
+    {
+        var ring = Assert.IsType<ExpandRingModel>(ProceduralModelClasses.CreateDefault().Create("ExpandRing", "FI=0.1,PP=5,TC=0.1,DU=1,RI0=1"));
+        Assert.Contains(ring.Simulate(new ModelAnimation { Time0 = 0.9f, Time1 = 1 }, Matrix4x4.Identity), point => point.Color >> 24 != 0);
+        var past = ring.Simulate(new ModelAnimation { Time0 = 1.05f, Time1 = 1 }, Matrix4x4.Identity);
+        Assert.NotEmpty(past);
+        Assert.All(past, point => Assert.Equal(0u, point.Color >> 24));
+    }
+
     [Theory]
     [InlineData("Sphere", "SEG=300,SID=300")]
     [InlineData("Sphere", "SEG=2000000000,SID=2000000000")]
