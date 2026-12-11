@@ -41,7 +41,7 @@ public sealed class WireSchemaGenerator : IIncrementalGenerator
             static (context, token) => Replicated((INamedTypeSymbol)context.TargetSymbol, (TypeDeclarationSyntax)context.TargetNode, token)).Collect();
         var wire = context.SyntaxProvider.ForAttributeWithMetadataName(
             WireFormatAttribute,
-            static (node, _) => node is BaseTypeDeclarationSyntax or MethodDeclarationSyntax or VariableDeclaratorSyntax,
+            static (_, _) => true, // whatever the attribute may stand on: a mark that is not read is a missed edit (ReviewV12 F12-5)
             static (context, token) => WireFormat(context.TargetSymbol, context.TargetNode, token)).Collect();
         var assembly = context.CompilationProvider.Select(static (compilation, token) => Describe(compilation, token));
         context.RegisterSourceOutput(replicated.Combine(wire).Combine(assembly), static (context, input) => Emit(context, input.Left.Left, input.Left.Right, input.Right));
@@ -109,6 +109,12 @@ public sealed class WireSchemaGenerator : IIncrementalGenerator
         if (symbol is IFieldSymbol field)
         {
             hash = Fnv("type " + field.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "\u0001", hash);
+        }
+
+        // A member of an enum may get its number from the one before it.
+        if (node is EnumMemberDeclarationSyntax && symbol is IFieldSymbol { HasConstantValue: true } member)
+        {
+            hash = Fnv("value " + Convert.ToString(member.ConstantValue, CultureInfo.InvariantCulture) + "\u0001", hash);
         }
 
         return new Entry("W:" + symbol.ToDisplayString(), hash);

@@ -119,6 +119,30 @@ public partial class WireSchemaTests
         Assert.Equal(Hash("Sample", Attributes, State, Codec, marked), Hash("Sample", Attributes, State, Codec, marked.Replace("const byte", "const System.Byte")));
     }
 
+    // ReviewV12 F12-5: the mark on any of these was passed over, and an edit kept the hash.
+    [Theory]
+    [InlineData("[Reclave.Protocol.WireFormat] B = 4", "[Reclave.Protocol.WireFormat] B = 5")]
+    [InlineData("A = 3, [Reclave.Protocol.WireFormat] B", "A = 4, [Reclave.Protocol.WireFormat] B")]
+    [InlineData("operator int(Codes c) => 1", "operator int(Codes c) => 2")]
+    [InlineData("get => 10;", "get => 11;")]
+    [InlineData("int Local() => 20;", "int Local() => 21;")]
+    public void TheMarkCountsWhereverItMayStand(string text, string edited)
+    {
+        const string Marked = """
+            namespace Sample;
+            public enum First { A, [Reclave.Protocol.WireFormat] B = 4 }
+            public enum Second { A = 3, [Reclave.Protocol.WireFormat] B }
+            public sealed class Codes
+            {
+                [Reclave.Protocol.WireFormat] public static explicit operator int(Codes c) => 1;
+                public int Length { [Reclave.Protocol.WireFormat] get => 10; }
+                public static int Outer() { [Reclave.Protocol.WireFormat] static int Local() => 20; return Local(); }
+            }
+            """;
+        Assert.Contains(text, Marked);
+        Assert.NotEqual(Hash("Sample", Attributes, Marked), Hash("Sample", Attributes, Marked.Replace(text, edited)));
+    }
+
     [Fact]
     public void AReferencedAssemblysHashFoldsIn()
     {
