@@ -106,16 +106,10 @@ public sealed class SoundSubstitutesTests
         }
     }
 
-    [Fact]
+    [InstalledGameFact]
     public void EveryStandInExistsInTheInstalledGame()
     {
-        // Runs only where the game is installed (RECLAVE_GAME or a Steam/GOG library); elsewhere it has nothing to read.
-        if (GameLocator.Find(null) is not { } game)
-        {
-            return;
-        }
-
-        var catalog = SoundCatalog.Load(Path.Combine(game, "Sbz1"));
+        var catalog = SoundCatalog.Load(Path.Combine(InstalledGameFactAttribute.Directory!, "Sbz1"));
         Assert.NotEmpty(catalog.Containers);
         foreach (var substitute in SoundSubstitutes.All)
         {
