@@ -88,7 +88,7 @@ public sealed class WorldSpawnClient : ClientClass
     {
         if (obj.Core.Model0 != 0)
         {
-            sink.AddWorld(obj.Core.Model0, State(obj.Core, (float)world.Time));
+            sink.AddWorld(obj.Core.Model0, State(obj.Core, world.SurfaceTime));
         }
     }
 

@@ -31,6 +31,20 @@ namespace Reclave.Engine.Tests;
 /// </summary>
 public sealed class FrameAllocationTests
 {
+    // ReviewV11 F11-4: after three days a float of the game's time moves in steps of 31 ms.
+    [Fact]
+    public void TheClockOfTheSurfacesMovesSmoothlyAfterDays()
+    {
+        const double Days = 3 * 86_400;
+        for (var frame = 0; frame < 100; frame++)
+        {
+            var step = ClientWorld.SurfaceClock(Days + ((frame + 1) * 0.004)) - ClientWorld.SurfaceClock(Days + (frame * 0.004));
+            Assert.InRange(step, 0.003f, 0.005f);
+        }
+
+        Assert.Equal(12.5f, ClientWorld.SurfaceClock(12.5));
+    }
+
     private const int Windows = 8, WindowSteps = 25;
 
     [Fact]

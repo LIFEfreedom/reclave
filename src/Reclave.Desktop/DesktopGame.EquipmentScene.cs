@@ -36,7 +36,7 @@ internal sealed partial class DesktopGame
             GraphicsDevice.Viewport = new Viewport(0, 0, viewport.Width, viewport.Height);
             var (eye, forward, up, fieldOfView, far, lodFieldOfView) = View();
             var projection = Matrix.CreatePerspectiveFieldOfView(fieldOfView, GraphicsDevice.Viewport.AspectRatio, NearPlane, far);
-            renderer.Begin(world, new FrameView(Matrix.CreateLookAt(eye, eye + forward, up), projection, eye, (float)world.Time, lodFieldOfView, far));
+            renderer.Begin(world, new FrameView(Matrix.CreateLookAt(eye, eye + forward, up), projection, eye, world.SurfaceTime, lodFieldOfView, far));
             world.Render(renderer, new Num.Vector3(eye.X, eye.Y, eye.Z));
             renderer.End(Color.Transparent);
             renderer.Overlay.CoverBodies();

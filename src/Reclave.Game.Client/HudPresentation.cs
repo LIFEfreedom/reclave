@@ -80,7 +80,7 @@ public static class HudPresentation
         if ((state.Options & CharacterOptions.NoHud) != 0) { return; }
         var text = world.Service(static w => w.Files is { } files ? TextLocalization.Load(files) : new TextLocalization([]));
         var scale = sink.HudScale;
-        var time = (float)world.Time;
+        var time = world.SurfaceTime;
         // Внутриигровой ролик (фаза кампании 6 или кинематографичная камера): никакого HUD поверх сцены.
         if ((player.Core.Flags & (ObjectFlags)0x6080000) != 0 || CutscenePresentation.Cinematic(world)
             || world.Registry.GetInt(ClientRegistry.Main, "CAMPAIGNPHASE") == 6) { return; }
@@ -199,9 +199,9 @@ public static class HudPresentation
         var enemyScale = scale * 2;
         var at = new Vector2(secondary ? 16 : 640 - 200 * enemyScale, 480 - 65 * enemyScale);
         var size = sink.SurfaceSize("GUI_HUDENEMYBAR01_01") * enemyScale;
-        sink.Surface("GUI_HUDENEMYBAR01_01", new Vector4(at, size.X, size.Y), 0xFFFFFFFF, (float)world.Time);
+        sink.Surface("GUI_HUDENEMYBAR01_01", new Vector4(at, size.X, size.Y), 0xFFFFFFFF, world.SurfaceTime);
         var (bar, fill) = EnemyHealthBar(at, enemyScale, state.Health / (float)Math.Max(1, (int)state.MaxHealth));
-        sink.Surface(EnemyHealth, bar, 0xFFFFFFFF, (float)world.Time, fill);
+        sink.Surface(EnemyHealth, bar, 0xFFFFFFFF, world.SurfaceTime, fill);
         var text = world.Service(static w => w.Files is { } files ? TextLocalization.Load(files) : new TextLocalization([]));
         if (label.Length > 0) { sink.Text("Clairvaux", Text(world).Label(text, label), at + new Vector2(128 * enemyScale, 5 * enemyScale), 20 * enemyScale, 0xFFFFFFFF, 160 * enemyScale); }
     }

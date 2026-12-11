@@ -918,7 +918,7 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         if (_campaignWindow is { ShowsGameWorld: false }) { DrawCampaignMenu(seconds); return; }
         var (eye, forward, up, fieldOfView, far, lodFieldOfView) = View();
         var projection = Matrix.CreatePerspectiveFieldOfView(fieldOfView, GraphicsDevice.Viewport.AspectRatio, NearPlane, far);
-        _renderer!.Begin(client, new FrameView(Matrix.CreateLookAt(eye, eye + forward, up), projection, eye, (float)client.Time, lodFieldOfView, far));
+        _renderer!.Begin(client, new FrameView(Matrix.CreateLookAt(eye, eye + forward, up), projection, eye, client.SurfaceTime, lodFieldOfView, far));
         var phaseStart = GC.GetAllocatedBytesForCurrentThread();
         client.Frame(seconds);
         _meter.PhaseAlloc(0, GC.GetAllocatedBytesForCurrentThread() - phaseStart);

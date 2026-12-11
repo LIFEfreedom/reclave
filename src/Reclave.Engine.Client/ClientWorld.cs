@@ -159,6 +159,16 @@ public sealed class ClientWorld
     /// <summary>Game time the frame shows, in seconds.</summary>
     public double Time => (ServerTick + Fraction) * (double)TickTime.Seconds;
 
+    /// <summary><see cref="Time"/> for the animation of surfaces, as <see cref="SurfaceClock"/> gives it.</summary>
+    public float SurfaceTime => SurfaceClock(Time);
+
+    /// <summary>
+    /// A game time as a float that still moves smoothly (ReviewV11 F11-4): after three days of a
+    /// server's life the float's step was 31 ms. It starts again every 8192 s, where a surface's
+    /// animation may jump once; the step stays under 1 ms.
+    /// </summary>
+    public static float SurfaceClock(double time) => (float)(time % 8192);
+
     /// <summary>Активные серверные копии; завершённые локально сетевые остатки сюда не входят.</summary>
     public int Count { get; private set; }
 
