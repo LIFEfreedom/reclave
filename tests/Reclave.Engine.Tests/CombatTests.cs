@@ -277,6 +277,32 @@ public sealed class CombatTests
         Assert.Null(world[potionIndex]);
     }
 
+    // ReviewV12 H12-2: the body took the coins, and the potion brought its health back from 0.
+    [Fact]
+    public void ADeadBodyTakesNothingFromTheGround()
+    {
+        var coin = TestWorld.Node("item_coin_test", ("RPGCLASS", "coin"), ("ITEMTYPE", "0x301"),
+            ("FLAGS", "autoactivate"), ("NUMCOIN", "7"));
+        var potion = TestWorld.Node("item_potion_test", ("RPGCLASS", "potion"), ("ITEMTYPE", "0x106"),
+            ("FLAGS", "autoactivate"), ("POTION_HEALTH", "30"));
+        var world = CharacterWorld(coin, potion);
+        var character = Character(world, "0,0,1", [], [("ATTRIB_HEALTH", "100"), ("ATTRIB_MAXHEALTH", "100")]);
+        var factory = new RpgFactory(world.Files.RpgTemplates);
+        character.Die(-1, DamageType.None);
+        Assert.True(character.IsDead);
+        var health = character.State.Health;
+        foreach (var name in new[] { "item_coin_test", "item_potion_test" })
+        {
+            var ground = Ground(world, (RpgItem)factory.Create(name)!, character.Index);
+            Assert.Equal(0, world.Send(character.Index, new ObjectMessage(GameMessages.GroundPickup,
+                Sender: ground, Data: ((ItemObject)world[ground]!).Item)));
+            Assert.NotNull(world[ground]);
+        }
+
+        Assert.Equal(0, character.Coins);
+        Assert.Equal(health, character.State.Health);
+    }
+
     [Fact]
     public void GroundWeaponExchangeReturnsTheOldWeaponWithDelay()
     {

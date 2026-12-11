@@ -980,7 +980,8 @@ public sealed partial class CharacterObject : ServerObject<CharacterState>
                 Equip();
                 return 1;
             case GameMessages.GroundPickup when message.Data is RpgItem groundItem:
-                return TakeGroundItem(groundItem, message.Sender);
+                // ReviewV12 H12-2: a body lying on an item takes nothing, or a potion heals a dead hero.
+                return IsDead ? 0 : TakeGroundItem(groundItem, message.Sender);
             default:
                 return base.OnMessage(message);
         }
