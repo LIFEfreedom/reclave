@@ -372,6 +372,11 @@ public sealed partial class GameObject
         if (World[record.Object] is CharacterObject { IsSpectator: true })
         { PublishCampaign(); return; }
         GrantCampaignEquipment(record);
+        // Coop (decisions.md 65): one who comes after the activation has the life the others were given.
+        // A checkpoint whose life was spent is no longer active, so coming back does not give another.
+        if (CampaignPhase == 2 && World.Objects.OfType<CheckpointObject>()
+            .FirstOrDefault(checkpoint => checkpoint is { IsActive: true, IsDestroyed: false }) is { } active)
+        { record.Checkpoint = World.Reference(active.Index); }
         World.Send(record.Object, new ObjectMessage(GameMessages.SetCharacterFlags,
             CampaignPhase == 2 ? 0 : (int)CharacterFlags.Immobile, CampaignPhase == 2 ? (int)CharacterFlags.Immobile : 0));
         PublishCampaign();

@@ -1147,3 +1147,9 @@
     Тесты: `CampaignGuestTests.AGuestStillLoadingGetsHisHeroOnlyWhenHeEnters`,
     `CampaignGuestTests.AMissionMayEndBeforeASlowGuestEnters`,
     `MatchModeTests.AGuestStillLoadingTheNextMapGetsHisBodyWhenHeEnters`.
+65. **Опоздавший гость получает жизнь включённого чекпоинта** (ReviewV10 W-4, 2026-12-11). Чекпоинт
+    записывал жизнь только тем, кто был жив в миг включения, и смерть вошедшего позже проваливала миссию
+    всем. Теперь герой, появившийся посреди миссии, получает жизнь чекпоинта, который сейчас включён;
+    платит он за неё, как все, при возрождении. После чьего-либо возрождения чекпоинт выключен, пока его
+    не коснутся снова, и вошедший в это время жизни не получает: иначе выход и вход давали бы новую
+    жизнь каждый раз. Тест: `CampaignGuestTests.ALateGuestGetsTheLifeOfAnActiveCheckpoint`.

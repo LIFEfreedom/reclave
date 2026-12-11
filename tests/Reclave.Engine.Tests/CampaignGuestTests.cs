@@ -407,4 +407,34 @@ public sealed class CampaignGuestTests
         Assert.Equal(enters, page is not null);
         if (page is not null) { Assert.Equal(2, page.Find("PLAYERS")!.FindAll("PLAYER").Count()); }
     }
+
+    // ReviewV10 W-4: an activated checkpoint was a life only for the heroes of that moment, and the death
+    // of a guest who came later failed the mission for all. A life already spent is not given again.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ALateGuestGetsTheLifeOfAnActiveCheckpoint(bool spent)
+    {
+        var now = TimeSpan.FromSeconds(1);
+        using var harness = CampaignEquipmentTests.Harness(2, clock: () => now);
+        var (game, guest) = StartWithoutTheGuest(harness, () => now += TimeSpan.FromSeconds(31));
+        var host = Assert.IsType<CharacterObject>(harness.World[game.Records[0].Object]);
+        var checkpoint = Assert.IsType<CheckpointObject>(harness.World[harness.World.Create(TestWorld.Node("checkpoint",
+            ("CLASSNAME", "Trigger_Checkpoint"), ("COST", "10"), ("ORIGIN", "40,0,0")))]);
+        game.State.CoinLimit = 100;
+        harness.World.Send(host.Index, new ObjectMessage(GameMessages.AddCoins, 50));
+        harness.World.Send(checkpoint.Index, new ObjectMessage(ObjectMessages.Impulse, 1, Sender: host.Index));
+        Assert.True(checkpoint.IsActive);
+        if (spent) { host.Die(-1, DamageType.None); Assert.False(host.IsDead); Assert.False(checkpoint.IsActive); }
+        var purse = game.PartyCoins;
+
+        harness.Clients.Add(guest); harness.Load(); harness.Frame(4);
+        var late = Assert.IsType<CharacterObject>(harness.World[game.Records[1].Object]);
+        Assert.Equal(purse, game.PartyCoins);
+        late.Die(-1, DamageType.None);
+        Assert.Equal(spent, late.IsDead);
+        Assert.Equal(spent ? purse : purse - 10, game.PartyCoins);
+        harness.Frame(4);
+        Assert.Equal(spent ? 3 : 2, game.CampaignPhase);
+    }
 }
