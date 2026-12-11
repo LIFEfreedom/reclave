@@ -120,6 +120,69 @@ public sealed class CoopScriptTests
         Assert.Equal([3], Notes(near));
     }
 
+    private static int Harms(ProbeObject probe) => probe.Messages.Count(m => m is { Code: GameMessages.AiImpulse, Param0: 7 });
+
+    // ReviewV11 W11-3: the shark of Ark_Amar bites 13.5 s after the guest swam out. He left, and the bite
+    // killed the host on dry land. The rest of the script still goes on with the one who stayed.
+    [Theory]
+    [InlineData("path", false)]
+    [InlineData("path", true)]
+    [InlineData("chain", false)]
+    [InlineData("chain", true)]
+    [InlineData("jump", false)]
+    [InlineData("jump", true)]
+    [InlineData("relay", false)]
+    [InlineData("relay", true)]
+    [InlineData("trigger", false)]
+    [InlineData("trigger", true)]
+    public void TheHarmOfAScriptIsForTheOneWhoStartedItAndForNobodyElse(string way, bool leaves)
+    {
+        const string Harm = "0x111;$player;7;5000";
+        RegistryNode[] objects = way switch
+        {
+            "path" => [Path("scene", ("TIMEDMESSAGE0", "0.4;0x4000;$player;1"), ("TIMEDMESSAGE1", "0.6;" + Harm))],
+            // The run has already gone over to the other player when it starts the next one.
+            "chain" => [Path("scene", ("TIMEDMESSAGE0", "0.4;0x4000;$player;1"), ("TIMEDMESSAGE1", "0.5;0x110;next;1")),
+                Path("next", ("TIMEDMESSAGE0", "0.1;" + Harm))],
+            "jump" => [Path("scene", ("TIMEDMESSAGE0", "0.4;0x4000;$player;1"), ("JUMP", "0.5,next")),
+                Path("next", ("TIMEDMESSAGE0", "0.1;" + Harm))],
+            // Sanctuary's levers: the path begins when the trigger's delay is over.
+            "relay" => [TestWorld.Node("scene", ("CLASSNAME", "Trigger_Ext"), ("TARGETNAME", "scene"), ("DELAY", "0.4"),
+                    ("MESSAGE_DELAYED0", "0x4000;$player;1"), ("MESSAGE_DELAYED1", "0x110;next;1")),
+                Path("next", ("TIMEDMESSAGE0", "0.1;" + Harm))],
+            // The abyss of The_Guardian.
+            _ => [TestWorld.Node("scene", ("CLASSNAME", "Trigger_Ext"), ("TARGETNAME", "scene"), ("DELAY", "0.4"),
+                ("MESSAGE_DELAYED0", "0x4000;$player;1"), ("MESSAGE_DELAYED1", Harm))],
+        };
+        var (world, far, near, _) = Start(objects);
+        Impulse(world, "scene", far);
+        Run(world, 2);
+        if (leaves) { world.RemovePlayer(world.Players[0]!); world.Destroy(far.Index); }
+        Run(world, 30);
+        Assert.Equal(leaves ? [] : [1], Notes(far));
+        Assert.Equal(leaves ? [1] : [], Notes(near));
+        Assert.Equal(leaves ? 0 : 1, Harms(far));
+        Assert.Equal(0, Harms(near));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheHarmOfAScriptNoPlayerStartedIsForTheNearest(bool trigger)
+    {
+        var (world, far, near, npc) = Start(trigger
+            ? TestWorld.Node("scene", ("CLASSNAME", "Trigger_Ext"), ("TARGETNAME", "scene"), ("DELAY", "0.4"), ("MESSAGE_DELAYED0", "0x111;$player;7;5000"))
+            : Path("scene", ("TIMEDMESSAGE0", "0.4;0x111;$player;7;5000"), ("FLAGS", "autoreset")));
+        Impulse(world, "scene", npc);
+        Run(world, 20);
+        Assert.Equal(1, Harms(near));
+        Assert.Equal(0, Harms(far));
+        // A new run is about its own player, whoever left the one before.
+        Impulse(world, "scene", far);
+        Run(world, 20);
+        Assert.Equal(1, Harms(far));
+    }
+
     [Fact]
     public void ARecordOutsideAPathGoesToThePlayerBehindIt()
     {

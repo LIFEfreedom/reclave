@@ -100,8 +100,8 @@ public class AttachObject : ServerObject<AttachState>
     // while -1 means the activator was lost. Slot 0 is never allocated, so (0, 0) is the zero.
     private ObjectReference _activator = new(0, 0);
     // docs/decisions.md, 62: whom $player means for this run of the timeline, and who is starting it.
-    private Player? _player;
-    private Player? _caller;
+    private ScriptLead _player;
+    private ScriptLead _caller;
     private float _destroyTime = -1;
     private float _destroyPhysicsTime = -1;
     private float _damage;
@@ -119,7 +119,7 @@ public class AttachObject : ServerObject<AttachState>
     {
         base.WriteSimulationState(writer);
         writer.Write((int)Options); writer.Write((int)Kind); writer.Write(_next); writer.Write(_pause); writer.Write(_activator.Index); writer.Write(_activator.Generation);
-        writer.Write(_player?.Slot ?? -1);
+        writer.Write(_player.Player?.Slot ?? -1); writer.Write(_player.StandIn);
         writer.Write(_destroyTime); writer.Write(_destroyPhysicsTime); writer.Write(_damage);
         writer.Write(_handMin); writer.Write(_handMax); writer.Write(_continueAtLimit); writer.Write(_jump ?? "");
         Matrix(_stepFrom); Matrix(_stepTo);
@@ -564,24 +564,21 @@ public class AttachObject : ServerObject<AttachState>
     // player 0); a stored reference that went stale still resolves to -1 and stays a no-op.
     private int ResolveActivator() => _activator.Index == 0 ? 0 : World.Resolve(_activator);
 
-    // The player an impulse is about: the one the path that sent it keeps to, or the one who plays
-    // its sender; null when no player has a part in it.
-    private Player? CallerOf(int sender, int source) =>
-        (World[source] as AttachObject)?._player ?? World.PlayerOfObject(sender);
+    // The player an impulse is about: the one the path that sent it keeps to, the one who set off the
+    // trigger and left before its delay was over, or the one who plays its sender; none when no player
+    // has a part in it.
+    private ScriptLead CallerOf(int sender, int source) => World[source] switch
+    {
+        AttachObject { _player: { Player: not null } lead } => lead,
+        TriggerExtObject { Lead: var lead } when lead.IsGone(World) => lead,
+        _ => new(World.PlayerOfObject(sender)),
+    };
 
     // The character $player means to the records of this run. A script takes the controls, hides the
     // hero and gives both back in records seconds apart, often on several paths: chosen anew for each
     // record, the nearest player was one for the first and another for the last (ReviewV10 W-1). So a
     // run keeps to one player, in whatever body, until its timeline begins again or the player leaves.
-    private int RunPlayer()
-    {
-        if (_player is null || !World.Players.Contains(_player) || World[_player.Object] is null)
-        {
-            _player = World.PlayerOfObject(SimpleMessage.PlayerFor(World, Index, ResolveActivator()));
-        }
-
-        return _player?.Object ?? 0;
-    }
+    private ScriptLead RunPlayer() => _player = _player.Current(World, Index, ResolveActivator());
 
     // Slot 37: shows the object; with gamephysics its model becomes the primitive (NAVIGATION unless
     // blocknav) and the server moves it from now on.
@@ -690,12 +687,12 @@ public class AttachObject : ServerObject<AttachState>
     }
 
     // Plays for a player: a run that begins is about this one, a run under way keeps its own.
-    private void PlayFor(Player? caller, int sequence)
+    private void PlayFor(ScriptLead caller, int sequence)
     {
-        _caller ??= caller;
-        _player ??= _caller;
+        if (_caller.Player is null) { _caller = caller; }
+        if (_player.Player is null) { _player = _caller; }
         Play(sequence);
-        _caller = null;
+        _caller = default;
     }
 
     // Slot 35: the time runs the other way, continuously while playing.
@@ -725,7 +722,7 @@ public class AttachObject : ServerObject<AttachState>
             var next = jump as AttachObject;
             if (next is not null) { next._caller = _player; }
             World.Send(State.JumpTarget, new ObjectMessage(ObjectMessages.Impulse, 1, 0, ResolveActivator()));
-            if (next is not null) { next._caller = null; }
+            if (next is not null) { next._caller = default; }
         }
 
         while (IsRunning && _next < _timeline.Count && _pause == -1 && time + 0.001f > _timeline[_next].Time)
@@ -738,7 +735,11 @@ public class AttachObject : ServerObject<AttachState>
             }
             else
             {
-                message.Send(World, Index, ResolveActivator(), message.TargetType == MessageTarget.Player ? RunPlayer() : 0);
+                var lead = message.TargetType == MessageTarget.Player ? RunPlayer() : default;
+                if (!lead.StandIn || !ScriptLead.Harms(message))
+                {
+                    message.Send(World, Index, ResolveActivator(), lead.Player?.Object ?? 0);
+                }
             }
 
             _next++;

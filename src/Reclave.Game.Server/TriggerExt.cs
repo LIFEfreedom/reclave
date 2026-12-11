@@ -70,6 +70,10 @@ public class TriggerExtObject : ServerObject
     // (ReviewV6 #285, W6-6: the (0, 0) field initializer never survived to a read;
     // 100181A0 belongs to Attach). Index 0 is the original "no activator".
     private ObjectReference _activator;
+
+    /// <summary>The player whose doing the delayed part is, while the delay runs.</summary>
+    internal ScriptLead Lead { get; private set; }
+
     private int _brush = -1;
     private int _hitPoints = 5;
     private int _maxHitPoints = 5;
@@ -91,6 +95,7 @@ public class TriggerExtObject : ServerObject
     {
         base.WriteSimulationState(writer);
         writer.Write((int)Flags); writer.Write(_counter); writer.Write(_activator.Index); writer.Write(_activator.Generation); writer.Write(_brush);
+        writer.Write(Lead.Player?.Slot ?? -1);
         writer.Write(_hitPoints); writer.Write(_busy);
     }
 
@@ -344,17 +349,18 @@ public class TriggerExtObject : ServerObject
 
         if ((Flags & TriggerExtFlags.Random) != 0 && _delayed.Count > 0)
         {
-            _delayed[World.Random(_delayed.Count)].Send(World, Index, ResolveActivator());
+            SendDelayed(_delayed[World.Random(_delayed.Count)]);
         }
         else
         {
             foreach (var message in _delayed)
             {
-                message.Send(World, Index, ResolveActivator());
+                SendDelayed(message);
             }
         }
 
         _busy = false;
+        Lead = default;
         Core.Flags ^= LightOn;
         if ((Flags & TriggerExtFlags.Once) != 0)
         {
@@ -398,6 +404,7 @@ public class TriggerExtObject : ServerObject
         _counter = _delay;
         _busy = false;
         _activator = activator == 0 ? new ObjectReference(0, 0) : World.Reference(activator);
+        Lead = _counter > 0 ? new(World.PlayerOfObject(activator)) : default;
         if ((Core.Flags & LightSwitch) != 0)
         {
             Core.Flags ^= LightOn;
@@ -412,6 +419,13 @@ public class TriggerExtObject : ServerObject
     // ReviewV5 #252 (W5-1): the original sends 0 with no activator (1006E760 turns it into
     // player 0); a stored reference that went stale still resolves to -1 and stays a no-op.
     private int ResolveActivator() => _activator.Index == 0 ? 0 : World.Resolve(_activator);
+
+    // Its harm is for the player who set it off: if he left, it is not for the one who stayed
+    // (docs/decisions.md, 66).
+    private void SendDelayed(SimpleMessage message)
+    {
+        if (!Lead.IsGone(World) || !ScriptLead.Harms(message)) { message.Send(World, Index, ResolveActivator()); }
+    }
 
     private bool IsDestroyable => (Flags & (TriggerExtFlags.Destroyable | TriggerExtFlags.Waitspawn)) == TriggerExtFlags.Destroyable;
 
