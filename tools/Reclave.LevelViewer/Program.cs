@@ -10,6 +10,14 @@ if (ViewerCli.TryAnswer(args, new ViewerCli.ConsoleHost(), out var exitCode, out
 }
 
 SdlLibrary.Register();
-using var game = new ViewerGame(launch.Options, launch.Worlds);
-game.Run();
-return 0;
+try
+{
+    using var game = new ViewerGame(launch.Options, launch.Worlds);
+    game.Run();
+    return 0;
+}
+catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException)
+{
+    // ReviewV12 R12-8: a broken world, a screenshot that cannot be written.
+    return ViewerCli.Fail(new ViewerCli.ConsoleHost(), e.Message);
+}

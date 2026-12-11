@@ -95,7 +95,7 @@ internal static class ViewerCli
 
     // ReviewV7 D7-6: a failure before the window opens still has to reach the user -
     // the borrowed console when there is one, the box when there is not (mirrors the game).
-    private static int Fail(IHost host, string message)
+    internal static int Fail(IHost host, string message)
     {
         if (host.Attach()) { host.WriteError(message); }
         else { host.ShowBox(message); }

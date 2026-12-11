@@ -40,6 +40,19 @@ public sealed class ViewerCliTests : IDisposable
         Assert.Equal(steps, string.Join(' ', host.Steps));
     }
 
+    // ReviewV12 R12-8.
+    [Theory]
+    [InlineData("--time", "Infinity")]
+    [InlineData("--time", "1e99")]
+    [InlineData("--detail", "NaN")]
+    [InlineData("--camera", "0,0,NaN,0,0")]
+    public void ANumberMustBeFinite(string option, string value)
+    {
+        var host = new RecordingHost(attaches: true);
+        Assert.True(ViewerCli.TryAnswer([option, value], host, out var code, out _));
+        Assert.Equal(2, code);
+    }
+
     [Theory]
     [InlineData(true, "attach error restore")]
     [InlineData(false, "attach box restore")]

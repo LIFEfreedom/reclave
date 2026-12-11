@@ -60,6 +60,10 @@ internal sealed class ViewerOptions
         return this;
     }
 
+    // float.Parse takes "Infinity", "NaN" and 1e99, and none of them is a time or a place.
+    private static float Number(string text) =>
+        float.Parse(text, CultureInfo.InvariantCulture) is var value && float.IsFinite(value) ? value : throw new ArgumentException($"Not a finite number: {text}.");
+
     public static ViewerOptions Parse(string[] args)
     {
         var options = new ViewerOptions();
@@ -104,13 +108,13 @@ internal sealed class ViewerOptions
                     options.Screenshot = value;
                     break;
                 case "--time":
-                    options.Time = float.Parse(value, CultureInfo.InvariantCulture);
+                    options.Time = Number(value);
                     break;
                 case "--detail":
-                    options.SplineDetail = Math.Clamp(float.Parse(value, CultureInfo.InvariantCulture), 0, 1);
+                    options.SplineDetail = Math.Clamp(Number(value), 0, 1);
                     break;
                 case "--camera":
-                    options.Camera = [.. value.Split(',').Select(part => float.Parse(part, CultureInfo.InvariantCulture))];
+                    options.Camera = [.. value.Split(',').Select(Number)];
                     if (options.Camera.Length != 5)
                     {
                         throw new ArgumentException(Usage);

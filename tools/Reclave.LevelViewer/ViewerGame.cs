@@ -93,7 +93,10 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
         {
             if (SelectWorld(Pressed(keys, Keys.PageDown)) is not null)
             {
-                LoadWorld(null);
+                // A broken file leaves the last level on the screen; the next key goes past it.
+                try { LoadWorld(null); }
+                catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException)
+                { Console.Error.WriteLine($"{Path.GetFileName(_world)}: {e.Message}"); }
             }
         }
 
@@ -104,7 +107,8 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
         _paused ^= Pressed(keys, Keys.P);
         if (Pressed(keys, Keys.F12))
         {
-            SaveScreenshot(string.Create(CultureInfo.InvariantCulture, $"screenshot-{DateTime.Now:yyyyMMdd-HHmmss}.png"));
+            try { SaveScreenshot(string.Create(CultureInfo.InvariantCulture, $"screenshot-{DateTime.Now:yyyyMMdd-HHmmss}.png")); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Console.Error.WriteLine($"screenshot: {e.Message}"); }
         }
 
         _previousKeys = keys;
@@ -152,6 +156,8 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
 
     private void LoadWorld(float[]? camera)
     {
+        // Read before anything of the last level is let go.
+        var world = World.Open(_world);
         _mesh?.Dispose();
         _characters?.Dispose();
         _characters = null;
@@ -160,7 +166,6 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
         _effect!.SetLightmap(null);
         _textures!.Clear();
         TextureBindings.Invalidate(GraphicsDevice);
-        var world = World.Open(_world);
         _pages = new LightmapPages(GraphicsDevice, world.Models.Count > 0 ? world.Models[0].Lightmaps : null);
         var materials = new MaterialLibrary(_textures!, _white!, _states);
         _mesh = LevelMesh.Build(GraphicsDevice, world, materials, _pages, _options.SplineDetail);
@@ -246,6 +251,7 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
         GraphicsDevice.SetRenderTarget(target);
         DrawScene();
         GraphicsDevice.SetRenderTarget(null);
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         using var file = File.Create(path);
         target.SaveAsPng(file, width, height);
         Console.WriteLine($"saved {path}");
