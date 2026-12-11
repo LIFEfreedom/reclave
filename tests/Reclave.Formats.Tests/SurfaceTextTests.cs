@@ -84,6 +84,35 @@ public sealed class SurfaceTextTests
         Assert.True(elapsed < (floor * 3) + TimeSpan.FromMilliseconds(100), $"took {elapsed}, with one part a layer {floor}");
     }
 
+    // ReviewV10 F-1: the operations were outside the limit, and a value of one part was parsed again for
+    // every keyframe: an .xtx of 30 KB took 4.5 s and 596 MB.
+    [Theory]
+    [InlineData(2, 257, 1, "Layer 'sky' has 257 operations.")]
+    [InlineData(4096, 17, 1, "Surface 'many': 4096 keyframes of 17 operations.")]
+    [InlineData(2, 1, 257, "Layer operation 'scroll' has more than 256 parameters.")]
+    public void Read_HoldsTheOperationsOfALayer(int parts, int operations, int parameters, string message)
+    {
+        Assert.Equal(message, Assert.Throws<InvalidDataException>(() => SurfaceText.Read(EntityText.Parse(ManyOperations(parts, operations, parameters)))).Message);
+    }
+
+    [Fact]
+    public void Read_ParsesEachPartOnce()
+    {
+        // 4096 keyframes over one part each: the layer's values are the same objects in all of them.
+        var surface = Assert.Single(SurfaceText.Read(EntityText.Parse(ManyOperations(4096, 16, 200))));
+        var frames = surface.Sequences[0].KeyFrames;
+        Assert.Equal(4096, frames.Count);
+        var first = Assert.Single(frames[0].Layers);
+        Assert.Equal((16, 200), (first.Operations.Count, first.Operations[0].Parameters.Count));
+        Assert.All(frames, frame => Assert.Same(first.Operations[15], Assert.Single(frame.Layers).Operations[15]));
+    }
+
+    private static string ManyOperations(int parts, int operations, int parameters)
+    {
+        var operators = string.Concat(Enumerable.Range(0, operations).Select(i => $"\"OPERATOR{i}\" \"scroll u+v{string.Concat(Enumerable.Repeat(", 0.5", parameters))}\" "));
+        return $$"""{ { "CLASSNAME" "SURFACE" "NAME" "many" "DURATION" "{{string.Join(';', Enumerable.Repeat("0.1", parts))}}" { "CLASSNAME" "TLAYER" "TEXTURE" "sky" {{operators}} } } }""";
+    }
+
     [Fact]
     public void Read_SplitsValuesIntoKeyframes()
     {

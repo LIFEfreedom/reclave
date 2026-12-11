@@ -84,7 +84,15 @@ public static class SurfaceText
             throw new InvalidDataException($"Surface '{block.GetValue("NAME")}': {frameCount} keyframes of {layerBlocks.Length} layers.");
         }
 
+        // ReviewV10 F-1: the operations are held like the layers, and a part is parsed once for all its
+        // keyframes: one long value over 4096 keyframes took 4.5 s and 596 MB.
         var layers = layerBlocks.Select(layer => new LayerParts(layer)).ToArray();
+        var operations = layers.Sum(layer => layer.OperatorCount);
+        if ((long)frameCount * operations > MaxLayerFrames)
+        {
+            throw new InvalidDataException($"Surface '{block.GetValue("NAME")}': {frameCount} keyframes of {operations} operations.");
+        }
+
         var durations = Parts(block.GetValue("DURATION"));
         var frames = new SurfaceKeyFrame[frameCount];
         var medium = new MediumDescription(0, 0, 0, 0, 0, default, default, default, 0, default, 0, 0, 0, 0, 0, 0);
@@ -121,74 +129,128 @@ public static class SurfaceText
 
     private const int MaxLayerFrames = 65536;
 
-    // A layer's values split into their keyframe parts once, for all its keyframes (F9-5).
-    private sealed class LayerParts(RegistryNode block)
+    // The binary form's limits of a layer (SurfaceBinary).
+    private const int MaxOperations = 256;
+
+    private const int MaxParameters = 256;
+
+    // A value split into its keyframe parts once (F9-5), and each part parsed once (ReviewV10 F-1).
+    private sealed class ValueParts<T>(string? value, Func<string?, T> parse)
     {
-        private readonly Dictionary<string, string[]?> _values = new(StringComparer.Ordinal);
+        private readonly string[]? _parts = value?.Split(';');
+        private int _index = -1;
+        private T _parsed = default!;
 
-        public string[][] Operators { get; } =
-            [.. block.Children.Where(pair => pair.Key.StartsWith("OPERATOR", StringComparison.OrdinalIgnoreCase)).Select(pair => Parts(pair.Value))];
-
-        public string? Value(string key, int frame)
+        public T At(int frame)
         {
-            if (!_values.TryGetValue(key, out var parts))
+            var index = _parts is null ? 0 : Math.Min(frame, _parts.Length - 1);
+            if (index != _index)
             {
-                parts = block.GetValue(key) is { } value ? Parts(value) : null;
-                _values.Add(key, parts);
+                _parsed = parse(_parts?[index]);
+                _index = index;
             }
 
-            return parts is null ? null : Part(parts, frame);
+            return _parsed;
         }
     }
 
-    private static SurfaceLayer ReadLayer(LayerParts block, int frame)
+    private sealed class LayerParts
     {
-        string? Value(string key) => block.Value(key, frame);
+        private readonly ValueParts<LayerOperation>[] _operators;
+        private readonly ValueParts<LayerOperation?> _scale, _offset;
 
-        var mapping = (LayerMapping)Choice(Value("MAPPING"), MappingNames, 0);
-        var operations = new List<LayerOperation>();
-        foreach (var parts in block.Operators)
+        public LayerParts(RegistryNode block)
         {
-            operations.Add(ParseOperation(Part(parts, frame)));
+            _operators = [.. block.Children.Where(pair => pair.Key.StartsWith("OPERATOR", StringComparison.OrdinalIgnoreCase))
+                .Select(pair => new ValueParts<LayerOperation>(pair.Value, part => ParseOperation(part!)))];
+            if (_operators.Length > MaxOperations)
+            {
+                throw new InvalidDataException($"Layer '{block.GetValue("TEXTURE")}' has {_operators.Length} operations.");
+            }
+
+            _scale = new(block.GetValue("SCALE"), part => Pair(part, "Scale", 1));
+            _offset = new(block.GetValue("OFFSET"), part => Pair(part, "Offset", 0));
+            Texture = new(block.GetValue("TEXTURE"), part => part ?? "");
+            LayerFlags = new(block.GetValue("FLAGS"), part => (LayerFlags)Flags(part, LayerFlagNames));
+            Mapping = new(block.GetValue("MAPPING"), part => (LayerMapping)Choice(part, MappingNames, 0));
+            RasterMode = new(block.GetValue("RASTERMODE"), part => (RasterMode)Choice(part, RasterModeNames, 0));
+            LayerColor = new(block.GetValue("COLOR"), part => part is null ? 0xFFFFFFFF : Color(part));
+            TexCoord = new(block.GetValue("TEXCOORD"), part => (int)Integer(part, 0));
+            Environment = new(block.GetValue("TEXENV"), part => (TextureEnvironment)Choice(part, TextureEnvironmentNames, 0));
+            Depth = new(block.GetValue("ZFUNC"), part => (CompareFunction)Choice(part, CompareNames, (int)CompareFunction.LessEqual));
+            Alpha = new(block.GetValue("ALPHAFUNC"), part => (CompareFunction)Choice(part, CompareNames, (int)CompareFunction.GreaterEqual));
+            AlphaReference = new(block.GetValue("ALPHAREF") ?? block.GetValue("PARAM3"), part => (int)Integer(part, 128));
         }
 
-        if (mapping == LayerMapping.Env)
+        public int OperatorCount => _operators.Length;
+
+        public ValueParts<string> Texture { get; }
+
+        public ValueParts<LayerFlags> LayerFlags { get; }
+
+        public ValueParts<LayerMapping> Mapping { get; }
+
+        public ValueParts<RasterMode> RasterMode { get; }
+
+        public ValueParts<uint> LayerColor { get; }
+
+        public ValueParts<int> TexCoord { get; }
+
+        public ValueParts<TextureEnvironment> Environment { get; }
+
+        public ValueParts<CompareFunction> Depth { get; }
+
+        public ValueParts<CompareFunction> Alpha { get; }
+
+        public ValueParts<int> AlphaReference { get; }
+
+        public List<LayerOperation> Operations(int frame)
         {
-            operations.Add(ParseOperation("GenEnv u+v"));
-        }
-        else if (mapping == LayerMapping.Env2)
-        {
-            operations.Add(ParseOperation("GenEnv2 u+v"));
+            var operations = _operators.Select(parts => parts.At(frame)).ToList();
+            if (Mapping.At(frame) == LayerMapping.Env)
+            {
+                operations.Add(ParseOperation("GenEnv u+v"));
+            }
+            else if (Mapping.At(frame) == LayerMapping.Env2)
+            {
+                operations.Add(ParseOperation("GenEnv2 u+v"));
+            }
+
+            if (_scale.At(frame) is { } scale)
+            {
+                operations.Add(scale);
+            }
+
+            if (_offset.At(frame) is { } offset)
+            {
+                operations.Add(offset);
+            }
+
+            return operations;
         }
 
-        var scale = (Value("SCALE") ?? "1,1").Split(',');
-        var (scaleU, scaleV) = (Number(scale[0], 1), scale.Length > 1 ? Number(scale[1], 1) : 1);
-        if (scaleU != 1 || scaleV != 1)
+        // "u,v", of which v may be absent; nothing when both are the neutral value.
+        private static LayerOperation? Pair(string? text, string name, float neutral)
         {
-            operations.Add(new LayerOperation(0, 0, UvMask, "Scale", [scaleU, scaleV]));
+            var parts = (text ?? "").Split(',');
+            var (u, v) = (Number(parts[0], neutral), parts.Length > 1 ? Number(parts[1], neutral) : neutral);
+            return u != neutral || v != neutral ? new LayerOperation(0, 0, UvMask, name, [u, v]) : null;
         }
-
-        var offset = (Value("OFFSET") ?? "0,0").Split(',');
-        var (offsetU, offsetV) = (Number(offset[0], 0), offset.Length > 1 ? Number(offset[1], 0) : 0);
-        if (offsetU != 0 || offsetV != 0)
-        {
-            operations.Add(new LayerOperation(0, 0, UvMask, "Offset", [offsetU, offsetV]));
-        }
-
-        return new SurfaceLayer(
-            Value("TEXTURE") ?? "",
-            (LayerFlags)Flags(Value("FLAGS"), LayerFlagNames),
-            mapping,
-            (RasterMode)Choice(Value("RASTERMODE"), RasterModeNames, 0),
-            Value("COLOR") is { } color ? Color(color) : 0xFFFFFFFF,
-            (int)Integer(Value("TEXCOORD"), 0),
-            0,
-            (TextureEnvironment)Choice(Value("TEXENV"), TextureEnvironmentNames, 0),
-            (CompareFunction)Choice(Value("ZFUNC"), CompareNames, (int)CompareFunction.LessEqual),
-            (CompareFunction)Choice(Value("ALPHAFUNC"), CompareNames, (int)CompareFunction.GreaterEqual),
-            (int)Integer(Value("ALPHAREF") ?? Value("PARAM3"), 128),
-            operations);
     }
+
+    private static SurfaceLayer ReadLayer(LayerParts layer, int frame) => new(
+        layer.Texture.At(frame),
+        layer.LayerFlags.At(frame),
+        layer.Mapping.At(frame),
+        layer.RasterMode.At(frame),
+        layer.LayerColor.At(frame),
+        layer.TexCoord.At(frame),
+        0,
+        layer.Environment.At(frame),
+        layer.Depth.At(frame),
+        layer.Alpha.At(frame),
+        layer.AlphaReference.At(frame),
+        layer.Operations(frame));
 
     private const int UvMask = (1 << 6) | (1 << 7);
 
@@ -207,6 +269,11 @@ public static class SurfaceText
         var parameters = new List<float>();
         while (rest.Length > 0)
         {
+            if (parameters.Count == MaxParameters)
+            {
+                throw new InvalidDataException($"Layer operation '{name}' has more than {MaxParameters} parameters.");
+            }
+
             parameters.Add(Number(Take(ref rest, " ,"), 0));
         }
 
