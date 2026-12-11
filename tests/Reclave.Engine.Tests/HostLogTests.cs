@@ -246,9 +246,10 @@ public sealed class HostLogTests
     [Fact]
     public void SuppressedBoxNeverThrows()
     {
+        var previous = Environment.GetEnvironmentVariable("RECLAVE_NO_MESSAGEBOX");
         Environment.SetEnvironmentVariable("RECLAVE_NO_MESSAGEBOX", "1");
         try { HostLog.ShowBox("boom"); }
-        finally { Environment.SetEnvironmentVariable("RECLAVE_NO_MESSAGEBOX", null); }
+        finally { Environment.SetEnvironmentVariable("RECLAVE_NO_MESSAGEBOX", previous); }
     }
 
     [Fact]

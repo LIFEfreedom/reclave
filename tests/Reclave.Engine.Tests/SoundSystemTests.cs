@@ -386,7 +386,7 @@ public class SoundSystemTests
     }
 
     // ReviewV10 I-12: the pause menu stops the game, and its own buttons were cut with it.
-    [Fact]
+    [AudioDeviceFact]
     public void AButtonOfThePauseMenuSoundsInThePause()
     {
         const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
@@ -394,7 +394,7 @@ public class SoundSystemTests
         try
         {
             using var system = new SoundSystem(Music(path), _ => "SND:theme") { Volume = 0 };
-            if (!system.Device.Update()) { return; }
+            Assert.True(system.Device.Update());
             system.PlayUi("theme");
             system.PlayOwn("theme", default);
             var channels = (System.Collections.IEnumerable)typeof(SoundSystem).GetField("_channels", Hidden)!.GetValue(system)!;
@@ -409,7 +409,7 @@ public class SoundSystemTests
         finally { File.Delete(path); }
     }
 
-    [Fact]
+    [AudioDeviceFact]
     public void MusicKeepsNoneOfThePcmItHasPlayed()
     {
         // ReviewV11 C11-1: only the speech on a channel reads its amplitude. Music queued every buffer for
@@ -419,7 +419,7 @@ public class SoundSystemTests
         try
         {
             using var system = new SoundSystem(Music(path), _ => "") { MusicVolume = 0 };
-            if (!system.Device.Update()) { return; }
+            Assert.True(system.Device.Update());
             system.UpdateMusic("theme;", 0);
             var limit = System.Diagnostics.Stopwatch.StartNew();
             while (system.SubmittedBuffers < 6 && limit.Elapsed < TimeSpan.FromSeconds(10))
