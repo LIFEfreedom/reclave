@@ -174,6 +174,15 @@ public sealed class HostLogTests
         Assert.Equal(expected, HostLog.ShouldShowBox(output, error, optOut, hasConsole));
     }
 
+    // ReviewV12 C12-9: started from the desktop on Linux, the game ended without a word.
+    [Theory]
+    [InlineData(null, false, true, true)]
+    [InlineData(null, true, true, false)]
+    [InlineData(null, false, false, false)]
+    [InlineData("1", false, true, false)]
+    public void OutsideWindowsTheBoxNeedsADisplayAndNoTerminal(string? optOut, bool terminal, bool display, bool expected) =>
+        Assert.Equal(expected, HostLog.ShouldShowBox(optOut, terminal, display));
+
     [Theory]
     [InlineData(StdHandleType.Unknown, false)]
     [InlineData(StdHandleType.Disk, true)]

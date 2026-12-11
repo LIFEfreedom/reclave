@@ -108,23 +108,42 @@ internal static partial class HostLog
     internal static void ShowBox(string message, nint owner = 0)
     {
         // ReviewV3 №191: автоматизация не ждёт клика — при перенаправлении выводов в файл или канал окна нет.
-        if (!ShouldShowBox()) { return; }
-        MessageBox(owner, BoxText(message), "Reclave", MessageBoxFlags);
+        if (ShouldShowBox()) { Box(owner, BoxText(message)); }
     }
 
     /// <summary>The full text (a --help box) instead of the first line, same rules.</summary>
     internal static void ShowFullBox(string message, nint owner = 0)
     {
-        if (!ShouldShowBox()) { return; }
-        MessageBox(owner, FullBoxText(message), "Reclave", MessageBoxFlags);
+        if (ShouldShowBox()) { Box(owner, FullBoxText(message)); }
+    }
+
+    private static void Box(nint owner, string text)
+    {
+        if (OperatingSystem.IsWindows()) { MessageBox(owner, text, "Reclave", MessageBoxFlags); return; }
+        // SDL's own window needs neither its initialization nor a window of the game.
+        try { _ = ShowSimpleMessageBox(MbIconError, "Reclave", text, 0); }
+        catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException) { }
     }
 
     /// <summary>Whether a fatal error may pop a message box: on Windows with no opt-out, no log
     /// file or pipe taking the text, and a console behind the process — or no console at all
-    /// (a GUI launch leaves NULL handles behind, which read as redirected).</summary>
-    internal static bool ShouldShowBox() =>
-        OperatingSystem.IsWindows()
-        && ShouldShowBox(HandleType(StdOutputHandle), HandleType(StdErrorHandle), Environment.GetEnvironmentVariable("RECLAVE_NO_MESSAGEBOX"), ConsoleAttach.HasWindow());
+    /// (a GUI launch leaves NULL handles behind, which read as redirected). Elsewhere see the
+    /// overload without handles.</summary>
+    internal static bool ShouldShowBox()
+    {
+        var optOut = Environment.GetEnvironmentVariable("RECLAVE_NO_MESSAGEBOX");
+        return OperatingSystem.IsWindows()
+            ? ShouldShowBox(HandleType(StdOutputHandle), HandleType(StdErrorHandle), optOut, ConsoleAttach.HasWindow())
+            : ShouldShowBox(optOut, terminal: !Console.IsInputRedirected || !Console.IsOutputRedirected || !Console.IsErrorRedirected,
+                display: OperatingSystem.IsMacOS() || Set("DISPLAY") || Set("WAYLAND_DISPLAY"));
+
+        static bool Set(string variable) => !string.IsNullOrEmpty(Environment.GetEnvironmentVariable(variable));
+    }
+
+    /// <summary>The rule outside Windows (ReviewV12 C12-9): a desktop launcher sends the output to the
+    /// session's log, a file or a pipe alike, so the box goes by the terminal - any of the three streams
+    /// on one means somebody reads the text there - and by a display to show it on.</summary>
+    internal static bool ShouldShowBox(string? noMessageBox, bool terminal, bool display) => noMessageBox != "1" && !terminal && display;
 
     /// <summary>Whether a fatal error may pop a message box: the opt-out and a log file, a pipe
     /// or NUL with no console behind the process never pop one. With a console behind the
@@ -191,6 +210,11 @@ internal static partial class HostLog
 
     [LibraryImport("user32.dll", EntryPoint = "MessageBoxW", StringMarshalling = StringMarshalling.Utf16)]
     private static partial int MessageBox(nint window, string text, string caption, uint type);
+
+    // SDL_MESSAGEBOX_ERROR has the same value as MB_ICONERROR.
+    [LibraryImport("SDL2", EntryPoint = "SDL_ShowSimpleMessageBox", StringMarshalling = StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    private static partial int ShowSimpleMessageBox(uint flags, string title, string message, nint window);
 
     [LibraryImport("kernel32.dll")]
     private static partial nint GetStdHandle(int handle);
