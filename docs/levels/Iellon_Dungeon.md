@@ -3,7 +3,7 @@
 ## Источник и роль
 
 - **Файл:** `Sbz1/Worlds/Iellon_Dungeon.XW` (поле `Source` выгрузки). WORLDSPAWN #0: `NAME "Imprisoned - Light Tutorial"`, `AUTHOR Gish`, `PLAYERS 1`, `RESOURCES Iellon_Dungeon.xrs`, `BSPMODELINDEX 0`. Это данные.
-- **Роль: миссия, подтверждено.** Запись `challenges/l_m1` в Campaign.xrg: `location Iellon`, `type mission`, `character paladin`, `map Iellon_Dungeon`, `cutscene_select l_sb1`, `noequip 1`, музыка `dark_03_a/b`, награда `challenge:l_m2, item:paladin:weapon_sword_lightshort, item:paladin:item_shield_targa, gold:75`. Первая миссия кампании света, обучающая. См. [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [game.md](../../analysis/gameplay/game.md).
+- **Роль: миссия, подтверждено.** Запись `challenges/l_m1` в Campaign.xrg: `location Iellon`, `type mission`, `character paladin`, `map Iellon_Dungeon`, `cutscene_select l_sb1`, `noequip 1`, музыка `dark_03_a/b`, награда `challenge:l_m2, item:paladin:weapon_sword_lightshort, item:paladin:item_shield_targa, gold:75`. Первая миссия кампании света, обучающая. См. `Campaign.xrg`, [game.md](../../analysis/gameplay/game.md).
 - **Старт:** один — #196 `INFO_START_LIGHT` (шаблон `info_start_light` → класс `info_player_start`, `team 0`), `ORIGIN -212,-1856,-596`. Других стартов нет. Интермиссия #195.
 - **Выход и цель (данные):** #252 → `et_ml` (#663) → `exittrigger` (#253) → `0x128;$game;1;` (конец испытания, P0=1 — победа). Явных поражений/таймеров на карте нет.
 - **Режим/сложность:** ключа `SERVERFLAGS` нет ни у одного объекта (данные) — спавн-маски режимов нет. `PLAYERS 1`, старт только света.
@@ -149,7 +149,7 @@
 
 ## Источники
 
-- Первичная выгрузка: [Iellon_Dungeon.json](../../analysis/work/muse-levels/worlds/Iellon_Dungeon.json), компакт: [Iellon_Dungeon-scenario.txt](../../analysis/work/muse-levels/worlds/Iellon_Dungeon-scenario.txt). Мир: `Sbz1/Worlds/Iellon_Dungeon.XW`.
-- Реестры: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (l_m1), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) (`info_start_light`, прямых шаблонов TRIGGER_EXT нет — прямой класс).
+- Первичная выгрузка: `Iellon_Dungeon.json`, компакт: `Iellon_Dungeon-scenario.txt`. Мир: `Sbz1/Worlds/Iellon_Dungeon.XW`.
+- Реестры: `Campaign.xrg` (l_m1), `Templates.xrg` (`info_start_light`, прямых шаблонов TRIGGER_EXT нет — прямой класс).
 - Семантика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [character.md](../../analysis/gameplay/character.md), [game.md](../../analysis/gameplay/game.md), [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md).
 - Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs).

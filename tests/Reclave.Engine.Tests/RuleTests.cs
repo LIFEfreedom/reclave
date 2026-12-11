@@ -500,9 +500,10 @@ public partial class RuleTests
     public void RelativeLinksNameExistingFilesAndAnchors()
     {
         // Frozen evidence stays untouched: analysis/work snapshots keep the links of their moment.
-        // Live files do point into that untracked scratch (dumps, censuses); CheckTarget exempts
-        // the scratch prefixes and verifies everything else against git ls-files (ReviewV4 #226),
-        // so the result never depends on local ignored files.
+        // Live files may name a file of that untracked scratch (dumps, censuses), but not link to it:
+        // in the public repository the link is dead (ReviewV11 I11-2). CheckTarget exempts the bare
+        // names and verifies everything else against git ls-files (ReviewV4 #226), so the result
+        // never depends on local ignored files.
         var root = RepositoryRoot();
         var tracked = TrackedFiles(root);
         var offenders = new HashSet<string>(StringComparer.Ordinal);
@@ -520,7 +521,7 @@ public partial class RuleTests
             scanned += fileTargets.Count + rootTargets.Count;
             foreach (var target in fileTargets)
             {
-                if (CheckTarget(root, directory, owner, target, offenders, tracked)) { verifiedFile++; }
+                if (CheckTarget(root, directory, owner, target, offenders, tracked, link: true)) { verifiedFile++; }
             }
 
             foreach (var target in rootTargets)
@@ -532,15 +533,15 @@ public partial class RuleTests
         Assert.Empty(offenders);
         // ReviewV4 I4-1b: the scan must actually see targets - an empty scan would pass
         // vacuously, and README plus tools scripts are in scope.
-        Assert.True(scanned >= 3300, $"Only {scanned} link targets scanned.");
+        Assert.True(scanned >= 3000, $"Only {scanned} link targets scanned.");
         // ReviewV5 I5-2 (filed under ReviewV4 #244): the floor counts targets actually
         // verified against the tracked set, not merely found - a broken matcher that
         // exempts everything must turn this red.
         // ReviewV6 I6-6: floors per link kind, near the measured counts - a matcher that
         // goes empty for one kind (BarePath) or a scan that skips a tree (analysis/)
         // falls under its floor instead of passing on the other kind's count. Measured
-        // 2026-12-09, after the plans and reviews left the repository:
-        // 3633 scanned, 2710 file-relative and 343 root-relative verified.
+        // 2026-12-12, after the links into analysis/work became plain names: 3252 scanned; the
+        // verified counts, 2710 file-relative and 343 root-relative of 2026-12-09, never held them.
         Assert.True(verifiedFile >= 2400, $"Only {verifiedFile} file-relative link targets verified.");
         Assert.True(verifiedRoot >= 300, $"Only {verifiedRoot} root-relative link targets verified.");
         // ReviewV5 I5-3 (filed under ReviewV4 #244): the root README itself is scanned,
@@ -603,6 +604,9 @@ public partial class RuleTests
             Assert.True(IsIgnoredScratch("analysis/names/Enclave.exe.asm"));
             Assert.False(IsIgnoredScratch("analysis/" + "names/v6-missing" + ".idc"));
             Assert.True(IsIgnoredScratch("analysis/ida/enclave_exe_names.idc"));
+            Assert.False(CheckTarget(directory, directory, "owner.md", "analysis/" + "work/census.json", offenders, tracked));
+            Assert.Single(offenders);
+            Assert.True(CheckTarget(directory, directory, "owner.md", "analysis/" + "work/census.json", [], tracked, link: true));
             Assert.False(IsIgnoredScratch("docs/" + "plans/stage-4-network" + ".md"));
             File.WriteAllText(Path.Combine(directory, "untracked.md"), "x");
             Assert.True(CheckTarget(directory, directory, "owner.md", "untracked.md", offenders, tracked));
@@ -638,12 +642,15 @@ public partial class RuleTests
     // The local plans and reviews are ignored too, but live files may not point into them.
     private static readonly string[] ScratchFolders = ["analysis/work", "analysis/ida"];
 
+    private static bool InScratchFolder(string path) =>
+        ScratchFolders.Any(folder => path == folder || path.StartsWith(folder + "/", StringComparison.Ordinal));
+
     // Scratch the repository never tracks: the folders above, IDA dumps and local build output,
     // in repository-relative form with forward slashes.
     internal static bool IsIgnoredScratch(string relative)
     {
         var path = relative.Replace(Path.DirectorySeparatorChar, '/');
-        if (ScratchFolders.Any(folder => path == folder || path.StartsWith(folder + "/", StringComparison.Ordinal))) { return true; }
+        if (InScratchFolder(path)) { return true; }
         // Build output lies in bin and obj of a project's folder; elsewhere the name is an ordinary one.
         if (path.Split('/') is [("src" or "tools" or "tests"), _, ("bin" or "obj"), ..]) { return true; }
         // ReviewV6 I6-7 + ReviewV7 I7-7: the dump extensions .gitignore names are
@@ -745,7 +752,7 @@ public partial class RuleTests
             .Where(name => !name.Split('/').Any(part => part is ".git" or "bin" or "obj")), StringComparer.Ordinal);
 
     // True when the target was actually verified (not skipped or exempt).
-    internal static bool CheckTarget(string root, string baseDirectory, string owner, string target, HashSet<string> offenders, IReadOnlySet<string> tracked)
+    internal static bool CheckTarget(string root, string baseDirectory, string owner, string target, HashSet<string> offenders, IReadOnlySet<string> tracked, bool link = false)
     {
         if (target.Length == 0 || target.StartsWith('<') || Path.IsPathRooted(target)
             || target.StartsWith("http://", StringComparison.Ordinal) || target.StartsWith("https://", StringComparison.Ordinal)
@@ -765,8 +772,8 @@ public partial class RuleTests
         // root's name prefix is outside, not inside.
         if (absolute != root && !absolute.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) { return false; }
         // Frozen evidence and local build output are untracked by design (.gitignore: analysis/work/,
-        // bin/, obj/; IDA dumps: never publish): live docs point into that scratch, so the check
-        // exempts untracked scratch in every link form instead of depending on local ignored files.
+        // bin/, obj/; IDA dumps: never publish): live docs name files of that scratch, so the check
+        // exempts them instead of depending on local ignored files - all but a link into its folders.
         var relative = Path.GetRelativePath(root, absolute).Replace(Path.DirectorySeparatorChar, '/').TrimEnd('/');
         // ReviewV5 I5-1 (filed under ReviewV4 #226): existence means tracked by git -
         // an untracked local file (ignored scratch aside) never masks a dead link.
@@ -775,7 +782,7 @@ public partial class RuleTests
         var exists = relative is "" or "."
             || tracked.Contains(relative)
             || tracked.Any(name => name.StartsWith(relative + "/", StringComparison.Ordinal));
-        if (!exists && IsIgnoredScratch(relative))
+        if (!exists && IsIgnoredScratch(relative) && !(link && InScratchFolder(relative)))
         {
             return false;
         }

@@ -103,10 +103,10 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg` → Ai_Wolfrider (+L0–L3, строки 2575–2789); `TplCharacters.xrg` → template_wolfrider, player_wolfrider(+A1–A3); `TplChallenge.xrg` → Ai_Bomb_Goblin. Копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `Tpl_AICharacters.xrg` → Ai_Wolfrider (+L0–L3, строки 2575–2789); `TplCharacters.xrg` → template_wolfrider, player_wolfrider(+A1–A3); `TplChallenge.xrg` → Ai_Bomb_Goblin. Копии: `registry`.
 - Оружие: `RpgWeapons.xrg` → `weapon_axe_bearded/short/war` (30/50/100), `weapon_hammer_morningstar` (60), `weapon_dagger_short/long` (10/20), `weapon_crossbow_light/dwarven/repeating` (35/40/55), `weapon_bow_short`, `weapon_bomb_elm5gob`.
-- Кампания: `Campaign.xrg` (волны 1075/1090/1105; награда d_m5:818; слоты 313; наборы 1829/2820); волны: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
-- Расстановки: [wolfrider.json](../../analysis/work/muse-units/worlds/wolfrider.json) (10 миров, 127 инстансов); слияние: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`; покрытие: [world-summary.json](../../analysis/work/muse-units/world-summary.json).
+- Кампания: `Campaign.xrg` (волны 1075/1090/1105; награда d_m5:818; слоты 313; наборы 1829/2820); волны: `campaign-survival.json`.
+- Расстановки: `wolfrider.json` (10 миров, 127 инстансов); слияние: `census-managed-current.json` → `Templates`; покрытие: `world-summary.json`.
 - Механика (без точечной перепроверки): [nightcrawler.md](nightcrawler.md) (ядро, восприятие, токены, личности, урон), [boarrider.md](boarrider.md) (зеркальный юнит, слияние), [ai.md](../../analysis/gameplay/ai.md) (дальности, оружие), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульсы, приказы), [objects.md](../../analysis/gameplay/objects.md) (коды `0x30/0x31/0x100B/0x100C/0x110/0x111`), [character.md](../../analysis/gameplay/character.md) (`0x100D`, смерть), [game.md](../../analysis/gameplay/game.md) (Survival).
 - Оригинал (установленная игра): `Sbz1/Models/Players/wolfrider/` (`WolfRider*.xmd`, `Wolf*.xmd`), `Sbz1/Anim/Anim_Wolfrider.xrg`, `Sbz1/Dialogues/Dlg_Wolfrider.xrg` (25–30, 40–41, 60–66, 100–112, 120–141 сверены).
 - Ремейк: [AI/](../../src/Reclave.Game.Server/AI/); границы: план 5.4, план 5.5.
@@ -127,4 +127,4 @@
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

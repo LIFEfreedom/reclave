@@ -1,8 +1,8 @@
 # PelleDarkModels
 
-Источник: `Sbz1/Worlds/PelleDarkModels.XW` (выгрузка: [PelleDarkModels.json](../../analysis/work/muse-levels/worlds/PelleDarkModels.json), компакт: [PelleDarkModels-scenario.txt](../../analysis/work/muse-levels/worlds/PelleDarkModels-scenario.txt)). WORLDSPAWN (#0): `AUTHOR "Pelle Tingstrom"`, `PLAYERS "1"`, `NAME "IL BRUTTOS"`, `BSPMODELINDEX "0"` (данные).
+Источник: `Sbz1/Worlds/PelleDarkModels.XW` (выгрузка: `PelleDarkModels.json`, компакт: `PelleDarkModels-scenario.txt`). WORLDSPAWN (#0): `AUTHOR "Pelle Tingstrom"`, `PLAYERS "1"`, `NAME "IL BRUTTOS"`, `BSPMODELINDEX "0"` (данные).
 
-Роль: запись `*map PelleDarkModels` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) отсутствует (данные, поиск по реестру — без совпадений; само по себе это лишь факт отсутствия назначения). По составу (хаб, 8 арен с витринами моделей, 23 телепорта, ни одного врага, NPC, двери, ключа или выхода) вероятная роль — тестовая карта-витрина тёмных моделей (вывод). Миссия кампании ей не приписывается.
+Роль: запись `*map PelleDarkModels` в `Campaign.xrg` отсутствует (данные, поиск по реестру — без совпадений; само по себе это лишь факт отсутствия назначения). По составу (хаб, 8 арен с витринами моделей, 23 телепорта, ни одного врага, NPC, двери, ключа или выхода) вероятная роль — тестовая карта-витрина тёмных моделей (вывод). Миссия кампании ей не приписывается.
 
 Старт/выходы/цели: единственный старт — #408 `INFO_START_DARK` (`ORIGIN "39.375,-63,104"`, данные); светлого старта нет. Выходов, чекпоинтов, `trigger_changeworld` и целей в выгрузке нет (в границах разбора). Ключ `SERVERFLAGS` в WORLDSPAWN отсутствует — режим и сложность картой не заданы (данные).
 
@@ -16,7 +16,7 @@
 
 ## Общие правила trigger_teleport
 
-Все 23 триггера — `CLASSNAME "TRIGGER_TELEPORT"`, `TemplateChain ["TRIGGER_TELEPORT"]`, безымянные (ключа `TARGETNAME` нет), ключи только `CLASSNAME/TARGET/SPAWNFLAGS/BSPMODELINDEX/ORIGIN`. `SPAWNFLAGS "0"` у всех. Ключей `ACTIVE`, `TELEPORT_SILENT`, `INTERSECTIONFLAGS`, `Once`, `DELAY`, `HP` нет — не выдумываются. Шаблона `TRIGGER_TELEPORT` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) нет: это класс движка, умолчания — из кода.
+Все 23 триггера — `CLASSNAME "TRIGGER_TELEPORT"`, `TemplateChain ["TRIGGER_TELEPORT"]`, безымянные (ключа `TARGETNAME` нет), ключи только `CLASSNAME/TARGET/SPAWNFLAGS/BSPMODELINDEX/ORIGIN`. `SPAWNFLAGS "0"` у всех. Ключей `ACTIVE`, `TELEPORT_SILENT`, `INTERSECTIONFLAGS`, `Once`, `DELAY`, `HP` нет — не выдумываются. Шаблона `TRIGGER_TELEPORT` в `Templates.xrg` нет: это класс движка, умолчания — из кода.
 
 Семантика (применяется как есть, см. [objects.md](../../analysis/gameplay/objects.md), [physics.md](../../analysis/gameplay/physics.md)): касание (`0x03`/`0x300`) при точном пересечении примитивов; цель — случайный объект с именем из `TARGET` (здесь все имена уникальны — выбор детерминирован); перенос в `M_объекта · M_триггера⁻¹ · M_цели` (позиция и поворот относительно триггера сохраняются); не встал — проба на 1 выше, затем точка цели на 1 выше; мешающим — `0x106` (телефраг), прибывшему — `0x211`; без `TELEPORT_SILENT` — эффект `Explosion2` и звуки `TELEPORT1/2` (в оригинале беззвучно — SFX нет в `.xwc`, см. [sounds.md](../../analysis/gameplay/sounds.md)). Скорость не меняется. Повторяемость: неограниченная.
 
@@ -102,4 +102,4 @@
 
 ## Источники
 
-Выгрузка и реестр: [PelleDarkModels.json](../../analysis/work/muse-levels/worlds/PelleDarkModels.json), [PelleDarkModels-scenario.txt](../../analysis/work/muse-levels/worlds/PelleDarkModels-scenario.txt), [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg). Семантика: [objects.md](../../analysis/gameplay/objects.md), [physics.md](../../analysis/gameplay/physics.md), [sounds.md](../../analysis/gameplay/sounds.md), [level-objects.md](../../analysis/formats/level-objects.md). Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs). Адреса оригинала: `GC:0x1002A9D0/0x1002AA70/0x100296D0` (по objects.md, повторный RE не проводился).
+Выгрузка и реестр: `PelleDarkModels.json`, `PelleDarkModels-scenario.txt`, `Campaign.xrg`, `Templates.xrg`. Семантика: [objects.md](../../analysis/gameplay/objects.md), [physics.md](../../analysis/gameplay/physics.md), [sounds.md](../../analysis/gameplay/sounds.md), [level-objects.md](../../analysis/formats/level-objects.md). Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs). Адреса оригинала: `GC:0x1002A9D0/0x1002AA70/0x100296D0` (по objects.md, повторный RE не проводился).

@@ -419,7 +419,7 @@ GetNextPos(pos) → (точка, режим, присесть, дошёл):     
 24 304 записи сетки + 41 207 графа + 5 843 запросов/следования = **71 354/71 354**.
 Целые поля совпадают точно, вещественные — в установленном допуске.
 Это сохранённый результат части 5.3, а не новый прогон 5.9.7:
-[`nav-check-native-final.log`](../work/nav/nav-check-native-final.log),
+`nav-check-native-final.log`,
 план и результаты 5.3.
 В аудите 5.9.7 подтверждено наличие `NavigationTests.PhaseTwoSearchesFromTheRequestStart`
 и журналов отрицательных проб `phase-two`/`graph-zero`.

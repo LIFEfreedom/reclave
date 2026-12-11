@@ -5,7 +5,7 @@
 ## Источник и роль карты
 
 - **Файл:** `Sbz1/Worlds/csd08.XW`, `RESOURCES=csd08.xrs` (объект #0 `WORLDSPAWN`: только `CLASSNAME`, `RESOURCES`, `BSPMODELINDEX=0`).
-- **Роль — ролик, подтверждено:** запись `*d_cs8` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): `*location UrAnnon`, `*type cutscene`, `*music_atmosphere theme_mordessa2`, `*hidefrommap 1`, `*map csd08`, `*cutscene_spawncharacter 1`, `*cutscene_length 49`, `*cutscene_fadeoutduration 2`, `*cutscene_cameratarget Cam01`.
+- **Роль — ролик, подтверждено:** запись `*d_cs8` в `Campaign.xrg`: `*location UrAnnon`, `*type cutscene`, `*music_atmosphere theme_mordessa2`, `*hidefrommap 1`, `*map csd08`, `*cutscene_spawncharacter 1`, `*cutscene_length 49`, `*cutscene_fadeoutduration 2`, `*cutscene_cameratarget Cam01`.
 - **Место в кампании:** `cutscene_win` испытания `d_m12` (миссия `Ur-Annon_Island`; после победы открываются ролик и `d_m13` `Celenheim`). Играется один раз — только если его ещё не видели (см. [game.md](../../analysis/gameplay/game.md)).
 - **Точка старта:** один #18 `INFO_PLAYER_START` (`-416,-944,-240`). Герой появляется по `cutscene_spawncharacter`; камера задаётся `cutscene_cameratarget Cam01` — как оригинал резолвит это имя, в этом разборе не установлено (на карте такого имени нет, см. проблемы).
 - **Выходы/цели:** отсутствуют как объекты (нет `trigger_changeworld`, `fleezone`, чекпоинтов, `0x128;$game`). Завершение — по `cutscene_length` 49 + затемнение 2 с (см. [game.md](../../analysis/gameplay/game.md); единица `cutscene_length` кодом здесь точечно не проверялась, секунды — по конвенции sibling-разборов, напр. [Csd05.md](Csd05.md)).
@@ -33,7 +33,7 @@
 
 ### #14 — `TRIGGER_EXT`, безымянный, импульс в пустоту
 
-- **Шаблон/класс:** `CLASSNAME=TRIGGER_EXT`, `TemplateChain=["TRIGGER_EXT"]` — прямой класс движка, `.xrg`-шаблона нет (в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) такого шаблона нет). Семантика — [objects.md](../../analysis/gameplay/objects.md) (`CWObject_Trigger_Ext`, `GC:0x1006C3E0`).
+- **Шаблон/класс:** `CLASSNAME=TRIGGER_EXT`, `TemplateChain=["TRIGGER_EXT"]` — прямой класс движка, `.xrg`-шаблона нет (в `Templates.xrg` такого шаблона нет). Семантика — [objects.md](../../analysis/gameplay/objects.md) (`CWObject_Trigger_Ext`, `GC:0x1006C3E0`).
 - **Объём/позиция:** `BSPMODELINDEX=1`, `ORIGIN=400.000000 -544.000000 56.000000`. `PHYSMODEL`/`TARGETNAME` нет. Далеко от старта (#18); достижимость выводом не устанавливается — геометрия подмодели не проверялась.
 - **Условие:** касание объёма персонажем. `INTERSECTIONFLAGS` нет → умолчание класса `CHARACTER` (наследуемое; то же в ремейке — [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs):81). Уведомления `0x03`/`0x300` каждый физшаг, пока персонаж внутри.
 - **Исходящее:** `IMPULSE=1`, `TARGETS=rdoor1` (ключ `TARGETS` ставит флаг `Impulse`) — `0x110` с `P0=1` всем объектам с именем `rdoor1`, отправитель — активатор. Ключей `MESSAGE*` нет.
@@ -103,7 +103,7 @@
 ### #39 `Vatartalk` и #12 `vatar` — диалог
 
 - #39 (`TARGETNAME=Vatartalk`, без пути — чистый таймер, `ORIGIN=-2,363,26`): восемь реплик `0x100C` (P0 — номер пункта диалога) Ватару: 112 (t=0), 113 (3), 114 (7), 115 (11), 116 (14), затем `17;0x31;;0;vat_roar04` (рык от самого #39, точка рядом с Ватаром), 118 (20), 119 (23), 120 (26). Номер 117 пропущен — данные.
-- #12 `vatar` (`AI_SPECIAL_VATAR` → `template_char` → `character`; шаблон [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg):3457): `TARGETNAME=vatar`, `ORIGIN=0,340,8`, `ANGLES=0,0,90`. Переопределения карты: `TEAM=-2` (в шаблоне 1), `AI_PERSONALITY=Normal` (в шаблоне `Berserker`), `AI_BEHAVIOUR=Hold` (в шаблоне `Vatar`), чувства ужаты (`AI_REACTION=0.01`, `AI_SIGHTRANGE`/`AI_HEARINGRANGE`/`AI_FOV`/`AI_AWARENESS=1`, `AI_MAXDISTANCE=1`); `MODEL=Players\Vatar\Vatar` совпадает с шаблоном (кроме регистра), `DIALOGUE=Dlg_Vatar` — ключ карты. Ключей `ON_*`/`SCRIPT_*`/`AI_IMPULSE*` нет; входящие — только реплики `0x100C`. Оружие/здоровье (3500 HP) — из шаблона, в ролике не используется.
+- #12 `vatar` (`AI_SPECIAL_VATAR` → `template_char` → `character`; шаблон `Tpl_AICharacters.xrg`:3457): `TARGETNAME=vatar`, `ORIGIN=0,340,8`, `ANGLES=0,0,90`. Переопределения карты: `TEAM=-2` (в шаблоне 1), `AI_PERSONALITY=Normal` (в шаблоне `Berserker`), `AI_BEHAVIOUR=Hold` (в шаблоне `Vatar`), чувства ужаты (`AI_REACTION=0.01`, `AI_SIGHTRANGE`/`AI_HEARINGRANGE`/`AI_FOV`/`AI_AWARENESS=1`, `AI_MAXDISTANCE=1`); `MODEL=Players\Vatar\Vatar` совпадает с шаблоном (кроме регистра), `DIALOGUE=Dlg_Vatar` — ключ карты. Ключей `ON_*`/`SCRIPT_*`/`AI_IMPULSE*` нет; входящие — только реплики `0x100C`. Оружие/здоровье (3500 HP) — из шаблона, в ролике не используется.
 
 ### Прочие объекты
 

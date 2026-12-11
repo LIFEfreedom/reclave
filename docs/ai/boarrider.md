@@ -85,9 +85,9 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Boarrider` (+L0–L3); `TplCharacters.xrg` → `template_boarrider`, `template_char`, `player_boarrider(+A1–A3)`; `TplChallenge.xrg` → `Ch_Halfling_1/1b`, `Ch_Boarrider_L3`. Локальные копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Boarrider` (+L0–L3); `TplCharacters.xrg` → `template_boarrider`, `template_char`, `player_boarrider(+A1–A3)`; `TplChallenge.xrg` → `Ch_Halfling_1/1b`, `Ch_Boarrider_L3`. Локальные копии: `registry`.
 - Оружие: `RpgWeapons.xrg` → `template_weapon_axe/dagger`, `weapon_axe_short/pike/battle/war/magic` (50/60/90/100/360), `weapon_dagger_short/long` (10/20).
-- Расстановки: [boarrider.json](../../analysis/work/muse-units/worlds/boarrider.json) (2 мира, 2 инстанса); слияние: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`/`Worlds`; покрытие: [world-summary.json](../../analysis/work/muse-units/world-summary.json) (148 миров).
+- Расстановки: `boarrider.json` (2 мира, 2 инстанса); слияние: `census-managed-current.json` → `Templates`/`Worlds`; покрытие: `world-summary.json` (148 миров).
 - Механика (без точечной перепроверки): [nightcrawler.md](nightcrawler.md) (ядро Character, восприятие, токены, личности, урон), [dragon.md](dragon.md) (оговорка о слиянии rpgobject), [ai.md](../../analysis/gameplay/ai.md) (дальности MELEE_AXE/DAGGER, щит, события), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульсы, Patrol/Lead/Survive), [character.md](../../analysis/gameplay/character.md) (пауза, смерть), [rpg.md](../../analysis/gameplay/rpg.md) (комбо, стан, Р15), [objects.md](../../analysis/gameplay/objects.md) (`0x100C` — реплика, `0x30` — снос), [sounds.md](../../analysis/gameplay/sounds.md) (реплики ИИ).
 - Оригинал (установленная игра): `Sbz1/Models/Players/Boarrider/` (`BoarRider*.xmd`, `Boar*.xmd`), `Sbz1/Anim/Anim_Boarrider.xrg`, `Sbz1/Dialogues/Dlg_Boarrider.xrg` (строки 100/102/111/130/148 сверены).
 - Ремейк: [AI/](../../src/Reclave.Game.Server/AI/) (`AiCore.Behaviours.cs`, `AiCore.Combat.cs`, `AiCore.Impulses.cs`, `AiCore.Weapons.cs` и др.); границы: план 5.4, план 5.5.
@@ -111,4 +111,4 @@
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

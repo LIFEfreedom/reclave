@@ -289,20 +289,20 @@ HP 30, оружие 10, `skill_unarmed 0.5`. Скорости 5/4 — самые
   `AI_NightCrawler_CloseTargeted`, `AI_Nightcrawler_SpiritSpawn`,
   `Ai_Nightcrawler_Small_L0`; родители в `TplCharacters.xrg` →
   `template_wolfrider`, `template_char`. Локальные копии:
-  [registry](../../analysis/work/muse-units/registry/).
+  `registry`.
 - Оружие: `RpgWeapons.xrg` → `weapon_unarmed_nightcrawler` (25),
   `weapon_unarmed_smallnightcrawler` (10), `weapon_unarmed_big` (50),
   `template_unarmed` (дальность 256, `melee_attack0 animlist:51`).
-- Расстановки: [nightcrawler.json](../../analysis/work/muse-units/worlds/nightcrawler.json)
+- Расстановки: `nightcrawler.json`
   (8 файлов миров, TemplateChain+триггеры); слияние ключей:
-  [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`.
+  `census-managed-current.json` → `Templates`.
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, восприятие, токены,
   оружие), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Survive/Explore/
   Engage, личности, импульсы), [character.md](../../analysis/gameplay/character.md)
   (появление/смерть, `0x100B`), [rpg.md](../../analysis/gameplay/rpg.md)
   (безоружный бой, урон), [objects.md](../../analysis/gameplay/objects.md)
   (доставка сообщений, коды `0x30/0x31/0x110/0x111`).
-- Функции (проверены в [ida](../../analysis/work/ida/)
+- Функции (проверены в `ida`
   `GameClasses.dll.funcs.tsv`): `GC:0x1007C2D0` Explore,
   `GC:0x1007FA80` Survive, `GC:0x1007A9A0` Engage, `GC:0x1009E0F0`
   Berserker, `GC:0x1009E1B0` Sneaker, `GC:0x10093140` Melee-рейтинг,

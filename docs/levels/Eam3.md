@@ -4,9 +4,9 @@
 
 ## Источник и роль
 
-- **Файл:** `Sbz1/Worlds/Eam3.XW` (первичная выгрузка OBJECTATTRIBS: [Eam3.json](../../analysis/work/muse-levels/worlds/Eam3.json), компактное представление — `analysis/work/muse-levels/worlds/Eam3-scenario.txt`). Индексы `#N` ниже — позиция в ORIGINAL OBJECTATTRIBS с нуля, не runtime ID.
+- **Файл:** `Sbz1/Worlds/Eam3.XW` (первичная выгрузка OBJECTATTRIBS: `Eam3.json`, компактное представление — `analysis/work/muse-levels/worlds/Eam3-scenario.txt`). Индексы `#N` ниже — позиция в ORIGINAL OBJECTATTRIBS с нуля, не runtime ID.
 - **WORLDSPAWN (#0):** `NAME=Tolvfors`, `PLAYERS=2-4`, `AUTHOR=Gish`, `RESOURCES=Eam3.xrs`, `BSPMODELINDEX=0` — данные. Ключи `RESOURCES`/`PLAYERS`/`AUTHOR` объект мира не читает, см. [world.md](../../analysis/gameplay/world.md#мир); `PLAYERS` показывает список карт в окне `GAMECREATE`, см. [multiplayer.md](../../analysis/gameplay/multiplayer.md#окна-мультиплеера).
-- **Campaign.xrg:** записи `*map Eam3` нет — данные (проверено перебором: 50 значений `*map` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg)). Запись `*map tolvfors` (испытания `d_c1_1..3`, тип Survival) указывает на другой файл мира — `Tolvfors.xw` (`MAP` + `.xw`, см. [game.md](../../analysis/gameplay/game.md#ход-кампании)), а не на `Eam3.XW`. Отсутствие записи подтверждает только отсутствие назначения в реестре.
+- **Campaign.xrg:** записи `*map Eam3` нет — данные (проверено перебором: 50 значений `*map` в `Campaign.xrg`). Запись `*map tolvfors` (испытания `d_c1_1..3`, тип Survival) указывает на другой файл мира — `Tolvfors.xw` (`MAP` + `.xw`, см. [game.md](../../analysis/gameplay/game.md#ход-кампании)), а не на `Eam3.XW`. Отсутствие записи подтверждает только отсутствие назначения в реестре.
 - **Роль (вывод, подкреплённый готовым разбором):** устаревшая арена выживания; окно `SURVIVAL` ведёт на `map "EAM3"` (мира `Survival1` нет), через консоль `map Eam3` запускается всегда TeamDM — см. [multiplayer.md](../../analysis/gameplay/multiplayer.md#данные-мультиплеера) (таблица карт: «Eam3, Tolvfors, 3+3 старта, выживание из 10 несуществующих шаблонов врагов»). Не миссия кампании: брифинга, наград, условий победы на карте нет.
 - **Старты:** три `INFO_START_LIGHT` (#117–#119, `TEAM 0` по шаблону) и три `INFO_START_DARK` (#120–#122, `TEAM 1` по шаблону) + `info_intermission` #74. Выходов, телепортов, NPC, предметов и диалогов нет.
 - **Цели:** на карте отсутствуют; единственный задел под «волны врагов» — `SURVIVAL_ENEMIES` в #123 (устарел, см. ниже).
@@ -28,7 +28,7 @@
 | `info_player_start` | 6 | #117–#122 |
 | `game_settings` | 1 | #123 |
 
-`TRIGGER`, `engine_path`, `WORLDSPAWN`, `GAME_SETTINGS`, `info_player_start`, `info_intermission`, `ext_model` — прямые имена классов: одноимённых шаблонов верхнего уровня в копиях `Tpl*.xrg`/`Templates.xrg` нет (проверено; совпадение `*MODEL` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) — вложенный ключ, не шаблон). `SKY_INDOOR → worldsky`, `INFO_START_LIGHT/DARK → info_player_start` (`TEAM 0/1`), `LIGHT_* → model` через `TEMPLATE_TORCH_DMG → TEMPLATE_TORCH` — шаблоны из `Templates.xrg`, наследование проверено точечно.
+`TRIGGER`, `engine_path`, `WORLDSPAWN`, `GAME_SETTINGS`, `info_player_start`, `info_intermission`, `ext_model` — прямые имена классов: одноимённых шаблонов верхнего уровня в копиях `Tpl*.xrg`/`Templates.xrg` нет (проверено; совпадение `*MODEL` в `Templates.xrg` — вложенный ключ, не шаблон). `SKY_INDOOR → worldsky`, `INFO_START_LIGHT/DARK → info_player_start` (`TEAM 0/1`), `LIGHT_* → model` через `TEMPLATE_TORCH_DMG → TEMPLATE_TORCH` — шаблоны из `Templates.xrg`, наследование проверено точечно.
 
 ## Каталог триггеров (все 6 явных)
 

@@ -62,9 +62,9 @@
 
 ## Ссылки
 
-- Шаблоны: `TplChallenge.xrg` (`*Ai_Bomb_Ogre`, `*Ch_Ogre_1/1b`, соседи `*Ai_Bomb_Goblin`, `*Ch_Sniper*`), `Tpl_AICharacters.xrg` (`*Ai_Berserker`), `TplCharacters.xrg` (`*template_berserker`, `*template_char`); копии — [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `TplChallenge.xrg` (`*Ai_Bomb_Ogre`, `*Ch_Ogre_1/1b`, соседи `*Ai_Bomb_Goblin`, `*Ch_Sniper*`), `Tpl_AICharacters.xrg` (`*Ai_Berserker`), `TplCharacters.xrg` (`*template_berserker`, `*template_char`); копии — `registry`.
 - Испытания: `Campaign.xrg` (`*d_c2`, `*l_c2`, тип Mission); миры `Sbz1/Worlds/Naglagard.XW`, `Sbz1/Worlds/Highvalley.XW` (эмиттеры/пути — байт-контексты, census их ИИ-объекты не покрывает).
-- Механика (общие разборы): импульсы/приказы/Patrol — [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md); ключи и умолчания — [ai.md](../../analysis/gameplay/ai.md); эмиттеры — [world.md](../../analysis/gameplay/world.md); `0x1014` — [game.md](../../analysis/gameplay/game.md), [rpg.md](../../analysis/gameplay/rpg.md); команды шаблонов — [stage55-census-managed-delivery.json](../../analysis/work/ai/stage55/stage55-census-managed-delivery.json).
+- Механика (общие разборы): импульсы/приказы/Patrol — [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md); ключи и умолчания — [ai.md](../../analysis/gameplay/ai.md); эмиттеры — [world.md](../../analysis/gameplay/world.md); `0x1014` — [game.md](../../analysis/gameplay/game.md), [rpg.md](../../analysis/gameplay/rpg.md); команды шаблонов — `stage55-census-managed-delivery.json`.
 - Родственный разбор: [berserker.md](berserker.md) (L-ступени, Captain), [nightcrawler.md](nightcrawler.md) (ядро).
 
 Полные имена назначенных вариантов этого разбора: `Ai_Bomb_Ogre`, `Ch_Ogre_1`, `Ch_Ogre_1b`.

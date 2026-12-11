@@ -1,8 +1,8 @@
 # Zuranas_Mansion
 
-**Источник.** Оригинал `Sbz1/Worlds/Zuranas_Mansion.XW`. Разбор — по retained-выгрузке [Zuranas_Mansion.json](../../analysis/work/muse-levels/worlds/Zuranas_Mansion.json) и компакту [Zuranas_Mansion-scenario.txt](../../analysis/work/muse-levels/worlds/Zuranas_Mansion-scenario.txt). Все индексы ниже — ObjectIndex с нуля в ORIGINAL OBJECTATTRIBS, не runtime ID. WORLDSPAWN #0: NAME `Zuran's Garden`, AUTHOR `Mikael Wahlberg`, PLAYERS `1-2`, RESOURCES `Zuranas_Mansion.xrs`, BSPMODELINDEX 0.
+**Источник.** Оригинал `Sbz1/Worlds/Zuranas_Mansion.XW`. Разбор — по retained-выгрузке `Zuranas_Mansion.json` и компакту `Zuranas_Mansion-scenario.txt`. Все индексы ниже — ObjectIndex с нуля в ORIGINAL OBJECTATTRIBS, не runtime ID. WORLDSPAWN #0: NAME `Zuran's Garden`, AUTHOR `Mikael Wahlberg`, PLAYERS `1-2`, RESOURCES `Zuranas_Mansion.xrs`, BSPMODELINDEX 0.
 
-**Роль карты (подтверждено).** Миссия тёмной кампании: запись `d_m1` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) — `location Zurana`, `type mission`, `noequip 1`, `cutscene_select d_sb1,d_cs1`, `cutscene_win d_cs2`, единственный персонаж `assassin`, `map Zuranas_Mansion`, награда `challenge:d_m2, gold:100` + оружие ассасина. Первая миссия за тьму (кража реликвии Цураны). Не ролик, не frontend, не тест.
+**Роль карты (подтверждено).** Миссия тёмной кампании: запись `d_m1` в `Campaign.xrg` — `location Zurana`, `type mission`, `noequip 1`, `cutscene_select d_sb1,d_cs1`, `cutscene_win d_cs2`, единственный персонаж `assassin`, `map Zuranas_Mansion`, награда `challenge:d_m2, gold:100` + оружие ассасина. Первая миссия за тьму (кража реликвии Цураны). Не ролик, не frontend, не тест.
 
 **Старт/выходы/цели (данные).** Старт #1 `INFO_PLAYER_START` в `128,-467,16`, углы `0,0,269.999997` — один на 1–2 игроков. Обзорная точка #14 `INFO_INTERMISSION` (PARENT `interm` #84) в `571.75,498.835631,533.787017`. Явных выходов нет: в retained-данных нет `trigger_teleport`, `fleezone`/`darkzone`, чекпоинтов и сообщений `0x128`/`$game` (проверено поиском по JSON). Цель по данным — подобрать реликвию: предмет #207 `pickup_zarunasrelic` при подборе шлёт `0x110;BackwayCTRL;1;` (`MSG_ONPICKUP`), контроллер #692 `BackwayCTRL` будит засаду и ловушки. Штатного завершения миссии в retained-данных не прослеживается: адресат `WinTrg` из `BackwayCTRL` не обнаружен (см. «Проблемы»); вывод — строго в границах разбора.
 
@@ -204,6 +204,6 @@ CLASSNAME `TRIGGER_AIDIE`, безымянный, ORIGIN `2712 0 −20`, BSP 454,
 
 ## Источники
 
-- Первичные: [Zuranas_Mansion.json](../../analysis/work/muse-levels/worlds/Zuranas_Mansion.json), [Zuranas_Mansion-scenario.txt](../../analysis/work/muse-levels/worlds/Zuranas_Mansion-scenario.txt), [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (`d_m1`), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) (умолчаний триггеров нет — только классовые).
+- Первичные: `Zuranas_Mansion.json`, `Zuranas_Mansion-scenario.txt`, `Campaign.xrg` (`d_m1`), `Templates.xrg` (умолчаний триггеров нет — только классовые).
 - Механика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [game.md](../../analysis/gameplay/game.md), [character.md](../../analysis/gameplay/character.md), [ai.md](../../analysis/gameplay/ai.md), [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md), [physics.md](../../analysis/engine/physics.md), [server.md](../../analysis/engine/server.md).
 - Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Relays.cs](../../src/Reclave.Game.Server/Relays.cs).

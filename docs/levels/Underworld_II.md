@@ -2,7 +2,7 @@
 
 Источник: `Sbz1/Worlds/Underworld_II.XW` («Down Underworld», автор Gish,
 `RESOURCES Underworld_II.xrs`, `PLAYERS 1`, #0). Роль — миссия кампании
-l_m11 (подтверждено): [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg)
+l_m11 (подтверждено): `Campaign.xrg`
 (`*location Underworld`, `*type mission`, музыка `dark_04_a`/`dark_04_b`,
 награда `challenge:l_m12,gold:550`). Босс-миссия: бой с Зураной и вселение
 в её копию. Старт один: #352 `INFO_START_LIGHT` (`-648,-1232,-312`).
@@ -280,11 +280,11 @@ l_m11 (подтверждено): [Campaign.xrg](../../analysis/work/muse-levels
 
 ## Источники
 
-- [Underworld_II.json](../../analysis/work/muse-levels/worlds/Underworld_II.json),
-  [Underworld_II-scenario.txt](../../analysis/work/muse-levels/worlds/Underworld_II-scenario.txt)
+- `Underworld_II.json`,
+  `Underworld_II-scenario.txt`
   (первичные данные; индексы — OBJECTATTRIBS с нуля).
-- [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (`l_m11`),
-  [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg)
+- `Campaign.xrg` (`l_m11`),
+  `Tpl_AICharacters.xrg`
   (`Ai_Special_Zurana[_Copy]`, `Ai_Skeleton_L7`).
 - [objects.md](../../analysis/gameplay/objects.md),
   [world.md](../../analysis/gameplay/world.md),

@@ -112,6 +112,6 @@
 
 - Шаблоны: registry `Tpl_AICharacters.xrg` — `Ai_Mordessa:3730`, `Ai_Special_Mordessa:3784`, `ArkMoor:3800`, `Act1:3818`, `Act2:3832`, `Act3:3843`; родитель `TplCharacters.xrg:1`.
 - Оружие: registry `RpgWeapons.xrg` — меч `:764`, посох `:2462`, шаблоны `:1`, `:86`, `:1867`.
-- Миры: [mordessa.json](../../analysis/work/muse-units/worlds/mordessa.json) (9 миров, 11 инстансов); census [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (CHARACTER/SURVIVE, fly_murra HOLD).
+- Миры: `mordessa.json` (9 миров, 11 инстансов); census `census-managed-current.json` (CHARACTER/SURVIVE, fly_murra HOLD).
 - Механики [общее]: [ai.md](../../analysis/gameplay/ai.md) (ключи/восприятие/оружие), `ai-behaviours.md` (импульсы 0/1/3/5/8/16/24, приказы, Hold), `objects.md` (`0x30/0x100B/0x100C/0x100D/0x1012/0x110/0x111`), `character.md` (ролики, `0x1017`), `world.md` (`0x1` — пауза пути), `game.md` (Survival).
 - Ремейк: [AiWeaponRules.cs:31](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs#L31).

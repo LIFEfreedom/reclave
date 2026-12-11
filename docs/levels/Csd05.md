@@ -5,7 +5,7 @@
 ## Источник и роль карты
 
 - **Файл:** `Sbz1/Worlds/Csd05.xw`, `RESOURCES=CSD05.xrs` (объект #0 `WORLDSPAWN`: только `CLASSNAME`, `RESOURCES`, `BSPMODELINDEX=0`).
-- **Роль — ролик, подтверждено:** запись `*d_cs5` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): `*location Mansion`, `*type cutscene`, `*music_atmosphere theme_mordessa2`, `*hidefrommap 1`, `*map csd05`, `*cutscene_spawncharacter 1`, `*cutscene_length 57`, `*cutscene_fadeoutduration 2`, `*cutscene_cameratarget Cam01`.
+- **Роль — ролик, подтверждено:** запись `*d_cs5` в `Campaign.xrg`: `*location Mansion`, `*type cutscene`, `*music_atmosphere theme_mordessa2`, `*hidefrommap 1`, `*map csd05`, `*cutscene_spawncharacter 1`, `*cutscene_length 57`, `*cutscene_fadeoutduration 2`, `*cutscene_cameratarget Cam01`.
 - **Точка старта:** один #40 `INFO_PLAYER_START` (`-796.1875,-688,-50.769904`). Герой появляется по `cutscene_spawncharacter`; камера — `Cam01` (#42) через механику `StartCutscene`.
 - **Выходы/цели:** отсутствуют как объекты (нет `trigger_changeworld`, `fleezone`, чекпоинтов, `0x128;$game`). Завершение — по `cutscene_length` 57 с + затемнение 2 с (см. [game.md](../../analysis/gameplay/game.md)).
 - **SERVERFLAGS:** ни у одного объекта ключа нет (данные выгрузки) — все 42 объекта создаются при любой маске сервера; сложность (`DIFFICULTY` → маска `S0`/`S2`) ни на что не влияет. Правила масок — [level-objects.md](../../analysis/formats/level-objects.md).
@@ -33,7 +33,7 @@
 
 ### #39 — `TRIGGER_EXT`, безымянный, пуск ролика
 
-- **Шаблон/класс:** `CLASSNAME=TRIGGER_EXT`, `TemplateChain=["TRIGGER_EXT"]` — прямой класс движка, `.xrg`-шаблона нет (проверено по [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg): такого шаблона нет). Семантика — [objects.md](../../analysis/gameplay/objects.md).
+- **Шаблон/класс:** `CLASSNAME=TRIGGER_EXT`, `TemplateChain=["TRIGGER_EXT"]` — прямой класс движка, `.xrg`-шаблона нет (проверено по `Templates.xrg`: такого шаблона нет). Семантика — [objects.md](../../analysis/gameplay/objects.md).
 - **Объём/позиция:** `BSPMODELINDEX=2`, `ORIGIN=-832 -696 -40`. Старт игрока (#40) — в ~36 единицах, вывод: игрок появляется внутри или вплотную к объёму, ролик стартует сразу (точная геометрия подмодели 2 не проверялась).
 - **Условие:** касание игроком объёма. `INTERSECTIONFLAGS=Player` (умолчание класса — `CHARACTER`): уведомления `0x03` приходят от объектов с флагом `PLAYER`, т.е. только от игроков, каждый физшаг, пока игрок внутри.
 - **Исходящее:** `MESSAGE_INSTANT0="0x110;Master;1;"` — формат `КОД;ЦЕЛЬ;PARAM0;СТРОКА`: импульс `0x110` (IMPULSE) всем объектам с именем `Master` (единственное совпадение — #41, без учёта регистра), `P0=1`, отправитель — активатор (игрок), `P1` — владелец записи (#39). Ключей `TARGETS`/`IMPULSE` нет — импульс идёт только через `MESSAGE_INSTANT`.
@@ -73,7 +73,7 @@
 
 ### #44 `MordAnim` — Мордесса-статист
 
-`AI_SPECIAL_MORDESSA_ACT2` → `Ai_Mordessa` → `template_char` → `character` ([Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg)). `TARGETNAME=MordAnim`, `AI_ONSTART_PAUSE=1` (ИИ стоит; снятия пауз за ролик нет — ей не нужно, она ведётся `0x1017`/`0x100C` мимо поведения), `AI_USEFLAGS=shockwave+magicshield` (сужает шаблонные `shockwave+magicshield+combo` — `combo` снят). Посох `weapon_Staff_Mordessa` + `item_staff_shield`, диалог `Dlg_Mordessa` — из шаблонов. Входящих `AI_IMPULSE` (`0x111`) ей нет.
+`AI_SPECIAL_MORDESSA_ACT2` → `Ai_Mordessa` → `template_char` → `character` (`Tpl_AICharacters.xrg`). `TARGETNAME=MordAnim`, `AI_ONSTART_PAUSE=1` (ИИ стоит; снятия пауз за ролик нет — ей не нужно, она ведётся `0x1017`/`0x100C` мимо поведения), `AI_USEFLAGS=shockwave+magicshield` (сужает шаблонные `shockwave+magicshield+combo` — `combo` снят). Посох `weapon_Staff_Mordessa` + `item_staff_shield`, диалог `Dlg_Mordessa` — из шаблонов. Входящих `AI_IMPULSE` (`0x111`) ей нет.
 
 ### Реплики Мордессы (`0x100C`, P0 — номер пункта `Dlg_Mordessa`)
 
@@ -125,4 +125,4 @@
 
 ## Источники
 
-Первичная выгрузка: [Csd05.json](../../analysis/work/muse-levels/worlds/Csd05.json), компактное представление [Csd05-scenario.txt](../../analysis/work/muse-levels/worlds/Csd05-scenario.txt). Шаблоны: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg). Семантика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [character.md](../../analysis/gameplay/character.md), [game.md](../../analysis/gameplay/game.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [sound.md](../../analysis/engine/sound.md), [level-objects.md](../../analysis/formats/level-objects.md).
+Первичная выгрузка: `Csd05.json`, компактное представление `Csd05-scenario.txt`. Шаблоны: `Campaign.xrg`, `Tpl_AICharacters.xrg`, `Templates.xrg`. Семантика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [character.md](../../analysis/gameplay/character.md), [game.md](../../analysis/gameplay/game.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [sound.md](../../analysis/engine/sound.md), [level-objects.md](../../analysis/formats/level-objects.md).

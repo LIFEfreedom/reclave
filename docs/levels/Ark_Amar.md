@@ -2,11 +2,11 @@
 
 Границы: выводы об отсутствии классов, адресатов или режимных ключей относятся к рассмотренным объектам; исключённые префабы могут создавать дополнительные объекты. Разбор статический, предлагаемые игровые проверки здесь не выполнялись.
 
-Источник: `Sbz1/Worlds/Ark_Amar.XW` (`NAME` «Harbour of Amar Haddad», `AUTHOR` Gish, `RESOURCES` Ark_Amar.xrs). Выгрузка: [Ark_Amar.json](../../analysis/work/muse-levels/worlds/Ark_Amar.json) (индексы ниже — `ObjectIndex`, ноль-базовый индекс в `OBJECTATTRIBS`, не runtime-ID).
+Источник: `Sbz1/Worlds/Ark_Amar.XW` (`NAME` «Harbour of Amar Haddad», `AUTHOR` Gish, `RESOURCES` Ark_Amar.xrs). Выгрузка: `Ark_Amar.json` (индексы ниже — `ObjectIndex`, ноль-базовый индекс в `OBJECTATTRIBS`, не runtime-ID).
 
 ## Роль карты, старт, выходы, цели
 
-- Роль — **миссия светлой кампании** (подтверждено): [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), запись `l_m7` (`location ArkAmar`, `type mission`, `*map Ark_Amar`, награда `challenge:l_m8,gold:350`, `specialaward_0 challenge:l_c2`, музыка `dark_03_a/b`).
+- Роль — **миссия светлой кампании** (подтверждено): `Campaign.xrg`, запись `l_m7` (`location ArkAmar`, `type mission`, `*map Ark_Amar`, награда `challenge:l_m8,gold:350`, `specialaward_0 challenge:l_c2`, музыка `dark_03_a/b`).
 - `SERVERFLAGS`: ни у одного из 956 retained-объектов ключа нет (проверено сканом выгрузки) — все объекты создаются при любой сложности; чекпоинтов и режимных вариантов на карте нет. `PLAYERS 8-16` в `WORLDSPAWN` движком проглатывается (см. [world.md](../../analysis/gameplay/world.md), [multiplayer.md](../../analysis/gameplay/multiplayer.md)).
 - Старт: один `info_player_start` (972) в `(-548,-7168,28)`, `ANGLES 0,0,180` — южный лагерь у Lorus и клетки гоблина.
 - Выходов-телепортов нет: классов `trigger_changeworld`/`teleportcontroller`/`trigger_teleport`/`fleezone`/чекпоинтов в выгрузке нет. Победа — сообщение `15;0x128;$game;1;` из пути `Lorus_ep2` (1190) после финального диалога (код — конец испытания, результат 1; см. [game.md](../../analysis/gameplay/game.md)). Бонус — `0x129;$game;0` из `challe_ep` (1304) при подборе карты (бит 0 → `SPECIALAWARD_0` = `l_c2`, Naglagard). Провал — гибель (`NORESPAWN` по умолчанию; данные/теория, на карте своих правил смерти нет).
@@ -190,6 +190,6 @@
 
 ## Ссылки
 
-- [Ark_Amar.json](../../analysis/work/muse-levels/worlds/Ark_Amar.json), [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg) (`Ai_Special_Lorus`), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg).
+- `Ark_Amar.json`, `Campaign.xrg`, `Tpl_AICharacters.xrg` (`Ai_Special_Lorus`), `Templates.xrg`.
 - [objects.md](../../analysis/gameplay/objects.md) (триггеры, коды, use-цепочка), [world.md](../../analysis/gameplay/world.md) (пути, `mergedsolid`, `JUMP`), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульсы `0x111`), [character.md](../../analysis/gameplay/character.md), [game.md](../../analysis/gameplay/game.md) (победа/награды), [multiplayer.md](../../analysis/gameplay/multiplayer.md) (`PLAYERS`), [level-objects.md](../../analysis/formats/level-objects.md) (`SERVERFLAGS`, `OBJECTATTRIBS`, `PARENT`), [paths.md](../../analysis/formats/paths.md).
 - [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Models.cs](../../src/Reclave.Game.Server/Models.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [GameObject.cs](../../src/Reclave.Game.Server/GameObject.cs).

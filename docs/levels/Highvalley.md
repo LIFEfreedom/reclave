@@ -5,7 +5,7 @@
 нулевые индексы ORIGINAL OBJECTATTRIBS. Автор мира по WORLDSPAWN: Tom Fritzson (данные).
 
 Роль карты — **миссия тёмной кампании** (подтверждено реестром, не вывод): запись `d_c2`
-в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) — `location Highvalley`,
+в `Campaign.xrg` — `location Highvalley`,
 `type Mission`, `character bombardier`, `noequip 1`, `neverfail 1`, `enemycount 1`, `forcemaxgold 1000`,
 музыка `dark_02_a`/`dark_02_b`; точка `Highvalley` на карте имеет иконку `GUI_Ic2_Challenge`.
 Сочетание `neverfail`+`enemycount` — «френзи»-вариант (`d_c2`/`l_c2`): кампания считает убийства
@@ -107,10 +107,10 @@
 `em_druid_4`→`ch_halfling_1`.
 
 NPC: #13 `ogre0` (`AI_BERSERKER_L0`, `AI_BEHAVIOUR Patrol`, `AI_ONSTART_PAUSE 1`,
-`AI_ONSTART_IMMUNE 1`, команда 1 по [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg));
+`AI_ONSTART_IMMUNE 1`, команда 1 по `Tpl_AICharacters.xrg`);
 #113 — второй `AI_BERSERKER_L0`, безымянный, `FLAGS WaitSpawn`, без приказов.
 
-Шаблоны [TplChallenge.xrg](../../analysis/work/muse-levels/registry/TplChallenge.xrg): `template_sniper`
+Шаблоны `TplChallenge.xrg`: `template_sniper`
 (`Engage`, `AI_ONSTART_PAUSE`, `hidewhendead`); `Ch_SniperN` — `ON_SPAWN: 0x110;doorN;1;` +
 `0x110;ep_sniperN;1;`, `ON_DIE: 0x110;ep_start_sN;1;` + `0x1014;$player;10;`. Мишени `Ch_*_1` —
 `Survive`, `ON_SPAWN 0x111;;20;1,0,0` (сырой вектор хода), `AI_DESTROYTIMER 15`, у всех кроме

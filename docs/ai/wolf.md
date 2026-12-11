@@ -93,9 +93,9 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg:2994–3040` → `template_wolf`, `Ai_Wolf`, `Ai_Wolf_L0–L3`; родитель `TplCharacters.xrg:1–73` → `template_char`. Локальные копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `Tpl_AICharacters.xrg:2994–3040` → `template_wolf`, `Ai_Wolf`, `Ai_Wolf_L0–L3`; родитель `TplCharacters.xrg:1–73` → `template_char`. Локальные копии: `registry`.
 - Оружие: `RpgWeapons.xrg:2913–2939` → `template_unarmed` (дальность 256, `melee_attack0 animlist:51`, `MELEE_UNARMED`).
-- Слияние: [census](../../analysis/work/ai/census-managed-current.json) → `Templates` (все `Character`/`Survive`); размещения: [wolf.json](../../analysis/work/muse-units/worlds/wolf.json) (`[]`); Survival: `Campaign.xrg:1075–1105` (волка нет).
+- Слияние: `census` → `Templates` (все `Character`/`Survive`); размещения: `wolf.json` (`[]`); Survival: `Campaign.xrg:1075–1105` (волка нет).
 - Механика: [nightcrawler](nightcrawler.md) (ядро, токены, Survive/Engage, Unarmed), [boar](boar.md) (twin-разбор: `*anim`/`*models`, немота, маунт), [ai.md](../../analysis/gameplay/ai.md) (таблица дефолтов, выбор оружия), [ai-behaviours](../../analysis/gameplay/ai-behaviours.md) (Survive дефолт), [character.md](../../analysis/gameplay/character.md) (появление, `mountable`), [rpg.md](../../analysis/gameplay/rpg.md) (Unarmed, `knife:7`), [game.md](../../analysis/gameplay/game.md) (Выживание — общее).
 - Функции: `GC:0x101462A0` появление, `GC:0x1014FC80` смерть, `GC:0x100C5670` Unarmed, `GC:0x100D3390` SendDamage, `GC:0x10093140` рейтинг, `GC:0x100B02E0` разбор ключей, `GC:0x100537E0` MODELS server-init (не ключ персонажа), `GC:0x100A2C40` отношение (все — из nightcrawler/boar, здесь не перепроверялись).
 - Оригинал (не копировать): `Sbz1/Models/Players/Wolfrider/` (`Wolf[A1–A3].xmd`, `WolfRider[A1–A3].xmd`, `Anim_Wolfrider.xrg`), `Sbz1/Anim/` (`Wolf.xsa`, `Boar2.xsa`, `Anim_Default.xrg` 256 записей, №51 `knife:7`), `Sbz1/Dialogues/Default.xrg`.

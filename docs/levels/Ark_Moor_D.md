@@ -2,13 +2,13 @@
 
 Источник: `Sbz1/Worlds/Ark_Moor_D.XW` (NAME «Ark Moor», автор Mikael Wahlberg,
 `RESOURCES Ark_Moor_D.xrs`, `SUBMAPS Ark_Moor_lands.xmp`). Выгрузка:
-[Ark_Moor_D.json](../../analysis/work/muse-levels/worlds/Ark_Moor_D.json) (индексы ниже —
+`Ark_Moor_D.json` (индексы ниже —
 нулевой ORIGINAL OBJECTATTRIBS), компактный вид — `Ark_Moor_D-scenario.txt`.
 Всего 689 объектов, удержано 571; исключены свет (116) и префабы (2),
 флоры/шаблонов флоры в выгрузке нет.
 
 Роль карты — **миссия тёмной кампании** (подтверждено): запись `*d_m3` в
-[Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (`*location ArkMoor`,
+`Campaign.xrg` (`*location ArkMoor`,
 `*type mission`, `*map Ark_Moor_D`, награда `challenge:d_m4, character:sorceress,
 gold:200`, ролик победы `d_cs4,d_sb2`). Это согласуется с NPC-волшебницей
 Socress2 на карте: миссия открывает sorceress. `PLAYERS SP`.
@@ -387,8 +387,8 @@ AmsWG1a, blockpart, topl2/3/4, c_topl, lighting_stuff, OrcSpiralGuEP; висяч
 
 ## Ссылки
 
-- [Ark_Moor_D.json](../../analysis/work/muse-levels/worlds/Ark_Moor_D.json),
-  `.../Ark_Moor_D-scenario.txt`; [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg)
+- `Ark_Moor_D.json`,
+  `.../Ark_Moor_D-scenario.txt`; `Campaign.xrg`
   (`*d_m3`), `Tpl_AICharacters.xrg` (`Ai_AncestorWarrior`, `ai_Sorceress`).
 - [objects.md](../../analysis/gameplay/objects.md) (триггеры, коды, P15), `world.md`
   (пути/порталы/mergedsolid), `ai.md`, `ai-behaviours.md` (импульсы 0x111),

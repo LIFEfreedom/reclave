@@ -2,11 +2,11 @@
 
 ## Источник и роль
 
-- Источник: `Sbz1/Worlds/Eam2.XW` — «Belle Isle», автор Gish, `PLAYERS 2-4` (объект #0, [Eam2.json](../../analysis/work/muse-levels/worlds/Eam2.json)).
-- [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): записи `*map Eam2` нет — проверено поиском (регистронезависимое «eam» совпадает только в `Mansion_of_Dreams_I/II`). Данные подтверждают лишь отсутствие назначения в этом реестре.
+- Источник: `Sbz1/Worlds/Eam2.XW` — «Belle Isle», автор Gish, `PLAYERS 2-4` (объект #0, `Eam2.json`).
+- `Campaign.xrg`: записи `*map Eam2` нет — проверено поиском (регистронезависимое «eam» совпадает только в `Mansion_of_Dreams_I/II`). Данные подтверждают лишь отсутствие назначения в этом реестре.
 - Роль: арена Team Deathmatch 2×2, не используется — подтверждено [multiplayer.md](../../analysis/gameplay/multiplayer.md): «Eam2 (Belle Isle, 2+2 командных старта)», «арена 2×2, не используется». Состав карты согласуется: 4 командных старта, пропасть с зоной смерти, осыпающийся мост; нет NPC, предметов, выходов и условий победы.
 - `SERVERFLAGS`: ключа нет ни у одного объекта выгрузки — все объекты создаются при любой маске мира и любой сложности (данные; правило — [level-objects.md](../../analysis/formats/level-objects.md#serverflags)). Ключа `SUPPORT` тоже нет, поэтому в окне `GAMECREATE` карта показывается с типом по умолчанию «DM» (данные + [multiplayer.md](../../analysis/gameplay/multiplayer.md)).
-- Выходы и цели: отсутствуют. Объекта `game_trigger_exit` (есть только шаблон в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg)), объекта игры и условий победы на карте нет; цели раунда задаёт только код режима (у TeamDM по умолчанию их нет — см. «Итог по режимам» в [multiplayer.md](../../analysis/gameplay/multiplayer.md)).
+- Выходы и цели: отсутствуют. Объекта `game_trigger_exit` (есть только шаблон в `Templates.xrg`), объекта игры и условий победы на карте нет; цели раунда задаёт только код режима (у TeamDM по умолчанию их нет — см. «Итог по режимам» в [multiplayer.md](../../analysis/gameplay/multiplayer.md)).
 
 ## Перепись классов и триггеров
 
@@ -69,7 +69,7 @@
 | #147 | `INFO_START_DARK` | 688,−544,0 | 0,0,180 | Dark (team 1) |
 | #148 | `INFO_START_DARK` | −64,−544,0 | нет ключа | Dark (team 1) |
 
-`team 0/1` наследуются из шаблонов `info_start_light/dark` ([Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg)). #148 без `ANGLES` — данные (поворот по умолчанию). #147 стоит ~90 единиц западнее плиты #76 — dark-игрок стартует рядом с мостом-ловушкой (вывод из координат).
+`team 0/1` наследуются из шаблонов `info_start_light/dark` (`Templates.xrg`). #148 без `ANGLES` — данные (поворот по умолчанию). #147 стоит ~90 единиц западнее плиты #76 — dark-игрок стартует рядом с мостом-ловушкой (вывод из координат).
 
 - #136 `INFO_INTERMISSION` (`448,64,16`, углы `0.57387,38.884088,135.877154`) — камера интермиссии/наблюдателя, рядом со спавном #13.
 - #34–41 `SOUND lop_wind01c` — кольцо фонового ветра на z = 128 вокруг острова; в сценарии не участвуют.
@@ -89,7 +89,7 @@
 - [данные + доки] Нет условий победы и выходов — незавершённая арена (особенность дизайна, не ошибка данных).
 - [данные] Родитель обломков — `system`, а не типичный `mergedsolid`; корректно работает через пересылку (особенность дизайна). Обломки видимы сразу (прячущего `mergedsolid` нет).
 - [доки] У `Eam2` нет ни навсетки, ни графа ([navgrid.md](../../analysis/formats/navgrid.md)); NPC на карте нет, поэтому несущественно.
-- [код оригинала, точечно] Умолчания `trigger_damage` подтверждены конструктором `GC:1006BAE0` ([GameClasses.dll.c](../../analysis/ida/GameClasses.dll.c)): `+504` (`DAMAGE`) = 20, `+506`/`+508` = 1 (интервал/тип), `+484`/`+452` = 40 (`PICKUP|CHARACTER`).
+- [код оригинала, точечно] Умолчания `trigger_damage` подтверждены конструктором `GC:1006BAE0` (`GameClasses.dll.c`): `+504` (`DAMAGE`) = 20, `+506`/`+508` = 1 (интервал/тип), `+484`/`+452` = 40 (`PICKUP|CHARACTER`).
 - [код ремейка] Сценарию карты соответствует: `TriggerObject` (`TARGET`/`MODE`/`0x03`/`ACTIVE`) и `TriggerDamageObject` (умолчания 20/1/`Fire`, урон раз в тик) — [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs); пересылка `system` — [Relays.cs](../../src/Reclave.Game.Server/Relays.cs); импульсы/`Play`/`DESTROYTIME`/`TIMEDSOUND` — [Attach.cs](../../src/Reclave.Game.Server/Attach.cs). Существенных расхождений для сценариев этой карты нет. Исправление Р15 (деление на 0 при интервале 0) здесь неприменимо: `HITSPERSECOND` отсутствует → интервал 1. Статический разбор runtime-паритет не доказывает.
 
 ## Сценарии проверки (предложены, здесь НЕ выполнены)
@@ -103,4 +103,4 @@
 
 ## Источники
 
-Первичные: [Eam2.json](../../analysis/work/muse-levels/worlds/Eam2.json), [Eam2-scenario.txt](../../analysis/work/muse-levels/worlds/Eam2-scenario.txt), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg), [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg). Семантика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [multiplayer.md](../../analysis/gameplay/multiplayer.md), [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md), [navgrid.md](../../analysis/formats/navgrid.md), [server.md](../../analysis/engine/server.md). Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Relays.cs](../../src/Reclave.Game.Server/Relays.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs). Оригинальный код: `GC:1006BAE0` ([GameClasses.dll.c](../../analysis/ida/GameClasses.dll.c)), строки `GC:10018330` ([GameClasses.dll.strings.tsv](../../analysis/work/ida/GameClasses.dll.strings.tsv)).
+Первичные: `Eam2.json`, `Eam2-scenario.txt`, `Templates.xrg`, `Campaign.xrg`. Семантика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [multiplayer.md](../../analysis/gameplay/multiplayer.md), [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md), [navgrid.md](../../analysis/formats/navgrid.md), [server.md](../../analysis/engine/server.md). Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Relays.cs](../../src/Reclave.Game.Server/Relays.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs). Оригинальный код: `GC:1006BAE0` (`GameClasses.dll.c`), строки `GC:10018330` (`GameClasses.dll.strings.tsv`).

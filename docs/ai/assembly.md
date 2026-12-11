@@ -206,14 +206,14 @@
 - Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Assembly_L0/Act/ActNoCull`
   (строки 4583–4656 локальной копии); родители в `TplCharacters.xrg` →
   `template_wizard`, `template_char`. Копии:
-  [registry](../../analysis/work/muse-units/registry/).
+  `registry`.
 - Оружие: `RpgWeapons.xrg` → `weapon_staff_assembly` (тип 20 Zap),
   `template_staff` (дальность 2048, анимации 196–231).
-- Расстановки: [assembly.json](../../analysis/work/muse-units/worlds/assembly.json)
+- Расстановки: `assembly.json`
   (3 мира, TemplateChain+пути); слияние ключей и Celenheim:
-  [census-managed-current.json](../../analysis/work/ai/census-managed-current.json).
+  `census-managed-current.json`.
   Стражи с похожими именами:
-  [assemblyguard.json](../../analysis/work/muse-units/worlds/assemblyguard.json).
+  `assemblyguard.json`.
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, оружие,
   восприятие), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md)
   (Survive/Engage, Berserker, импульсы), [character.md](../../analysis/gameplay/character.md)
@@ -222,7 +222,7 @@
   пауза `0x1`), [objects.md](../../analysis/gameplay/objects.md)
   (`teleportcontroller`, коды). Общее ядро также в
   [nightcrawler.md](nightcrawler.md).
-- Функции (точечно в [ida](../../analysis/work/ida/)): `GC:0x1008F300`
+- Функции (точечно в `ida`): `GC:0x1008F300`
   разбор `AI_TYPE` (ASSEMBLY→20), `GC:0x10091C90` фабрика,
   `GC:0x10091860` ctor Zap; из разборов: `GC:0x1007FA80`,
   `GC:0x1007A9A0`, `GC:0x1009E0F0`, `GC:0x100AD750`, `GC:0x101462A0`,

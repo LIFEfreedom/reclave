@@ -6,7 +6,7 @@
 
 Арена испытаний Survival светлой кампании (подтверждено записями Campaign.xrg, см. ниже), не тестовая карта и не миссия с сюжетными целями. На карте нет NPC, диалогов, роликов, предметов, дверей, телепортов и выходов: враги создаются кодом кампании волнами, победа — перебить все волны, поражение — гибель героя. Подробности механики Survival — в [game.md](../../analysis/gameplay/game.md).
 
-Связанные записи [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg):
+Связанные записи `Campaign.xrg`:
 
 - `*locations / *ForbiddenAtgard`: позиция 308,235, иконка `GUI_Ic2_Challenge`.
 - `*challenges / *l_c1_1`, `*l_c1_2`, `*l_c1_3`: `*location ForbiddenAtgard`, `*type Survival`, `*map forbiddenatgard`, музыка `light_01_a` / `light_01_b`, персонажи `paladin+archer+druid+boarrider+engineer+wizard+9320+golem`.
@@ -92,7 +92,7 @@
 ## Источники
 
 - Выгрузка: `analysis/work/muse-levels/worlds/ForbiddenAtgard.json`, `ForbiddenAtgard-scenario.txt` (индексы — ноль-базовые OBJECTATTRIBS).
-- [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (локация и `l_c1_*`), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) (классовых шаблонов триггеров нет — классы кодовые; `trigger_damage` встречается только в `TEMPLATE_TORCH_DMG`).
+- `Campaign.xrg` (локация и `l_c1_*`), `Templates.xrg` (классовых шаблонов триггеров нет — классы кодовые; `trigger_damage` встречается только в `TEMPLATE_TORCH_DMG`).
 - [objects.md](../../analysis/gameplay/objects.md) (триггеры, сообщения), [game.md](../../analysis/gameplay/game.md) (Survival, победа/поражение), [world.md](../../analysis/gameplay/world.md) (`mergedsolid`/`dynamic`), [multiplayer.md](../../analysis/gameplay/multiplayer.md) (волны от игрока 0), [effects.md](../../analysis/gameplay/effects.md) (частицы/огонь).
 - Оригинал: `GC:1006B7A0` (слот разрушения), `GC:1006B580`/`1006B6C0` (урон), `GC:100221A0`/`100222C0` (mergedsolid), `GC:100437E5`/`GC:10040455` (волны), `GC:1003FEF5` (EndChallenge).
 - Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Models.cs](../../src/Reclave.Game.Server/Models.cs), [GameServerClasses.cs](../../src/Reclave.Game.Server/GameServerClasses.cs).
@@ -101,7 +101,7 @@
 
 Это условия, заданные кампанией вне `OBJECTATTRIBS`. Данные ниже сверены вызывающей стороной с переписью `Campaign.xrg`; второй запуск Muse не выполнялся.
 
-В [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) каждая запись испытания задаёт последовательность волн. `GC:0x100437E5` при создании противников заменяет personality на Berserker импульсом `98` и устанавливает `AI_AWARENESS=16000` импульсом `42`; эти параметры переопределяют соответствующие настройки шаблона. `GC:0x10044025` ждёт смерти всех отслеживаемых участников перед переходом к следующей волне. После последней волны код режима завершает испытание; это не дополнительный `trigger*` карты.
+В `Campaign.xrg` каждая запись испытания задаёт последовательность волн. `GC:0x100437E5` при создании противников заменяет personality на Berserker импульсом `98` и устанавливает `AI_AWARENESS=16000` импульсом `42`; эти параметры переопределяют соответствующие настройки шаблона. `GC:0x10044025` ждёт смерти всех отслеживаемых участников перед переходом к следующей волне. После последней волны код режима завершает испытание; это не дополнительный `trigger*` карты.
 
 | Испытание | Волна | Создаваемые шаблоны и количество | Строки Campaign.xrg |
 | --- | --- | --- | --- |

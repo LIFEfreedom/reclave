@@ -87,10 +87,10 @@
 
 ## Ссылки
 
-- Шаблоны: `TplChallenge.xrg` → `template_sniper` (:62–88), `Ch_Sniper1–6` (:90–150); `Tpl_AICharacters.xrg` → `Ai_Archer` (:274–305); `TplCharacters.xrg` → `template_char` (:1–73). Копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `TplChallenge.xrg` → `template_sniper` (:62–88), `Ch_Sniper1–6` (:90–150); `Tpl_AICharacters.xrg` → `Ai_Archer` (:274–305); `TplCharacters.xrg` → `template_char` (:1–73). Копии: `registry`.
 - Оружие: `RpgWeapons.xrg` → `template_weapon_crossbow` (:206–245), `weapon_crossbow_special` (:1814–1833).
 - Сценарий: `Sbz1/Worlds/Highvalley.XW` (строки ~31001–31099: `ch/ep/em_sniperN`, `ep_start_sN`, `doorN`, `MESSAGEPIPE`); миссия `d_c2` в `Campaign.xrg` (волн со снайпером нет — проверено скриптом).
-- Census: [census](../../analysis/work/ai/census-managed-current.json) (0 размещений; 4 ложных тёзки); [sniper.json](../../analysis/work/muse-units/worlds/sniper.json) (`[]`).
+- Census: `census` (0 размещений; 4 ложных тёзки); `sniper.json` (`[]`).
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, восприятие, оружие, события), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Engage, пауза, импульсы 36/41–54), [character.md](../../analysis/gameplay/character.md) (смерть), [nightcrawler.md](./nightcrawler.md) (общее ядро), [archer.md](./archer.md) (линейка лучника, слияние боепитания).
 - Функции: `GC:0x1007A9A0` Engage, `GC:0x10079FD0`/`GC:0x1007A130` выбор цели, `GC:0x100AD750` импульсы, `GC:0x100A2810` осведомлённость, `GC:0x100A8E60` зрение, `GC:0x10090B80` точность, `GC:0x101462A0` появление, `GC:0x1014FC80` смерть.
 - Ремейк: [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs), [AiCore.Impulses.cs](../../src/Reclave.Game.Server/AI/AiCore.Impulses.cs), [AiCore.Events.cs](../../src/Reclave.Game.Server/AI/AiCore.Events.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs).

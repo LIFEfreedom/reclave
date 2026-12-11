@@ -4,7 +4,7 @@
 
 - Файл: `Sbz1/Worlds/Ur-Annon_Island.XW` (выгрузка: `Ur-Annon_Island.json`, компакт: `Ur-Annon_Island-scenario.txt`).
 - `#0 WORLDSPAWN`: NAME=`Ur-Annon Island Boss-Level`, AUTHOR=`Gish`, PLAYERS=`1`, RESOURCES=`Ur-Annon_Island.xrs`, BSPMODELINDEX=`0`. Других ключей нет.
-- Роль — **миссия тёмной кампании** (подтверждено): запись `d_m12` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (строки 927–941): `*location UrAnnon`, `*type mission`, музыка `dark_01_a`/`dark_01_b`, `*cutscene_win d_cs8`, все 8 тёмных персонажей, награда `challenge:d_m13,gold:650,item:bombardier:weapon_sword_mordessa`. Имя мира и босс `#82 AI_SPECIAL_MORDESSA` согласуются с наградой-мечом (`item:bombardier:weapon_sword_mordessa`).
+- Роль — **миссия тёмной кампании** (подтверждено): запись `d_m12` в `Campaign.xrg` (строки 927–941): `*location UrAnnon`, `*type mission`, музыка `dark_01_a`/`dark_01_b`, `*cutscene_win d_cs8`, все 8 тёмных персонажей, награда `challenge:d_m13,gold:650,item:bombardier:weapon_sword_mordessa`. Имя мира и босс `#82 AI_SPECIAL_MORDESSA` согласуются с наградой-мечом (`item:bombardier:weapon_sword_mordessa`).
 - Старт: единственный `#83 INFO_PLAYER_START` `(1200,880,-740)`. Камера интермиссии `#37` `(736,0,-304)`.
 - Выходы/цели: в retained-объектах нет телепортов, выходов, чекпоинтов и `0x128;$game` — путь победы **не установлен в границах разбора**. Цель «убить Мордессу» — вывод из дизайна (босс + меч в награде), не данные.
 - SERVERFLAGS: ключ отсутствует у всех объектов → умолчание `0xFF`, все 186 объектов создаются при любой сложности (`DIFFICULTY` S0/S2 не фильтрует); правило — [objects.md](../../analysis/gameplay/objects.md). Режим одиночный (PLAYERS 1).
@@ -99,7 +99,7 @@
 - `#104 run_ep` (RD 9, TYPE 1, GamePhysics): t0 появить `fegis`, t0.01 `0x111` P0=1 (следовать-«морковка» за run_ep), t0.1 `orc_special03a`, t2.1 `0x30;fegis` (удалить).
 - `#174`+`#175 backup_ep` (RD 16/17, GamePhysics): #174 — появить `backup_b2`, t0.2 следование P0=1, t0.9 отпуск P0=0; #175 — появить `backup_b3`, t0.1 P0=1, t0.2 `orc_special02a`, t0.6 P0=0.
 - `#144`+`#147 arrow_ep1` (RD 10/13, AutoReset): t4 → `arrow_1`, t4.5 → `arrow_2`. `#145`+`#146 arrow_ep2` (RD 11/12): t5 → `arrow_1`, t6 → `arrow_2`. `#129 arrow_2` / `#136 arrow_1` — `mergedsolid` без модели (чистые группы); по `0x110` пересылают всем прямым детям (`GC:100222C0`) — 12 эмиттерам (`SPAWN projectile_burstarrow_granate`, VELOCITY 16, DISTORTION 0.10, по 6 на группу), эмиттер без MINDURATION излучает по `0x110`.
-- NPC (все `WaitSpawn`, все TEAM 0 = светлая сторона против тёмного игрока; шаблон Мордессы `team 1` перекрыт ключом): `#82 mord_z` (AI_SPECIAL_MORDESSA ← Ai_Mordessa ← template_char; 1500 HP, диалог `Dlg_Mordessa`, посох+меч, `ai_useranged 75` — [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg):3730–3798; ON_DIE: появить `End_door`, реплика 53 себе, удалить `rattlesound2`); `#87 svikare_1`, `#150 svikare_2` (L3; ON_DIE: `end_gate` 2); `#103 fegis` (L3, HP 500 в объекте); `#176 backup_b3`/`#177 backup_b2` (Berserker, взаимные `AI_FRIEND`, `AI_ONENEMYSPOTTED_RELEASE 1`; у #177 ON_SPAWN `orc_special01a`); `#178 flyingber` (BERSERKER_L3, ON_SPAWN `ogre_special05a`); `#182 gunner_1`/`#183 gunner_2` (Hold, Berserker, взаимные друзья, ON_DIE: удалить `arrow_tr`).
+- NPC (все `WaitSpawn`, все TEAM 0 = светлая сторона против тёмного игрока; шаблон Мордессы `team 1` перекрыт ключом): `#82 mord_z` (AI_SPECIAL_MORDESSA ← Ai_Mordessa ← template_char; 1500 HP, диалог `Dlg_Mordessa`, посох+меч, `ai_useranged 75` — `Tpl_AICharacters.xrg`:3730–3798; ON_DIE: появить `End_door`, реплика 53 себе, удалить `rattlesound2`); `#87 svikare_1`, `#150 svikare_2` (L3; ON_DIE: `end_gate` 2); `#103 fegis` (L3, HP 500 в объекте); `#176 backup_b3`/`#177 backup_b2` (Berserker, взаимные `AI_FRIEND`, `AI_ONENEMYSPOTTED_RELEASE 1`; у #177 ON_SPAWN `orc_special01a`); `#178 flyingber` (BERSERKER_L3, ON_SPAWN `ogre_special05a`); `#182 gunner_1`/`#183 gunner_2` (Hold, Berserker, взаимные друзья, ON_DIE: удалить `arrow_tr`).
 - `#61–64 fleezone` (BSP 11–14, края карты): простой игрока 6 с — провал «побег» (`0x128` результат 3 из кода персонажа) по [game.md](../../analysis/gameplay/game.md).
 
 ## Цепочки
@@ -139,7 +139,7 @@
 
 ## Ссылки
 
-- Выгрузка: [Ur-Annon_Island.json](../../analysis/work/muse-levels/worlds/Ur-Annon_Island.json), [Ur-Annon_Island-scenario.txt](../../analysis/work/muse-levels/worlds/Ur-Annon_Island-scenario.txt).
-- Реестры: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (d_m12: 927–941), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg) (Mordessa: 3730–3798), [TplPrefabs.xrg](../../analysis/work/muse-levels/registry/TplPrefabs.xrg).
+- Выгрузка: `Ur-Annon_Island.json`, `Ur-Annon_Island-scenario.txt`.
+- Реестры: `Campaign.xrg` (d_m12: 927–941), `Tpl_AICharacters.xrg` (Mordessa: 3730–3798), `TplPrefabs.xrg`.
 - Доки: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [character.md](../../analysis/gameplay/character.md), [game.md](../../analysis/gameplay/game.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md).
 - Ремейк: [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [Models.cs](../../src/Reclave.Game.Server/Models.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs).

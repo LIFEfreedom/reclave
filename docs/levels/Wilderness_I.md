@@ -2,9 +2,9 @@
 
 ## Источник и роль
 
-- Мир: `Sbz1/Worlds/Wilderness_I.XW` (выгрузка: [Wilderness_I.json](../../analysis/work/muse-levels/worlds/Wilderness_I.json), компакт: [Wilderness_I-scenario.txt](../../analysis/work/muse-levels/worlds/Wilderness_I-scenario.txt)). Индексы ниже — ноль-базовые OBJECTATTRIBS, не runtime-ID.
+- Мир: `Sbz1/Worlds/Wilderness_I.XW` (выгрузка: `Wilderness_I.json`, компакт: `Wilderness_I-scenario.txt`). Индексы ниже — ноль-базовые OBJECTATTRIBS, не runtime-ID.
 - WORLDSPAWN #0: NAME `Wilderness - Bosslevel`, AUTHOR `Tha Truth`, PLAYERS `1`, RESOURCES `Wilderness_I.xrs`. Ключа SERVERFLAGS у мира нет — ворота по сложности/режиму на карте отсутствуют (данные).
-- Роль — **миссия тёмной кампании, подтверждено**: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (`*d_m7`): location Wilderness, type mission, музыка `light_02_a`/`light_02_b`, все 8 тёмных персонажей, `*map Wilderness_I`, награда `challenge:d_m8,gold:400`.
+- Роль — **миссия тёмной кампании, подтверждено**: `Campaign.xrg` (`*d_m7`): location Wilderness, type mission, музыка `light_02_a`/`light_02_b`, все 8 тёмных персонажей, `*map Wilderness_I`, награда `challenge:d_m8,gold:400`.
 - Старт: один #61 `INFO_PLAYER_START` (-28988,77,8), углы 0,0,180. Чекпоинтов, телепортов между мирами и выходов-порталов на карте нет (данные). Победа — цепочка `endmap` → спавн #162 `Endmaptr` → #163 `Winpath` → `0x128;$game;1` (миссия выполнена, [game.md](../../analysis/gameplay/game.md)). Поражение: гибель игрока и простой 6 с в #305 `fleezone` (провал «сбежал», результат 3).
 - Цель игрока (вывод из цепочек): пройти ущелье, пережить засады и обвалы, убить друида #264, активировать оба рычага `laban` (#317, #319), дойти до зоны #162.
 
@@ -28,7 +28,7 @@
 | worldspawn/worldsky | 1/1 | #0, служебный |
 | model | 40 | вне разбора (флора/декор) |
 
-Ретрансляторов `messagepipe`/`messagebranch`/`system`/`teleportcontroller` на карте нет (данные). Все 15 NPC — команда 0 (`*team 0` в [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg)), т.е. враги тёмного игрока.
+Ретрансляторов `messagepipe`/`messagebranch`/`system`/`teleportcontroller` на карте нет (данные). Все 15 NPC — команда 0 (`*team 0` в `Tpl_AICharacters.xrg`), т.е. враги тёмного игрока.
 
 ## Коды сообщений карты
 
@@ -203,4 +203,4 @@
 
 ## Ссылки
 
-Выгрузка: [Wilderness_I.json](../../analysis/work/muse-levels/worlds/Wilderness_I.json), [Wilderness_I-scenario.txt](../../analysis/work/muse-levels/worlds/Wilderness_I-scenario.txt). Реестры: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg). Теория: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [game.md](../../analysis/gameplay/game.md), [character.md](../../analysis/gameplay/character.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [paths.md](../../analysis/formats/paths.md), [level-objects.md](../../analysis/formats/level-objects.md). Код: GC `1006C8D0`/`1006CF30`/`10019150`/`100222C0`/`10152EE0`, [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs).
+Выгрузка: `Wilderness_I.json`, `Wilderness_I-scenario.txt`. Реестры: `Campaign.xrg`, `Tpl_AICharacters.xrg`. Теория: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [game.md](../../analysis/gameplay/game.md), [character.md](../../analysis/gameplay/character.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [paths.md](../../analysis/formats/paths.md), [level-objects.md](../../analysis/formats/level-objects.md). Код: GC `1006C8D0`/`1006CF30`/`10019150`/`100222C0`/`10152EE0`, [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs).

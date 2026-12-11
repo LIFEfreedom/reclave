@@ -152,9 +152,9 @@ registry отсутствует — **не установлено**.
   (`*template_char:1`, `*player_stonegnome:1229`), `RpgWeapons.xrg`
   (`*template_unarmed:2913`, `*weapon_unarmed_stonegnome:3005/3020`),
   `Campaign.xrg` (награда `d_m13`, волны Survival без гнома).
-- Census: [census](../../analysis/work/ai/census-managed-current.json)
+- Census: `census`
   (`Outland_Wastes.XW`, 18 `DURZUSPAWN`/`SURVIVE`);
-  [stonegnome.json](../../analysis/work/muse-units/worlds/stonegnome.json)
+  `stonegnome.json`
   (объекты 282–892).
 - Спецмеханика: [durzu.md](durzu.md) (`GC:0x100837B0`, `GC:0x10081900`,
   `GC:0x10071720` — порождение по имени); общее ядро —

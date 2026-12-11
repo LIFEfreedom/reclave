@@ -66,7 +66,7 @@
 
 ### MordAnim #44 и реплики
 
-- #44 `AI_SPECIAL_MORDESSA_ACT1` (`MordAnim`, `422,-463,-88`): цепочка `AI_SPECIAL_MORDESSA_ACT1→Ai_Mordessa→template_char→character` ([Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg), `*Ai_Special_Mordessa_Act1`, `*Ai_Mordessa`: модель `MordessaPoint`, `dialogue Dlg_Mordessa`, `team 1`). `AI_ONSTART_PAUSE=1` (ИИ стоит), `AI_USEFLAGS=shockwave+magicshield`. Ключей `ON_*`/`SCRIPT_*`/`AI_IMPULSE` нет.
+- #44 `AI_SPECIAL_MORDESSA_ACT1` (`MordAnim`, `422,-463,-88`): цепочка `AI_SPECIAL_MORDESSA_ACT1→Ai_Mordessa→template_char→character` (`Tpl_AICharacters.xrg`, `*Ai_Special_Mordessa_Act1`, `*Ai_Mordessa`: модель `MordessaPoint`, `dialogue Dlg_Mordessa`, `team 1`). `AI_ONSTART_PAUSE=1` (ИИ стоит), `AI_USEFLAGS=shockwave+magicshield`. Ключей `ON_*`/`SCRIPT_*`/`AI_IMPULSE` нет.
 - #53 `Mordessa` (таймер, `DIALOGUE=Dlg_Mordessa` — мёртвый ключ: `engine_path` его не читает, [sounds.md](../../analysis/gameplay/sounds.md)): `0;0x100c;MordAnim;92;csd07a_02`, `3.5;…;94;`, `6.5;…;96;`.
 - #43 `Mordessa2` (таймер): `0;0x100c;MordAnim;97;csd07a_01`, `2;0x31;;0;ls15_08i` (звук в своей точке). Роль строк `csd07a_01/02` в данных `0x100C` — не установлена (строки приведены как есть).
 

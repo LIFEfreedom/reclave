@@ -234,10 +234,10 @@ HP 3000, те же таблицы урона (переписаны), `FLAGS NonP
   `item_shield_zuranas`; диалог Steam `Dialogues\Dlg_Zurana.xrg`; анимации Steam
   `Anim\Anim_Zurana.xrg`; миссия Steam `Campaign.xrg` → `l_m11 Underworld_II`;
   Survival-волны Зурану не содержат (проверено). Локальные копии:
-  [registry](../../analysis/work/muse-units/registry/).
-- Расстановки: [zurana.json](../../analysis/work/muse-units/worlds/zurana.json)
+  `registry`.
+- Расстановки: `zurana.json`
   (объекты 298/307, пути 299/302–304/306/309/317–321/325–327/331/343/366/378);
-  слияние: [census](../../analysis/work/ai/census-managed-current.json) →
+  слияние: `census` →
   `Templates`, `Underworld_II.XW`.
 - Механика: [nightcrawler](../../docs/ai/nightcrawler.md) (ядро/Engage/личности),
   [dragon](../../docs/ai/dragon.md) (рельсы/боссы — здесь неприменимы, ядро своё),

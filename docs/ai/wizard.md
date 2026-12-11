@@ -89,12 +89,12 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Wizard`, `Ai_Wizard_L0–L3`; родители `TplCharacters.xrg` → `template_wizard`, `template_char`; player — `player_wizard*`; Challenge — `TplChallenge.xrg` → `Ai_DragonWizard*_L0`. Локальные копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Wizard`, `Ai_Wizard_L0–L3`; родители `TplCharacters.xrg` → `template_wizard`, `template_char`; player — `player_wizard*`; Challenge — `TplChallenge.xrg` → `Ai_DragonWizard*_L0`. Локальные копии: `registry`.
 - Оружие: `RpgWeapons.xrg` → `template_staff`, `weapon_staff_cold/lightning/mind/fire`, `weapon_dagger_short/long/curved`; щит — `item_staff_shield` (`StaffSecondary`).
 - Кампания: `Campaign.xrg` → `d_c1_3` (Tolvfors), `d_c3_3` (Lexe), слоты `*wizard`.
-- Расстановки: [wizard.json](../../analysis/work/muse-units/worlds/wizard.json); слияние ключей: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`, `Worlds[].Ai`.
+- Расстановки: `wizard.json`; слияние ключей: `census-managed-current.json` → `Templates`, `Worlds[].Ai`.
 - Механика: [nightcrawler.md](nightcrawler.md) (общее ядро), [ai.md](../../analysis/gameplay/ai.md) (useflags, MagicStaff, щит), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (блок, импульсы 0/1/5/15/16/29), [character.md](../../analysis/gameplay/character.md) (спавн/смерть), [rpg.md](../../analysis/gameplay/rpg.md) (посохи), [objects.md](../../analysis/gameplay/objects.md) (`0x30`/`0x100B`/`0x100C`).
-- Точечно проверено в [ida](../../analysis/work/ida/): `GC:0x10152EE0` case 4109 (`0x100D`, иммунитет) и case 4153 (`0x1039`, призрак); остальное — из разборов `analysis/gameplay/`.
+- Точечно проверено в `ida`: `GC:0x10152EE0` case 4109 (`0x100D`, иммунитет) и case 4153 (`0x1039`, призрак); остальное — из разборов `analysis/gameplay/`.
 - Оригинал (не копировать): `Sbz1/Models/Players/Wizard/` (4 `.xmd`), `Sbz1/Anim/Anim_Wizard.xrg`, `Sbz1/Dialogues/Dlg_Wizard.xrg`.
 - Ремейк: [AiCore.Combat.cs](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs), [AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs), [AiConfiguration.cs](../../src/Reclave.Game.Server/AI/AiConfiguration.cs); границы: план 5.4, план 5.5.
 
@@ -111,4 +111,4 @@
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

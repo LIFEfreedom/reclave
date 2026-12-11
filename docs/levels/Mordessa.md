@@ -1,11 +1,11 @@
 # Mordessa
 
-Источник: `Sbz1/Worlds/Mordessa.XW` (поле Source выгрузки). Первичная выгрузка — [Mordessa.json](../../analysis/work/muse-levels/worlds/Mordessa.json) (компакт: [Mordessa-scenario.txt](../../analysis/work/muse-levels/worlds/Mordessa-scenario.txt)): RawObjects=40, Retained=12, TriggerIndices=[]. Индексы ниже — ноль-базовые ORIGINAL OBJECTATTRIBS, не runtime ID.
+Источник: `Sbz1/Worlds/Mordessa.XW` (поле Source выгрузки). Первичная выгрузка — `Mordessa.json` (компакт: `Mordessa-scenario.txt`): RawObjects=40, Retained=12, TriggerIndices=[]. Индексы ниже — ноль-базовые ORIGINAL OBJECTATTRIBS, не runtime ID.
 
 ## Роль карты
 
-- Запись `*map Mordessa` в копии [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) отсутствует: полный список `*map` реестра (42 карты) Mordessa не содержит. Данные: карта не назначена в этом реестре; само по себе это тестовое назначение не доказывает.
-- Имя `Mordessa` встречается в реестре только вне карт: `*music_atmosphere theme_mordessa2` у роликовых испытаний (`d_cs1`, `d_cs2`, `d_cs3` и др.), награды `item:*:weapon_sword_mordessa` и шаблон `*Mordessa_DeathStrike` (класс `projectile_instant`, эффект) в [TplCutscene.xrg](../../analysis/work/muse-levels/registry/TplCutscene.xrg). Связи с картой `Mordessa.XW` у них нет — данные.
+- Запись `*map Mordessa` в копии `Campaign.xrg` отсутствует: полный список `*map` реестра (42 карты) Mordessa не содержит. Данные: карта не назначена в этом реестре; само по себе это тестовое назначение не доказывает.
+- Имя `Mordessa` встречается в реестре только вне карт: `*music_atmosphere theme_mordessa2` у роликовых испытаний (`d_cs1`, `d_cs2`, `d_cs3` и др.), награды `item:*:weapon_sword_mordessa` и шаблон `*Mordessa_DeathStrike` (класс `projectile_instant`, эффект) в `TplCutscene.xrg`. Связи с картой `Mordessa.XW` у них нет — данные.
 - Вывод (не подтверждено): вероятная тестовая/остаточная карта — 40 объектов, из них 28 свет, нет целей, выходов, NPC, предметов, дверей, путей и сообщений. Миссия кампании ей не приписывается.
 - Старт: один `INFO_PLAYER_START` (#3) без `TEAM` (умолчание −1) и без `ANGLES`. Выходы/цели: отсутствуют в границах разбора — нет `fleezone`, `trigger_*`, сообщений `0x128`/`0x129` к `$game`, нет `game_settings`.
 - `SERVERFLAGS`: ни у одного из 12 оставшихся объектов ключа нет — умолчание 255, создаются во всех режимах; маска кампании S0/S2 этот уровень не фильтрует. См. [level-objects.md](../../analysis/formats/level-objects.md), `GW:100BC3F5`.
@@ -30,7 +30,7 @@
 
 ### #1 `SKY_INDOOR` → worldsky (безымянный)
 
-Ключи экземпляра: `CLASSNAME`, `FOG_DEPTHCOLOR=0xff000000`, `ORIGIN=0,-416,1120`. TemplateChain `SKY_INDOOR → worldsky`; шаблон `*sky_indoor` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) добавляет `classname worldsky`, `fog_disable`, `sky_indoor`, `sky_name Sky_Default`. Данные: `ORIGIN` совпадает с примером `Csd01.xw` в [level-objects.md](../../analysis/formats/level-objects.md) — вероятно, boilerplate редактора. Чёрный туман `0xFF000000` перед передачей движку уполовинивается побайтово, гамма-рамп кадр удваивает (`GC:1002BE10`, `GC:1002E2C0`); надводные near/far — умолчания 100000/100010, т.е. фактического тумана нет. См. [world.md](../../analysis/gameplay/world.md).
+Ключи экземпляра: `CLASSNAME`, `FOG_DEPTHCOLOR=0xff000000`, `ORIGIN=0,-416,1120`. TemplateChain `SKY_INDOOR → worldsky`; шаблон `*sky_indoor` в `Templates.xrg` добавляет `classname worldsky`, `fog_disable`, `sky_indoor`, `sky_name Sky_Default`. Данные: `ORIGIN` совпадает с примером `Csd01.xw` в [level-objects.md](../../analysis/formats/level-objects.md) — вероятно, boilerplate редактора. Чёрный туман `0xFF000000` перед передачей движку уполовинивается побайтово, гамма-рамп кадр удваивает (`GC:1002BE10`, `GC:1002E2C0`); надводные near/far — умолчания 100000/100010, т.е. фактического тумана нет. См. [world.md](../../analysis/gameplay/world.md).
 
 ### #2 `STATIC` → static (безымянный)
 

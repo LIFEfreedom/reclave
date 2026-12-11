@@ -68,10 +68,10 @@ Challenge-вариант на классе `ai_wolfrider`: CHARACTER `Goblin Bom
 
 ## Ссылки
 
-- Шаблон: `TplChallenge.xrg:2–30` (`Ai_Bomb_Goblin`); сосед `Ai_Bomb_Ogre :32+`; копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблон: `TplChallenge.xrg:2–30` (`Ai_Bomb_Goblin`); сосед `Ai_Bomb_Ogre :32+`; копии: `registry`.
 - Родители: `Tpl_AICharacters.xrg:2575–2604` (`Ai_Wolfrider`), `:2606–2650` (L0, отличия инстанса); `TplCharacters.xrg:1–73` (`template_char`), `:1009–1046` (`template_wolfrider`).
 - Оружие: `RpgWeapons.xrg:860–881` (`weapon_axe_short`), `:203` (`MELEE_AXE`); контраст — бомбы `:2540–2580` (не у юнита).
 - Кампания: `Campaign.xrg:1109–1124` (`l_c2`); отсутствие в волнах — поиском по файлу.
-- Расстановки: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (`Naglagard.XW` → `Ai[0]`); команды: [stage55-census-managed-delivery.json](../../analysis/work/ai/stage55/stage55-census-managed-delivery.json) (`Templates` 2, `Commands` 14); покрытие: [world-summary.json](../../analysis/work/muse-units/world-summary.json) (`goblin_bomber` 0/0); состав: [roster.json](../../analysis/work/muse-units/roster.json).
+- Расстановки: `census-managed-current.json` (`Naglagard.XW` → `Ai[0]`); команды: `stage55-census-managed-delivery.json` (`Templates` 2, `Commands` 14); покрытие: `world-summary.json` (`goblin_bomber` 0/0); состав: `roster.json`.
 - Механика (без повторного аудита): [nightcrawler.md](nightcrawler.md) (ядро), [wolfrider.md](wolfrider.md) (базовый тип, дубль, GobBomber), [berserker.md](berserker.md) (`Ai_Bomb_Ogre`), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Patrol, приказы 28/29, импульсы 7/20/34), [objects.md](../../analysis/gameplay/objects.md) (`0x110`/`0x111`), [game.md](../../analysis/gameplay/game.md) (`0x1014`, Survival), [multiplayer.md](../../analysis/gameplay/multiplayer.md) (награда ближайшему).
 - Ремейк: [AI/](../../src/Reclave.Game.Server/AI/) (`AiCore.Behaviours.cs`, `AiCore.Impulses.cs`, `AiConfiguration.cs`); границы: план 5.4, план 5.5.

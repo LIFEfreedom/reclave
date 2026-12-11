@@ -1,11 +1,11 @@
 # VatarB
 
-Источник: `Sbz1/Worlds/VatarB.XW` (поле `Source` выгрузки). Данные ниже — по [VatarB.json](../../analysis/work/muse-levels/worlds/VatarB.json) и [VatarB-scenario.txt](../../analysis/work/muse-levels/worlds/VatarB-scenario.txt): индексы `#n` — позиция в исходном `OBJECTATTRIBS` с нуля, не runtime ID.
+Источник: `Sbz1/Worlds/VatarB.XW` (поле `Source` выгрузки). Данные ниже — по `VatarB.json` и `VatarB-scenario.txt`: индексы `#n` — позиция в исходном `OBJECTATTRIBS` с нуля, не runtime ID.
 
 ## Роль карты
 
 - Подтверждено данными: `WORLDSPAWN` (#0): `NAME="Vatar"`, `PLAYERS="1"`, `AUTHOR="Tarzan - apornas konung"`, `RESOURCES="Vatar.xrs"`, `BSPMODELINDEX="0"`. Файл называется `VatarB.XW`, а внутреннее имя мира — `Vatar`.
-- Связь с кампанией: в копии [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) есть только `*map Vatar` (испытание `l_m14`, миссия на `ArkMoor`), записей `*map VatarB` нет. Это подтверждает только отсутствие назначения в этом реестре.
+- Связь с кампанией: в копии `Campaign.xrg` есть только `*map Vatar` (испытание `l_m14`, миссия на `ArkMoor`), записей `*map VatarB` нет. Это подтверждает только отсутствие назначения в этом реестре.
 - Роль — вывод, не подтверждена: вероятнее всего тестово-смотровая сцена (проверка модели/анимации `Vatar`, огня/дыма, воды и камеры), а не миссия кампании. Признаки: один старт игрока, одна точка интермиссии, один узел камеры без пути, два `animmodel` (включая `testpose`), оружие как статичная модель, ноль триггеров/выходов/NPC/предметов/дверей.
 - Старты/выходы/цели (данные): старт — #2 `INFO_PLAYER_START` в `0,-458,-152`, `ANGLES 0,0,270`. Выходов (`trigger_teleport`, порталов, `func_userportal`), целей, брифинга и табло в выгрузке нет. Конечная точка обзора — #170 `INFO_INTERMISSION`.
 - `SERVERFLAGS`/`SPAWNTYPE`/сложность (данные): ни у одного retained-объекта ключа `SERVERFLAGS` нет, значит фильтрация по маске режима не применяется и всё создаётся во всех режимах (см. [level-objects.md](../../analysis/formats/level-objects.md)). Ключей сложности, `game_settings` и объекта `__GAMECONTROL__` на карте нет; правила кампании — см. [game.md](../../analysis/gameplay/game.md).
@@ -46,7 +46,7 @@
 
 Цепочек «условие → триггер/реле → получатели → изменение мира» нет: нет ни источников событий, ни адресатов, кроме пассивного имени `cam00`, на которое никто не ссылается. Необнаруженных адресатов, циклов и разорванных цепей тоже нет — рвать нечего. Отдельно: `#169 cam00` без входящих — это не «разорванная цепь», а одиночный узел камеры в границах разбора.
 
-Не участвуют (отсутствуют в retained-наборе): `messagepipe/relay`, `TIMEDMESSAGE`, NPC и `ON_*/SCRIPT_*`/`AI_IMPULSE`, дверные `dynamic/mergedsolid`, `emitter`, порталы/выходы, `item/character`. Файл [TplVatar.xrg](../../analysis/work/muse-levels/registry/TplVatar.xrg) в реестре описывает снаряды/взрывы ватара (`VatarNormalRelease`, `VatarBombRelease`), но к объектам этой карты не относится.
+Не участвуют (отсутствуют в retained-наборе): `messagepipe/relay`, `TIMEDMESSAGE`, NPC и `ON_*/SCRIPT_*`/`AI_IMPULSE`, дверные `dynamic/mergedsolid`, `emitter`, порталы/выходы, `item/character`. Файл `TplVatar.xrg` в реестре описывает снаряды/взрывы ватара (`VatarNormalRelease`, `VatarBombRelease`), но к объектам этой карты не относится.
 
 ## Проблемы оригинала и расхождения ремейка
 

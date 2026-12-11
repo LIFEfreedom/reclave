@@ -217,11 +217,11 @@ engineer/druid/wolfrider/assassin/bombardier/lich). Общий код волн
 
 - Шаблоны: `Tpl_AICharacters.xrg → Ai_Skeleton[_L0–L8][_Summon]`
   (строки ~4703–5110); `TplCharacters.xrg → template_char`; копии:
-  [registry](../../analysis/work/muse-units/registry/).
+  `registry`.
 - Оружие: `RpgWeapons.xrg` (урон см. таблицу), посох рока
   (~строка 2324, `summon` 2370); стрелы `RpgAmmo.xrg →
   template_arrow_fire`.
-- Расстановки: [skeleton.json](../../analysis/work/muse-units/worlds/skeleton.json)
+- Расстановки: `skeleton.json`
   (10 миров); слияние: `census-managed-current.json → Templates`
   (11 шаблонов) и `Worlds[].Ai`.
 - Механика (готово, здесь не перепроверялось):

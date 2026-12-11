@@ -214,13 +214,13 @@ Survive 13, Hold 16, Patrol 5. Berserker — 5 (`Accrer`, `ArchWayStop1/2`,
 - Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Archer/L0–L3` (~274–463);
   `TplChallenge.xrg` → `template_sniper`, `Ch_Sniper1–6`,
   `Ch_Huntress_1/1b`; `TplCharacters.xrg` → `template_char`,
-  `template_archer`, `player_archer*`. Копии: [work](../../analysis/work/)
+  `template_archer`, `player_archer*`. Копии: `work`
   `muse-units/registry/`.
 - Оружие: `RpgWeapons.xrg` → `weapon_crossbow_light/dwarven/heavy/`
   `repeating/special`, `weapon_bow_long/burst`, `template_weapon_dagger`
   + три кинжала; `RpgAmmo.xrg` → болты `0x110–112`, стрелы `0x120–124`.
-- Расстановки: [archer.json](../../analysis/work/muse-units/worlds/archer.json)
-  (34 инстанса, 6 миров); слияние: [ai](../../analysis/work/ai/)
+- Расстановки: `archer.json`
+  (34 инстанса, 6 миров); слияние: `ai`
   `census-managed-current.json` → `Templates`, `Worlds[].Ai`.
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, выбор оружия, лук),
   `ai-behaviours.md` (Survive/Hold/Patrol/Engage, импульсы),

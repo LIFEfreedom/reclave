@@ -2,7 +2,7 @@
 
 Источник: `Sbz1/Worlds/Mansion_of_Dreams_I.XW` (выгрузка: `Mansion_of_Dreams_I.json`, всего 628, после исключений 435). Worldspawn #0: `NAME "Mansion of Dreams"`, `AUTHOR Gish`, `PLAYERS 1`, `RESOURCES Mansion_of_Dreams_I.xrs`. Индексы ниже — ORIGINAL OBJECTATTRIBS с нуля, не runtime ID.
 
-Роль: **миссия тёмной кампании** (подтверждено). Запись [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) `*d_m4`: `*location Mansion`, `*type mission`, `*map Mansion_of_Dreams_I`, награда `challenge:d_m5,character:wolfrider,gold:250`, особая награда `challenge:d_c1_1`. Музыка `dark_02_a/b`.
+Роль: **миссия тёмной кампании** (подтверждено). Запись `Campaign.xrg` `*d_m4`: `*location Mansion`, `*type mission`, `*map Mansion_of_Dreams_I`, награда `challenge:d_m5,character:wolfrider,gold:250`, особая награда `challenge:d_c1_1`. Музыка `dark_02_a/b`.
 
 Старт/выход/цели. Старт #363 `INFO_PLAYER_START` (0,−732,−296), курс 270. Отдельного объекта выхода нет: победу даёт #510 → #513 `endep1` записью `4;0x128;$game;1` (см. [game.md](../../analysis/gameplay/game.md)). Текст брифинга внешний к разбору; цели по данным: дойти до финала, по пути — гоблин/дом, волшебник/спиральный ключ, секрет Толвфорса.
 

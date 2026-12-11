@@ -1,10 +1,10 @@
 # Weapontypes
 
-**Источник:** `Sbz1/Worlds/Weapontypes.XW` (13 корневых объектов OBJECTATTRIBS, индексы 0–12; индекс — позиция в ORIGINAL OBJECTATTRIBS, не runtime ID). Первичная выгрузка: [Weapontypes.json](../../analysis/work/muse-levels/worlds/Weapontypes.json).
+**Источник:** `Sbz1/Worlds/Weapontypes.XW` (13 корневых объектов OBJECTATTRIBS, индексы 0–12; индекс — позиция в ORIGINAL OBJECTATTRIBS, не runtime ID). Первичная выгрузка: `Weapontypes.json`.
 
 ## Роль карты
 
-- **Данные:** в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) нет записи `*map Weapontypes` (проверен полный список `*map`: ролики csl/cs01–csd08, миссии света/тьмы, tolvfors, highvalley, lexe, forbiddenatgard, naglagard, hagastrom). Карта не назначена в этом реестре; само по себе это доказывает только отсутствие назначения.
+- **Данные:** в `Campaign.xrg` нет записи `*map Weapontypes` (проверен полный список `*map`: ролики csl/cs01–csd08, миссии света/тьмы, tolvfors, highvalley, lexe, forbiddenatgard, naglagard, hagastrom). Карта не назначена в этом реестре; само по себе это доказывает только отсутствие назначения.
 - **Вывод (вероятная роль):** тестовая/витринная карта оружия, не миссия кампании. Признаки: 7 подборов оружия по одному из каждого семейства, один старт игрока, камера заставки на автозапуске, ни одного явного триггера, дверей, NPC, выходов или целей.
 - **Точки старта/выходы/цели (данные):** один `INFO_PLAYER_START` (#1); выходов (`game_trigger_exit`, порталов, телепортов) и целей нет.
 - **Режим/сложность (данные):** ни один объект карты не несет `SERVERFLAGS` — по [level-objects.md](../../analysis/formats/level-objects.md) пустое значение означает маску `0xFF`, все объекты создаются при любой сложности; `SPAWNTYPE`/`DIFFICULTY`-гейтинга на карте нет.
@@ -36,7 +36,7 @@
 
 ### #1 `INFO_PLAYER_START` → `info_player_start`
 
-`ORIGIN="384,0,32"`, `ANGLES="0,0,180"`. Безымянный, без `TEAM` (сырые ключи; `TEAM` есть только у шаблонов `info_start_*` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg), здесь не применены). Появление — слот 90 (`GC:0x10053520`): случайный старт, z + 1 ([game.md](../../analysis/gameplay/game.md)).
+`ORIGIN="384,0,32"`, `ANGLES="0,0,180"`. Безымянный, без `TEAM` (сырые ключи; `TEAM` есть только у шаблонов `info_start_*` в `Templates.xrg`, здесь не применены). Появление — слот 90 (`GC:0x10053520`): случайный старт, z + 1 ([game.md](../../analysis/gameplay/game.md)).
 
 ### #3 `ENGINE_PATH` → `engine_path`, `TARGETNAME="intermission"`
 
@@ -52,11 +52,11 @@
 
 ### #5 `SKY_INDOOR` → `worldsky`
 
-`ORIGIN="276.5,128,128"`. Шаблон `*sky_indoor` ([Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg)): `*classname worldsky`, `*fog_disable`, `*sky_indoor`, `*sky_name Sky_Default` — закрытое помещение без тумана глубины.
+`ORIGIN="276.5,128,128"`. Шаблон `*sky_indoor` (`Templates.xrg`): `*classname worldsky`, `*fog_disable`, `*sky_indoor`, `*sky_name Sky_Default` — закрытое помещение без тумана глубины.
 
 ### #6–#12 `PICKUP` → `item` (все безымянные)
 
-Сырые ключи каждого: только `CLASSNAME`, `RPGOBJECT`, `ORIGIN`. Наследуемое из шаблона `*pickup` (проверено в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg)): `*classname item`, `*physprim0 box, 8, 8, 8,0,0,9, offset, trigger+pickup, 0` (зона касания), `*flags rotate+nofall` (вращается, не падает).
+Сырые ключи каждого: только `CLASSNAME`, `RPGOBJECT`, `ORIGIN`. Наследуемое из шаблона `*pickup` (проверено в `Templates.xrg`): `*classname item`, `*physprim0 box, 8, 8, 8,0,0,9, offset, trigger+pickup, 0` (зона касания), `*flags rotate+nofall` (вращается, не падает).
 
 | Индекс | `RPGOBJECT` | `ORIGIN` |
 |---|---|---|
@@ -93,4 +93,4 @@
 
 ## Источники
 
-Первичные: [Weapontypes.json](../../analysis/work/muse-levels/worlds/Weapontypes.json), оригинальные [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) (`*sky_indoor`, `*pickup`, `info_start_*`) и [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (список `*map`); семантика — [objects.md](../../analysis/gameplay/objects.md), [game.md](../../analysis/gameplay/game.md), [world.md](../../analysis/gameplay/world.md), [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md); ремейк — [Items.cs](../../src/Reclave.Game.Server/Items.cs), [GameObject.cs](../../src/Reclave.Game.Server/GameObject.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs).
+Первичные: `Weapontypes.json`, оригинальные `Templates.xrg` (`*sky_indoor`, `*pickup`, `info_start_*`) и `Campaign.xrg` (список `*map`); семантика — [objects.md](../../analysis/gameplay/objects.md), [game.md](../../analysis/gameplay/game.md), [world.md](../../analysis/gameplay/world.md), [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md); ремейк — [Items.cs](../../src/Reclave.Game.Server/Items.cs), [GameObject.cs](../../src/Reclave.Game.Server/GameObject.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs).

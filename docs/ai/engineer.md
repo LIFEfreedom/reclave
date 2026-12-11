@@ -207,13 +207,13 @@ Berserker 7, Passive 1 (`hunted1_ch`), явный Normal 1,
   (строки ~1023–1248 копии); `TplCharacters.xrg` →
   `template_engineer`, `template_char`, `player_engineer*`;
   `TplChallenge.xrg` → `Ch_Engineer_L3`. Копии:
-  [registry](../../analysis/work/muse-units/registry/).
+  `registry`.
 - Оружие: `RpgWeapons.xrg` → молоты, кинжалы,
   `crossbow_dwarven/heavy`, `bomb_4/normal/elm5gob`,
   `firebottle_6`; `RpgAmmo.xrg` → болты `0x110–112`.
-- Расстановки: [engineer.json](../../analysis/work/muse-units/worlds/engineer.json)
+- Расстановки: `engineer.json`
   (48 инстансов, 9 миров); слияние:
-  [census](../../analysis/work/ai/census-managed-current.json)
+  `census`
   → `Templates`, `Worlds[].Ai`.
 - Механика: [nightcrawler](../../docs/ai/nightcrawler.md) (ядро),
   [archer](../../docs/ai/archer.md) (дальний бой/патроны),
@@ -251,4 +251,4 @@ Berserker 7, Passive 1 (`hunted1_ch`), явный Normal 1,
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

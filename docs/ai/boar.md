@@ -188,12 +188,12 @@ player- и Challenge-вариантов нет: поиск `(?i)boar` по вс�
 - Шаблоны: `Tpl_AICharacters.xrg:3041–3086` → `template_boar`,
   `Ai_Boar`, `Ai_Boar_L0–L3`; родитель `TplCharacters.xrg:1–73` →
   `template_char`. Локальные копии:
-  [registry](../../analysis/work/muse-units/registry/).
+  `registry`.
 - Оружие: `RpgWeapons.xrg:2913–2939` → `template_unarmed`
   (дальность 256, `melee_attack0 animlist:51`).
-- Слияние: [census](../../analysis/work/ai/census-managed-current.json)
+- Слияние: `census`
   → `Templates` (все `Character`/`Survive`); размещения:
-  [boar.json](../../analysis/work/muse-units/worlds/boar.json) (`[]`).
+  `boar.json` (`[]`).
 - Механика: [nightcrawler](nightcrawler.md) (ядро, токены, Survive/
   Engage, Unarmed), [ai.md](../../analysis/gameplay/ai.md) (таблица
   дефолтов, выбор оружия), [ai-behaviours](../../analysis/gameplay/ai-behaviours.md)

@@ -353,9 +353,9 @@ wait/standfast/flank` нет — default 10; `ai_tauntchance` — default 20. П
   `projectile_dragonbreathflame`/`projectile_dragonball`/`projectile_ballista*`; маги
   `TplChallenge.xrg` → `Ai_DragonWizard_L0..4`; кампания `Campaign.xrg` → `d_m5 The_Guardian`;
   диалог `Dialogues\Dlg_Dragon.xrg` (Steam); мир `Worlds\The_Guardian.XW` (Steam).
-- Первичные объекты: [dragon.json](../../analysis/work/muse-units/worlds/dragon.json) (объект 478, триггеры
+- Первичные объекты: `dragon.json` (объект 478, триггеры
   161–165/229/493, пути 166–168/479–492, эмиттеры 697–703); census:
-  [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (мир `The_Guardian.XW`, единственная запись
+  `census-managed-current.json` (мир `The_Guardian.XW`, единственная запись
   `CoreType/Behaviour DRAGON`, 8× `wiz*`).
 - Карта механик: [ai.md](../../analysis/gameplay/ai.md) (ядро/слоты/восприятие/оружие/боссы),
   [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульсы, сценарный блок, данные уровней),

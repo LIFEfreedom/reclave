@@ -1,12 +1,12 @@
 # Tolvfors
 
-Источник: `Sbz1/Worlds/Tolvfors.XW` (выгрузка [Tolvfors.json](../../analysis/work/muse-levels/worlds/Tolvfors.json), компактный вид [Tolvfors-scenario.txt](../../analysis/work/muse-levels/worlds/Tolvfors-scenario.txt)).
+Источник: `Sbz1/Worlds/Tolvfors.XW` (выгрузка `Tolvfors.json`, компактный вид `Tolvfors-scenario.txt`).
 
 ## Роль карты
 
-Подтверждено: Survival-арена тёмной кампании. В [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) три испытания с `*map tolvfors`, `*location Tolvfors`, `*type Survival` (строки 957–1002). Точка `*Tolvfors` в `*locations` (строка 123) — `GUI_Ic2_Challenge`, позиция 471,376. Это не миссия с целями на карте, не ролик и не тест: сценарий волн задан кодом кампании, а не объектами карты.
+Подтверждено: Survival-арена тёмной кампании. В `Campaign.xrg` три испытания с `*map tolvfors`, `*location Tolvfors`, `*type Survival` (строки 957–1002). Точка `*Tolvfors` в `*locations` (строка 123) — `GUI_Ic2_Challenge`, позиция 471,376. Это не миссия с целями на карте, не ролик и не тест: сценарий волн задан кодом кампании, а не объектами карты.
 
-Связанные записи [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg):
+Связанные записи `Campaign.xrg`:
 
 - `d_c1_1` — открывается особой наградой `specialaward_0` испытания `d_m4` (`Mansion_of_Dreams_I`, строка 819). Награда: `challenge:d_c1_2,gold:100`.
 - `d_c1_2` — награда `challenge:d_c1_3,gold:200`.
@@ -34,7 +34,7 @@
 
 ## Каталог trigger\*
 
-Все шесть — `CLASSNAME=TRIGGER_EXT`, `TemplateChain=[TRIGGER_EXT]` (имя совпадает с классом, шаблона в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) нет — проверено поиском). Общие свойства (данные + класс `CWObject_Trigger_Ext`, [objects.md](../../analysis/gameplay/objects.md)):
+Все шесть — `CLASSNAME=TRIGGER_EXT`, `TemplateChain=[TRIGGER_EXT]` (имя совпадает с классом, шаблона в `Templates.xrg` нет — проверено поиском). Общие свойства (данные + класс `CWObject_Trigger_Ext`, [objects.md](../../analysis/gameplay/objects.md)):
 
 - Безымянные: ключа `TARGETNAME` нет ни у одного.
 - Условие: касание любым персонажем (игрок или ИИ). `INTERSECTIONFLAGS` не задан → умолчание класса `CHARACTER`; `INTERSECTOBJECTS` нет → фильтр по именам отсутствует; флага `USE` нет → ветка использования не проверяется, только касание.
@@ -79,7 +79,7 @@
 - Исходная строка: `MESSAGE_INSTANT0 = 0x110;door_3;1;`.
 - Адресат: #33. Результат: `Play` последовательности 0. Пара по разные стороны двери #33.
 
-Точечное подтверждение класса: функции `CWObject_Trigger_Ext` на месте — `v10 OnEvalKey GC:0x1006D2F0`, `v19 OnMessage GC:0x1006CC10`, `v1D Fire GC:0x1006C8D0`, `v1B OnRefresh GC:0x1006C750` ([GameClasses.dll.funcs.tsv](../../analysis/work/ida/GameClasses.dll.funcs.tsv)).
+Точечное подтверждение класса: функции `CWObject_Trigger_Ext` на месте — `v10 OnEvalKey GC:0x1006D2F0`, `v19 OnMessage GC:0x1006CC10`, `v1D Fire GC:0x1006C8D0`, `v1B OnRefresh GC:0x1006C750` (`GameClasses.dll.funcs.tsv`).
 
 ## Двери engine\_path
 
@@ -114,7 +114,7 @@
 ## Старты и обзор
 
 - #115 `INFO_PLAYER_START`, `ORIGIN=448,-440,-64`, `ANGLES=0,0,180`. Ключа `TEAM` нет (умолчание класса).
-- #116–#123 `INFO_START_LIGHT` → `info_player_start`, `team 0` (шаблон `*info_start_light` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg)): (-304,-440,16), (-304,80,-128), (-288,-824,-128), (384,64,-64), (400,-696,-64), (-304,-544,-128), (40,-200,-128), (60,-816,-52).
+- #116–#123 `INFO_START_LIGHT` → `info_player_start`, `team 0` (шаблон `*info_start_light` в `Templates.xrg`): (-304,-440,16), (-304,80,-128), (-288,-824,-128), (384,64,-64), (400,-696,-64), (-304,-544,-128), (40,-200,-128), (60,-816,-52).
 - #74 `INFO_INTERMISSION`, `ORIGIN=512,-48,0` — точка зрителя/обзора; герой появляется на `info_player_start` (z+1), зритель — здесь ([game.md](../../analysis/gameplay/game.md)).
 - Точек с `TEAM 1` на карте нет — все старты team 0 либо без ключа.
 
@@ -129,7 +129,7 @@
 
 ## Survival-волны (динамика, не trigger\*)
 
-Источник: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) строки 957–1002; машинная сводка [Tolvfors-survival.json](../../analysis/work/muse-levels/worlds/Tolvfors-survival.json) сверена с первичными строками `*survival_enemies` — состав совпадает. Волна = группа через запятую, `+` = несколько противников в одной волне. Шаблоны вида `Ai_Boarrider_L0` существуют в [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg) (точечно: `*Ai_Boarrider_L0` → `Ai_Boarrider`, `*Ai_Huntress_L2`).
+Источник: `Campaign.xrg` строки 957–1002; машинная сводка `Tolvfors-survival.json` сверена с первичными строками `*survival_enemies` — состав совпадает. Волна = группа через запятую, `+` = несколько противников в одной волне. Шаблоны вида `Ai_Boarrider_L0` существуют в `Tpl_AICharacters.xrg` (точечно: `*Ai_Boarrider_L0` → `Ai_Boarrider`, `*Ai_Huntress_L2`).
 
 ### d_c1_1 (5 волн)
 

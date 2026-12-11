@@ -94,9 +94,9 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Assassin`, `Ai_Assassin_L0–L3`; `TplCharacters.xrg` → `template_assassin`, `template_char`, `player_assassin[A1–A3]`. Копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Assassin`, `Ai_Assassin_L0–L3`; `TplCharacters.xrg` → `template_assassin`, `template_char`, `player_assassin[A1–A3]`. Копии: `registry`.
 - Оружие/патроны: `RpgWeapons.xrg` → `weapon_crossbow_dwarven/heavy/magic`, `weapon_bow_long/sniper`, `weapon_dagger_short/long/curved`, `template_weapon_bow/crossbow/dagger/melee/sword`; `RpgAmmo.xrg` → `template_bolt_normal`, `template_arrow_sniper/burst/fire`, `item_*_60/120`.
-- Расстановки: [assassin.json](../../analysis/work/muse-units/worlds/assassin.json) (4 мира, 33 инстанса); слияние ключей: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json).
+- Расстановки: `assassin.json` (4 мира, 33 инстанса); слияние ключей: `census-managed-current.json`.
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, точность, выбор оружия, команды), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Survive/Hold/Patrol/Engage, личности, импульсы), [rpg.md](../../analysis/gameplay/rpg.md) (лук/арбалет, расход, ближний бой), [character.md](../../analysis/gameplay/character.md) (появление/смерть), [sounds.md](../../analysis/gameplay/sounds.md) (реплики 60–66); рельсы дракона — `dragon.md` (неприменимо, у ассасина нет особых ядер).
 - Функции: `GC:0x100A2C40` команды, `GC:0x10093140` рейтинг ближнего, `GC:0x10096870` баллистика, `GC:0x10090B80` точность, `GC:0x100922D0` смена оружия, `GC:0x100AD750` импульсы, `GC:0x101462A0` появление, `GC:0x1014FC80` смерть, `GC:0x100D3390` урон, `GW:0x100B68E0` создание. Слияние блоков: `MSystem:0x100A9230`.
 - Оригинал (не копировать): `Sbz1/Models/Players/assassin/`, `Sbz1/Anim/Anim_Assassin.xrg`, `Sbz1/Dialogues/Dlg_Assassin.xrg`.
@@ -118,4 +118,4 @@
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

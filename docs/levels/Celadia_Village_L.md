@@ -2,8 +2,8 @@
 
 ## Источник и роль карты
 
-- Источник: `Sbz1/Worlds/Celadia_Village_L.XW` (WORLDSPAWN #0: NAME `Celadia Village`, RESOURCES `Celadia_Village_L.xrs`, BSP 0). Выгрузка: [Celadia_Village_L.json](../../analysis/work/muse-levels/worlds/Celadia_Village_L.json), компактный вид: [Celadia_Village_L-scenario.txt](../../analysis/work/muse-levels/worlds/Celadia_Village_L-scenario.txt). Индексы ниже — ORIGINAL OBJECTATTRIBS с нуля.
-- Роль — **миссия кампании** (подтверждено): запись `l_m3` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): `location Celadia`, `type mission`, состав `paladin+archer+druid+boarrider+engineer+wizard+9320+golem`, `map Celadia_Village_L`, награда `challenge:l_m4,gold:150`.
+- Источник: `Sbz1/Worlds/Celadia_Village_L.XW` (WORLDSPAWN #0: NAME `Celadia Village`, RESOURCES `Celadia_Village_L.xrs`, BSP 0). Выгрузка: `Celadia_Village_L.json`, компактный вид: `Celadia_Village_L-scenario.txt`. Индексы ниже — ORIGINAL OBJECTATTRIBS с нуля.
+- Роль — **миссия кампании** (подтверждено): запись `l_m3` в `Campaign.xrg`: `location Celadia`, `type mission`, состав `paladin+archer+druid+boarrider+engineer+wizard+9320+golem`, `map Celadia_Village_L`, награда `challenge:l_m4,gold:150`.
 - Старт: один #31 `INFO_PLAYER_START` (680,576,24; углы 0,0,90). Телепортов-выходов и `trigger_changeworld` на карте нет.
 - Победа (подтверждено данными): #458 `enderep` в конце таймлайна шлёт `0x128;$game;1;` — победа миссии.
 - Поражения (подтверждено): смерть Маркуса — #278 `AI_EVENT_ON_DIE = 0x128;$game;0;§Lgame_camp_marcusdead` (P0≠1 — провал); побег — #84 `FLEEZONE` у старта (692,672,-64; BSP 1): 6 секунд внутри — провал от движка.
@@ -204,7 +204,7 @@
 | 436 | AI_WOLFRIDER_L1 | BG_emit_ch2 | включает следование |
 | 438 | AI_WOLFRIDER_L1 | BG_emit_ch | смерть = путь |
 
-Детали (данные): все, кроме #278 и #444, стартуют WaitSpawn. Маркус #278: шаблон [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg) `Ai_Special_Marcus` (Merchant Marcus, team 0, HP 110, NonPushable, alwaysaggressive), Hold + пауза (AI_IMPULSE0 2). Активен с начала также #444 (без WaitSpawn, без паузы) на кольце #445 `orcpat` (AutoStart+Loop); при ранении/обнаружении уничтожает свой путь (`0x30;orcpat;0;`) и срывается в бой. Пауза AI_IMPULSE0 2 — у #278,#290,#294,#301,#378,#388,#413; присед 22 в ключах — у #294,#436,#438. Спящие пары (spawn+поза elm_5:10, wake elm_5:11): #301, #391, #413. ON_DIE→пути: #301→Mack_H1_ep, #312→mfixer, #324/#326/#329/#340→Mack_WT_ep;2 (счётчик), #388→smslgb_ep, #391→zzsp_wi, #436→включить Mackendfol, #438→MLP_ep, #459→Mack_end. ON_INJURED→пробуждение: #294→H1_chair_ep2, #301→H1_sleep_ep2, #388→smed_end, #391/#413→свои EP2.
+Детали (данные): все, кроме #278 и #444, стартуют WaitSpawn. Маркус #278: шаблон `Tpl_AICharacters.xrg` `Ai_Special_Marcus` (Merchant Marcus, team 0, HP 110, NonPushable, alwaysaggressive), Hold + пауза (AI_IMPULSE0 2). Активен с начала также #444 (без WaitSpawn, без паузы) на кольце #445 `orcpat` (AutoStart+Loop); при ранении/обнаружении уничтожает свой путь (`0x30;orcpat;0;`) и срывается в бой. Пауза AI_IMPULSE0 2 — у #278,#290,#294,#301,#378,#388,#413; присед 22 в ключах — у #294,#436,#438. Спящие пары (spawn+поза elm_5:10, wake elm_5:11): #301, #391, #413. ON_DIE→пути: #301→Mack_H1_ep, #312→mfixer, #324/#326/#329/#340→Mack_WT_ep;2 (счётчик), #388→smslgb_ep, #391→zzsp_wi, #436→включить Mackendfol, #438→MLP_ep, #459→Mack_end. ON_INJURED→пробуждение: #294→H1_chair_ep2, #301→H1_sleep_ep2, #388→smed_end, #391/#413→свои EP2.
 
 ### Модели и предметы
 
@@ -246,7 +246,7 @@
 
 ## Ссылки
 
-- Выгрузка и сценарий: [Celadia_Village_L.json](../../analysis/work/muse-levels/worlds/Celadia_Village_L.json), [Celadia_Village_L-scenario.txt](../../analysis/work/muse-levels/worlds/Celadia_Village_L-scenario.txt)
-- Кампания и шаблоны: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (l_m3), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg) (Ai_Special_Marcus)
+- Выгрузка и сценарий: `Celadia_Village_L.json`, `Celadia_Village_L-scenario.txt`
+- Кампания и шаблоны: `Campaign.xrg` (l_m3), `Tpl_AICharacters.xrg` (Ai_Special_Marcus)
 - Механики: [objects.md](../../analysis/gameplay/objects.md), [game.md](../../analysis/gameplay/game.md), [character.md](../../analysis/gameplay/character.md), [world.md](../../analysis/gameplay/world.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [level-objects.md](../../analysis/formats/level-objects.md)
 - Ремейк: [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [Models.cs](../../src/Reclave.Game.Server/Models.cs), [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs), [GameServerClasses.cs](../../src/Reclave.Game.Server/GameServerClasses.cs), [GameMessages.cs](../../src/Reclave.Game/GameMessages.cs)

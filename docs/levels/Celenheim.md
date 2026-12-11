@@ -2,8 +2,8 @@
 
 ## Карта и роль
 
-- Источник: `Sbz1/Worlds/Celenheim.XW`, имя мира `Celenheim Castle`, автор `Gish`, `PLAYERS 1`, ресурсы `Celenheim.xrs` (данные: [Celenheim.json](../../analysis/work/muse-levels/worlds/Celenheim.json), компакт: [Celenheim-scenario.txt](../../analysis/work/muse-levels/worlds/Celenheim-scenario.txt)). Индексы ниже — ObjectIndex в ORIGINAL OBJECTATTRIBS с нуля.
-- Роль — **миссия тёмной кампании** (подтверждено): запись `d_m13` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): `location Celenheim`, `type mission`, `map Celenheim`, музыка `light_01_a/b`, победа ведёт в ролики `d_sb5,d_endcredits`, награда `character:stonegnome,special:quittomenu`. Записи `l_cs01/l_cs02` с `location Celenheim` — ролики на картах `csl01/csl02`, не этот `.xw`.
+- Источник: `Sbz1/Worlds/Celenheim.XW`, имя мира `Celenheim Castle`, автор `Gish`, `PLAYERS 1`, ресурсы `Celenheim.xrs` (данные: `Celenheim.json`, компакт: `Celenheim-scenario.txt`). Индексы ниже — ObjectIndex в ORIGINAL OBJECTATTRIBS с нуля.
+- Роль — **миссия тёмной кампании** (подтверждено): запись `d_m13` в `Campaign.xrg`: `location Celenheim`, `type mission`, `map Celenheim`, музыка `light_01_a/b`, победа ведёт в ролики `d_sb5,d_endcredits`, награда `character:stonegnome,special:quittomenu`. Записи `l_cs01/l_cs02` с `location Celenheim` — ролики на картах `csl01/csl02`, не этот `.xw`.
 - Старт: один [INFO_PLAYER_START](../../analysis/gameplay/game.md) #34 в `(-480,-416,-664)`, углы `0,0,90`. Выходов-порталов миссии и `trigger_changeworld` нет; победа — `0x128;$game;1` в конце EndCut-линейки (#331), поражение — смерть (чекпоинтов нет) или 6 с в `fleezone` (побег, результат 3). Правила — [game.md](../../analysis/gameplay/game.md).
 - `SERVERFLAGS`: ни у одного объекта ключа нет (проверено по JSON) — gating по сложности отсутствует, всё появляется на любой сложности. `DIFFICULTY` на ИИ не влияет ([ai.md](../../analysis/gameplay/ai.md)).
 - Цели (вывод из цепочек): зачистить замок, взять ржавый ключ у `ass_end_ch`, открыть ворота 05, пережить призыв Шестерых и речь Айлиндель, ранить её (замена на боевого клона), открыть финал рычагом и убить клона.
@@ -11,7 +11,7 @@
 ## Перепись
 
 - Всего 346 объектов, удержано 284; исключены из выгрузки 62 корневых `light` (свет не входит в разбор; факелы-модели `LIGHT_STANDBOWL*` вне сценария). Классы удержания: `worldspawn` 1, `worldsky` 1, `trigger_ext` 33, `engine_path` 124, `model` 66, `func_userportal` 5, `fleezone` 3, `info_player_start` 1, `mergedsolid` 3, `dynamic` 8, `item` 11, `character` 17, `static` 4, `teleportcontroller` 1, `emitter` 1, `sound` 3, `rpg` 2.
-- Явных `trigger*`: **33**, все — `TRIGGER_EXT` напрямую (TemplateChain `TRIGGER_EXT`, наследования нет; в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) шаблона триггера нет). Других семейств (`trigger`, `trigger_message/destroy/damage/teleport`, чекпоинты) и реле (`messagepipe/messagebranch/system/objanim`) на карте нет. `TARGETNAME` есть у 6 из 33 (#60, #234, #313, #316, #322, #344), остальные безымянны.
+- Явных `trigger*`: **33**, все — `TRIGGER_EXT` напрямую (TemplateChain `TRIGGER_EXT`, наследования нет; в `Templates.xrg` шаблона триггера нет). Других семейств (`trigger`, `trigger_message/destroy/damage/teleport`, чекпоинты) и реле (`messagepipe/messagebranch/system/objanim`) на карте нет. `TARGETNAME` есть у 6 из 33 (#60, #234, #313, #316, #322, #344), остальные безымянны.
 - Умолчания класса — из [objects.md](../../analysis/gameplay/objects.md): `INTERSECTIONFLAGS` по умолчанию `CHARACTER`, `DELAY` 0, `TRIGGERFLAGS` 0. Без `BSPMODELINDEX` триггеров нет; все объёмы — BSP (`BSPMODELINDEX` 1–106).
 
 ## Каталог триггеров
@@ -91,7 +91,7 @@
 | #210 | Player, PARENT master, DELAY 1, BSP 46 | `0x110;fire_em;1;` | Выстрел бомбой, кд 1 с |
 
 - #204 (284,-384,-156.5). #165: `0;0x1008;$activator;0;` (заморозка игрока, AI_SCRIPTONLY), `2;…ass_enter_ep`, `3;…Soundep1`, `JUMP 5,queen_cut_ep2`. #224: `12.3;0x12a;$game;700;` (затемнение), `13;…run_fight_ep`, `13;0x1009;$activator;0;` (релиз), `13;0x12a;$game;-250;` (проявление).
-- #210 (342.5,-256,-74): `PARENT master` — удалится вместе с #217 при зачистке; эмиттер #211 `SPAWN bomb_celenheim`, `VELOCITY 30` (шаблон снаряда — [TplProjectiles.xrg](../../analysis/work/muse-levels/registry/TplProjectiles.xrg)).
+- #210 (342.5,-256,-74): `PARENT master` — удалится вместе с #217 при зачистке; эмиттер #211 `SPAWN bomb_celenheim`, `VELOCITY 30` (шаблон снаряда — `TplProjectiles.xrg`).
 
 ### Скрипящие двери (6 шт, настройки одинаковые)
 
@@ -108,7 +108,7 @@
 
 ## Связанные объекты
 
-- Призыв (#186 `ass_enter_ep`, RD 35): 0–1.1 с — парные `spawn_eff/mag` и `0x100b` шести `assembly*` (WaitSpawn-волшебники, [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg): `Ai_Assembly_L0`, посох, 500 HP); 1.4–1.8 с — `prot_sphere`+`grow_ring`; 2.3–2.6 с — спавн `ayndirel`, `sphere_pars`, речь `Aylindelspeak` (реплики 139/141/143/149/150 диалога `Dlg_Aylindel`), пауза (`0x111 …;2`) и неуязвимость (`0x100d …;1`) всех семерых; 3.8 с `outer_ring`; 13 с `master` (Loop-пар).
+- Призыв (#186 `ass_enter_ep`, RD 35): 0–1.1 с — парные `spawn_eff/mag` и `0x100b` шести `assembly*` (WaitSpawn-волшебники, `Tpl_AICharacters.xrg`: `Ai_Assembly_L0`, посох, 500 HP); 1.4–1.8 с — `prot_sphere`+`grow_ring`; 2.3–2.6 с — спавн `ayndirel`, `sphere_pars`, речь `Aylindelspeak` (реплики 139/141/143/149/150 диалога `Dlg_Aylindel`), пауза (`0x111 …;2`) и неуязвимость (`0x100d …;1`) всех семерых; 3.8 с `outer_ring`; 13 с `master` (Loop-пар).
 - Поэтапный бой (#208 `run_fight_ep`, RD 50): старт импульсом 1 из #224. Паузы `0x1;;2..7` ждут смертей по порядку: телепорт `0x5001;teleporter;…;assemblyN` (цели — дети-контроллеры #168/#169/#174/#198/#203/#205 с парными `tel_eff/mag`), затем `0x111 …;0` (релиз) и `0x100d …;0` (снять неуязвимость). После шестой: `prot_sphere` импульс 2 (снять её паузу `0x1;;2`), `0x30;sphere_phys;0;`, релиз+уязвимость Айлиндель, 6.6 с — `newonw` (#232 гасит `sph_gone`, `masterJ/master/fire_em/outer_ring/grow_ring/sphere_pars/prot_sphere`). Причуда данных: у записи для `assembly2` P0=1, у остальных 0 — контроллер читает имя из строки, P0 не влияет (вывод).
 - Подмена королевы: #189 `ayndirel` (Hold, `AI_MAXDISTANCE 0`, `AI_ONSTART_IMMUNE`, HP 150 поверх шаблонных 350): `ON_INJURED0 0x100b;la_finaletr;0;`, `ON_INJURED1 0x110;ep;1;`. #304 `ep`: спавн `ayndirel2` (#314: Hold 128, Berserker, пауза+релиз, HP 150, `ON_DIE 0x110;EndCut_st;1;`), `QFX_ep` (#318–#320, третий через 3 с зовёт `QFX_ep2`), `0.2;0x30;ayndirel;0;` (удаление оригинала гасит повторные ON_INJURED).
 - Финал (#235 `lafinale_ep`): `lafinale_ch` (звуки камня/двери), `le_finaleup` (портал 5, `PORTALSTATE 0`), спавн `Qhealth_tr`, через 2 с `lafinale_st` (группа ступеней #237–#274 с `TIMEDSOUND lock_*`) и `Qhealth_fx1` (5 Loop-пар `#323–#327`). Реакция `func_userportal` на `0x110` по коду не установлена.
@@ -146,6 +146,6 @@
 
 ## Ссылки
 
-- Выгрузка: [Celenheim.json](../../analysis/work/muse-levels/worlds/Celenheim.json), [сценарий](../../analysis/work/muse-levels/worlds/Celenheim-scenario.txt); кампания/шаблоны: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg), [TplCharacters.xrg](../../analysis/work/muse-levels/registry/TplCharacters.xrg).
+- Выгрузка: `Celenheim.json`, сценарий; кампания/шаблоны: `Campaign.xrg`, `Tpl_AICharacters.xrg`, `TplCharacters.xrg`.
 - Семантика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [game.md](../../analysis/gameplay/game.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [character.md](../../analysis/gameplay/character.md), [rpg.md](../../analysis/gameplay/rpg.md), [physics.md](../../analysis/engine/physics.md).
 - Ремейк: [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Relays.cs](../../src/Reclave.Game.Server/Relays.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [Emitters.cs](../../src/Reclave.Game.Server/Emitters.cs).

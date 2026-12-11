@@ -5,7 +5,7 @@
 
 ## Роль карты
 
-**Ролик светлой кампании** (подтверждено данными). Запись `*l_cs02` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): `location Celenheim`, `type cutscene`, `map csl02`, `music_atmosphere theme_celenheim`, `hidefrommap 1`, `cutscene_spawncharacter 1`, `cutscene_length 65`, `cutscene_fadeoutduration 2`, `cutscene_cameratarget Cam01`. Сцена: королева Айнирел, Зейл, совет из шести и солдат — совещание в зале (вывод по составу и таймлайну).
+**Ролик светлой кампании** (подтверждено данными). Запись `*l_cs02` в `Campaign.xrg`: `location Celenheim`, `type cutscene`, `map csl02`, `music_atmosphere theme_celenheim`, `hidefrommap 1`, `cutscene_spawncharacter 1`, `cutscene_length 65`, `cutscene_fadeoutduration 2`, `cutscene_cameratarget Cam01`. Сцена: королева Айнирел, Зейл, совет из шести и солдат — совещание в зале (вывод по составу и таймлайну).
 
 - Старт: #56 `INFO_PLAYER_START` (`-32,-84,-492`, курс 180).
 - Выходы, `info_intermission`, `0x128`, чекпоинты, порталы, `fleezone`: отсутствуют в границах разбора. Завершение — движком по `cutscene_length` 65 с (данные + [game.md](../../analysis/gameplay/game.md)).
@@ -55,7 +55,7 @@
 
 ### #64 `SoldierPort` — телепорт и активация солдата
 
-`FLAGS GamePhysics`, `RESOURCEDATA 8`, `ORIGIN 600,-432,-196`, курс 315. Записи: `0;0x111;Soldier;15;1` (призрак вкл) → `0.05;0x5001;Soldier;16;SoldierPort` (телепорт в матрицу объекта `SoldierPort`, т.е. себя) → `0.1;0x111;Soldier;0;` (импульс 0 — снять `AI_ONSTART_PAUSE`) → `0.1;0x111;Soldier;15;0` (призрак выкл). P0 импульса 15 — число из строки (проверено: `GC:100AD750`, `case 15` шлёт `0x1039` с этим числом; см. [GameClasses.dll.c](../../analysis/ida/GameClasses.dll.c)). `TARGETNAME SoldierPort` одновременно имя пути и адреса телепорта. Назначение `GamePhysics`/`RESOURCEDATA 8` у таймера — не установлено (ресурс пути не читался).
+`FLAGS GamePhysics`, `RESOURCEDATA 8`, `ORIGIN 600,-432,-196`, курс 315. Записи: `0;0x111;Soldier;15;1` (призрак вкл) → `0.05;0x5001;Soldier;16;SoldierPort` (телепорт в матрицу объекта `SoldierPort`, т.е. себя) → `0.1;0x111;Soldier;0;` (импульс 0 — снять `AI_ONSTART_PAUSE`) → `0.1;0x111;Soldier;15;0` (призрак выкл). P0 импульса 15 — число из строки (проверено: `GC:100AD750`, `case 15` шлёт `0x1039` с этим числом; см. `GameClasses.dll.c`). `TARGETNAME SoldierPort` одновременно имя пути и адреса телепорта. Назначение `GamePhysics`/`RESOURCEDATA 8` у таймера — не установлено (ресурс пути не читался).
 
 ### #65 `Soldierfoley` — таймер звуков
 
@@ -75,7 +75,7 @@
 | #63 | Soldier | AI_PALADIN_L1_ACT | солдат |
 | #32,33,39–42 | безымянные | Knight/Huntress/Boar/Druid/Eng/Wiz | статисты |
 
-Шаблоны ([Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg)): диалоги `Dlg_Aylindel` / `Dlg_Zale` / `Dlg_Assembly`, команда 0, `_Act`-варианты без оружия. #57 `Ass04` дублирует `DIALOGUE Dlg_Assembly` поверх шаблонного (данные). Безымянные статисты (#32, #33, #39–42) входящих сообщений не имеют — живые декорации (данные). Входящих `AI_IMPULSE`/`ON_*`/`SCRIPT_*` ключей на карте нет; ИИ-импульсы 0/15 шлются только солдату.
+Шаблоны (`Tpl_AICharacters.xrg`): диалоги `Dlg_Aylindel` / `Dlg_Zale` / `Dlg_Assembly`, команда 0, `_Act`-варианты без оружия. #57 `Ass04` дублирует `DIALOGUE Dlg_Assembly` поверх шаблонного (данные). Безымянные статисты (#32, #33, #39–42) входящих сообщений не имеют — живые декорации (данные). Входящих `AI_IMPULSE`/`ON_*`/`SCRIPT_*` ключей на карте нет; ИИ-импульсы 0/15 шлются только солдату.
 
 ## Цепочки
 
@@ -102,4 +102,4 @@
 5. Камеры: эстафета `Cam01→Cam02→Cam04→Cam05→Cam06→Cam07→Cam09` без захода на `Cam03`.
 6. t=43–60: анимация и реплика 115 солдата, финал `Zale3`; ролик кончается на 65 с с затуханием 2 с.
 
-Первичный источник полей: [Csl02.json](../../analysis/work/muse-levels/worlds/Csl02.json); семантика кодов: [objects.md](../../analysis/gameplay/objects.md).
+Первичный источник полей: `Csl02.json`; семантика кодов: [objects.md](../../analysis/gameplay/objects.md).

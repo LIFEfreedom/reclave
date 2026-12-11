@@ -4,7 +4,7 @@
 
 - Источник: Sbz1/Worlds/Lexe.XW, OBJECTATTRIBS, ресурсы Lexe.xrs (WORLDSPAWN #0, BSPMODELINDEX 0).
 - Роль: арена выживания тёмной кампании, подтверждено реестром.
-- Записи [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg):
+- Записи `Campaign.xrg`:
   - d_c3_1, строки 1019-1032: location Lexe, type Survival, map lexe, награда challenge:d_c3_2,gold:300.
   - d_c3_2, строки 1034-1047: location Lexe, type Survival, map lexe, награда challenge:d_c3_3,gold:500.
   - d_c3_3, строки 1049-1062: location Lexe, type Survival, map lexe, награда gold:800.
@@ -124,7 +124,7 @@ TIMEDMESSAGE: t;КОД;ЦЕЛЬ;PARAM0;СТРОКА. Здесь код всег�
 - #135 INFO_PLAYER_START: 456,-364,16, ANGLES 0,0,270, TEAM по умолчанию -1.
 - #136 INFO_START_LIGHT: -368,-520,32, ANGLES 0,0,315, TEAM 0.
 - #137 INFO_START_LIGHT: -352,176,-8, ANGLES 0,0,90, TEAM 0.
-- Шаблон info_start_light в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) задаёт TEAM 0. У INFO_PLAYER_START шаблона нет.
+- Шаблон info_start_light в `Templates.xrg` задаёт TEAM 0. У INFO_PLAYER_START шаблона нет.
 
 ## Цепочки
 
@@ -173,12 +173,12 @@ TIMEDMESSAGE: t;КОД;ЦЕЛЬ;PARAM0;СТРОКА. Здесь код всег�
 
 ## Источники
 
-- Выгрузка: [Lexe.json](../../analysis/work/muse-levels/worlds/Lexe.json), компакт: [Lexe-scenario.txt](../../analysis/work/muse-levels/worlds/Lexe-scenario.txt), волны: [Lexe-survival.json](../../analysis/work/muse-levels/worlds/Lexe-survival.json).
-- Реестр: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg).
+- Выгрузка: `Lexe.json`, компакт: `Lexe-scenario.txt`, волны: `Lexe-survival.json`.
+- Реестр: `Campaign.xrg`, `Templates.xrg`.
 - Механика: [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [game.md](../../analysis/gameplay/game.md), [paths.md](../../analysis/formats/paths.md), [level-objects.md](../../analysis/formats/level-objects.md), [physics.md](../../analysis/engine/physics.md), [server.md](../../analysis/engine/server.md).
 - Ремейк: [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs).
 - Адреса: GC:0x100261E0, GC:0x10026850, GC:0x1006C8D0, GC:0x1006C750, GC:0x1006CC10, GC:0x1001CA10, GC:0x10017610, GC:0x100177A0, GC:0x10019150, GC:0x100437E5, GC:0x10044025, GW:0x100B68E0.
 
 ## Уточнение: настройки противников Survival
 
-Проверенное вызывающей стороной условие создания волн: `GC:0x100437E5` после создания каждого противника отправляет `0x111` с импульсом `98` (personality=Berserker) и импульсом `42` (`AI_AWARENESS=16000`). Эти значения переопределяют настройки шаблона; враг учитывается контроллером волны до смерти (`0x1002`, опрос `GC:0x10044025`). Переход к следующей волне и итоговая победа задаются кодом кампании, не дополнительным объёмом `trigger*`. Источники: [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [game.md](../../analysis/gameplay/game.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md). Второй запуск Muse не выполнялся; игровые проверки здесь не проводились.
+Проверенное вызывающей стороной условие создания волн: `GC:0x100437E5` после создания каждого противника отправляет `0x111` с импульсом `98` (personality=Berserker) и импульсом `42` (`AI_AWARENESS=16000`). Эти значения переопределяют настройки шаблона; враг учитывается контроллером волны до смерти (`0x1002`, опрос `GC:0x10044025`). Переход к следующей волне и итоговая победа задаются кодом кампании, не дополнительным объёмом `trigger*`. Источники: `Campaign.xrg`, [game.md](../../analysis/gameplay/game.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md). Второй запуск Muse не выполнялся; игровые проверки здесь не проводились.

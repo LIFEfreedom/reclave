@@ -4,8 +4,8 @@
 
 ## Источник и роль
 
-- **Файл:** `Sbz1/Worlds/checkpoints.xw` (первичная выгрузка OBJECTATTRIBS: [checkpoints.json](../../analysis/work/muse-levels/worlds/checkpoints.json), компактное представление: `analysis/work/muse-levels/worlds/checkpoints-scenario.txt`). Индексы `#N` ниже — позиция в ORIGINAL OBJECTATTRIBS с нуля, не runtime ID.
-- **Роль (вывод по составу объектов и отсутствию записи кампании):** тестовая карта; как миссия кампании в реестре не назначена. В [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) нет записи `*MAP` со значением `checkpoints` (всего 42 значения MAP, от `Ancestors` до `csl02`; проверено перебором `*MAP`). Тип испытания, брифинг и награды отсутствуют.
+- **Файл:** `Sbz1/Worlds/checkpoints.xw` (первичная выгрузка OBJECTATTRIBS: `checkpoints.json`, компактное представление: `analysis/work/muse-levels/worlds/checkpoints-scenario.txt`). Индексы `#N` ниже — позиция в ORIGINAL OBJECTATTRIBS с нуля, не runtime ID.
+- **Роль (вывод по составу объектов и отсутствию записи кампании):** тестовая карта; как миссия кампании в реестре не назначена. В `Campaign.xrg` нет записи `*MAP` со значением `checkpoints` (всего 42 значения MAP, от `Ancestors` до `csl02`; проверено перебором `*MAP`). Тип испытания, брифинг и награды отсутствуют.
 - **WORLDSPAWN (#0):** `RESOURCES="Checkpoints.xrs"`, `BSPMODELINDEX=0`. Ключи `RESOURCES`/`PLAYERS`/`AUTHOR` объект мира не использует; основная BSP-модель обозначена индексом 0 — см. [world.md](../../analysis/gameplay/world.md#мир).
 - **Режим/сложность:** ни у одного объекта нет `SERVERFLAGS` — данные. Значит действует умолчание 255 (все режимы): на любой сложности создаются все объекты, см. [level-objects.md](../../analysis/formats/level-objects.md#serverflags).
 - **Старт:** один `info_player_start` (#32), `ORIGIN=-4,-262,16`, `ANGLES=0,0,270`, ключа `TEAM` нет — данные. Умолчание класса: `TEAM` → `m_Data[0] = -1` (любая команда), см. [world.md](../../analysis/gameplay/world.md#мир). Других стартов, `info_intermission`, телепортов и выходов нет.

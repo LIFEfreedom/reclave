@@ -2,11 +2,11 @@
 
 Финальная миссия светлой кампании: арена босса Vatar. Источник: `Sbz1/Worlds/Vatar.XW`, имя мира `Portal of Caos` (так в данных, #0).
 
-- Роль: **миссия** (подтверждено). [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) `l_m14`: `*location ArkMoor`, `*type mission`, `*map Vatar`, награда `special:unlockdarkcampaign, special:quittomenu, character:golem`, ролик победы `l_sb5, l_endcredits`. Это последний уровень света.
+- Роль: **миссия** (подтверждено). `Campaign.xrg` `l_m14`: `*location ArkMoor`, `*type mission`, `*map Vatar`, награда `special:unlockdarkcampaign, special:quittomenu, character:golem`, ролик победы `l_sb5, l_endcredits`. Это последний уровень света.
 - Старт: один [info_player_start](../../analysis/gameplay/world.md) #73 `(0,-4544,-88)`, рядом триггеры #260/#275.
 - Цель: убить Vatar (#45). Его `AI_EVENT_ON_DIE0 = 0x110;endgame;1;` запускает путь #495, который через 3 с шлёт `0x128;$game;1` — победа ([game.md](../../analysis/gameplay/game.md)). Отдельных выходов/чекпоинтов нет.
 - `SERVERFLAGS`/`DIFFICULTY`: ключей нет ни у одного из 388 объектов (проверено сканом выгрузки) — фильтрация спавна не применяется, сложность из класса.
-- Связанные шаблоны: `Ai_Special_Vatar` ([Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg), 3500 HP, `ai_type/ai_behaviour Vatar`), оружие [TplVatar.xrg](../../analysis/work/muse-levels/registry/TplVatar.xrg), скелеты `AI_SKELETON_L8`, личи `AI_LICH_L3`, союзник `AI_SPECIAL_JASINDRA`.
+- Связанные шаблоны: `Ai_Special_Vatar` (`Tpl_AICharacters.xrg`, 3500 HP, `ai_type/ai_behaviour Vatar`), оружие `TplVatar.xrg`, скелеты `AI_SKELETON_L8`, личи `AI_LICH_L3`, союзник `AI_SPECIAL_JASINDRA`.
 
 ## Перепись
 

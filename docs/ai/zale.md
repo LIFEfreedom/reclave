@@ -45,7 +45,7 @@
 
 ## Места в уровнях и сценарии
 
-Присутствие — по `TemplateChain` (сильная степень). Источник: [zale.json](../../analysis/work/muse-units/worlds/zale.json).
+Присутствие — по `TemplateChain` (сильная степень). Источник: `zale.json`.
 
 - **Csl02.xw**: `Zale` стоит на паузе; путь `Master` шлёт ему `0x1017` (`Cutscenes\CSL_02_Zale:0`, сдвиг 7000 мс); пути `Zale1/2/3` — реплики 146–164 (`csl02_02/04/06`). Вывод: актёр катсцены.
 - **Kam-Zara.XW**: эскорт. Цепочка `ZaleEP1–8` ведёт Зейла за игроком: каждый путь шлёт `0x111/0` (сброс), `0x111/36` (приказ атаки), `0x111/1` (следование «морковка») — эскорт идёт и отстреливается. `DoorCtrl` — жесты `Gameplay\magic:3` и реплика 116; финал `zale_end` (стартует смертью `master_lich`): реплики 101–109, жест `Gameplay\magic:2`, звук `zal_atksml01`, тряска камеры игроку, взрыв `dem_expl04a`. Смерть Зейла — `LooseGame`.
@@ -72,10 +72,10 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg:4017-4099` → `Ai_Zale`, `Ai_Special_Zale`, `Ai_Special_Zale2`, `Ai_Special_Zale_Act`; родители `TplCharacters.xrg:1-73` (`template_char`), `:365-404` (`template_wizard`). Локальные копии: [registry](../../analysis/work/muse-units/registry/). Полный поиск `zale` по реестру — совпадений в `TplCharacters/TplVatar/TplChallenge/Campaign/Templates/Sv` нет.
+- Шаблоны: `Tpl_AICharacters.xrg:4017-4099` → `Ai_Zale`, `Ai_Special_Zale`, `Ai_Special_Zale2`, `Ai_Special_Zale_Act`; родители `TplCharacters.xrg:1-73` (`template_char`), `:365-404` (`template_wizard`). Локальные копии: `registry`. Полный поиск `zale` по реестру — совпадений в `TplCharacters/TplVatar/TplChallenge/Campaign/Templates/Sv` нет.
 - Оружие: `RpgWeapons.xrg:1867-1941` (`template_staff`), `:2500-2534` (`weapon_staff_earthspirit`), `:3556-3616` (запасные `weapon_lightning_strike_zale*`).
-- Расстановки: [zale.json](../../analysis/work/muse-units/worlds/zale.json); слияние ключей: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Worlds[].Ai` (Csl02, Kam-Zara, Mansion II(+Copy), Sanctuary).
+- Расстановки: `zale.json`; слияние ключей: `census-managed-current.json` → `Worlds[].Ai` (Csl02, Kam-Zara, Mansion II(+Copy), Sanctuary).
 - Механика: [nightcrawler.md](nightcrawler.md) (общее ядро), [ai.md](../../analysis/gameplay/ai.md) (приоритет, useflags, MagicStaff), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (приказы, импульсы 0/1/3/5/6/15/36), [objects.md](../../analysis/gameplay/objects.md) (`0x30/0x100B/0x100C/0x12A`), [character.md](../../analysis/gameplay/character.md) (`0x100D/0x100E/0x1011/0x1017/0x1039`), [server.md](../../analysis/engine/server.md#имена) (верхний регистр имён).
-- Точечно проверено в [ida](../../analysis/work/ida/) через `cq.py`: `GC:0x100A7340` (сравнение `+401` с `"Zale"`, единственное использование `aZale`), `GC:0x10004C2A`/`0x1000499A` (регистрозависимое сравнение), `GW:0x100B6560` (копия имени как есть); остальное — из разборов `analysis/gameplay/` и [wizard.md](wizard.md) (`0x100D`, призрак).
+- Точечно проверено в `ida` через `cq.py`: `GC:0x100A7340` (сравнение `+401` с `"Zale"`, единственное использование `aZale`), `GC:0x10004C2A`/`0x1000499A` (регистрозависимое сравнение), `GW:0x100B6560` (копия имени как есть); остальное — из разборов `analysis/gameplay/` и [wizard.md](wizard.md) (`0x100D`, призрак).
 - Оригинал (не копировать): `Sbz1/Models/Players/Zale/Zale.xmd`, `Sbz1/Dialogues/Dlg_Zale.xrg` (503 строки), анимации — `Sbz1/Anim/Anim_Wizard.xrg` (`Anim_Zale.xrg` отсутствует).
 - Ремейк: [AiCore.cs](../../src/Reclave.Game.Server/AI/AiCore.cs) (`CalculatePriority`, `UpdatePriority`), [AiWeaponRules.cs](../../src/Reclave.Game.Server/AI/AiWeaponRules.cs), [ServerObject.cs](../../src/Reclave.Engine.Server/ServerObject.cs) (`Name` = TARGETNAME); границы: план 5.4, план 5.5.

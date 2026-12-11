@@ -1,10 +1,10 @@
 # Hagastrom
 
-Арена бонусных испытаний на выживание светлой кампании. Источник: `Sbz1/Worlds/Hagastrom.XW`, первичная выгрузка — [Hagastrom.json](../../analysis/work/muse-levels/worlds/Hagastrom.json), компактное представление — [Hagastrom-scenario.txt](../../analysis/work/muse-levels/worlds/Hagastrom-scenario.txt). Индексы ниже — позиции в ORIGINAL OBJECTATTRIBS (с нуля), не runtime ID.
+Арена бонусных испытаний на выживание светлой кампании. Источник: `Sbz1/Worlds/Hagastrom.XW`, первичная выгрузка — `Hagastrom.json`, компактное представление — `Hagastrom-scenario.txt`. Индексы ниже — позиции в ORIGINAL OBJECTATTRIBS (с нуля), не runtime ID.
 
 ## Роль карты
 
-- **Подтверждено (данные):** локация трёх испытаний типа Survival светлой кампании — `l_c3_1`, `l_c3_2`, `l_c3_3` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg). Это не сюжетная миссия, не ролик и не тестовая карта.
+- **Подтверждено (данные):** локация трёх испытаний типа Survival светлой кампании — `l_c3_1`, `l_c3_2`, `l_c3_3` в `Campaign.xrg`. Это не сюжетная миссия, не ролик и не тестовая карта.
 - Записи испытаний: `*location Hagastrom`, `*map hagastrom`, музыка `dark_03_a` / `dark_03_b`, персонажи `paladin+archer+druid+boarrider+engineer+wizard+9320+golem`.
 - Награды образуют цепочку: `l_c3_1` открывает `l_c3_2` (+300 золота), `l_c3_2` открывает `l_c3_3` (+500), `l_c3_3` даёт 800 золота. Сам `l_c3_1` открывается особой наградой (`specialaward_0 challenge:l_c3_1`) сюжетной миссии в Underworld, то есть сообщением `0x129` с P0=0 из того уровня.
 - Волны (`*survival_enemies`, по 4 волны на испытание, враги через `+`, волны через `,`): `l_c3_1` — бомбардиры/ассасины/личи 1-го уровня; `l_c3_2` — те же семейства 2-го уровня плюс берсерки; `l_c3_3` — бомбардиры/личи/берсерки 3-го уровня и колдуньи. Полные строки — в Campaign.xrg, повторять их здесь не буду.
@@ -13,7 +13,7 @@
 
 ## Старты, выходы, цели, режим
 
-- Старты: один `INFO_START_LIGHT` (#1, команда 0 — игрок) и семь `INFO_START_DARK` (#121–127, команда 1 — точки появления волн). Команды наследуются из шаблонов `info_start_light` / `info_start_dark` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) (`*team 0` / `*team 1`).
+- Старты: один `INFO_START_LIGHT` (#1, команда 0 — игрок) и семь `INFO_START_DARK` (#121–127, команда 1 — точки появления волн). Команды наследуются из шаблонов `info_start_light` / `info_start_dark` в `Templates.xrg` (`*team 0` / `*team 1`).
 - Выходов с карты, телепортов, порталов, чекпоинтов, ключей и дверей в границах разбора нет.
 - Цели задаёт не карта, а объект игры: победа — перебить все волны, поражение — гибель (механика Survival в [game.md](../../analysis/gameplay/game.md)). Карта не шлёт `$game` ни `0x128`, ни `0x129`, ни `0x12A`.
 - `SERVERFLAGS`: ключа нет ни у одного из 48 объектов выгрузки (проверено поиском по JSON). Фильтрации объектов по сложности нет; маска мира S0/S2 ни на что здесь не влияет. `PLAYERS 2-4` в WORLDSPAWN допускает кооператив.
@@ -125,7 +125,7 @@
 
 ## Источники
 
-- Первичные: [Hagastrom.json](../../analysis/work/muse-levels/worlds/Hagastrom.json), [Hagastrom-scenario.txt](../../analysis/work/muse-levels/worlds/Hagastrom-scenario.txt); [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (испытания `l_c3_1…3`, локация Hagastrom); [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) (`info_start_light/dark`, прямых шаблонов TRIGGER/TRIGGER_DAMAGE/DYNAMIC/mergedsolid в реестре нет — классы заданы напрямую).
+- Первичные: `Hagastrom.json`, `Hagastrom-scenario.txt`; `Campaign.xrg` (испытания `l_c3_1…3`, локация Hagastrom); `Templates.xrg` (`info_start_light/dark`, прямых шаблонов TRIGGER/TRIGGER_DAMAGE/DYNAMIC/mergedsolid в реестре нет — классы заданы напрямую).
 - Семантика: [objects.md](../../analysis/gameplay/objects.md) (триггеры, IMPULSE 0x110, DAMAGE 0x102), [game.md](../../analysis/gameplay/game.md) (Survival, награды, появление), [world.md](../../analysis/gameplay/world.md) (mergedsolid/dynamic, TIMEDSOUND), [paths.md](../../analysis/formats/paths.md) (RESOURCEDATA), [physics.md](../../analysis/engine/physics.md) (уведомления 0x03), [server.md](../../analysis/engine/server.md) (загрузка мира).
 - Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [Attach.cs](../../src/Reclave.Game.Server/Attach.cs), [Models.cs](../../src/Reclave.Game.Server/Models.cs).
 - Адреса оригинала: GC:10027700, GC:100294A0 (`trigger`); GC:1006BAE0, GC:1006B580, GC:1006B6C0 (`trigger_damage`); GC:10022050, GC:10022180, GC:100222C0 (`mergedsolid`); GC:10018330 (разбор TIMEDSOUND); GC:10044025 (тик Survival).
@@ -134,7 +134,7 @@
 
 Это условия, заданные кампанией вне `OBJECTATTRIBS`. Данные ниже сверены вызывающей стороной с переписью `Campaign.xrg`; второй запуск Muse не выполнялся.
 
-В [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) каждая запись испытания задаёт последовательность волн. `GC:0x100437E5` при создании противников заменяет personality на Berserker импульсом `98` и устанавливает `AI_AWARENESS=16000` импульсом `42`; эти параметры переопределяют соответствующие настройки шаблона. `GC:0x10044025` ждёт смерти всех отслеживаемых участников перед переходом к следующей волне. После последней волны код режима завершает испытание; это не дополнительный `trigger*` карты.
+В `Campaign.xrg` каждая запись испытания задаёт последовательность волн. `GC:0x100437E5` при создании противников заменяет personality на Berserker импульсом `98` и устанавливает `AI_AWARENESS=16000` импульсом `42`; эти параметры переопределяют соответствующие настройки шаблона. `GC:0x10044025` ждёт смерти всех отслеживаемых участников перед переходом к следующей волне. После последней волны код режима завершает испытание; это не дополнительный `trigger*` карты.
 
 | Испытание | Волна | Создаваемые шаблоны и количество | Строки Campaign.xrg |
 | --- | --- | --- | --- |

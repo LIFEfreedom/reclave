@@ -110,7 +110,7 @@
 ## Ссылки
 
 - Шаблоны: `Tpl_AICharacters.xrg` `Ai_Knight` (строки 1–30), L0 (33), L1 (81), L2 (129), L3 (177), Commander (226); `TplCharacters.xrg` `template_char` (1), `template_paladin` (91), `player_paladin*` (154–184); `TplChallenge.xrg` `Ch_Knight_L3` (426); `RpgWeapons.xrg` мечи (445, 491, 537, 632, 655), кинжалы (262, 286), арбалет (1754).
-- Миры: [knight.json](../../analysis/work/muse-units/worlds/knight.json) (8 миров, 41 инстанс); census [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (CHARACTER/SURVIVE/PATROL/HOLD); команды [stage55-census-managed-delivery.json](../../analysis/work/ai/stage55/stage55-census-managed-delivery.json).
+- Миры: `knight.json` (8 миров, 41 инстанс); census `census-managed-current.json` (CHARACTER/SURVIVE/PATROL/HOLD); команды `stage55-census-managed-delivery.json`.
 - Общее ядро: `./nightcrawler.md` (адреса `GC:0x1007FA80`, `GC:0x1007A9A0`, `GC:0x1007C2D0`, `GC:0x100A8E60`, `GC:0x101462A0` — цитаты, не перепроверены); [ai.md](../../analysis/gameplay/ai.md) (строки 146–154, 302–317, 352–354), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (дефолты Survive/Normal, Berserker).
 - Ремейк: [AI](../../src/Reclave.Game.Server/AI/), [Characters](../../src/Reclave.Game/Characters/) (совпадений knight нет).
 
@@ -128,4 +128,4 @@
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

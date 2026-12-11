@@ -94,8 +94,8 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg` (`*Ai_Berserker`, `*Ai_Berserker_L0/L1/L2/L3`, `*Ai_Berserker_Captain`), `TplCharacters.xrg` (`*template_berserker`, `*player_berserker*`), `TplChallenge.xrg` (`*Ai_Bomb_Ogre`, `*Ch_Ogre_1/1b`); локальные копии — [registry](../../analysis/work/muse-units/registry/).
-- Размещения: [berserker.json](../../analysis/work/muse-units/worlds/berserker.json) (9 миров, 32 инстанса); слияние — [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) → `Templates`.
+- Шаблоны: `Tpl_AICharacters.xrg` (`*Ai_Berserker`, `*Ai_Berserker_L0/L1/L2/L3`, `*Ai_Berserker_Captain`), `TplCharacters.xrg` (`*template_berserker`, `*player_berserker*`), `TplChallenge.xrg` (`*Ai_Bomb_Ogre`, `*Ch_Ogre_1/1b`); локальные копии — `registry`.
+- Размещения: `berserker.json` (9 миров, 32 инстанса); слияние — `census-managed-current.json` → `Templates`.
 - Оружие: `RpgWeapons.xrg` (`weapon_hammer_spiked/heavyclub`, `weapon_axe_great/shatter`, `weapon_dagger_long`, `weapon_crossbow_heavy`).
 - Игра: `Sbz1/Anim/Anim_Berserker.xrg`, `Sbz1/Dialogues/Dlg_Berserker.xrg`, `Sbz1/Models/Players/Ogre/*.xmd`.
 - Общее ядро: [nightcrawler.md](nightcrawler.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (личности, импульсы `GC:0x100AD750`, приказ 36, поведение 74), [character.md](../../analysis/gameplay/character.md) (анимации 5/6), [objects.md](../../analysis/gameplay/objects.md) (`0x111`/`0x100B`/`0x31`).
@@ -116,4 +116,4 @@
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

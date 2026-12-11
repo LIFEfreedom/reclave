@@ -80,8 +80,8 @@
 
 ## Ссылки
 
-- Шаблон: `Tpl_AICharacters.xrg` → `Ai_Special_Marna` (строки 4101–4119), `Ai_Assassin`; `TplCharacters.xrg` → `template_assassin`, `template_char`. Копии: [registry](../../analysis/work/muse-units/registry/).
-- Размещение и скрипты: [marna.json](../../analysis/work/muse-units/worlds/marna.json); слияние ключей: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (`Iellon_Dungeon.XW`, `bsass_ch`).
+- Шаблон: `Tpl_AICharacters.xrg` → `Ai_Special_Marna` (строки 4101–4119), `Ai_Assassin`; `TplCharacters.xrg` → `template_assassin`, `template_char`. Копии: `registry`.
+- Размещение и скрипты: `marna.json`; слияние ключей: `census-managed-current.json` (`Iellon_Dungeon.XW`, `bsass_ch`).
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (команды `GC:0x100A2C40`, восприятие), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (импульс 7 — самоурон, импульсы 5/6), [character.md](../../analysis/gameplay/character.md) (`0x1017` — полнотелая анимация, `0x100C` — реплика, ролики), [rpg.md](../../analysis/gameplay/rpg.md) (Unarmed, слияние блоков), [objects.md](../../analysis/gameplay/objects.md) (`0x100C` P0 — номер реплики); общее ядро — `nightcrawler.md`, шасси — `assassin.md`.
 - Оригинал (не копировать): `Sbz1/Models/Players/assassin/marna.xmd`, `Sbz1/Dialogues/Dlg_Assassin.xrg` (записи 100–117), `Sbz1/Anim/Anim_Assassin.xrg`.
 - Ремейк: общий код `AI/` ([AiCore.Combat.cs](../../src/Reclave.Game.Server/AI/AiCore.Combat.cs) и др.); решения: [architecture.md](../../docs/architecture.md) (Р15), план 5.4.

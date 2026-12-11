@@ -361,25 +361,25 @@ HP 10 у bsup_e2, SKILL 5 у bsup_e1 [П].
 - Шаблоны: `Tpl_AICharacters.xrg`: `Ai_AncestorWarrior` (строки ~4121–4154),
   `Ai_AncestorWarrior_L0…L7` (~4156–4356); родитель
   `TplCharacters.xrg`: `template_char` (1–73). Локальные копии:
-  [Tpl_AICharacters](../../analysis/work/muse-units/registry/Tpl_AICharacters.xrg),
-  [TplCharacters](../../analysis/work/muse-units/registry/TplCharacters.xrg).
+  `Tpl_AICharacters`,
+  `TplCharacters`.
 - Оружие: `RpgWeapons.xrg`: `weapon_dagger_ancient` (383),
   `weapon_sword_shortancient` (722), `weapon_sword_ancient` (743),
   `template_weapon_dagger/crossbow` (40/206), арбалеты/луки (1531–1794):
-  [RpgWeapons](../../analysis/work/muse-units/registry/RpgWeapons.xrg).
+  `RpgWeapons`.
   Щиты: Steam `RpgItems.xrg`: `template_item_shield_core` (27),
   `item_shield_ancient/ancient2` (239/255). Боеприпасы:
-  [RpgAmmo](../../analysis/work/muse-units/registry/RpgAmmo.xrg).
+  `RpgAmmo`.
   Сервер: Steam `Sv.xrg`: `ai_numpursuits 3`, `ai_nummelee 2`.
 - Диалог: Steam `Dialogues/Dlg_Ancestor.xrg` (реплики 61/62/63/66,
   сюжетные 100–124); анимации: Steam `Anim/Anim_Guard.xrg`.
 - Кампания: Steam `Campaign.xrg`: `*map Ancestors` (l_m8, светлая),
   `*map Ark_Moor_D` (d_m3, тёмная).
-- Объекты миров: [ancestorwarrior.json](../../analysis/work/muse-units/worlds/ancestorwarrior.json)
+- Объекты миров: `ancestorwarrior.json`
   (ancestors.XW 18, Ark_Moor_D.XW 43); census:
-  [census-managed-current.json](../../analysis/work/ai/census-managed-current.json)
+  `census-managed-current.json`
   (Worlds: ancestors.XW 60 AI, Ark_Moor_D.XW 51 AI); команды:
-  [stage55-census-managed-delivery.json](../../analysis/work/ai/stage55/stage55-census-managed-delivery.json).
+  `stage55-census-managed-delivery.json`.
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, слоты, восприятие,
   оружие, экономия), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md)
   (Survive/Hold/Engage/личности/импульсы), [character.md](../../analysis/gameplay/character.md)

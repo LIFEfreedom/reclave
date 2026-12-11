@@ -1,8 +1,8 @@
 # fastc
 
-Источник: `Sbz1/Worlds/fastc.XW` ([fastc.json](../../analysis/work/muse-levels/worlds/fastc.json), [fastc-scenario.txt](../../analysis/work/muse-levels/worlds/fastc-scenario.txt)). Ресурсы мира: `RESOURCES=fastc.xrs` (#0 `WORLDSPAWN`, `BSPMODELINDEX=0`).
+Источник: `Sbz1/Worlds/fastc.XW` (`fastc.json`, `fastc-scenario.txt`). Ресурсы мира: `RESOURCES=fastc.xrs` (#0 `WORLDSPAWN`, `BSPMODELINDEX=0`).
 
-Роль карты — **тестовая (вывод)**. Подтверждено: записи `*map fastc` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) нет (проверен полный список `*map`); целей (`0x128`), выходов (`trigger_exit`), чекпоинтов, врагов и предметов в retained-наборе нет. Карта крошечная (21 объект), рядом лежит такой же минимальный `Fast.XW` без триггеров ([Fast-scenario.txt](../../analysis/work/muse-levels/worlds/Fast-scenario.txt)). Содержимое — касание-зона спавна, отстреливаемая мишень и таймлайн с именем `cutscene`: вероятнее всего, проверка связки «разрушаемая цель → катсцена» (вывод). Расшифровка имени `fastc` не установлена.
+Роль карты — **тестовая (вывод)**. Подтверждено: записи `*map fastc` в `Campaign.xrg` нет (проверен полный список `*map`); целей (`0x128`), выходов (`trigger_exit`), чекпоинтов, врагов и предметов в retained-наборе нет. Карта крошечная (21 объект), рядом лежит такой же минимальный `Fast.XW` без триггеров (`Fast-scenario.txt`). Содержимое — касание-зона спавна, отстреливаемая мишень и таймлайн с именем `cutscene`: вероятнее всего, проверка связки «разрушаемая цель → катсцена» (вывод). Расшифровка имени `fastc` не установлена.
 
 Старт/выходы/цели (данные): одна точка старта #1 `INFO_PLAYER_START` (`ORIGIN 384,0,0`, `ANGLES 0,0,180`, ключа `TEAM` нет → −1, см. [world.md](../../analysis/gameplay/world.md)); одна камера #4 `INFO_INTERMISSION`; выходов и целей нет.
 
@@ -38,7 +38,7 @@
 - Исходящие:
   - `MESSAGE_INSTANT0 = "0x110;destroy;1;"` → `IMPULSE p=1` объекту #15 (`TARGETNAME=destroy`); отправитель — активатор (при разрушении — атакующий, вывод), `P1` — #16.
   - `MESSAGE_INSTANT1 = "0x110;cutscene;1;"` → `IMPULSE p=1` объекту #18 (`TARGETNAME=cutscene`).
-- `AUTOTARGETNAME` (проверено): непустое + `Destroyable` → цель автоприцела (ответ на `0x134`); `§L` — ключ строковой таблицы ([gui.md](../../analysis/engine/gui.md)); хранится в верхнем регистре, ≤31 символа (тут 19). Та же метка стоит на однотипных `Destroyable`+маска 0 триггерах `autotargetkill` в The_Guardian ([The_Guardian-scenario.txt](../../analysis/work/muse-levels/worlds/The_Guardian-scenario.txt)) — **вывод: #16 скопирован из тех наработок**.
+- `AUTOTARGETNAME` (проверено): непустое + `Destroyable` → цель автоприцела (ответ на `0x134`); `§L` — ключ строковой таблицы ([gui.md](../../analysis/engine/gui.md)); хранится в верхнем регистре, ≤31 символа (тут 19). Та же метка стоит на однотипных `Destroyable`+маска 0 триггерах `autotargetkill` в The_Guardian (`The_Guardian-scenario.txt`) — **вывод: #16 скопирован из тех наработок**.
 - Повторяемость: одноразовый — срабатывание здесь всегда через разрушение, а разрушение удаляет объект.
 
 ## Связанные объекты
@@ -47,7 +47,7 @@
 - #18 `ENGINE_PATH` (`TARGETNAME=cutscene`, `RESOURCEDATA=1`, `ORIGIN -937.326252,397.676075,218.829241`, `ANGLES -0.00001,-29.387482,129.86823`, без `BSPMODELINDEX`). Принимает `0x110 p=1` → `Play(0)`; таймлайн (`GC:10019150`, серверный тик идёт и без `gamephysics`):
   - `TIMEDMESSAGE0 = "0;0x1008;$player;0;"` → в `t=0`: код `0x1008`, `P0=0`, цель `$player` — **ближайший** к #18 игрок (не отсутствующий объект).
   - `TIMEDMESSAGE1 = "3;0x1009;$player;0;"` → в `t=3` с: код `0x1009` тому же игроку.
-  - `0x1008`/`0x1009`: ветки персонажа в `GC:10152EE0` (`CWObject_Character__v19`, см. [GameClasses.dll.funcs.tsv](../../analysis/work/ida/GameClasses.dll.funcs.tsv)) → слоты `+192`/`+196` = `GC:1014B4E0`/`GC:1014C930` (проверено по [GameClasses.dll.vtables.tsv](../../analysis/work/ida/GameClasses.dll.vtables.tsv) и [GameClasses.dll.c](../../analysis/ida/GameClasses.dll.c)); `1014C930` также выполняется в конце ролика ([game.md](../../analysis/gameplay/game.md), `timeleap 0`). Ремейк трактует пару как вкл/выкл режима катсцены (`ScriptOnly`, [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs):844-845). **Вывод: «старт/конец катсцены» (заморозка ИИ на 3 с); точная побайтовая семантика оригинала не установлена.** Без `loop`/`autoreset` — однократный прогон до конца.
+  - `0x1008`/`0x1009`: ветки персонажа в `GC:10152EE0` (`CWObject_Character__v19`, см. `GameClasses.dll.funcs.tsv`) → слоты `+192`/`+196` = `GC:1014B4E0`/`GC:1014C930` (проверено по `GameClasses.dll.vtables.tsv` и `GameClasses.dll.c`); `1014C930` также выполняется в конце ролика ([game.md](../../analysis/gameplay/game.md), `timeleap 0`). Ремейк трактует пару как вкл/выкл режима катсцены (`ScriptOnly`, [CharacterObject.cs](../../src/Reclave.Game.Server/CharacterObject.cs):844-845). **Вывод: «старт/конец катсцены» (заморозка ИИ на 3 с); точная побайтовая семантика оригинала не установлена.** Без `loop`/`autoreset` — однократный прогон до конца.
 
 ## Цепочки
 

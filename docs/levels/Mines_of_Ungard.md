@@ -1,19 +1,19 @@
 # Mines_of_Ungard
 
 Источник: `Sbz1/Worlds/Mines_of_Ungard.XW` («Mines of Ungard», автор Gish).
-Первичная выгрузка: [Mines_of_Ungard.json](../../analysis/work/muse-levels/worlds/Mines_of_Ungard.json),
-компактное представление: [Mines_of_Ungard-scenario.txt](../../analysis/work/muse-levels/worlds/Mines_of_Ungard-scenario.txt).
+Первичная выгрузка: `Mines_of_Ungard.json`,
+компактное представление: `Mines_of_Ungard-scenario.txt`.
 Всего 874 объекта, после исключения света/префабов — 597. Явных trigger\* — 39.
 Индексы ниже — ObjectIndex в ORIGINAL OBJECTATTRIBS (с нуля), не runtime ID.
 
 ## Роль карты
 
 Подтверждено: миссия тёмной кампании `d_m11` (`*location Mines`, `*type mission`),
-[Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) строки 912–926:
+`Campaign.xrg` строки 912–926:
 карта `Mines_Of_Ungard`, награда `challenge:d_m12,gold:600`, ролик победы
 `d_cs7,d_sb4`, музыка `dark_02_a/dark_02_b`. Доступна всем 8 персонажам.
 
-Старт: один [INFO_PLAYER_START](../../analysis/work/muse-levels/worlds/Mines_of_Ungard-scenario.txt)
+Старт: один `INFO_PLAYER_START`
 #261 (`-496,-112,228`, углы `0,0,270`). Смерть/пауза: #248 INFO_INTERMISSION
 (`768,1664,-128`). Ключа SERVERFLAGS нет ни у одного объекта выгрузки
 (проверено) — фильтрации по режиму/сложности нет. У WORLDSPAWN
@@ -324,10 +324,10 @@ Csd01–05 (открытый вопрос game.md). JUMP `7,vagon2_ca` (#545) и
   MSG_ONPICKUP ([Items.cs](../../src/Reclave.Game.Server/Items.cs):49–50,110).
   Существенных расхождений для сценариев карты статическим разбором не
   найдено; runtime-паритет не доказывается.
-- NPC-шаблоны сверены точечно: [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg)
+- NPC-шаблоны сверены точечно: `Tpl_AICharacters.xrg`
   `Ai_Nightcrawler_L1` (:4400, Explore, team −1), `Ai_Special_Mordessa_Act1`
   (:3818). Отдельного шаблона TRIGGER_EXT в
-  [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) нет — только класс.
+  `Templates.xrg` нет — только класс.
 
 ## Проверки (предложены, здесь не выполнялись)
 
@@ -350,11 +350,11 @@ Csd01–05 (открытый вопрос game.md). JUMP `7,vagon2_ca` (#545) и
 
 ## Ссылки
 
-Выгрузка и реестр: [Mines_of_Ungard.json](../../analysis/work/muse-levels/worlds/Mines_of_Ungard.json),
-[Mines_of_Ungard-scenario.txt](../../analysis/work/muse-levels/worlds/Mines_of_Ungard-scenario.txt),
-[Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg),
-[Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg),
-[Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg).
+Выгрузка и реестр: `Mines_of_Ungard.json`,
+`Mines_of_Ungard-scenario.txt`,
+`Campaign.xrg`,
+`Tpl_AICharacters.xrg`,
+`Templates.xrg`.
 Теория: [objects.md](../../analysis/gameplay/objects.md),
 [world.md](../../analysis/gameplay/world.md),
 [game.md](../../analysis/gameplay/game.md),

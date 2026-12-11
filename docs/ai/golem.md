@@ -174,14 +174,14 @@ NPC_AI нет — это управление игроком, автономно
 - Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Golem` (~5128), `Ai_Golem_L0`
   (~5187), `Ai_Golem_Summon` (~5210); `TplCharacters.xrg` →
   `template_char`, `player_Golem` (~1182), `player_druid` (~320).
-  Копии: [registry](../../analysis/work/muse-units/registry/).
+  Копии: `registry`.
 - Оружие: `RpgWeapons.xrg` → `weapon_hammer_golem` (70),
   `weapon_hammer_golem2` (250), `template_weapon_hammer` (MELEE_HAMMER),
   `weapon_staff_spirit` (`*summon AI_Golem_Summon`, ~2296); носят
   `Ai_Druid_L0–L3`.
-- Census: [census](../../analysis/work/ai/census-managed-current.json) →
+- Census: `census` →
   `Templates` (3 голема, Behaviour follow), 0 размещений в `Worlds`;
-  [golem.json](../../analysis/work/muse-units/worlds/golem.json) пуст;
+  `golem.json` пуст;
   stage55 — только записи `MELEE_HAMMER`.
 - Механика: [ai.md](../../analysis/gameplay/ai.md) (ядро, восприятие),
   [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Follow,

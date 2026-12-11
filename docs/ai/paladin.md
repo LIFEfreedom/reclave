@@ -82,8 +82,8 @@
 
 ## Ссылки
 
-- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Paladin` (~L2791), `Ai_Paladin_L0/L1/L1_Act/L2/L3`; `TplCharacters.xrg` → `template_paladin` (L91), `player_paladin*` (L154–185). Локальные копии: [registry](../../analysis/work/muse-units/registry/). Оружие: `RpgWeapons.xrg` → `weapon_sword_lightshort/broad/dwarven/bastard/warrior/mordessa`, `weapon_dagger_short/long`, `weapon_crossbow_light/heavy`.
-- Расстановки: [paladin.json](../../analysis/work/muse-units/worlds/paladin.json) (8 миров, TemplateChain+триггеры); слияние: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json); кампания/волны: `Campaign.xrg` (12 `survival_enemies`, паладина нет; `defaultcharacter paladin`).
+- Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Paladin` (~L2791), `Ai_Paladin_L0/L1/L1_Act/L2/L3`; `TplCharacters.xrg` → `template_paladin` (L91), `player_paladin*` (L154–185). Локальные копии: `registry`. Оружие: `RpgWeapons.xrg` → `weapon_sword_lightshort/broad/dwarven/bastard/warrior/mordessa`, `weapon_dagger_short/long`, `weapon_crossbow_light/heavy`.
+- Расстановки: `paladin.json` (8 миров, TemplateChain+триггеры); слияние: `census-managed-current.json`; кампания/волны: `Campaign.xrg` (12 `survival_enemies`, паладина нет; `defaultcharacter paladin`).
 - Механика (ранее проверено, ссылки): [ai.md](../../analysis/gameplay/ai.md) (ядро `GC:0x100A9800`, ключи, восприятие, `GC:0x101462A0` появление), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (Survive/Hold/Patrol/Avoid/Engage, личности, импульсы `0x111`, приказы), [character.md](../../analysis/gameplay/character.md) (`0x100B/0x100C/0x100D/0x5001/0x1017`, смерть `GC:0x1014FC80`), [objects.md](../../analysis/gameplay/objects.md) (`0x110/0x30/0x31`), [rpg.md](../../analysis/gameplay/rpg.md) (урон `GC:0x1014CF30`), общий разбор NPC: [nightcrawler.md](nightcrawler.md).
 - Проверено самостоятельно по первичным данным: матрица 6 шаблонов, отсутствие в Survival, все 47 инстансов и их оверрайды, сценарные связки выше. Общее ядро/восприятие/бой — взято из указанных исследований, повторный аудит не проводился.
 

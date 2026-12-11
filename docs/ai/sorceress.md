@@ -114,10 +114,10 @@ Patrol по `asspat1_ep` (путь есть, статус `engine_path`), `idles
 
 ## Ссылки
 
-- Шаблоны: [Tpl_AICharacters.xrg](../../analysis/work/muse-units/registry/Tpl_AICharacters.xrg) (Ai_Sorceress, L0–L3); `TplCharacters.xrg:32` (`ai_type`), `:754–847` (`template_sorceress`, `player_sorceress+A1–A3`).
+- Шаблоны: `Tpl_AICharacters.xrg` (Ai_Sorceress, L0–L3); `TplCharacters.xrg:32` (`ai_type`), `:754–847` (`template_sorceress`, `player_sorceress+A1–A3`).
 - Оружие: `RpgWeapons.xrg:1867–1897` (`template_staff`), `:1998–2041` (poison), `:2051–2090` (lightning), `:2100–2139` (darkness), `:2198–2237` (fire), `:262–372` (кинжалы).
 - Кампания: `Campaign.xrg:1155–1166` (l_c3_3), `:1792–1808`, `:2779–2796` (набор Sorceress).
-- Миры: [sorceress.json](../../analysis/work/muse-units/worlds/sorceress.json) (5 миров, 15 инстансов); [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (слитые ключи, `ai_type=Character`, поведения).
+- Миры: `sorceress.json` (5 миров, 15 инстансов); `census-managed-current.json` (слитые ключи, `ai_type=Character`, поведения).
 - Механизмы: [ai.md](../../analysis/gameplay/ai.md) (ключи ядра, выбор оружия, щит), `ai-behaviours.md` (импульсы 0/1/3/16/23/36/42/72, приказы, поведения 64–73), `objects.md` (коды 0x30/0x110/0x111/0x100b/0x100c/0x12a), `rpg.md` (StaffFire/SUMMON, урон, мана), `game.md` (Survival). Функции: `GC:0x100AD750` (OnImpulse), `GC:0x100AC7F0` (SetBehaviour), `GC:0x100AFF00` (0x111).
 
 ## Дополнение: динамические волны Survival
@@ -132,4 +132,4 @@ Patrol по `asspat1_ep` (путь есть, статус `engine_path`), `idles
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

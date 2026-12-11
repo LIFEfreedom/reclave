@@ -1,8 +1,8 @@
 # Tom
 
-Источник: `Sbz1/Worlds/Tom.XW` (выгрузка: [Tom.json](../../analysis/work/muse-levels/worlds/Tom.json), компакт: [Tom-scenario.txt](../../analysis/work/muse-levels/worlds/Tom-scenario.txt)). WORLDSPAWN (#0): `NAME "Tom's models"`, `AUTHOR "Tom Fritzson"`, `PLAYERS "1"`, `BSPMODELINDEX "0"` (данные).
+Источник: `Sbz1/Worlds/Tom.XW` (выгрузка: `Tom.json`, компакт: `Tom-scenario.txt`). WORLDSPAWN (#0): `NAME "Tom's models"`, `AUTHOR "Tom Fritzson"`, `PLAYERS "1"`, `BSPMODELINDEX "0"` (данные).
 
-Роль: записи `*map Tom` нет среди всех 42 значений `*map` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (данные, проверен весь файл построчно). Само по себе это лишь факт отсутствия назначения. По составу (коридор из 12 комнат, витрины моделей, 12 телепортов, ни одного врага, NPC, двери, ключа или выхода) вероятная роль — тестовая карта-витрина светлых моделей игроков (вывод; согласуется с [multiplayer.md](../../analysis/gameplay/multiplayer.md), где Tom отнесён к тестовым). Миссия кампании ей не приписывается.
+Роль: записи `*map Tom` нет среди всех 42 значений `*map` в `Campaign.xrg` (данные, проверен весь файл построчно). Само по себе это лишь факт отсутствия назначения. По составу (коридор из 12 комнат, витрины моделей, 12 телепортов, ни одного врага, NPC, двери, ключа или выхода) вероятная роль — тестовая карта-витрина светлых моделей игроков (вывод; согласуется с [multiplayer.md](../../analysis/gameplay/multiplayer.md), где Tom отнесён к тестовым). Миссия кампании ей не приписывается.
 
 Старт/выходы/цели: единственный старт — #193 `INFO_PLAYER_START` (`ORIGIN "-144,2560,-8"`, `BRUSHFLAGS 32`); рядом #182 `INFO_INTERMISSION` (`-124,2560,0`, `ANGLES 0,15.000002,0`). Выходов, чекпоинтов, `trigger_changeworld`, `fleezone` и целей в границах разбора нет (данные). Ключа `SERVERFLAGS` нет ни у одного удержанного объекта — инвентаризация всех сырых ключей выгрузки (20 штук) его не содержит; режим и сложность картой не заданы (данные).
 
@@ -73,7 +73,7 @@
 
 - `ANIMMODEL` (40): витрины, статичные позы (`ANIM misclight`/`ANIM0 9`), не NPC — нет `ON_*`/`SCRIPT_*` (см. [world.md](../../analysis/gameplay/world.md): `ANIM` — набор, `ANIM0` — последовательность). 12 коридорных одиночек (по одному у каждой комнаты, сдвиг Δ52/54): #1 BoarRider, #2 Gnome, #12 Paladin, #13 Wizard, #26 BoarRider, #31 Druid, #40 Wizard, #49 Archer, #54 Druid, #63 Gnome, #68 Archer, #77 Paladin. 6 боковых ниш (x 64/160, развороты 45/135/225/315): BoarRider #4–11 (8: пары кабан+всадник, база и A1–A3, `ANIM boar/boarrider`, `ANIM0 01/00`), Wizard #22–25, Druid #36–39, Archer #50–53, Gnome #64–67, Paladin #82–85 (по 4: база и A1–A3).
 - `WATERTILE_MODELROOM` (24): портальные плиты `watertile:48,1`, парами (z = 56 и 8, горизонтальные `ANGLES -90,0,*`) у каждого из 12 триггеров — визуальные маркеры (вывод из расположения).
-- `LIGHT_CANDLE02` (6: #97, #114, #131, #148, #165, #183): свечи вдоль коридора (x = −200, z = 16, y = 16…2576 с шагом ~512), цепь `LIGHT_CANDLE02 → TEMPLATE_TORCH → MODEL`, шаблоны есть в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg); вложенное содержимое факелов не разворачивается. Исключённые 96 `light` — внешние к разбору, не «отсутствующие».
+- `LIGHT_CANDLE02` (6: #97, #114, #131, #148, #165, #183): свечи вдоль коридора (x = −200, z = 16, y = 16…2576 с шагом ~512), цепь `LIGHT_CANDLE02 → TEMPLATE_TORCH → MODEL`, шаблоны есть в `Templates.xrg`; вложенное содержимое факелов не разворачивается. Исключённые 96 `light` — внешние к разбору, не «отсутствующие».
 - Формат `ORIGIN` сырой: у триггеров — пробелы и 6 знаков, у остальных — запятые (данные).
 
 ## Проблемы, особенности, ремейк
@@ -94,4 +94,4 @@
 
 ## Источники
 
-Выгрузка и реестр: [Tom.json](../../analysis/work/muse-levels/worlds/Tom.json), [Tom-scenario.txt](../../analysis/work/muse-levels/worlds/Tom-scenario.txt), [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg). Семантика: [objects.md](../../analysis/gameplay/objects.md), [physics.md](../../analysis/gameplay/physics.md), [sounds.md](../../analysis/gameplay/sounds.md), [world.md](../../analysis/gameplay/world.md), [multiplayer.md](../../analysis/gameplay/multiplayer.md), [level-objects.md](../../analysis/formats/level-objects.md). Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs). Адреса оригинала: `GC:0x1002A9D0/0x1002AA70/0x100296D0` (по objects.md, повторный RE не проводился).
+Выгрузка и реестр: `Tom.json`, `Tom-scenario.txt`, `Campaign.xrg`, `Templates.xrg`. Семантика: [objects.md](../../analysis/gameplay/objects.md), [physics.md](../../analysis/gameplay/physics.md), [sounds.md](../../analysis/gameplay/sounds.md), [world.md](../../analysis/gameplay/world.md), [multiplayer.md](../../analysis/gameplay/multiplayer.md), [level-objects.md](../../analysis/formats/level-objects.md). Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs). Адреса оригинала: `GC:0x1002A9D0/0x1002AA70/0x100296D0` (по objects.md, повторный RE не проводился).

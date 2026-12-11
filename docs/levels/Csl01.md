@@ -4,8 +4,8 @@
 
 ## Источник и роль карты
 
-- Источник: Sbz1/Worlds/Csl01.xw (поле Source выгрузки); WORLDSPAWN: RESOURCES=CSL01.xrs, BSPMODELINDEX=0. Первичная выгрузка: [Csl01.json](../../analysis/work/muse-levels/worlds/Csl01.json), компактное представление: [Csl01-scenario.txt](../../analysis/work/muse-levels/worlds/Csl01-scenario.txt).
-- Роль — ролик (cutscene), подтверждено записью `l_cs01` в [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg): `*location Celenheim`, `*type cutscene`, `*hidefrommap 1`, `*map csl01`, `*cutscene_spawncharacter 1`, `*cutscene_length 88`, `*cutscene_fadeoutduration 2`, `*cutscene_cameratarget Cam01`, `*music_atmosphere theme_celenheim`. Не миссия: целей, врагов и условий победы/поражения на карте нет.
+- Источник: Sbz1/Worlds/Csl01.xw (поле Source выгрузки); WORLDSPAWN: RESOURCES=CSL01.xrs, BSPMODELINDEX=0. Первичная выгрузка: `Csl01.json`, компактное представление: `Csl01-scenario.txt`.
+- Роль — ролик (cutscene), подтверждено записью `l_cs01` в `Campaign.xrg`: `*location Celenheim`, `*type cutscene`, `*hidefrommap 1`, `*map csl01`, `*cutscene_spawncharacter 1`, `*cutscene_length 88`, `*cutscene_fadeoutduration 2`, `*cutscene_cameratarget Cam01`, `*music_atmosphere theme_celenheim`. Не миссия: целей, врагов и условий победы/поражения на карте нет.
 - Связь кампании (данные): испытание `l_m2` (Iellon_Outpost_L) имеет `*cutscene_win l_cs01` — ролик играется после победы во 2-й миссии света. Завершение ролика — по таймеру кампании (88 с), на карте завершающих сообщений нет.
 - Точка старта одна: #29 INFO_PLAYER_START, ORIGIN `184,-160,-220`, ANGLES `0,0,180`. Выходов нет: нет trigger_changeworld, exit, телепортов, сообщений 0x128.
 - SERVERFLAGS: ни у одного из 38 retained-объектов ключа нет (проверено по JSON) — умолчание 0xFF, все сложности одинаковы. Маска S0/S2 и цена чекпоинтов здесь ни на что не влияют; DIFFICULTY на ИИ не влияет вовсе ([ai.md](../../analysis/gameplay/ai.md)).
@@ -89,7 +89,7 @@ Jasfoley #55 (звуки себе: пустая цель TIMEDMESSAGE — сам
 
 ## Персонажи
 
-Все 10 — AI_ONSTART_PAUSE=1 (импульс 2: пауза — приказ хода с нулём, поведение не вызывается; восприятие и события работают; [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md)). Ключей ON_\*/SCRIPT_\*/AI_IMPULSE\* нет. Шаблоны — [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg), [TplCharacters.xrg](../../analysis/work/muse-levels/registry/TplCharacters.xrg).
+Все 10 — AI_ONSTART_PAUSE=1 (импульс 2: пауза — приказ хода с нулём, поведение не вызывается; восприятие и события работают; [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md)). Ключей ON_\*/SCRIPT_\*/AI_IMPULSE\* нет. Шаблоны — `Tpl_AICharacters.xrg`, `TplCharacters.xrg`.
 
 | # | TARGETNAME | CLASSNAME (шаблон) | Персонаж / диалог | ORIGIN |
 |---|---|---|---|---|
@@ -133,8 +133,8 @@ Jasfoley #55 (звуки себе: пустая цель TIMEDMESSAGE — сам
 
 ## Ссылки
 
-- [Csl01.json](../../analysis/work/muse-levels/worlds/Csl01.json), [Csl01-scenario.txt](../../analysis/work/muse-levels/worlds/Csl01-scenario.txt)
-- [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg), [TplCharacters.xrg](../../analysis/work/muse-levels/registry/TplCharacters.xrg)
+- `Csl01.json`, `Csl01-scenario.txt`
+- `Campaign.xrg`, `Tpl_AICharacters.xrg`, `TplCharacters.xrg`
 - [objects.md](../../analysis/gameplay/objects.md), [world.md](../../analysis/gameplay/world.md), [character.md](../../analysis/gameplay/character.md), [ai.md](../../analysis/gameplay/ai.md), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md), [game.md](../../analysis/gameplay/game.md), [sounds.md](../../analysis/gameplay/sounds.md)
 - [sound.md](../../analysis/engine/sound.md), [server.md](../../analysis/engine/server.md), [physics.md](../../analysis/engine/physics.md)
 - [level-objects.md](../../analysis/formats/level-objects.md), [paths.md](../../analysis/formats/paths.md)

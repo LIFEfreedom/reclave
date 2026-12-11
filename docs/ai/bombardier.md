@@ -208,13 +208,13 @@ L3 chaos, Ghost round, Ch_L3 round (статы — в `RpgItems.xrg`, копий
   `Ai_special_Bombardier_Torch]`; `TplCharacters.xrg` →
   `template_bombardier`, `player_bombardier[+A1–A3]`, `template_char`;
   `TplChallenge.xrg` → `Ch_Bombardier_L3`. Копии:
-  [registry](../../analysis/work/muse-units/registry/).
+  `registry`.
 - Оружие: `RpgWeapons.xrg` → `template_weapon_bomb` (RANGED_BOMB,
   дальность 512), `weapon_bomb_normal/elm5gob`, `template_weapon_crossbow`
   и 4 арбалета, 9 ед. рукопашной; `RpgAmmo.xrg` → `item_bolt_normal_*`.
-- Расстановки: [bombardier.json](../../analysis/work/muse-units/worlds/bombardier.json)
+- Расстановки: `bombardier.json`
   (19 миров, 157 инстансов); слияние:
-  [census](../../analysis/work/ai/census-managed-current.json) → `Templates`.
+  `census` → `Templates`.
 - Механика: [nightcrawler.md](nightcrawler.md) (ядро Character),
   [ai.md](../../analysis/gameplay/ai.md) (оружие, USERANGED, цели),
   [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (приказы
@@ -247,4 +247,4 @@ L3 chaos, Ghost round, Ch_L3 round (статы — в `RpgItems.xrg`, копий
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

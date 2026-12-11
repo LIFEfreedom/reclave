@@ -75,10 +75,10 @@
 
 ## Ссылки
 
-- Шаблоны: `TplChallenge.xrg` → `Ai_DragonWizard*_L0` (строки 465–619); сравнение — `Tpl_AICharacters.xrg` → `Ai_Wizard`, `Ai_Wizard_L0`; родители — `TplCharacters.xrg` → `template_wizard`, `template_char`. Копии: [registry](../../analysis/work/muse-units/registry/).
+- Шаблоны: `TplChallenge.xrg` → `Ai_DragonWizard*_L0` (строки 465–619); сравнение — `Tpl_AICharacters.xrg` → `Ai_Wizard`, `Ai_Wizard_L0`; родители — `TplCharacters.xrg` → `template_wizard`, `template_char`. Копии: `registry`.
 - Оружие: `RpgWeapons.xrg` → `template_staff` (1867), `weapon_staff_cold` (1945), `weapon_dagger_short` (262).
 - Мир: `Sbz1/Worlds/The_Guardian.XW` — эмиттеры `wiz01_01–04`, пути `spa`, `spawnc`, `ep_start_event1–4`, `wizef01–04`, триггер `player_safe1`.
-- Код: [GameClasses.dll.c](../../analysis/work/ida/GameClasses.dll.c) — `GC:0x10065E20` (эмиттер `OnMessage`), `GC:0x10065A10` (спавн); слоты — [vtables](../../analysis/work/ida/GameClasses.dll.vtables.tsv), `OnMessage` = слот 25 ([objects.md](../../analysis/gameplay/objects.md)).
+- Код: `GameClasses.dll.c` — `GC:0x10065E20` (эмиттер `OnMessage`), `GC:0x10065A10` (спавн); слоты — `vtables`, `OnMessage` = слот 25 ([objects.md](../../analysis/gameplay/objects.md)).
 - Механика: [nightcrawler.md](nightcrawler.md) (ядро), [wizard.md](wizard.md) (бой/числа), [dragon.md](dragon.md) (сцена Guardian), [ai.md](../../analysis/gameplay/ai.md) (`0x110` IMPULSE), [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (пуск путей).
 - Ремейк: обработчики событий в [AiCore.Events.cs](../../src/Reclave.Game.Server/AI/AiCore.Events.cs), смерти в [AiCore.cs](../../src/Reclave.Game.Server/AI/AiCore.cs), спавна в [Emitters.cs](../../src/Reclave.Game.Server/Emitters.cs); границы — план 5.4, план 5.5.
 

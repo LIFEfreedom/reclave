@@ -153,14 +153,14 @@ HP 60, `ai_skill 1`, Survive явно, `SPEED_FORWARD 8`, `DESTROYTIMER 15`,
 
 - Шаблоны: `Tpl_AICharacters.xrg` → `Ai_Druid`, `Ai_Druid_L0–L3`; `TplCharacters.xrg` →
   `template_druid`, `player_druid/A1–A3`; `TplChallenge.xrg` → `Ch_Druid_1/1b`.
-  Копии: [registry](../../analysis/work/muse-units/registry/).
+  Копии: `registry`.
 - Посох: `RpgWeapons.xrg` → `weapon_staff_spirit`, `weapon_dagger_short/long/curved`;
   призыв `Ai_Golem_Summon` (тот же `Tpl_AICharacters.xrg`, ~5210).
-- Расстановки: [druid.json](../../analysis/work/muse-units/worlds/druid.json);
-  слияние: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json).
+- Расстановки: `druid.json`;
+  слияние: `census-managed-current.json`.
 - Функции: `GC:0x10094980` рейтинг призыва, `GC:0x10091AA0` атака призыва,
   `GC:0x10094920` Zap, `GC:0x100947A0` волна, `GC:0x1014FC80` смерть.
-  Дампы: [work/ida](../../analysis/work/ida/), запросы — `cq.py (скрипт удалён в acbfc5c, см. git history)` из `analysis/`.
+  Дампы: `work/ida`, запросы — `cq.py (скрипт удалён в acbfc5c, см. git history)` из `analysis/`.
 - Оригинал: `Sbz1/Models/Players/Druid/` (`Druid`, `DruidA1–A3.xmd`),
   `Sbz1/Anim/Anim_Druid.xrg`, `Sbz1/Dialogues/Dlg_Druid.xrg`.
 - Ремейк: [AiWeapon.cs](../../src/Reclave.Game.Server/AI/AiWeapon.cs),
@@ -183,4 +183,4 @@ HP 60, `ai_skill 1`, Survive явно, `SPEED_FORWARD 8`, `DESTROYTIMER 15`,
 
 Точка появления — свободная `info_player_start`: `GC:0x10040455` при параметре 0 сортирует сначала точки с TEAM=1, затем TEAM=0, далее прочие, внутри группы — дальше от первого игрока. TEAM точки не является новым TEAM самого юнита. `GC:0x10044025` опрашивает врагов сообщением `0x1002` и запускает следующую волну, когда текущая перебита.
 
-Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: [campaign-survival.json](../../analysis/work/muse-units/campaign-survival.json).
+Условия и команды проверены статически по оригинальным функциям вызывающей стороной; запуск Survival не проводился. Общая механика: [game.md](../../analysis/gameplay/game.md). Точные записи: `campaign-survival.json`.

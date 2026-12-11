@@ -3,7 +3,7 @@
 ## Источник и роль
 
 - Файл: `Sbz1/Worlds/Underworld_I.XW`. WORLDSPAWN #0: NAME «The Underworld», AUTHOR Gish, PLAYERS 1, RESOURCES `Underworld_I.xrs`, BSPMODELINDEX 0.
-- Роль — подтверждено: миссия кампании. [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg), запись `l_m10`: `type mission`, `location Underworld`, `map Underworld_I`, награда `challenge:l_m11,gold:500`, `specialaward_0 challenge:l_c3_1`, персонажи `paladin+archer+druid+boarrider+engineer+wizard+9320+golem`, музыка `dark_04_a` / `dark_04_b`.
+- Роль — подтверждено: миссия кампании. `Campaign.xrg`, запись `l_m10`: `type mission`, `location Underworld`, `map Underworld_I`, награда `challenge:l_m11,gold:500`, `specialaward_0 challenge:l_c3_1`, персонажи `paladin+archer+druid+boarrider+engineer+wizard+9320+golem`, музыка `dark_04_a` / `dark_04_b`.
 - Старт: #491 `INFO_PLAYER_START`, `(-2160, 224, 936)`, углы `0,0,270`. Единственный. Обзорная точка: #606 `INFO_INTERMISSION`, `(1792, 736, -248)`.
 - Выход: отдельных телепортов, порталов смены мира и `trigger_changeworld` нет (в границах retained-выгрузки). Победа — таймлайн #690 `endcut`: `8;0x128;$game;1;` (результат 1 = миссия выполнена, см. [game.md](../../analysis/gameplay/game.md)). Поражение — стандартное (гибель героя; чекпоинтов на карте нет).
 - Цели (вывод из цепочек, брифинг не входит в разбор): пройти подземелье, выполнить вызов с картой (`challe_ep`), убить `Skel011_1`, пройти пасть и войти в финальный объём #390.
@@ -12,7 +12,7 @@
 ## Перепись
 
 - Объекты: всего 719, retained 324. Исключено из выгрузки: light 394, prefab 1 (корневые). Свет, флора и префабы не разбираются; ссылки сценариев на них считаются внешними к разбору, не сломанными.
-- Классы retained (данные [Underworld_I.json](../../analysis/work/muse-levels/worlds/Underworld_I.json)):
+- Классы retained (данные `Underworld_I.json`):
 
 | Класс | N |
 |---|---|
@@ -37,7 +37,7 @@
 | rpg | 1 |
 
 - Явных trigger*: 32 (все индексы из `TriggerIndices` изучены): 9 `trigger_damage`, 23 `trigger_ext`. Нет (в retained): `trigger_message`, `trigger_destroy`, `trigger_teleport`, `trigger_accpad`, `trigger_waterjump`, `trigger_aidie`, `trigger_transitzone`, `trigger_changeworld`, `fleezone`/`darkzone`, `messagepipe`, `messagebranch`, `teleportcontroller`, чекпоинтов, эмиттеров.
-- NPC: 21, все TEAM 1 (явно) и FLAGS WaitSpawn (явно): 13 `AI_SKELETON_L5`, 5 `AI_SKELETON_L6`, 1 `AI_SKELETON_L7` (#556), 2 `AI_LICH_L3` (#532, #686). Цепочки наследования: `AI_* → ai_skeleton/ai_lich → template_char/template_lich → character` (см. [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg)). Карта задаёт поведение спавном и `ON_*`; боевые параметры наследуются из шаблонов.
+- NPC: 21, все TEAM 1 (явно) и FLAGS WaitSpawn (явно): 13 `AI_SKELETON_L5`, 5 `AI_SKELETON_L6`, 1 `AI_SKELETON_L7` (#556), 2 `AI_LICH_L3` (#532, #686). Цепочки наследования: `AI_* → ai_skeleton/ai_lich → template_char/template_lich → character` (см. `Tpl_AICharacters.xrg`). Карта задаёт поведение спавном и `ON_*`; боевые параметры наследуются из шаблонов.
 - Умолчания ниже: `TRIGGERFLAGS` = 0, `DELAY` = 0, `INTERSECTIONFLAGS` = `CHARACTER` (класс, см. [objects.md](../../analysis/gameplay/objects.md)); `HITPOINTS`/`MINDAMAGE` неприменимы — ни один `trigger_ext` карты не `Destroyable`.
 
 ## Каталог trigger_damage (9)
@@ -221,7 +221,7 @@
 
 ## Источники
 
-- Первичные: [Underworld_I.json](../../analysis/work/muse-levels/worlds/Underworld_I.json), [Underworld_I-scenario.txt](../../analysis/work/muse-levels/worlds/Underworld_I-scenario.txt) (компакт той же выгрузки), [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) (`l_m10`), [Tpl_AICharacters.xrg](../../analysis/work/muse-levels/registry/Tpl_AICharacters.xrg) (`ai_skeleton`, `ai_lich`).
+- Первичные: `Underworld_I.json`, `Underworld_I-scenario.txt` (компакт той же выгрузки), `Campaign.xrg` (`l_m10`), `Tpl_AICharacters.xrg` (`ai_skeleton`, `ai_lich`).
 - Семантика: [objects.md](../../analysis/gameplay/objects.md) (триггеры, коды, `0x110`/`0x100B`/`0x1011`), [world.md](../../analysis/gameplay/world.md) (пути, `mergedsolid`, порталы), [game.md](../../analysis/gameplay/game.md) (победа/награды/fade), [character.md](../../analysis/gameplay/character.md) (тряска, `0x1008`/`0x1009`), [ai.md](../../analysis/gameplay/ai.md) + [ai-behaviours.md](../../analysis/gameplay/ai-behaviours.md) (`0x111`, `ON_*`), [level-objects.md](../../analysis/formats/level-objects.md) (`SERVERFLAGS`), [paths.md](../../analysis/formats/paths.md) (`RESOURCEDATA`), [physics.md](../../analysis/engine/physics.md) (пересечения), [server.md](../../analysis/engine/server.md) (имена, тик), [visibility.md](../../analysis/engine/visibility.md) (`func_userportal`).
 - Ремейк: [Triggers.cs](../../src/Reclave.Game.Server/Triggers.cs), [TriggerExt.cs](../../src/Reclave.Game.Server/TriggerExt.cs), [GameObject.cs](../../src/Reclave.Game.Server/GameObject.cs).
 - Адреса оригинала: `GC:0x1006C8D0`/`GC:0x1006C750` (fire/tick `trigger_ext`), `GC:0x1006BAE0` (конструктор `trigger_damage`), `GC:0x1001CA10` (импульс пути), `GC:0x100222C0` (`mergedsolid`), `GC:0x10028EC0` (портал), `GC:0x10068410` (`objanim`), `GC:0x100AD750` (импульс ИИ), `GW:0x100AEDC0` (рассылка по имени).

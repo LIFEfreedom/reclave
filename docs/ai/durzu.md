@@ -233,11 +233,11 @@ SpawnBall атакует при рейтинге >50, QuakeFist — >90. Под�
 - Registry (имена файлов и шаблонов, не пути Steam): `Tpl_AICharacters.xrg`:
   `*Ai_Special_Durzu`, `*Ai_Stonegnome_L0`, `*AI_StoneGnome_DurzuSpawn`;
   `RpgWeapons.xrg`: `*weapon_lavaball`, `*weapon_lavaball_spawn`, `*weapon_quakefist`.
-- Census: [census-managed-current.json](../../analysis/work/ai/census-managed-current.json) (мир `Outland_Wastes.XW`);
-  [durzu.json](../../analysis/work/muse-units/worlds/durzu.json) (объект 245 + `DurzuComer` 859).
-- Декомпилятор: [GameClasses.dll.vtables.tsv](../../analysis/work/ida/GameClasses.dll.vtables.tsv) (таблицы
+- Census: `census-managed-current.json` (мир `Outland_Wastes.XW`);
+  `durzu.json` (объект 245 + `DurzuComer` 859).
+- Декомпилятор: `GameClasses.dll.vtables.tsv` (таблицы
   `CAI_Core_Durzu`, `CAI_Core_DurzuSpawn`, `CAI_Behaviour_Durzu`),
-  [GameClasses.dll.funcs.tsv](../../analysis/work/ida/GameClasses.dll.funcs.tsv), [GameClasses.dll.strings.tsv](../../analysis/work/ida/GameClasses.dll.strings.tsv)
+  `GameClasses.dll.funcs.tsv`, `GameClasses.dll.strings.tsv`
   (`DURZU`, `DURZUSPAWN`, `AI_StoneGnome_DurzuSpawn`, `QUAKEFIST`, `SPAWNBALL`).
   Функции: `GC:0x10080E00` (урон), `GC:0x10081510` (OnRefresh), `GC:0x100818B0`,
   `GC:0x10082530` (ключи), `GC:0x10080DF0` (слот 85), `GC:0x10071B50` (такт поведения),

@@ -1,10 +1,10 @@
 # Fast
 
-Источник: `Sbz1/Worlds/Fast.XW` (поле Source выгрузки). Первичная выгрузка — [Fast.json](../../analysis/work/muse-levels/worlds/Fast.json): RawObjects=6, Retained=5, TriggerIndices=[]. Индексы ниже — ноль-базовые ORIGINAL OBJECTATTRIBS, не runtime ID.
+Источник: `Sbz1/Worlds/Fast.XW` (поле Source выгрузки). Первичная выгрузка — `Fast.json`: RawObjects=6, Retained=5, TriggerIndices=[]. Индексы ниже — ноль-базовые ORIGINAL OBJECTATTRIBS, не runtime ID.
 
 ## Роль карты
 
-- Запись `*map Fast` в копии [Campaign.xrg](../../analysis/work/muse-levels/registry/Campaign.xrg) отсутствует (поиск по реестру даёт только `ai_standfast` в `Tpl_AICharacters.xrg`). Данные: карта не назначена в этом реестре. Это само по себе не доказывает тестовое назначение.
+- Запись `*map Fast` в копии `Campaign.xrg` отсутствует (поиск по реестру даёт только `ai_standfast` в `Tpl_AICharacters.xrg`). Данные: карта не назначена в этом реестре. Это само по себе не доказывает тестовое назначение.
 - Вывод (не подтверждено): вероятная минимальная тестовая/замерочная карта — имя `Fast`, пять объектов, нет целей, выходов, NPC, предметов и сообщений. Миссия кампании ей не приписывается.
 - Старт: один [INFO_PLAYER_START](#1) без `TEAM` (умолчание −1). Выходы/цели: отсутствуют в границах разбора — нет `fleezone`, `trigger_*`, сообщений `0x128`/`0x129` к `$game`, нет `game_settings`.
 - `SERVERFLAGS`: ни у одного из пяти оставшихся объектов ключа нет, значит умолчание 255 — создаются во всех режимах; маска кампании S0/S2 этот уровень не фильтрует. См. [level-objects.md](../../analysis/formats/level-objects.md) и `GW:100BC3F5`. Исключённый свет (индекс 2) не изучен.
@@ -43,7 +43,7 @@
 
 ### #5 `SKY_INDOOR` → worldsky (безымянный)
 
-Ключи экземпляра: только `CLASSNAME`, `ORIGIN=276.5,128,128`. TemplateChain `SKY_INDOOR → worldsky`; шаблон `*sky_indoor` в [Templates.xrg](../../analysis/work/muse-levels/registry/Templates.xrg) добавляет `classname worldsky`, `fog_disable`, `sky_indoor`, `sky_name Sky_Default`. Разбор — `GC:1002BE10`, умолчания — `GC:1002E2C0`: тумана по глубине над водой фактически нет (100000/100010), под водой — 0…500 в `0xFF2C3236`. См. [world.md](../../analysis/gameplay/world.md).
+Ключи экземпляра: только `CLASSNAME`, `ORIGIN=276.5,128,128`. TemplateChain `SKY_INDOOR → worldsky`; шаблон `*sky_indoor` в `Templates.xrg` добавляет `classname worldsky`, `fog_disable`, `sky_indoor`, `sky_name Sky_Default`. Разбор — `GC:1002BE10`, умолчания — `GC:1002E2C0`: тумана по глубине над водой фактически нет (100000/100010), под водой — 0…500 в `0xFF2C3236`. См. [world.md](../../analysis/gameplay/world.md).
 
 ## Явные триггеры: нет
 
