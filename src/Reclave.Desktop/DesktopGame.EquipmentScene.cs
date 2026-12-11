@@ -39,6 +39,7 @@ internal sealed partial class DesktopGame
             renderer.Begin(world, new FrameView(Matrix.CreateLookAt(eye, eye + forward, up), projection, eye, (float)world.Time, lodFieldOfView, far));
             world.Render(renderer, new Num.Vector3(eye.X, eye.Y, eye.Z));
             renderer.End(Color.Transparent);
+            renderer.Overlay.CoverBodies();
         }
         finally
         {

@@ -32,6 +32,9 @@ public sealed class OverlayRenderer : IOverlaySink, IDisposable
     private readonly RasterizerState _clip = new() { CullMode = CullMode.None, ScissorTestEnable = true };
     private readonly BlendState _depthOnly = new() { ColorWriteChannels = ColorWriteChannels.None };
     private readonly DepthStencilState _resetDepth = new() { DepthBufferFunction = Microsoft.Xna.Framework.Graphics.CompareFunction.Always };
+    private readonly BlendState _alphaOnly = new() { ColorWriteChannels = ColorWriteChannels.Alpha };
+    private readonly DepthStencilState _overBodies = new()
+    { DepthBufferWriteEnable = false, DepthBufferFunction = Microsoft.Xna.Framework.Graphics.CompareFunction.Greater };
     private (string Name, SkinnedModel Model, SkinnedInstance Instance, SkeletonPose Pose)? _guiSkin;
 
     public OverlayRenderer(GraphicsDevice device, LayerRenderer layers, TextureCache textures, SurfaceLibrary surfaces, MaterialStateCache states, ResourceManager files, Func<string, ModelMesh?> model, SceneSettings? settings = null)
@@ -119,6 +122,22 @@ public sealed class OverlayRenderer : IOverlaySink, IDisposable
     {
         if (rectangle.Z <= 0 || rectangle.W <= 0 || (_videoFrames.GetValueOrDefault(name) ?? _textures.Get(name)) is not { } texture) { return; }
         Image(texture, rectangle, color, source);
+    }
+
+    /// <summary>
+    /// Альфа 1 везде, где в цели есть тело (записана глубина). Блестящие поверхности держат в альфе цели
+    /// маску блеска, и слой со сценой, положенный на видео, без этого просвечивает (ReviewV10 R-2).
+    /// Пустой фон и то, что глубины не пишет (свечения, появляющийся герой), сохраняют свою альфу.
+    /// </summary>
+    public void CoverBodies()
+    {
+        Begin();
+        _device.DepthStencilState = _overBodies; _device.BlendState = _alphaOnly;
+        _layers.Effect.SetUnits(new TextureUnit(_layers.White, Matrix.Identity, false, false), null);
+        _layers.Effect.LayerColor = Vector4.One; _layers.Effect.AlphaReference = 0;
+        Vertices(new Num.Vector4(0, 0, 640, 480), new Num.Vector4(0, 0, 1, 1), depth: -1);
+        Draw();
+        _device.DepthStencilState = DepthStencilState.None; _device.BlendState = BlendState.NonPremultiplied;
     }
 
     public void AdditiveSurface(string name, Num.Vector4 rectangle, uint color, float time)
@@ -368,7 +387,7 @@ public sealed class OverlayRenderer : IOverlaySink, IDisposable
         _fonts.Clear();
         _clip.Dispose();
         _sprites.Dispose();
-        _depthOnly.Dispose(); _resetDepth.Dispose();
+        _depthOnly.Dispose(); _resetDepth.Dispose(); _alphaOnly.Dispose(); _overBodies.Dispose();
     }
 
     private void Plain(Texture2D texture, Num.Vector4 rectangle, Num.Vector4 uv, Vector4 color, BlendState? blend = null)
