@@ -9,6 +9,8 @@ CONTENT="${3:?the folder with Layer.xnb}"
 FFMPEG="${4:?the output of tools/ffmpeg/build-minimal.sh}"
 # What README promises: glibc of Ubuntu 22.04. A newer build image would raise it unnoticed.
 GLIBC_LIMIT=2.35
+# And its libstdc++ (gcc 12).
+GLIBCXX_LIMIT=3.4.30
 
 mkdir -p "$STAGE/Content"
 # The execute bit does not survive a workflow artifact, so it is set here.
@@ -23,12 +25,18 @@ NOTICES="$(ls -d "$PACKAGES"/runtime.linux-x64.microsoft.dotnet.ilcompiler/*/THI
 install -m 644 "$NOTICES" "$STAGE/DOTNET-THIRD-PARTY-NOTICES.txt"
 
 for file in reclave ffmpeg libSDL2-2.0.so.0 libopenal.so; do
-  needs="$(objdump -T "$STAGE/$file" | grep -oE 'GLIBC_[0-9.]+' | sort -uV | tail -n 1)"
-  echo "$file needs $needs"
-  if [[ "$(printf '%s\n' "${needs#GLIBC_}" "$GLIBC_LIMIT" | sort -V | tail -n 1)" != "$GLIBC_LIMIT" ]]; then
-    echo "$file needs a newer glibc than $GLIBC_LIMIT" >&2
-    exit 1
-  fi
+  # On its own line: a file objdump cannot read ends the script with the reason.
+  symbols="$(objdump -T "$STAGE/$file")"
+  for limit in "GLIBC_$GLIBC_LIMIT" "GLIBCXX_$GLIBCXX_LIMIT"; do
+    family="${limit%%_*}"
+    # grep finds nothing in a file that asks for no version of it, and that is no error.
+    needs="$({ grep -oE "\b${family}_[0-9.]+" <<< "$symbols" || true; } | sort -uV | tail -n 1)"
+    echo "$file needs ${needs:-no $family}"
+    if [[ -n "$needs" && "$(printf '%s\n' "$needs" "$limit" | sort -V | tail -n 1)" != "$limit" ]]; then
+      echo "$file needs a newer $family than ${limit#*_}" >&2
+      exit 1
+    fi
+  done
 done
 
 "$STAGE/ffmpeg" -hide_banner -version | sed -n 1p
