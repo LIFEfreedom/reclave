@@ -5,6 +5,7 @@ using Reclave.Formats.Registry;
 using Reclave.Game;
 using Reclave.Game.Client;
 using Reclave.Game.Server;
+using Reclave.Game.Server.Rpg;
 using Xunit;
 
 namespace Reclave.Engine.Tests;
@@ -370,6 +371,32 @@ public sealed class ArenaLoadoutTests
             // The HUD keeps the mana bar the shield drains (GC:100BE960): no SHIELD_ICONSURFACE over it.
             Assert.Equal((byte)0, mage.State.HudMode);
             Assert.Equal(0, HudData.Surface(mage.State.HudSurface));
+        }
+        finally { install.Delete(recursive: true); }
+    }
+
+    // ReviewV10 H-6: the press of the first button forgot that the held second one had used a key.
+    [Fact]
+    public void AShotWhileTheSecondButtonHoldsAUsedKeyRaisesNoShield()
+    {
+        var (harness, game, install) = Start("DM", ("Ann", true));
+        using var _ = harness;
+        try
+        {
+            harness.Clients[0].GameCommand("loadout light druid 1");
+            harness.Frame(30);
+            var mage = Assert.IsType<CharacterObject>(harness.World[game.Records[0].Object]);
+            mage.Rpg.GiveItem((RpgItem)new RpgFactory(TemplateLibrary.FromNodes([
+                TestWorld.Node("use_generic", ("RPGCLASS", "pickup"), ("ITEMTYPE", "0x10e"), ("DONTDESTROY", "1")),
+                TestWorld.Node("item_key_test", ("RPGCLASS", "pickup"), ("ITEMTYPE", "0x101")),
+            ])).Create("item_key_test")!);
+            Assert.Equal(1, harness.World.Send(mage.Index, new ObjectMessage(GameMessages.UseHint, Sender: mage.Index, Data: "item_key_test")));
+            mage.State.Buttons = ControlButtons.Attack2;
+            harness.Frame();
+            Assert.DoesNotContain(mage.Rpg.Inventories[1].Items, item => item.Name.Equals("item_key_test", StringComparison.OrdinalIgnoreCase));
+            mage.State.Buttons = ControlButtons.Attack | ControlButtons.Attack2;
+            harness.Frame(40);
+            Assert.Empty(harness.World.Objects.OfType<StaffShieldObject>());
         }
         finally { install.Delete(recursive: true); }
     }

@@ -98,8 +98,8 @@ public sealed partial class CharacterObject
         {
             if ((State.Buttons & button) != 0 && (_lastItemButtons & button) == 0)
             {
-                _secondaryPressUsedHint = inventory == 1 && UseHint();
-                if (!(inventory == 1 && _secondaryPressUsedHint))
+                if (inventory == 1) { _secondaryPressUsedHint = UseHint(); }
+                if (inventory != 1 || !_secondaryPressUsedHint)
                 {
                     ActivateItem(inventory);
                 }
