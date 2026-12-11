@@ -115,6 +115,28 @@ public sealed class ServerNetworkTests
         Assert.Equal("No answer to the challenge in time.", session.CloseReason);
     }
 
+    // ReviewV10 F-3: the answer was due 3 s after the accept, so a host whose frame (a world loading)
+    // took longer refused the guest in the tick that read the Hello.
+    [Fact]
+    public void ALongFrameOfTheHostDoesNotRefuseTheHelloItHeldBack()
+    {
+        var fixture = new Fixture(TimeSpan.FromMinutes(2));
+        var guest = fixture.Listener.Connect();
+        fixture.Pump();
+        var session = Assert.Single(fixture.Network.Sessions);
+        var hello = new NetWriter(256);
+        new Hello(0, "tests", [new KeyValuePair<string, string>("NAME", "guest")]).Write(ref hello);
+        Assert.True(guest.TrySend(hello.Written.ToArray()));
+        fixture.Now += TimeSpan.FromSeconds(5);
+        fixture.Pump();
+        Assert.Equal(SessionState.Connecting, session.State);
+        Assert.Null(session.CloseReason);
+
+        fixture.Now += TimeSpan.FromSeconds(4);
+        fixture.Pump();
+        Assert.Equal("No answer to the challenge in time.", session.CloseReason);
+    }
+
     [Fact]
     public void AWrongAnswerToTheChallengeClosesTheSession()
     {

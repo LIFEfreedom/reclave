@@ -243,8 +243,11 @@ public sealed class ClientSession
 
     internal TimeSpan PendingSince { get; set; }
 
-    // When the connection was taken: Hello and the answer to its Challenge are due within HelloWait.
+    // When the connection was taken.
     internal TimeSpan AcceptedAt { get; set; }
+
+    // Since when it waits for Hello, then for the answer to the Challenge: each is due within HelloWait.
+    internal TimeSpan WaitingSince { get; set; }
 
     // ReviewV9 muse-1: the tick-long window its reading is counted in, and what it read in it.
     internal long ReceiveWindow { get; set; } = long.MinValue;
@@ -486,7 +489,7 @@ public sealed class ServerNetwork : IDisposable
         {
             var session = _sessions[i];
             Receive(session, window);
-            if (session.State == SessionState.Connecting && !session.CloseAfterSend && Now - session.AcceptedAt > _options.HelloWait)
+            if (session.State == SessionState.Connecting && !session.CloseAfterSend && Now - session.WaitingSince > _options.HelloWait)
             {
                 Refuse(session, RejectReason.Other, session.PendingHello is null ? "No Hello in time." : "No answer to the challenge in time.");
             }
@@ -624,7 +627,7 @@ public sealed class ServerNetwork : IDisposable
     {
         var id = _freeSessionIds.Count > 0 ? TakeSmallestFreeId() : _nextSessionId++;
 
-        var session = new ClientSession(id, connection) { Trusted = trusted, AcceptedAt = Now, AddressKey = AddressOf(connection) };
+        var session = new ClientSession(id, connection) { Trusted = trusted, AcceptedAt = Now, WaitingSince = Now, AddressKey = AddressOf(connection) };
         _sessions.Add(session);
         // ReviewV3 №183: the newcomer hears one reason, the first that fires. ReviewV6 #284
         // (N6-4, owner's decision of 2026-11-12): its address's caps are checked before the
@@ -1064,9 +1067,11 @@ public sealed class ServerNetwork : IDisposable
     // went straight to Welcome, the world (~1400× the request) and a place in MaxClients. Now Hello
     // only gets a random number; the session is welcomed when the client sends it back.
     [WireFormat]
-    private static void Challenge(ClientSession session, Hello hello)
+    private void Challenge(ClientSession session, Hello hello)
     {
         session.PendingHello = hello;
+        // ReviewV10 F-3: the host's own long frame between the accept and the Hello is not the client's silence.
+        session.WaitingSince = Now;
         session.Challenge = BitConverter.ToUInt64(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8));
         var challenge = new NetWriter(16);
         new Protocol.Challenge(session.Challenge).Write(ref challenge);
