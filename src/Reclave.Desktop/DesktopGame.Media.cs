@@ -131,6 +131,8 @@ internal sealed partial class DesktopGame
             _renderer?.Overlay.SetVideoFrame(name, null); _menuVideos[name].Dispose();
             _menuVideos.Remove(name); _menuVideoVersions.Remove(name);
         }
+        // У смены фокуса своя версия ролика: неудачи прошлых версий копились бы до закрытия меню.
+        if (_menuVideoFailures.Count > 0) { _menuVideoFailures.IntersectWith(videos); }
         foreach (var video in videos)
         {
             var name = video.Surface;
