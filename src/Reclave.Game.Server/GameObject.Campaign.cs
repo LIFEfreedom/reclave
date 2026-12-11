@@ -270,8 +270,9 @@ public sealed partial class GameObject
     private void RefreshCampaign()
     {
         if (Campaign is null) { return; }
+        // The world's pause waits for those who load; who is still loading after it comes into the film.
         if (CampaignPhase == 6 && _campaignCutsceneEnd < 0 && _campaignCutscene is { } cutscene
-            && _records.Count > 0 && _records.Values.All(r => r.Object > 0
+            && !World.PausedForLoading && _records.Values.Any(r => r.Object > 0
                 && World[r.Object] is CharacterObject { IsDestroyed: false }
                 && World.PlayerOf(r.Client)?.Object == r.Object))
         {

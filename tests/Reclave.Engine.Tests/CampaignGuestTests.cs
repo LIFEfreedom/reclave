@@ -438,6 +438,45 @@ public sealed class CampaignGuestTests
         Assert.Equal(spent ? 3 : 2, game.CampaignPhase);
     }
 
+    // ReviewV11 H11-2: the world no longer waited for the slow guest, the film did: nobody could watch or
+    // skip it for up to two minutes. He who comes late sees the rest of it.
+    [Fact]
+    public void ACampaignFilmStartsWithoutASlowGuest()
+    {
+        var now = TimeSpan.FromSeconds(1);
+        using var harness = CampaignServerTests.Create(cameras: true, options: new ServerNetworkOptions { Clock = () => now });
+        harness.Load();
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        game.StartCampaign(new CampaignDefinition(RegistryText.Parse("""
+            *campaigns { *Light {} }
+            *challenges {
+                *l_m1 { *TYPE mission *CUTSCENE_SELECT scene *CHARACTER paladin { *MAP Dungeon } }
+                *scene { *TYPE cutscene *MAP Intro *CUTSCENE_LENGTH 4 *CUTSCENE_CAMERATARGET scene_camera }
+            }
+            *newgame_light { *CAMPAIGN Light { *l_m1 } *GOLD 123 *CHARACTERS { *paladin { *AVAILABLE 1 *ITEMS {} } } }
+            """)), "Light", 1);
+        harness.Load();
+        var guest = harness.Clients[1];
+        harness.Clients.Remove(guest);
+        Assert.True(game.SelectCampaignChallenge(0, "l_m1")); harness.Frame(0); harness.Load();
+        Assert.Equal(6, game.CampaignPhase); Assert.True(harness.World.PausedForLoading);
+        harness.Frame(4);
+        var camera = Assert.Single(harness.World.FindAll("scene_camera"));
+        Assert.Equal(0, harness.World.PlayerOf(0)!.Registry.GetInt(0, ClientRegistry.ForceCameraTarget));
+        now += TimeSpan.FromSeconds(31); harness.Frame(0);
+        Assert.False(harness.World.PausedForLoading);
+        harness.Frame(10);
+        Assert.Equal(camera.Index, harness.World.PlayerOf(0)!.Registry.GetInt(0, ClientRegistry.ForceCameraTarget));
+
+        harness.Clients.Add(guest); harness.Load(4); harness.Frame(4);
+        Assert.Equal(6, game.CampaignPhase);
+        Assert.Equal(camera.Index, harness.World.PlayerOf(1)!.Registry.GetInt(0, ClientRegistry.ForceCameraTarget));
+        harness.Frame(10);
+        Assert.True(game.AdvanceCampaign(0, 6));
+        for (var tick = 0; tick < 100 && game.CampaignPhase == 6; tick++) { harness.Frame(); }
+        Assert.Equal(8, game.CampaignPhase);
+    }
+
     // ReviewV10 H-4: the mission items of a player who left went with his body, and without the fuse of
     // Mines_of_Ungard or a key the mission could only be started again.
     [Theory]
