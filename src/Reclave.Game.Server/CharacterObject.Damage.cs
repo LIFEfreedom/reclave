@@ -347,6 +347,7 @@ public sealed partial class CharacterObject
         var amount = (int)damage.Amount;
         if (attacker == Index)
         {
+            // GC:10151000, before the filter: SELFFIRE of the modes does nothing (decisions.md 41).
             amount = 0;
         }
 

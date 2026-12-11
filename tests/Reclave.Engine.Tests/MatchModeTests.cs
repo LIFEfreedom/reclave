@@ -544,6 +544,22 @@ public sealed class MatchModeTests
             new ObjectMessage(GameMessages.DamageFilter, 10, openGame.Records[0].Object, openGame.Records[0].Object)));
     }
 
+    // ReviewV10 H-9: SELFFIRE 1 is the installation's own value, and the filter lets the blow through, but
+    // the character drops it before the filter, as the original does (decision 41).
+    [Fact]
+    public void OnesOwnBlowDoesNoHarmEvenWithSelfFire()
+    {
+        var (harness, game) = Start(Mode("DM"), [("Ann", "Light"), ("Bob", "Light")]);
+        using var _ = harness;
+        Assert.True(Rules(game).SelfFire);
+        var ann = Character(harness, game, 0);
+        var health = ann.State.Health;
+        harness.World.Send(ann.Index, new ObjectMessage(GameMessages.Damage, Sender: ann.Index, Data: new DamageInfo(10, DamageType.None)));
+        Assert.Equal(health, ann.State.Health);
+        harness.World.Send(ann.Index, new ObjectMessage(GameMessages.Damage, Sender: game.Records[1].Object, Data: new DamageInfo(10, DamageType.None)));
+        Assert.True(ann.State.Health < health);
+    }
+
     // ReviewV9 G9-3: with SELFFIRE 0 a player does not hurt itself, but an NPC or the world hitting
     // an NPC is no "oneself": both have no record, which compared equal as null.
     [Fact]

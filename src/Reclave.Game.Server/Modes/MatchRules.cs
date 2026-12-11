@@ -68,6 +68,7 @@ internal abstract partial class MatchRules
     public abstract string Mode { get; }
 
     // Keys (CWObject_P3::OnEvalKey 10052500; defaults of OnCreate 10056650).
+    /// <summary>SELFFIRE: the filter's, as slot 84 has it; a character's own blow never gets that far (decisions.md 41).</summary>
     public bool SelfFire { get; set; }
     public string HurtSound { get; set; } = "";
     public bool EnterSpectator { get; set; }
