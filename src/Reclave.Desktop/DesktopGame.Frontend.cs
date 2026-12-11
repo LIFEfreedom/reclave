@@ -121,7 +121,7 @@ internal sealed partial class DesktopGame
         }
     }
 
-    private void FrontendCommand(FrontendAction action)
+    internal void FrontendCommand(FrontendAction action)
     {
         try
         {

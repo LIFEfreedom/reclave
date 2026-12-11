@@ -151,7 +151,7 @@ internal sealed partial class DesktopGame
     }
 
     /// <summary>Отложенная смена сети — в начале кадра, до того как Update возьмёт ссылки.</summary>
-    private void ApplyPendingNetwork()
+    internal void ApplyPendingNetwork()
     {
         if (_pendingNetwork is not { } pending) { return; }
         _pendingNetwork = null;
@@ -181,15 +181,16 @@ internal sealed partial class DesktopGame
             }
         }
         CreateClient(files);
-        _renderer!.UnloadWorld();
-        _renderer.RegisterModels(_client!.Models);
-        // Звук остаётся тем же: его устройство играет и видео меню; имена звуков он берёт у текущего клиента.
-        if (_sound is { } sound) { sound.StopAll(); _client.Sound = sound; _client.Music = sound; }
-        if (_server is not null)
+        // Без рендера сеть меняют только тесты (HostNetworkTests): ему нужно графическое устройство.
+        if (_renderer is { } renderer)
         {
-            _server.WorldUnloading += _renderer.UnloadWorld;
-            _server.ChangeWorld(_world);
+            renderer.UnloadWorld();
+            renderer.RegisterModels(_client!.Models);
+            if (_server is not null) { _server.WorldUnloading += renderer.UnloadWorld; }
         }
+        // Звук остаётся тем же: его устройство играет и видео меню; имена звуков он берёт у текущего клиента.
+        if (_sound is { } sound) { sound.StopAll(); _client!.Sound = sound; _client.Music = sound; }
+        _server?.ChangeWorld(_world);
         _frontend!.IsGuest = server is not null;
         Connect(server);
         if (portBusy is not null) { _frontend.Error = _frontend.Reason(portBusy); }
