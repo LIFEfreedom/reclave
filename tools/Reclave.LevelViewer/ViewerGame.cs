@@ -156,6 +156,10 @@ internal sealed class ViewerGame : Microsoft.Xna.Framework.Game
         _characters?.Dispose();
         _characters = null;
         _pages?.Dispose();
+        // The textures of the last world stayed in video memory, each level adding its own (ReviewV12 R12-1).
+        _effect!.SetLightmap(null);
+        _textures!.Clear();
+        TextureBindings.Invalidate(GraphicsDevice);
         var world = World.Open(_world);
         _pages = new LightmapPages(GraphicsDevice, world.Models.Count > 0 ? world.Models[0].Lightmaps : null);
         var materials = new MaterialLibrary(_textures!, _white!, _states);
