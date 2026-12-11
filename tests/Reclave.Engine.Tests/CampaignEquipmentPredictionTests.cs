@@ -107,7 +107,7 @@ public sealed class CampaignEquipmentPredictionTests
         registry.Set(0, "EQUIPMENTWAITING", 1); view.Synchronize(registry, 1); view.Update(10, registry);
         OpenEquipmentList(view);
         Assert.Equal("equip_fadecharacter 1", view.Update(10, registry));
-        Assert.Equal("cmd equipnext", view.ReadyCommand());
+        Assert.Equal("cmd equipnext", view.ReadyCommand()); Assert.Null(view.Update(10, registry));
         Assert.Null(view.Update(10 + CampaignWindow.EquipmentPredictionSeconds - 0.1, registry));
         Assert.Equal("cmd equipnext", view.Update(10 + CampaignWindow.EquipmentPredictionSeconds + 0.1, registry));
         Assert.Null(view.Update(10 + CampaignWindow.EquipmentPredictionSeconds + 0.2, registry));
@@ -213,5 +213,57 @@ public sealed class CampaignEquipmentPredictionTests
         Assert.False(view.EquipmentSceneVisible);
         view.CompleteEquipmentVideo(Assert.Single(view.CampaignVideos));
         Assert.True(view.EquipmentSceneVisible);
+    }
+
+    // X-1: Escape before the server's answer led back to the heroes, and the repeated readiness then
+    // started the mission for a player who was still choosing.
+    [Fact]
+    public void EscapeWhileTheReadinessIsOnItsWayKeepsThePlayerWaiting()
+    {
+        var (view, registry) = Window();
+        registry.Set(0, "EQUIPMENTWAITING", 1); view.Synchronize(registry, 1); view.Update(10, registry);
+        OpenEquipmentList(view); view.Update(10, registry);
+        Assert.Equal("cmd equipnext", view.ReadyCommand());
+        Assert.True(view.Back(out var command)); Assert.Null(command);
+        Assert.Equal(CampaignEquipmentScreen.Equipment, view.EquipmentScreen);
+        Assert.True(view.EquipmentWaiting);
+        Assert.Null(view.CharacterCommand(1));
+
+        // The answer changes nothing in that: Escape is as idle as it is for a confirmed player.
+        registry.Set(0, "EQUIPMENTREADY", 1); view.Synchronize(registry, 1);
+        Assert.True(view.Back(out command)); Assert.Null(command);
+        Assert.Equal(CampaignEquipmentScreen.Equipment, view.EquipmentScreen);
+    }
+
+    // X-3: the error of an earlier save was taken for the answer to a readiness sent after it.
+    [Fact]
+    public void OnlyASaveThatFailedSinceTheReadinessEndsTheWait()
+    {
+        var (view, registry) = Window();
+        registry.Set(0, "EQUIPMENTWAITING", 1); registry.Set(0, "CAMPAIGNSAVEERROR", "failed"); registry.Set(0, "CAMPAIGNSAVEFAILURES", 1);
+        view.Synchronize(registry, 1); view.Update(10, registry);
+        OpenEquipmentList(view); view.Update(10, registry);
+        Assert.Equal("cmd equipnext", view.ReadyCommand());
+        view.Synchronize(registry, 1); view.Update(10, registry);
+        Assert.True(view.EquipmentWaiting);
+        Assert.Equal("cmd equipnext", view.Update(10 + CampaignWindow.EquipmentPredictionSeconds + 0.1, registry));
+
+        registry.Set(0, "CAMPAIGNSAVEFAILURES", 2); view.Synchronize(registry, 1);
+        Assert.False(view.EquipmentWaiting); Assert.True(view.EquipmentInputReady);
+        Assert.Null(view.Update(60, registry));
+    }
+
+    // X-8: the window's clock stands while the host holds the game, and the readiness pressed then was
+    // sent twice as soon as the game went on.
+    [Fact]
+    public void AReadinessSentInThePauseIsNotRepeatedRightAfterIt()
+    {
+        var (view, registry) = Window();
+        registry.Set(0, "EQUIPMENTWAITING", 1); view.Synchronize(registry, 1); view.Update(10, registry);
+        OpenEquipmentList(view); view.Update(10, registry);
+        Assert.Equal("cmd equipnext", view.ReadyCommand());
+        Assert.Null(view.Update(60, registry));
+        Assert.Null(view.Update(60 + CampaignWindow.EquipmentPredictionSeconds - 0.1, registry));
+        Assert.Equal("cmd equipnext", view.Update(60 + CampaignWindow.EquipmentPredictionSeconds + 0.1, registry));
     }
 }

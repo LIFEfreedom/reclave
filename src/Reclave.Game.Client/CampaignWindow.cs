@@ -97,8 +97,11 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
         { _ammoGroup = 0; EquipmentScreen = CampaignEquipmentScreen.Equipment; }
         else if (Phase == 8 && EquipmentReady && EquipmentScreen == CampaignEquipmentScreen.Character) { OpenEquipmentScreen(); }
         EquipmentCharacterShown = registry.GetInt(0, "EQUIPCHARACTERSHOWN") != 0;
-        if (_equipmentReadySent && !EquipmentReady && registry.Get(0, "CAMPAIGNSAVEERROR") is { Length: > 0 })
+        // Ошибка прежней записи остаётся в реестре до удачной, поэтому ответ — новая неудача, а не сама ошибка (X-3).
+        var saveFailures = registry.GetInt(0, "CAMPAIGNSAVEFAILURES");
+        if (_equipmentReadySent && !EquipmentReady && saveFailures != _saveFailures)
         { EquipmentScreen = CampaignEquipmentScreen.Equipment; _equipmentReadySent = _equipmentReadyQueued = false; }
+        _saveFailures = saveFailures;
         var serverCharacter = registry.Get(0, "CHARACTER") ?? "";
         var serverGold = registry.GetInt(0, "FREEGOLD");
         var changed = serverCharacter != _serverCharacter || serverGold != _serverFreeGold;
@@ -191,7 +194,7 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
             // Remake, coop: the others are still choosing. The hero stays, the window stays on the
             // equipment screen and waits; the departure video belongs to the one who starts the game.
             _ammoGroup = 0; EquipmentScreen = CampaignEquipmentScreen.Equipment;
-            _equipmentReadyQueued = false; _equipmentReadySent = true; _equipmentReadySentAt = _equipmentWaitingSince = _scoreboardClock;
+            _equipmentReadyQueued = false; _equipmentReadySent = true; _equipmentReadySentAt = null; _equipmentWaitingSince = _scoreboardClock;
             _equipmentRow = EquipmentTypes.Length; _focusMode = false; CancelPointer(); EnsureLayout();
             return "cmd equipnext";
         }

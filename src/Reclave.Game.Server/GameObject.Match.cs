@@ -79,7 +79,7 @@ public sealed partial class GameObject
             case ObjectMessages.WorldClosing:
                 _possessions.Clear();
                 AI.AiWorld.Of(World).Reset();
-                foreach (var record in _records.Values) { record.Object = 0; }
+                foreach (var record in _records.Values) { record.Object = 0; record.Entered = false; }
                 return 1;
             case ObjectMessages.WorldLoaded:
                 State.GameMode = 2;

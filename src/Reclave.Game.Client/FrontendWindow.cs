@@ -262,7 +262,7 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         _seconds = now;
         if (MenuAnimation?.Update(now) is { } skipped) { return Resolve(skipped, playOutro: false); }
         // Затемнение выбора кампании закончилось: хост начинает игру или окно покажет его ошибку.
-        if (NewGameAnimation?.Update(now) is { } campaign) { return new FrontendAction("new", campaign); }
+        if (NewGameAnimation?.Update(now) is { } campaign) { return StartNewGame(campaign); }
         if (VideoModeConfirmationOpen && now >= _videoModeConfirmationUntil) { return AnswerDialog("No"); }
         if (_videoModeApplyRequested)
         { _videoModeApplyRequested = false; return new FrontendAction("applyvideomode"); }
@@ -679,7 +679,12 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
             { AcceptVideoSelection(); _videoModeConfirmationUntil = -1; }
             _dialog = null; _sounds.Enqueue("menu_ok");
             if (_dialogYes.Command == "resetbindings") { _preferences.ResetBindings(); return new FrontendAction("binding", "default"); }
-            if (_dialogYes.Command == "overwritegame") { BeginCampaignChoice(); return null; }
+            if (_dialogYes.Command == "overwritegame")
+            {
+                _overwriteName = SaveName.Trim();
+                if (NewGameAnimation is { Current: NewGameAnimation.Stage.Campaign } chosen) { return new FrontendAction("new", chosen.PendingCampaign); }
+                BeginCampaignChoice(); return null;
+            }
             return _dialogYes;
         }
         if (id.Equals("No", StringComparison.OrdinalIgnoreCase))

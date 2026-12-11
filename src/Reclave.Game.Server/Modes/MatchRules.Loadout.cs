@@ -27,6 +27,12 @@ internal abstract partial class MatchRules
     /// </summary>
     private void Choose(PlayerRecord record, string argument)
     {
+        if (!record.LoadoutCredit.Spend(World.Tick, TimeSpan.FromSeconds(World.Time), out var first))
+        {
+            if (first) { World.SendConsole(record.Client, "Too many messages: wait a moment."); }
+            return;
+        }
+
         if (Game.Loadouts is not { } loadouts || !loadouts.TryParse(argument, out var choice)
             || loadouts.Template(choice) is not { } template)
         {

@@ -381,6 +381,29 @@ public class InputTests
         Assert.Equal(ClientRules.TextBurst + 2, Said());
     }
 
+    // X-5: the credit counted its ticks from the server's start, so the first line past the eight came
+    // back up to nine ticks early.
+    [Fact]
+    public void TheCreditCountsFromTheFirstMessageItPaidFor()
+    {
+        using var harness = new Harness(0, new ServerNetworkOptions { Clock = () => TimeSpan.Zero }, Level());
+        harness.Connect("z", As("z")); harness.Load();
+        while (harness.World.Tick % ClientRules.TextTicks != ClientRules.TextTicks - 1) { harness.Frame(1); }
+        var client = harness.Connect("a", As("a"));
+        var heard = new List<string>();
+        client.ConsoleOutput = heard.Add;
+        harness.Load();
+        int Said() => heard.Count(line => line.StartsWith("a: ", StringComparison.Ordinal));
+        void Say() { client.Say("line"); harness.Frame(0); harness.Frame(0); }
+        for (var i = 0; i < ClientRules.TextBurst; i++) { Say(); }
+        harness.Frame(ClientRules.TextTicks - 1);
+        Say();
+        Assert.Equal(ClientRules.TextBurst, Said());
+        harness.Frame(1);
+        Say();
+        Assert.Equal(ClientRules.TextBurst + 1, Said());
+    }
+
     // ReviewV11 C11-2: a guest's game commands have a credit of their own, and a flood of them is still cut.
     [Fact]
     public void AGuestsGameCommandsHaveACreditApartFromChat()

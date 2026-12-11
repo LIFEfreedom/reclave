@@ -188,9 +188,26 @@ public sealed partial class FrontendWindow
         _sounds.Enqueue("menu_ok");
         if (SaveName.Trim().Length == 0) { _sounds.Enqueue("gui_error"); return; }
         RefreshSaves?.Invoke();
-        if (SaveExists(SaveName))
-        { OpenDialog("§LMENU_NEWGAME_GAMEEXISTS§p0" + SaveName.Trim() + "§pq", new FrontendAction("overwritegame")); return; }
+        _overwriteName = null;
+        if (SaveExists(SaveName)) { AskToOverwrite(); return; }
         BeginCampaignChoice();
+    }
+
+    // Имя, которое игрок согласился перезаписать.
+    private string? _overwriteName;
+
+    private void AskToOverwrite() =>
+        OpenDialog("§LMENU_NEWGAME_GAMEEXISTS§p0" + SaveName.Trim() + "§pq", new FrontendAction("overwritegame"));
+
+    /// <summary>
+    /// Сторона выбрана. Пока её выбирали, имя мог занять второй экземпляр игры: тогда вопрос о перезаписи
+    /// задаётся здесь, «Нет» оставляет на выборе стороны (X-10).
+    /// </summary>
+    private FrontendAction? StartNewGame(string campaign)
+    {
+        RefreshSaves?.Invoke();
+        if (SaveExists(SaveName) && _overwriteName != SaveName.Trim()) { AskToOverwrite(); return null; }
+        return new FrontendAction("new", campaign);
     }
 
     private void BeginCampaignChoice()

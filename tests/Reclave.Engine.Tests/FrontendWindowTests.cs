@@ -348,6 +348,44 @@ public sealed class FrontendWindowTests
     }
 
     [Fact]
+    public void AGameThatTookTheNameDuringTheChoiceOfTheSideIsAskedAboutToo()
+    {
+        // X-10: имя проверялось на «Готово», а запись шла после выбора стороны: второй экземпляр игры за это
+        // время мог занять имя, и новая игра молча затирала его сохранение.
+        var frontend = Window(); IReadOnlyList<CampaignSaveEntry> disk = [];
+        frontend.RefreshSaves = () => frontend.SetSaves(disk);
+        frontend.Open("SELECTDIFFICULTY"); var difficulty = frontend.DifficultyAnimation!;
+        frontend.CompleteMenuVideo(difficulty.Background, 1); frontend.Select("EASY");
+        frontend.CompleteMenuVideo(difficulty.Background, 2); Assert.Equal("Game", frontend.SaveName);
+        var game = frontend.NewGameAnimation!; frontend.CompleteMenuVideo(game.Background, 3);
+        frontend.Select("EDIT_5"); frontend.CompleteMenuVideo(game.Background, 3);
+        Assert.Equal(NewGameAnimation.Stage.Campaign, game.Current);
+        foreach (var c in "imevil") { frontend.TypeText(c); }
+        frontend.CompleteMenuVideo(game.Background, 3);
+        disk = [new("Game", "other", "Light", 1, 0)];
+        frontend.Update(4); frontend.Select("CAMPAIGN_DARK");
+        Assert.Null(frontend.Update(4.5)); Assert.True(frontend.DialogOpen);
+        // «Нет» оставляет на выборе стороны, игра не начинается.
+        frontend.Cancel(); Assert.False(frontend.DialogOpen); Assert.Null(frontend.Update(5));
+        Assert.Equal(NewGameAnimation.Stage.Campaign, game.Current);
+        // «Да» начинает игру той стороны, о которой спросили, и второй раз не спрашивает.
+        frontend.Select("CAMPAIGN_DARK"); Assert.Null(frontend.Update(5.5)); Assert.True(frontend.DialogOpen);
+        frontend.Update(6); frontend.Navigate(-1, horizontal: true);
+        Assert.Equal(new FrontendAction("new", "Dark"), frontend.Confirm());
+        frontend.Select("CAMPAIGN_DARK"); Assert.Equal(new FrontendAction("new", "Dark"), frontend.Update(7));
+    }
+
+    [Fact]
+    public void TheMultiplayerWindowReadsTheSavesAgain()
+    {
+        // X-9: туда возвращает отмена кооператива.
+        var frontend = Window(); var read = 0;
+        frontend.RefreshSaves = () => read++;
+        frontend.Open("MENU"); Assert.Equal(1, read);
+        frontend.Open(FrontendWindow.MultiplayerWindow); Assert.Equal(2, read);
+    }
+
+    [Fact]
     public void NewGameBackKeepsTheNameAndMouseChoosesDifficultyAndSide()
     {
         var frontend = Window();

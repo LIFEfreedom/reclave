@@ -925,10 +925,11 @@
     спутников не учитывается). Золото — сколько герой положил в общий кошелёк с учётом предела
     миссии. Урон и золото считаются за одну попытку миссии. Смерти, включая возрождение на
     чекпоинте, копятся с выбора миссии на карте: «Заново» их не сбрасывает, новый выбор на карте
-    сбрасывает. Ушедший во время миссии игрок остаётся в таблице. На страницах табло до статистики
+    сбрасывает. Ушедший во время миссии игрок остаётся в таблице. Гость, который так и не загрузил миссию,
+    в ней не участвовал, а вошедший позже участвует с этого мига (внешнее ревью X-6, 2026-12-11). На страницах табло до статистики
     одна кнопка «Продолжить», и Escape на них ничего не делает. На странице статистики кнопки
     оригинала: «Заново» и «Завершить миссию». В одиночной игре табло прежнее.
-    Тесты: `CoopStatsTests`.
+    Тесты: `CoopStatsTests`, `CampaignGuestTests.TheStatisticsAreOfThoseWhoEnteredTheMission`.
 
 51. **В выборе героя арены нет NPC** (владелец, 2026-12-03). Отменяет сторону NPC из решения 44:
     окно `selectclass` предлагает только Свет и Тьму с героями их кампаний, а сервер отвергает
@@ -950,7 +951,9 @@
       («Игра»): имя каталога ремейка — латиница;
     - введённое вручную существующее имя оригинал молча перезаписывает, а строка
       `MENU_NEWGAME_GAMEEXISTS` в его таблице есть, но код её не вызывает. Ремейк спрашивает этой
-      строкой; «Да» продолжает и перезаписывает слот (`Р15`);
+      строкой; «Да» продолжает и перезаписывает слот (`Р15`). Если имя занял второй экземпляр игры, пока
+      выбирали сторону, вопрос задаётся после выбора: «Да» начинает игру, «Нет» оставляет на выборе
+      (внешнее ревью X-10, 2026-12-11);
     - «Удалить» стирает все локальные копии имени (`CampaignSaveCatalog.Delete`). Файлы
       сохранений установки остаются нетронутыми: их пути записываются в
       `Save\HiddenOriginalSaves.txt` локального каталога, и меню их больше не показывает. Скрыт путь,
@@ -1115,14 +1118,32 @@
     - у гостя для них свой запас, отдельный от чата, rcon и переменных: 40 сразу и ещё одна за 2 такта
       (10 в секунду). Это быстрее, чем нажимает рука, а поток сверх него по-прежнему отбрасывается;
     - готовность, которую сервер не подтвердил за 3 с, окно отправляет снова: повтор ничего не меняет.
+      Пока ответ в пути, Escape не возвращает к выбору героя, как и после подтверждения: иначе повтор делал
+      готовым того, кто ещё выбирает (внешнее ревью X-1, 2026-12-11). Ожидание кончает только запись,
+      сорвавшаяся после отправки: сервер считает неудачи (`CAMPAIGNSAVEFAILURES`), прежняя ошибка ответом
+      не считается (X-3). Три секунды идут с первого кадра после отправки, пауза хоста в них не входит (X-8);
+    - повторную готовность сервер принимает молча, а смена героя публикует кампанию один раз, а не два (X-4);
+    - запас считается с сообщения, которое его начало, а не от запуска сервера (X-5);
+    - выбор на арене (`loadout`) ограничен отдельно, как чат: 8 сразу и ещё один за 10 тактов, для каждого
+      игрока. В TeamDM смена стороны — строка всем и новое тело, и поток таких команд засыпал бы консоль (X-2).
 
     Тесты: `CampaignEquipmentTests.EveryPressOnTheEquipmentScreenReachesTheServer`,
     `InputTests.AGuestsGameCommandsHaveACreditApartFromChat`,
-    `CampaignEquipmentPredictionTests.AReadinessTheServerDoesNotConfirmIsSentAgain`.
+    `CampaignEquipmentPredictionTests.AReadinessTheServerDoesNotConfirmIsSentAgain`,
+    `CampaignEquipmentPredictionTests.EscapeWhileTheReadinessIsOnItsWayKeepsThePlayerWaiting`,
+    `CampaignEquipmentPredictionTests.OnlyASaveThatFailedSinceTheReadinessEndsTheWait`,
+    `CampaignEquipmentPredictionTests.AReadinessSentInThePauseIsNotRepeatedRightAfterIt`,
+    `CampaignEquipmentTests.TheHostsOwnCommandsAreNeverDropped`,
+    `CampaignEquipmentTests.AnEquipmentCommandPublishesTheCampaignOnceAndARepeatedReadinessNotAtAll`,
+    `InputTests.TheCreditCountsFromTheFirstMessageItPaidFor`,
+    `ArenaLoadoutTests.AFloodOfSideChangesIsCutAsChatIs`.
 64. **Герой гостя появляется, когда гость вошёл в мир** (ReviewV11 I11-1, 2026-12-11). Смена мира ждёт
     медленного гостя не дольше 30 с, и ведущий мог начать миссию без него. Герой создавался всем сразу:
     гостя он ждал на старте без управления, и его смерть проваливала миссию всем. Теперь тело в кампании
     получает только тот, кто загрузил текущий мир; остальным оно достаётся при входе, вместе с купленным
     снаряжением, как вошедшему посреди миссии. То же у табло: миссия может кончиться раньше, чем гость
-    загрузится. Тесты: `CampaignGuestTests.AGuestStillLoadingGetsHisHeroOnlyWhenHeEnters`,
-    `CampaignGuestTests.AMissionMayEndBeforeASlowGuestEnters`.
+    загрузится. На арене так же: после смены карты игрок снова «подключается», пока не загрузит её, и
+    начатый заново матч не даёт ему тела (внешнее ревью X-7, 2026-12-11).
+    Тесты: `CampaignGuestTests.AGuestStillLoadingGetsHisHeroOnlyWhenHeEnters`,
+    `CampaignGuestTests.AMissionMayEndBeforeASlowGuestEnters`,
+    `MatchModeTests.AGuestStillLoadingTheNextMapGetsHisBodyWhenHeEnters`.

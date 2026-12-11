@@ -6,6 +6,8 @@ namespace Reclave.Game.Server;
 public sealed partial class GameObject
 {
     private string _campaignSaveError = "";
+    // Every failed save counts: the error alone does not say which of them it is about.
+    private int _campaignSaveFailures;
 
     private bool TrySaveCampaign()
     {
@@ -14,6 +16,7 @@ public sealed partial class GameObject
         {
             // Ключ, а не текст: клиент выводит его на языке своего издания.
             _campaignSaveError = "§LREMAKE_SAVEFAILED";
+            _campaignSaveFailures++;
             World.Log?.Invoke("Не удалось сохранить кампанию: " + error.Message);
             return false;
         }

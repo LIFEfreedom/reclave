@@ -387,4 +387,24 @@ public sealed class CampaignGuestTests
         Assert.False(game.Records[1].EquipmentReady);
         Assert.True(game.Records[2].EquipmentReady);
     }
+
+    // X-6: a guest who never entered the mission took part in its statistics, and the host who played
+    // alone got their page. One who enters late does take part, without a blow or a coin too.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheStatisticsAreOfThoseWhoEnteredTheMission(bool enters)
+    {
+        var now = TimeSpan.FromSeconds(1);
+        using var harness = CampaignEquipmentTests.Harness(2, clock: () => now);
+        var (game, guest) = StartWithoutTheGuest(harness, () => now += TimeSpan.FromSeconds(31));
+        if (enters) { harness.Clients.Add(guest); harness.Load(); harness.Frame(4); }
+        harness.World.Send(ServerWorld.GameObjectIndex, new ObjectMessage(0x128, 1));
+        harness.Frame(40);
+        Assert.Equal(10, game.CampaignPhase);
+        var board = harness.World.PlayerOf(0)!.Registry.Channel(ClientRegistry.Scoreboard).Find("SCOREBOARD")!;
+        var page = board.FindAll("PAGE").SingleOrDefault(p => p.GetValue("TYPE") == "4");
+        Assert.Equal(enters, page is not null);
+        if (page is not null) { Assert.Equal(2, page.Find("PLAYERS")!.FindAll("PLAYER").Count()); }
+    }
 }

@@ -87,6 +87,7 @@ public sealed partial class CampaignWindow
         if (Phase == 8 && _equipmentReadyQueued && !_equipmentReadySent)
         { _equipmentReadyQueued = false; _equipmentReadySent = true; _equipmentReadySentAt = now; return "cmd equipnext"; }
         // ReviewV10 C-11: сервер мог отбросить готовность, а повтор уже готового ничего не меняет.
+        _equipmentReadySentAt ??= now;
         if (Phase == 8 && _equipmentReadySent && !EquipmentReady && now - _equipmentReadySentAt >= EquipmentPredictionSeconds)
         { _equipmentReadySentAt = now; return "cmd equipnext"; }
         if (Phase == 12 && CapturesInput && CanAdvance && _worldReady && !_loadingInfoSent)

@@ -275,6 +275,8 @@ public sealed partial class GameObject : ServerObject<GameState>
             case ObjectMessages.ClientEntered:
                 if (_records.TryGetValue(message.Param0, out var entered)) { entered.Entered = true; }
                 Spawn(message.Param0);
+                // One who enters the mission late takes part in its statistics from here.
+                if (entered is not null) { CoopPlayer(entered.Object); }
                 if (CampaignPhase == 8) { RefreshEquipmentWait(); }
                 return 1;
             case ObjectMessages.ClientLeft:
@@ -402,13 +404,13 @@ public sealed partial class GameObject : ServerObject<GameState>
 
     // RespawnChar (slot 50, 10050830): the slot's object goes first (GW:100B92E0 destroys it), then
     // the template on a player start (slot 90, 10053520 — a random one, one up), created for the slot
-    // (Player_SpawnObject, GW:100B9100) and made the slot's.
-    private void Spawn(int client)
+    // (Player_SpawnObject, GW:100B9100) and made the slot's. False — no body was made.
+    private bool Spawn(int client)
     {
         // Remake: a client still loading the world gets no body (decisions.md 64; ReviewV11 I11-1).
         if (!_records.TryGetValue(client, out var record) || !record.Entered || World.PlayerOf(client) is not { } player)
         {
-            return;
+            return false;
         }
 
         record.RespawnRequested = false;
@@ -438,7 +440,7 @@ public sealed partial class GameObject : ServerObject<GameState>
         if (index < 0)
         {
             World.Log?.Invoke($"(CWObject_Game::RespawnChar) Unable to spawn '{template}' for client {client.ToString(CultureInfo.InvariantCulture)}.");
-            return;
+            return false;
         }
 
         record.Object = index;
@@ -448,6 +450,7 @@ public sealed partial class GameObject : ServerObject<GameState>
         if (Campaign is not null) { ShowOwnCampaignHeroes(); }
         if (_cutsceneEnd > World.Tick && (_cutsceneClient < 0 || _cutsceneClient == client)
             && World.Resolve(_cutsceneCamera) is var camera and > 0) { SetCutscene(player, camera); }
+        return true;
     }
 }
 
@@ -473,8 +476,13 @@ public sealed class PlayerRecord(int client)
     public ArenaChoice? Loadout { get; internal set; }
 
     /// <summary>
-    /// The client entered the game (0x12): only then does the record get a character. The campaign counts it
-    /// for the current world, the network modes once for the match.
+    /// The choices it may still make. In TeamDM a change of the side is a line for all and a new body, so
+    /// they are limited as chat is, not as the equipment screen's commands are (decisions.md 63).
+    /// </summary>
+    internal MessageCredit LoadoutCredit { get; } = new(ClientRules.TextBurst, ClientRules.TextTicks);
+
+    /// <summary>
+    /// The client entered the current world (0x12): only then does the record get a character.
     /// </summary>
     public bool Entered { get; internal set; }
 

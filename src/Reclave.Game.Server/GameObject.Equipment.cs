@@ -31,7 +31,9 @@ public sealed partial class GameObject
         if (!campaign.SelectPlayerCharacter(player.Slot, name)) { return false; }
         if (CampaignHost(client)) { _mission = mission; }
         UnreadyCampaignPlayer(record);
-        PrepareCampaignPlayer(record); Spawn(client); PublishCampaign();
+        PrepareCampaignPlayer(record);
+        // The new body publishes the campaign itself.
+        if (!Spawn(client)) { PublishCampaign(); }
         return true;
     }
 
@@ -84,7 +86,7 @@ public sealed partial class GameObject
             || World.PlayerOf(client) is not { } player || !Equipment.Buy(campaign, player.Slot, id)) { return false; }
         UnreadyCampaignPlayer(record);
         var template = Equipment.PlayerTemplate(campaign, player.Slot);
-        if (!template.Equals(record.Character, StringComparison.OrdinalIgnoreCase)) { record.Character = template; Spawn(client); }
+        if (!template.Equals(record.Character, StringComparison.OrdinalIgnoreCase)) { record.Character = template; if (Spawn(client)) { return true; } }
         else { World.Send(record.Object, new ObjectMessage(GameMessages.CampaignGiveItem, 0, 1, Data: id)); }
         PublishCampaign();
         return true;
@@ -96,7 +98,7 @@ public sealed partial class GameObject
             || World.PlayerOf(client) is not { } player || !CampaignEquipment.Sell(campaign, player.Slot, id)) { return false; }
         UnreadyCampaignPlayer(record);
         var template = Equipment.PlayerTemplate(campaign, player.Slot);
-        if (!template.Equals(record.Character, StringComparison.OrdinalIgnoreCase)) { record.Character = template; Spawn(client); }
+        if (!template.Equals(record.Character, StringComparison.OrdinalIgnoreCase)) { record.Character = template; if (Spawn(client)) { return true; } }
         else { World.Send(record.Object, new ObjectMessage(GameMessages.CampaignRemoveItem, Data: id)); }
         PublishCampaign();
         return true;
@@ -145,6 +147,8 @@ public sealed partial class GameObject
     private bool ReadyCampaignPlayer(int client)
     {
         if (CampaignPhase != 8 || !_records.TryGetValue(client, out var record) || World.PlayerOf(client) is null) { return false; }
+        // The window repeats a readiness it has no answer to; the one taken already stands.
+        if (record.EquipmentReady) { return true; }
         record.EquipmentReady = true;
         record.EquipmentWaitStart = -1;
         RefreshEquipmentWait();

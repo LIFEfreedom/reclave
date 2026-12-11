@@ -383,6 +383,46 @@ public sealed class ArenaLoadoutTests
         finally { install.Delete(recursive: true); }
     }
 
+    // X-2: every change of the side is a line for all and a new body, and the game commands' own credit
+    // let forty of them through at once.
+    [Fact]
+    public void AFloodOfSideChangesIsCutAsChatIs()
+    {
+        var (harness, game, install) = Start("TeamDM", ("Ann", false), ("Bob", false));
+        using var _ = harness;
+        try
+        {
+            var heard = new List<string>();
+            harness.Clients[0].ConsoleOutput = heard.Add;
+            var told = new List<string>();
+            harness.Clients[1].ConsoleOutput = told.Add;
+            int Changes() => heard.Count(line => line.StartsWith("Bob changed team", StringComparison.Ordinal) || line.StartsWith("Bob joined team", StringComparison.Ordinal));
+            var dark = false;
+            void Flood(int count)
+            {
+                for (var i = 0; i < count; i++) { harness.Clients[1].GameCommand((dark = !dark) ? "loadout dark assassin" : "loadout light paladin"); }
+                for (var i = 0; i < 4; i++) { harness.Frame(0); }
+            }
+
+            // Both sides in turn, so each one taken is a change.
+            harness.Clients[1].GameCommand("loadout light paladin"); harness.Frame(0); harness.Frame(0);
+            Assert.Equal("Light", game.Records[1].Team);
+            harness.Frame(ClientRules.TextTicks * ClientRules.TextBurst);
+            heard.Clear();
+            Flood(30);
+            Assert.InRange(Changes(), 1, ClientRules.TextBurst);
+            Assert.Single(told, line => line.StartsWith("Too many messages", StringComparison.Ordinal));
+
+            // The credit comes back with the time.
+            harness.Frame(ClientRules.TextTicks * ClientRules.TextBurst);
+            heard.Clear();
+            var other = game.Records[1].Team == "Light" ? "dark assassin" : "light paladin";
+            harness.Clients[1].GameCommand("loadout " + other); harness.Frame(0); harness.Frame(0);
+            Assert.Equal(1, Changes());
+        }
+        finally { install.Delete(recursive: true); }
+    }
+
     [Fact]
     public void InDeathmatchAChoiceInPlayWaitsForTheNextRespawn()
     {

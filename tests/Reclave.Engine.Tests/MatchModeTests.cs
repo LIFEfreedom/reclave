@@ -709,4 +709,39 @@ public sealed class MatchModeTests
         Assert.Throws<InvalidDataException>(() => GameModes.Make(TemplateLibrary.FromNodes(RegistryText.Parse(
             "*TP3CTF { *classname P3CTF }").Children), "CTF", RegistryText.Parse(Sv), RegistryText.Parse("*gameclass TP3CTF")));
     }
+
+    // X-7: the record stayed «in the game» across a change of the map, so a match begun anew gave a guest
+    // still loading it a body nobody held.
+    [Theory]
+    [InlineData("DM")]
+    [InlineData("TeamDM")]
+    public void AGuestStillLoadingTheNextMapGetsHisBodyWhenHeEnters(string mode)
+    {
+        var now = TimeSpan.FromSeconds(1);
+        var files = new ResourceManager(Path.Combine(Path.GetTempPath(), "modes-no-install"), Templates());
+        foreach (var world in new[] { "Arena", "Second" })
+        { files.AddWorld(world, TestBsp.RoomWorld([[("CLASSNAME", "WorldSpawn")], .. Starts])); }
+        using var harness = new Harness(0, new ServerNetworkOptions { Clock = () => now }, files: files, level: [], world: "Initial", serverOptions: Mode(mode).Options());
+        harness.World.ChangeWorld("Arena");
+        foreach (var (name, team) in new[] { ("Ann", "Light"), ("Bob", "Dark") })
+        { harness.Connect(name, new ClientSessionOptions { Variables = [new("NAME", name), new("TEAM", team)], Build = "tests" }); }
+        harness.Load(); harness.Frame(2);
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        Assert.All(game.Records.Values, record => Assert.True(record.Entered));
+
+        var bob = harness.Clients[1];
+        harness.Clients.Remove(bob);
+        harness.World.ChangeWorld("Second");
+        harness.Frame(0); harness.Load();
+        now += TimeSpan.FromSeconds(31);
+        harness.Frame(0);
+        Assert.False(harness.World.PausedForLoading);
+        foreach (var record in game.Records.Values) { record.RespawnRequested = true; }
+        harness.Frame(4);
+        Assert.IsType<CharacterObject>(harness.World[game.Records[0].Object]);
+        Assert.Equal(0, game.Records[1].Object);
+
+        harness.Clients.Add(bob); harness.Load(); harness.Frame(4);
+        Assert.All(game.Records.Values, record => Assert.False(Character(harness, game, record.Client).IsSpectator));
+    }
 }

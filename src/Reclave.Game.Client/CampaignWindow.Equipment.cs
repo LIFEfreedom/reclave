@@ -37,8 +37,11 @@ public sealed partial class CampaignWindow
     // «Войти в игру» and «Отменить» share a row: a second Enter of the same press does not leave the game.
     private const double LeaveDelaySeconds = 1;
     private double _equipmentWaitingSince = double.NegativeInfinity;
-    // When equipnext was sent last: a readiness the server has not confirmed is sent again.
-    private double _equipmentReadySentAt;
+    // When equipnext was sent last: a readiness the server has not confirmed is sent again. Null — sent
+    // since the last update: the clock stands while the host holds the game, so the next update sets it (X-8).
+    private double? _equipmentReadySentAt;
+    // How many saves the server had failed to write when the window last looked.
+    private int _saveFailures;
     public IReadOnlyList<MenuVideo> CampaignVideos
     {
         get
@@ -101,7 +104,8 @@ public sealed partial class CampaignWindow
         command = null;
         if (!CapturesInput || Phase != 8) { return false; }
         CancelPointer(); _focusMode = false;
-        if (EquipmentReady) { return true; }
+        // Отправленная готовность уже считается: вернуться к герою, пока ответ в пути, нельзя (X-1).
+        if (EquipmentReady || EquipmentWaiting) { return true; }
         switch (EquipmentScreen)
         {
             case CampaignEquipmentScreen.Character: command = CanAdvance ? "gui_prev 8" : null; break;

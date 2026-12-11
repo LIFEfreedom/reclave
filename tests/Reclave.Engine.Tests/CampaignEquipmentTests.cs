@@ -161,6 +161,63 @@ public sealed class CampaignEquipmentTests
         Assert.Equal(12, game.CampaignPhase);
     }
 
+    // X-9: the host's own presses have no limit at all, so more of them than a guest's credit come through
+    // without a tick or a moment passing.
+    [Fact]
+    public void TheHostsOwnCommandsAreNeverDropped()
+    {
+        using var harness = Harness(clock: () => TimeSpan.Zero); harness.Load();
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        game.StartCampaign(Definition(), "light", 1); harness.Load();
+        Assert.True(game.SelectCampaignChallenge(0, "mission")); harness.Frame(0); harness.Load(); harness.Frame(4);
+        Assert.Equal(8, game.CampaignPhase);
+        const int Sent = ClientRules.GameCommandBurst + 20;
+        for (var i = 0; i < Sent; i++) { harness.Clients[0].GameCommand("equip_buy item_basic"); }
+        // The queue of the process takes sixteen messages a frame.
+        for (var i = 0; i < 8; i++) { harness.Frame(0); }
+        Assert.Equal(Sent, game.Records[0].EquipmentCommands);
+    }
+
+    // X-4: a readiness repeated by the window and a change of the hero published the whole campaign once
+    // more than needed. X-3: the count of failed saves tells the window which one an error belongs to.
+    [Fact]
+    public void AnEquipmentCommandPublishesTheCampaignOnceAndARepeatedReadinessNotAtAll()
+    {
+        using var harness = Harness(); harness.Load();
+        var game = Assert.IsType<GameObject>(harness.World[ServerWorld.GameObjectIndex]);
+        game.StartCampaign(Definition(), "light", 1); harness.Load();
+        Assert.True(game.SelectCampaignChallenge(0, "mission")); harness.Frame(0); harness.Load(); harness.Frame(4);
+        ClientRegistry Registry() => harness.World.PlayerOf(1)!.Registry;
+        int Published(string command)
+        {
+            var before = Registry().Version(2);
+            harness.World.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientGameCommand, 1, Data: command));
+            return Registry().Version(2) - before;
+        }
+
+        Assert.Equal(1, Published("cmd nextcharacter"));
+        Assert.Equal(1, Published("cmd equipnext"));
+        Assert.True(game.Records[1].EquipmentReady);
+        Assert.Equal(0, Published("cmd equipnext"));
+        Assert.True(game.Records[1].EquipmentReady);
+
+        var directory = Directory.CreateTempSubdirectory("campaign-failures-");
+        try
+        {
+            // A directory cannot be written as a file: the last readiness fails to save and all are unready.
+            game.CampaignSavePath = directory.FullName;
+            for (var failures = 1; failures <= 2; failures++)
+            {
+                harness.World.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientGameCommand, 1, Data: "cmd equipnext"));
+                harness.World.Send(ServerWorld.GameObjectIndex, new ObjectMessage(ObjectMessages.ClientGameCommand, 0, Data: "cmd equipnext"));
+                Assert.Equal(8, game.CampaignPhase);
+                Assert.False(game.Records[1].EquipmentReady);
+                Assert.Equal(failures, Registry().GetInt(0, "CAMPAIGNSAVEFAILURES"));
+            }
+        }
+        finally { directory.Delete(recursive: true); }
+    }
+
     [Fact]
     public void AuthenticatedShopCommandsGrantGearAndKeepOtherClientIndependent()
     {

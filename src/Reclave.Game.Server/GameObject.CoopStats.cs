@@ -18,6 +18,8 @@ public sealed partial class GameObject
         public long DamageDealt { get; set; }
         public long Coins { get; set; }
         public int Deaths { get; set; }
+        /// <summary>Whether the player entered the mission: one still loading it takes no part yet.</summary>
+        public bool TookPart { get; set; }
     }
 
     /// <summary>The players of the current mission by client, in the order they entered it.</summary>
@@ -37,7 +39,7 @@ public sealed partial class GameObject
         var deaths = _coopStats.ToDictionary(p => p.Key, p => p.Value.Deaths);
         _coopStats.Clear();
         foreach (var record in _records.Values.OrderBy(r => r.Place).ThenBy(r => r.Client))
-        { _coopStats[record.Client] = new CoopStats(record.Name) { Deaths = deaths.GetValueOrDefault(record.Client) }; }
+        { _coopStats[record.Client] = new CoopStats(record.Name) { Deaths = deaths.GetValueOrDefault(record.Client), TookPart = record.Entered }; }
     }
 
     private CoopStats? CoopPlayer(int character)
@@ -46,6 +48,7 @@ public sealed partial class GameObject
             || !_records.TryGetValue(player.Client, out var record) || record.Object != character) { return null; }
         if (!_coopStats.TryGetValue(player.Client, out var stats))
         { stats = _coopStats[player.Client] = new CoopStats(record.Name); }
+        stats.TookPart = true;
         if (record.Name.Length > 0) { stats.Name = record.Name; }
         return stats;
     }
@@ -72,12 +75,13 @@ public sealed partial class GameObject
 
     private void AddCoopStatsPage(RegistryNode board)
     {
-        if (_coopStats.Count < 2) { return; }
+        if (_coopStats.Values.Count(stats => stats.TookPart) < 2) { return; }
         var page = Page(board, CoopStatsPage, "§LREMAKE_COOPSTATS");
         var players = new RegistryNode("PLAYERS", "");
         var place = 0;
         foreach (var (client, stats) in _coopStats)
         {
+            if (!stats.TookPart) { continue; }
             var row = new RegistryNode("PLAYER", Number(place++));
             row.SetValue("CLIENT", Number(client));
             // Имя безымянного пустое: текст «Игрок N» клиент берёт из строк своего издания, не с сервера.

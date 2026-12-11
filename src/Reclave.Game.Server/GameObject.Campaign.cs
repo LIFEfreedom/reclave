@@ -439,6 +439,7 @@ public sealed partial class GameObject
             player.Registry.Set(ClientRegistry.Main, "CAMPAIGNPHASE", CampaignPhase);
             player.Registry.Set(ClientRegistry.Main, "EQUIPCHARACTERSHOWN", _equipCharacterShown ? 1 : 0);
             player.Registry.Set(ClientRegistry.Main, "CAMPAIGNSAVEERROR", _campaignSaveError);
+            player.Registry.Set(ClientRegistry.Main, "CAMPAIGNSAVEFAILURES", _campaignSaveFailures);
             player.Registry.Set(ClientRegistry.Main, "CAMPAIGNNOTICE", _campaignNotice);
             player.Registry.Set(ClientRegistry.Main, "CAMPAIGNNOTICENAME", _campaignNoticeName);
             player.Registry.Set(ClientRegistry.Main, "CAMPAIGNMENU", CampaignPhase == 5 && Campaign.QuitToMenu ? _campaignResultSequence : 0);
