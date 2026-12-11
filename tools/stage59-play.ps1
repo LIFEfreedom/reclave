@@ -1,6 +1,7 @@
 ﻿<##
 Запуск ручного маршрута 5.9.8. Без -World выводит перечень миров.
 Пример: powershell -NoProfile -ExecutionPolicy Bypass -File tools/stage59-play.ps1 -World Iellon_Dungeon
+Игра — Release-сборка этого репозитория (dotnet build src/Reclave.Desktop -c Release) или -Desktop <exe>.
 Результат прохождения записывает человек.
 ##>
 #Requires -Version 5.1
@@ -37,9 +38,9 @@ if (!$World) {
     $PSCmdlet.MyInvocation.MyCommand.Parameters['World'].Attributes.ValidValues
     return
 }
-if (!$Desktop) { $Desktop = Join-Path $PSScriptRoot '../analysis/work/stage59/acceptance/native-game/reclave.exe' }
+if (!$Desktop) { $Desktop = Join-Path $PSScriptRoot '../src/Reclave.Desktop/bin/Release/net11.0/reclave.exe' }
 if (!(Test-Path -LiteralPath $Desktop -PathType Leaf)) {
-    throw 'Пакет игры не собран; соберите его или задайте -Desktop <exe>.'
+    throw "Игра не собрана: $Desktop. Соберите её (dotnet build src/Reclave.Desktop -c Release) или задайте -Desktop <exe>."
 }
 $desktopPath = (Resolve-Path -LiteralPath $Desktop).Path
 if (!(Test-Path -LiteralPath $Game -PathType Container)) { throw "Каталог игры не найден: $Game. Укажите -Game <каталог>." }
@@ -80,7 +81,7 @@ if ($DryRun) {
     return
 }
 
-# Каждый запуск сохраняется отдельно; F12 пишет в рабочую папку процесса.
+# Каждый запуск сохраняется отдельно: журналы и описание сессии. Снимки F12 ложатся в Pictures\Reclave.
 if (!$SessionDirectory) {
     $SessionDirectory = Join-Path "$PSScriptRoot/../analysis/work/stage59/step8/sessions" (
         $World + '-' + [DateTimeOffset]::UtcNow.ToString('yyyyMMdd-HHmmss-fff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))

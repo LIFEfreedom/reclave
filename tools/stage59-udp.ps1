@@ -13,8 +13,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $play = Join-Path $PSScriptRoot 'stage59-play.ps1'
-if (!$Desktop) { $Desktop = Join-Path $PSScriptRoot '../analysis/work/stage59/acceptance/native-game/reclave.exe' }
-if (!(Test-Path -LiteralPath $Desktop -PathType Leaf)) { throw 'Пакет UDP не собран; соберите его или задайте -Desktop <exe>.' }
+if (!$Desktop) { $Desktop = Join-Path $PSScriptRoot '../src/Reclave.Desktop/bin/Release/net11.0/reclave.exe' }
+if (!(Test-Path -LiteralPath $Desktop -PathType Leaf)) { throw "Игра не собрана: $Desktop. Соберите её (dotnet build src/Reclave.Desktop -c Release) или задайте -Desktop <exe>." }
 $endpoint = "127.0.0.1:$Port"
 if (!(Test-Path -LiteralPath $Game -PathType Container)) { throw "Каталог игры не найден: $Game. Укажите -Game <каталог>." }
 $Game = (Resolve-Path -LiteralPath $Game).Path
