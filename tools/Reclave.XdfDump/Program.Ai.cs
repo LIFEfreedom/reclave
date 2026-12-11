@@ -37,6 +37,8 @@ internal static partial class Program
                 default: return Fail($"Неизвестный параметр ai-check: {options[i]}");
             }
         }
+        // ReviewV11 T11-7: both write their report to --output, and the second would replace the first.
+        if (scripts && census && output is not null) { return Fail("--output принимает один отчёт: запустите --scripts и --census порознь"); }
         if (scripts) { CensusAiScripts(sbz1, output); }
         if (!scripts && (output is not null || vectors is null && !motion && !combat && !celadia && !dragon && !durzu && !vatar && !zurana)) { census = true; }
         if (vectors is not null) { CheckAiVectors(vectors); }
