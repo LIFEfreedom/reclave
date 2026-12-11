@@ -124,8 +124,29 @@ public sealed class NavigationGrid
         {
             throw new InvalidDataException("Индекс навигации за пределами таблицы.");
         }
+        // ReviewV12 F12-2: плоскости распаковываются по требованию, посреди такта; оборванная должна
+        // отказать при загрузке.
+        for (var i = 0; i < count; i++)
+        {
+            var bit = offsets[i] * 8;
+            SkipOctree(compressed.AsSpan(8, bytes), ref bit, (i + 1 < count ? offsets[i + 1] : bytes) * 8, 16);
+        }
         return new NavigationGrid(blocks, size, origin, codebook, tileTiles, indices, tiles,
             compressed.AsSpan(8, bytes).ToArray(), offsets);
+    }
+
+    // Проходит дерево плоскости, не распаковывая её.
+    private static void SkipOctree(ReadOnlySpan<byte> stream, ref int bit, int end, int side)
+    {
+        var bits = side == 1 ? 1 : 2; // узел целиком — признак деления и значение, ячейка — только значение
+        if (bit < end && side > 1 && ((stream[bit >> 3] >> (bit & 7)) & 1) != 0)
+        {
+            bit++;
+            for (var child = 0; child < 8; child++) { SkipOctree(stream, ref bit, end, side / 2); }
+            return;
+        }
+        bit += bits;
+        if (bit > end) { throw new InvalidDataException("Оборвано октодерево битовой плоскости."); }
     }
 
     /// <summary>Номер шаблона тайла для координат тайла в мире.</summary>

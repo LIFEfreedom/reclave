@@ -41,13 +41,12 @@ public sealed class NavigationTests
     }
 
     [Fact]
-    public void TruncatedOctreeFailsWhenDecoded()
+    public void ATruncatedOctreeFailsWhenTheWorldIsRead()
     {
         var grid = NavigationBuilder.Grid(_ => 1);
         var node = grid.Children.Single(n => n.Name == "COMPRESSEDBITPLANES");
         var data = node.Data.ToArray(); data[8] = 255;
-        var read = NavigationBuilder.World(NavigationBuilder.Replace(grid, node.Name, data)).NavigationGrid!;
-        Assert.Throws<InvalidDataException>(() => read.DecodePlane(0));
+        Assert.Throws<InvalidDataException>(() => NavigationBuilder.World(NavigationBuilder.Replace(grid, node.Name, data)));
     }
 
     [Fact]
