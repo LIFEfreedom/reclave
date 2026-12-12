@@ -457,16 +457,39 @@ public sealed class CampaignServerTests
         harness.World.Create(TestWorld.Node("camera", ("CLASSNAME", "engine_path"), ("TARGETNAME", "camera"), ("ORIGIN", "80,0,50")));
         Assert.True(game.StartCutscene("camera", 5, fadeSeconds: 0));
         var actor = Assert.IsType<CharacterObject>(harness.World[game.Records[0].Object]);
-        Assert.True(game.RequestCutsceneSkip(actor)); harness.Frame(8);
-        var clock = new Reclave.Engine.Client.NetworkClock { Now = 10 };
-        for (var tick = 0; tick < 92; tick++) { harness.Frame(clock: clock); }
-        Assert.False(game.State.TimeLeap);
-        clock.Now += 0.25; harness.Frame(0, clock);
+        // ReviewV9 C9-5: the test shared one clock between both clients, started it only in the leap and
+        // let a quarter of a second pass after it, so it passed with no restart at all. Each client has
+        // its own clock now, running a tick a step before the leap; the whole leap takes one moment of
+        // the host's time, as DesktopGame runs it.
+        var clocks = harness.Clients.Select(_ => new Reclave.Engine.Client.NetworkClock { Now = 10 }).ToArray();
+        for (var i = 0; i < 4; i++) { Step(TickTime.Seconds); }
+        Assert.True(game.RequestCutsceneSkip(actor));
+        for (var i = 0; i < 8; i++) { Step(TickTime.Seconds); }
+        Assert.True(game.State.TimeLeap);
+        var frames = 0;
+        do
+        {
+            Step(0);
+            Assert.True(++frames < 1000, "the leap does not end");
+        }
+        while (game.State.TimeLeap || harness.Clients.Any(client => client.World.TimeLeap));
+
+        // Still no time has passed: only a clock started again lets the first update after the leap go.
+        Step(0);
         Assert.All(harness.Clients, client =>
         {
             Assert.False(client.World.TimeLeap); Assert.Equal(0, client.QueuedUpdates);
             Assert.Equal(harness.World.Tick, client.World.ServerTick);
         });
+
+        void Step(double seconds)
+        {
+            foreach (var clock in clocks) { clock.Now += seconds; }
+            harness.Network.ReceiveAll();
+            harness.World.Simulate();
+            harness.Network.SendUpdates();
+            for (var i = 0; i < clocks.Length; i++) { harness.Clients[i].ReceiveAll(clocks[i]); }
+        }
     }
 
     [Theory]
