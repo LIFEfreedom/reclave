@@ -188,7 +188,9 @@ public sealed class WaveContainer
 
         var bytes = (int)length;
         var text = wide ? Encoding.Unicode.GetString(data, at, bytes) : Encoding.Latin1.GetString(data, at, bytes);
-        at += (bytes + 3) & ~3;
+        // The characters are padded, not the bytes: a UTF-16 name of one character takes 8 bytes, as in
+        // AnimationSet and SurfaceBinary.
+        at += (int)((((header & 0x7FFFFFFF) + 3) & ~3u) * (wide ? 2u : 1u));
         return text;
     }
 

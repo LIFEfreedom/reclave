@@ -32,6 +32,15 @@ public sealed class WaveContainerTests : IDisposable
         Assert.Equal(image[36..48], container.ReadVorbis(container.Waves[0]));
     }
 
+    [Fact]
+    public void Open_PadsTheCharactersOfAWideName()
+    {
+        // ReviewV9 F9-12: one UTF-16 character takes four characters, 8 bytes, before the next record.
+        byte[] info = [.. Ints(0, 48, unchecked((int)0x80000001)), .. Encoding.Unicode.GetBytes("A   "), .. WaveRecord(48, 40, "B")];
+
+        Assert.Equal(["A", "B"], WaveContainer.Open(Write(Container(waveInfo: info))).Waves.Select(wave => wave.Name));
+    }
+
     [Theory]
     [InlineData(int.MaxValue)]
     [InlineData(-1)]
