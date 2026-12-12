@@ -87,6 +87,23 @@ public sealed class LoadGameWindowTests
     }
 
     [Fact]
+    public void AShorterListFillsThePageFromItsTop()
+    {
+        // ReviewV9 C9-7: G05 to G14 on the page, the selection on its row 7; three saves go.
+        var saves = Enumerable.Range(0, 15).Select(i => Save("G" + i.ToString("00", System.Globalization.CultureInfo.InvariantCulture), "p" + i)).ToArray();
+        var window = Window(saves); Ready(window);
+        for (var i = 0; i < 14; i++) { window.Navigate(1, horizontal: false); }
+        window.Navigate(-1, horizontal: false); window.Navigate(-1, horizontal: false);
+        Assert.Equal("G12", window.LoadSelectedName);
+
+        window.SetSaves(saves[3..]);
+
+        Assert.Equal("G14", window.LoadSelectedName);
+        // The page shows ten names, G05 to G14, not G07 to G14 and two empty rows.
+        window.Hover(new Vector2(150, 160)); Assert.Equal("G05", window.LoadSelectedName);
+    }
+
+    [Fact]
     public void BrokenOrMissingSaveAnswersGuiErrorAndShowsTheFailure()
     {
         var window = Window(Save("Bad", "bad", broken: true)); Ready(window); Sounds(window);

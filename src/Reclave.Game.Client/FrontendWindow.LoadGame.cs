@@ -45,7 +45,9 @@ public sealed partial class FrontendWindow
             .OrderBy(save => save.Name, StringComparer.Ordinal)];
         if (_loadList.Count == 0) { _loadIndex = 0; _loadRow = 0; return; }
         if (_loadIndex >= _loadList.Count) { _loadIndex = _loadList.Count - 1; }
-        _loadRow = Math.Clamp(_loadRow, 0, Math.Min(_loadIndex, LoadRows - 1));
+        // A shorter list moves the page up as far as it fills its ten rows (review V9, C9-7): it began
+        // where it was before and left empty rows below, the names above it out of sight.
+        _loadRow = Math.Clamp(_loadRow, Math.Max(0, _loadIndex - Math.Max(0, _loadList.Count - LoadRows)), Math.Min(_loadIndex, LoadRows - 1));
     }
 
     private bool LoadReady => LoadAnimation is { Ready: true } && _dialog is null;
