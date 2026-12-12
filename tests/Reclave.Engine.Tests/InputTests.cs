@@ -529,6 +529,16 @@ public class InputTests
         harness.Frame(0);
         harness.Frame(0);
         Assert.Equal(["Too many wrong rcon passwords: wait 1 s."], otherHeard);
+        // ReviewV9 N9-3: a refused password, right or wrong, is not looked at and adds no wait; counted,
+        // the three below would make the next wait 16 s, not 2.
+        for (var i = 0; i < 3; i++)
+        {
+            guesser.Command("still-guessing", "pause");
+        }
+
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal("Too many wrong rcon passwords: wait 1 s.", heard[^1]);
         now += TimeSpan.FromSeconds(1.5);
         guesser.Command("guess", "pause");
         guesser.Command("secret", "pause");
@@ -563,6 +573,47 @@ public class InputTests
         host.Frame(0);
         host.Frame(0);
         Assert.Equal("The server is paused.", ownHeard[^1]);
+    }
+
+    [Fact]
+    public void TheWrongRconPasswordsOfAtMostSoManyAddressesAreKept()
+    {
+        // ReviewV9 N9-3: the cap on the addresses remembered had no test. Past it the forgotten ones go
+        // first, all of them; then the one wrong longest ago. Every session of the harness has one
+        // address, so the other addresses are written into the table.
+        var now = TimeSpan.FromHours(1);
+        using var harness = new Harness(0, new ServerNetworkOptions { RconPassword = "secret", Clock = () => now }, Level(), trusted: false);
+        var guesser = harness.Connect("guesser", As("guesser"));
+        harness.Load();
+        var type = typeof(ServerNetwork);
+        const System.Reflection.BindingFlags Hidden = System.Reflection.BindingFlags.NonPublic;
+        var limit = (int)type.GetField(PrivateMembers.ServerNetwork.MaxRconAddresses, Hidden | System.Reflection.BindingFlags.Static)!.GetValue(null)!;
+        var table = (System.Collections.IDictionary)type.GetField(PrivateMembers.ServerNetwork.RconStrikesField, Hidden | System.Reflection.BindingFlags.Instance)!.GetValue(harness.Network)!;
+        var strike = type.GetNestedType(PrivateMembers.ServerNetwork.RconStrikes, Hidden)!;
+        for (var i = 0; i < limit; i++)
+        {
+            var last = i < 10 ? now - ClientRules.RconForget : now - TimeSpan.FromMilliseconds(limit - i);
+            table[$"10.0.{i / 256}.{i % 256}"] = Activator.CreateInstance(strike, 1, last, last);
+        }
+
+        guesser.Command("wrong", "pause");
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(limit - 10 + 1, table.Count);
+        Assert.False(table.Contains("10.0.0.9"));
+        Assert.True(table.Contains("10.0.0.10"));
+
+        for (var i = 0; i < 9; i++)
+        {
+            table[$"10.9.0.{i}"] = Activator.CreateInstance(strike, 1, now, now);
+        }
+
+        guesser.Command("wrong", "pause");
+        harness.Frame(0);
+        harness.Frame(0);
+        Assert.Equal(limit - 1, table.Count);
+        Assert.False(table.Contains("10.0.0.10"));
+        Assert.True(table.Contains("10.0.0.11"));
     }
 
     [Fact]

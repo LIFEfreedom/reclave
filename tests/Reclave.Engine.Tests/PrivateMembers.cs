@@ -48,6 +48,9 @@ internal static class PrivateMembers
         internal const string OwnAddressesExpired = "OwnAddressesExpired";
         internal const string Append = "Append";
         internal const string MaxPendingEvents = "MaxPendingEvents";
+        internal const string MaxRconAddresses = "MaxRconAddresses";
+        internal const string RconStrikesField = "_rconStrikes";
+        internal const string RconStrikes = "RconStrikes";
     }
 
     internal static class ClientWorld
