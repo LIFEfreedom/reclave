@@ -218,9 +218,14 @@ public class DedicatedServerTests
     }
 
     [Fact]
-    public void TheServerPublishesWithNativeAotAndItsAnalyzersOn()
+    public void TheServerIsSetForNativeAotAndCiPublishesAndStartsIt()
     {
-        // Rule 5, as for the game's exe: publish-time trim and AOT warnings stay visible.
+        // Rule 5, as for the game's exe: publish-time trim and AOT warnings stay visible. A test publishes
+        // nothing (minutes of native build); the CI publish job does, and starts the exe (review V9, muse-8).
+        var ci = File.ReadAllText(Path.Combine(RuleTests.RepositoryRoot(), ".github", "workflows", "ci.yml"));
+        Assert.Contains("./.github/publish-checked.ps1 src/Reclave.Server publish-server", ci, StringComparison.Ordinal);
+        Assert.Contains("& publish-server/reclave-server.exe --help", ci, StringComparison.Ordinal);
+        Assert.Contains("& publish-server/reclave-server.exe --game $env:RUNNER_TEMP", ci, StringComparison.Ordinal);
         var project = RuleTests.Evaluate(Path.Combine(RuleTests.RepositoryRoot(), "src", "Reclave.Server", "Reclave.Server.csproj"));
         Assert.True(RuleTests.IsTrue(project, "PublishAot"), "the server does not publish with NativeAOT");
         Assert.True(RuleTests.AnalyzersOn(project), "the server's analyzers are off");
