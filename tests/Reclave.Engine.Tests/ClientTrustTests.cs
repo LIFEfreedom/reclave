@@ -67,6 +67,22 @@ public sealed class ClientTrustTests
         Assert.Contains("parent", session.CloseReason, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public void AServerThatTakesNothingClosesTheSessionAtTheLimitOfWaitingBytes()
+    {
+        // ReviewV9 swe-2: what the transport refused waited in a queue without end.
+        var session = OpenSession(out _);
+        ((ScriptedConnection)session.Connection).Refuses = true;
+        var line = new string('x', 1000);
+        for (var i = 0; i < 2 * ServerSession.MaxOutgoingBytes / line.Length && session.State != SessionState.Closed; i++)
+        {
+            session.Say(line);
+        }
+
+        Assert.Equal(SessionState.Closed, session.State);
+        Assert.StartsWith("The server took nothing", session.CloseReason, StringComparison.Ordinal);
+    }
+
     private static ServerSession OpenSession(out ClientWorld world)
     {
         world = new ClientWorld(new ClientClassRegistry());
@@ -117,7 +133,9 @@ public sealed class ClientTrustTests
 
         public void Enqueue(byte[] message) => incoming.Enqueue(message);
 
-        public bool TrySend(ReadOnlySpan<byte> message) => true;
+        public bool Refuses { get; set; }
+
+        public bool TrySend(ReadOnlySpan<byte> message) => !Refuses;
 
         public bool TryReceive(IBufferWriter<byte> message)
         {

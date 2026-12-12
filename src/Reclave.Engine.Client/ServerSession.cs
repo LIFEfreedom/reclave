@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Globalization;
 using System.Numerics;
 using Reclave.Protocol;
 using Reclave.Transport;
@@ -47,6 +48,11 @@ public sealed class ServerSession(IConnection connection, ClientWorld world, Cli
     private readonly Queue<(MessageType Type, byte[] Buffer, int Length)> _queue = new();
     private long _queuedBytes;
     private readonly Queue<byte[]> _outgoing = new();
+    private long _outgoingBytes;
+
+    /// <summary>Bytes the transport may refuse to take before the session closes (review V9, swe-2):
+    /// a server that takes nothing must not let commands and input pile up for ever.</summary>
+    public const int MaxOutgoingBytes = 1 << 20;
     // ReviewV4 #242: the arrays of applied messages, lent again to the next ones - a received
     // message was a new array each, an update every tick. At most SpareBuffers are kept.
     private readonly List<byte[]> _spare = [];
@@ -453,8 +459,14 @@ public sealed class ServerSession(IConnection connection, ClientWorld world, Cli
 
     private void Send(byte[] message)
     {
+        if (State == SessionState.Closed) { return; }
         _outgoing.Enqueue(message);
+        _outgoingBytes += message.Length;
         Flush();
+        if (_outgoingBytes > MaxOutgoingBytes)
+        {
+            Close(string.Create(CultureInfo.InvariantCulture, $"The server took nothing while {_outgoingBytes} bytes waited to go."));
+        }
     }
 
     // A message in a buffer the caller reuses: sent as it is when nothing waits before it, else a
@@ -471,6 +483,7 @@ public sealed class ServerSession(IConnection connection, ClientWorld world, Cli
         while (_outgoing.TryPeek(out var message) && connection.TrySend(message))
         {
             _outgoing.Dequeue();
+            _outgoingBytes -= message.Length;
         }
     }
 
@@ -481,6 +494,8 @@ public sealed class ServerSession(IConnection connection, ClientWorld world, Cli
         _queue.Clear();
         _queuedBytes = 0;
         _queuedTicks.Clear();
+        _outgoing.Clear();
+        _outgoingBytes = 0;
         connection.Dispose();
     }
 }
