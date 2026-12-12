@@ -187,6 +187,17 @@ public sealed class FrameAllocationTests
     }
 
     [Fact]
+    public void TheOverlayNamesItsModelsOnce()
+    {
+        // ReviewV9 R9-3: "XMD:" + name was a new string each frame for each model of the GUI.
+        var names = new PrefixedNames("XMD:");
+        Assert.Equal("XMD:Sword", names.Get("Sword"));
+        Assert.Same(names.Get("Sword"), names.Get("Sword"));
+        var (silent, report) = Measure(() => _ = names.Get("Sword"));
+        Assert.True(silent, report);
+    }
+
+    [Fact]
     public void TheClientWalksItsObjectsWithoutAllocating()
     {
         using var play = GamePlay.In([]);

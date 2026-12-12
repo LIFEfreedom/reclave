@@ -9,6 +9,8 @@ namespace Reclave.Desktop;
 internal sealed partial class DesktopGame
 {
     private RenderTarget2D? _equipmentScene;
+    // The targets before the scene, into a kept array (review V9, R9-3): GetRenderTargets() is a new one each call.
+    private RenderTargetBinding[] _equipmentTargets = [];
 
     /// <summary>
     /// The hero of the equipment screen. In the original it is no separate preview: the hero stands
@@ -29,7 +31,9 @@ internal sealed partial class DesktopGame
             _equipmentScene = new RenderTarget2D(GraphicsDevice, viewport.Width, viewport.Height, false, SurfaceFormat.Color, DepthFormat.Depth24);
         }
 
-        var targets = GraphicsDevice.GetRenderTargets();
+        if (_equipmentTargets.Length != GraphicsDevice.RenderTargetCount) { _equipmentTargets = new RenderTargetBinding[GraphicsDevice.RenderTargetCount]; }
+        GraphicsDevice.GetRenderTargets(_equipmentTargets);
+        var targets = _equipmentTargets;
         try
         {
             GraphicsDevice.SetRenderTarget(_equipmentScene);

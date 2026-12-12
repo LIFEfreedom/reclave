@@ -19,6 +19,8 @@ public sealed class OverlayRenderer : IOverlaySink, IDisposable
     private readonly TextureCache _textures;
     private readonly ResourceManager _files;
     private readonly Func<string, ModelMesh?> _model;
+    // "XMD:" + name of the GUI's models, made once a name (review V9, R9-3): a new string every frame.
+    private readonly PrefixedNames _xmd = new("XMD:");
     private readonly SurfaceLibrary _surfaces;
     private readonly MaterialStateCache _states;
     private readonly SceneSettings? _settings;
@@ -195,19 +197,19 @@ public sealed class OverlayRenderer : IOverlaySink, IDisposable
 
     public void Model(string name, Num.Vector4 rectangle, float time)
     {
-        if (rectangle.Z <= 0 || rectangle.W <= 0 || _model("XMD:" + name) is not { Bounds.Radius: > 0 } mesh) { return; }
-        if (_files.GetXmd("XMD:" + name) is not { } source) { return; }
+        if (rectangle.Z <= 0 || rectangle.W <= 0 || _model(_xmd.Get(name)) is not { Bounds.Radius: > 0 } mesh) { return; }
+        if (_files.GetXmd(_xmd.Get(name)) is not { } source) { return; }
         RenderModel(mesh.Batches, source.Levels[0].BoundsMin, source.Levels[0].BoundsMax, rectangle, time, time);
     }
 
     public void Model(string name, Num.Vector4 rectangle, float time, string animation, int sequence, float animationTime, string itemType = "")
     {
         if (rectangle.Z <= 0 || rectangle.W <= 0) { return; }
-        var model = _files.GetXmd("XMD:" + name);
+        var model = _files.GetXmd(_xmd.Get(name));
         var set = _files.GetAnimationSet(animation);
         if (model?.Skeleton is not { } skeleton || set is null || sequence < 0 || sequence >= set.Sequences.Count)
         {
-            if (model is not null && _model("XMD:" + name) is { } rigid)
+            if (model is not null && _model(_xmd.Get(name)) is { } rigid)
             { RenderModel(rigid.Batches, model.Levels[0].BoundsMin, model.Levels[0].BoundsMax, rectangle, time, animationTime, itemType); }
             return;
         }
@@ -220,7 +222,7 @@ public sealed class OverlayRenderer : IOverlaySink, IDisposable
         }
         if (!cached.Model.Fits(skeleton.Nodes.Count))
         {
-            if (_model("XMD:" + name) is { } rigid)
+            if (_model(_xmd.Get(name)) is { } rigid)
             { RenderModel(rigid.Batches, model.Levels[0].BoundsMin, model.Levels[0].BoundsMax, rectangle, time, animationTime, itemType); }
             return;
         }
