@@ -17,7 +17,7 @@ namespace Reclave.Game.Client;
 public static class MatchPresentation
 {
     private const string Font = "Clairvaux";
-    private static readonly string[] Clocks = ["TIMELEFT", "ROUNDTIMELEFT"];
+    private static readonly System.Collections.Immutable.ImmutableArray<string> Clocks = ["TIMELEFT", "ROUNDTIMELEFT"];
 
     // ReviewV9 C9-6: the clocks, the own score and the translated lines were made anew every frame;
     // a line is made again only when what it shows changes.

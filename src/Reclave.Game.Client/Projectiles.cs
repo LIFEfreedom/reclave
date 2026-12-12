@@ -224,11 +224,12 @@ public static class NodeAttachClient
             return false;
         }
 
-        // A box a depth of nesting, kept (review V9, C9-6): one a frame for every attached object was
-        // garbage; a parent hung on its own parent asks again from inside this call.
-        var boxes = t_boxes ??= new System.Runtime.CompilerServices.StrongBox<Matrix4x4>[8];
-        var answer = t_depth < boxes.Length ? boxes[t_depth] ??= new() : new();
-        t_depth++;
+        // A box a depth of nesting, kept by the world (review V9, C9-6): one a frame for every attached
+        // object was garbage; a parent hung on its own parent asks again from inside this call. Not a
+        // static: a server and a client of one process share no state (rule 4).
+        var kept = world.Service(static _ => new MatrixBoxes());
+        var answer = kept.Depth < kept.Boxes.Length ? kept.Boxes[kept.Depth] ??= new() : new();
+        kept.Depth++;
         try
         {
             if (parent.Class.OnMessage(parent, world, new ObjectMessage(NodeAttachment.NodeMatrixMessage, node, Data: answer)) == 0)
@@ -239,9 +240,12 @@ public static class NodeAttachClient
             matrix = NodeAttachment.WorldMatrix(obj.Core, answer.Value);
             return true;
         }
-        finally { t_depth--; }
+        finally { kept.Depth--; }
     }
 
-    [ThreadStatic] private static System.Runtime.CompilerServices.StrongBox<Matrix4x4>[]? t_boxes;
-    [ThreadStatic] private static int t_depth;
+    private sealed class MatrixBoxes
+    {
+        public readonly System.Runtime.CompilerServices.StrongBox<Matrix4x4>?[] Boxes = new System.Runtime.CompilerServices.StrongBox<Matrix4x4>?[8];
+        public int Depth;
+    }
 }
