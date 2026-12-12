@@ -6,6 +6,16 @@ namespace Reclave.Engine.Tests;
 
 public sealed class DisplayColorCorrectionTests
 {
+    [Fact]
+    public void AFrameIsMadeAgainForAnotherSizeOrAnotherCountAskedFor()
+    {
+        // ReviewV9 R9-4: the count asked for, 6 here, stands even when the frame got another.
+        Assert.False(DisplayColorCorrection.NeedsNewFrame(false, 640, 480, 6, 640, 480, 6));
+        Assert.True(DisplayColorCorrection.NeedsNewFrame(true, 0, 0, -1, 640, 480, 0));
+        Assert.True(DisplayColorCorrection.NeedsNewFrame(false, 640, 480, 6, 800, 600, 6));
+        Assert.True(DisplayColorCorrection.NeedsNewFrame(false, 640, 480, 6, 640, 480, 4));
+    }
+
     [Theory]
     [InlineData(0, 1.375f)]
     [InlineData(1, 1f)]

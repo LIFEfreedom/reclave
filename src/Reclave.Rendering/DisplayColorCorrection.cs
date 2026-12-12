@@ -14,6 +14,8 @@ public sealed class DisplayColorCorrection : IDisposable
     private readonly SpriteBatch _sprites;
     private readonly Texture2D _ramp;
     private RenderTarget2D? _frame;
+    // The samples the frame was asked for: MonoGame rounds what it gets, so the frame's own count may differ.
+    private int _frameSamples = -1;
     private RenderTargetBinding[] _previous = [];
     private Viewport _viewport;
     private float _exponent = float.NaN;
@@ -80,9 +82,10 @@ public sealed class DisplayColorCorrection : IDisposable
         var samples = _previous.Length > 0 && _previous[0].RenderTarget is RenderTarget2D previous
             ? previous.MultiSampleCount : WindowSamples();
         _viewport = _device.Viewport;
-        if (_frame is null || _frame.Width != _viewport.Width || _frame.Height != _viewport.Height || _frame.MultiSampleCount != samples)
+        if (NeedsNewFrame(_frame is null, _frame?.Width ?? 0, _frame?.Height ?? 0, _frameSamples, _viewport.Width, _viewport.Height, samples))
         {
             _frame?.Dispose();
+            _frameSamples = samples;
             _frame = new RenderTarget2D(_device, _viewport.Width, _viewport.Height, false,
                 SurfaceFormat.Color, DepthFormat.Depth24Stencil8, samples, RenderTargetUsage.DiscardContents);
             TextureBindings.Invalidate(_device);
@@ -90,6 +93,11 @@ public sealed class DisplayColorCorrection : IDisposable
         _device.SetRenderTarget(_frame);
         return true;
     }
+
+    // ReviewV9 R9-4: the frame's count was compared with the window's GL_SAMPLES as it came; a driver whose
+    // count MonoGame rounds (3, 6) made a new frame every frame. The count asked for is compared instead.
+    internal static bool NeedsNewFrame(bool missing, int width, int height, int askedSamples, int viewportWidth, int viewportHeight, int samples) =>
+        missing || width != viewportWidth || height != viewportHeight || askedSamples != samples;
 
     // Asked again when the back buffer changes size (a new mode may bring a new window framebuffer).
     private int WindowSamples()
