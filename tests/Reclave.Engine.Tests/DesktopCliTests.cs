@@ -13,6 +13,26 @@ namespace Reclave.Engine.Tests;
 /// write the user's own log folder.</summary>
 public sealed class DesktopCliTests
 {
+    [Fact]
+    public void TheLanSearchCountsNoBrokenAnswerAsAGame()
+    {
+        // ReviewV9 muse-9: an answer of this version that does not read was counted as found.
+        var good = new Reclave.Protocol.ServerInfo(7, "Game", "Campaign", "Csd01", 1, 4).ToBytes();
+        var other = new Reclave.Protocol.ServerInfo(8, "Old", "Campaign", "Csd01", 1, 4).ToBytes();
+        var broken = good[..^3];
+        var output = new StringWriter();
+
+        var found = DesktopCli.Report(
+            [(new System.Net.IPEndPoint(System.Net.IPAddress.Loopback, 1), good), (new System.Net.IPEndPoint(System.Net.IPAddress.Loopback, 2), other),
+             (new System.Net.IPEndPoint(System.Net.IPAddress.Loopback, 3), broken)],
+            7,
+            output);
+
+        Assert.Equal(2, found);
+        Assert.Contains("a broken answer", output.ToString(), StringComparison.Ordinal);
+        Assert.EndsWith("2 found." + Environment.NewLine, output.ToString(), StringComparison.Ordinal);
+    }
+
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     [Fact]

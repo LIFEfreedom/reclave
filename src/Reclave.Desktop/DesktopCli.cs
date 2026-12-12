@@ -122,33 +122,41 @@ internal static class DesktopCli
             search.Poll();
         }
 
+        Report(search.Answers, DesktopGame.Schema, Console.Out);
+        return 0;
+    }
+
+    // One line a server; a broken answer is named, but it is no game found (review V9, muse-9).
+    internal static int Report(IEnumerable<(System.Net.IPEndPoint From, byte[] Answer)> answers, ulong ownSchema, TextWriter output)
+    {
         var found = 0;
-        foreach (var (from, answer) in search.Answers.DistinctBy(item => item.From.ToString()))
+        foreach (var (from, answer) in answers.DistinctBy(item => item.From.ToString()))
         {
             if (!ServerInfo.TryReadSchema(answer, out var schema))
             {
                 continue;
             }
 
-            found++;
-            if (schema != DesktopGame.Schema)
+            if (schema != ownSchema)
             {
-                Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{from,-24} another version of the game (schema {schema:X16})"));
+                found++;
+                output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{from,-24} another version of the game (schema {schema:X16})"));
                 continue;
             }
 
             try
             {
                 var info = ServerInfo.Read(answer);
-                Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{from,-24} {info.Name} - {info.GameType} - {info.World} - {info.Clients}/{info.MaxClients} players"));
+                found++;
+                output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{from,-24} {info.Name} - {info.GameType} - {info.World} - {info.Clients}/{info.MaxClients} players"));
             }
             catch (ProtocolException e)
             {
-                Console.WriteLine($"{from,-24} a broken answer: {e.Message}");
+                output.WriteLine($"{from,-24} a broken answer: {e.Message}");
             }
         }
 
-        Console.WriteLine(found == 0 ? "No games found." : $"{found} found.");
-        return 0;
+        output.WriteLine(found == 0 ? "No games found." : $"{found} found.");
+        return found;
     }
 }
