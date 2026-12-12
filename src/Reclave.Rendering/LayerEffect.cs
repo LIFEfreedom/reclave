@@ -232,14 +232,12 @@ public sealed class LayerEffect(Effect effect)
         }
     }
 
-    /// <summary>Null draws the pass unlit.</summary>
+    /// <summary>Null draws the pass unlit and lets go of the page before (review V9, R9-5: a page
+    /// freed with its level stayed bound to the effect).</summary>
     public void SetLightmap(Texture2D? page)
     {
         _lightmapEnabled.SetValue(page is null ? 0f : 1f);
-        if (page is not null)
-        {
-            _lightmap.SetValue(page);
-        }
+        _lightmap.SetValue(page);
     }
 
     public void SetFog(float start, float end, float maximum, Vector3 color)

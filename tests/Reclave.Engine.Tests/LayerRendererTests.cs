@@ -13,6 +13,18 @@ public sealed class LayerRendererTests
     private static readonly Color Background = new(0, 0, 100);
 
     [GraphicsFact]
+    public void AnUnlitPassLetsGoOfTheLightmapBefore() => GraphicsHost.Run((device, effect) =>
+    {
+        // ReviewV9 R9-5: the page stayed in the effect's parameter after SetLightmap(null).
+        var layer = new LayerEffect(effect);
+        using var page = new Texture2D(device, 1, 1);
+        layer.SetLightmap(page);
+        Assert.Same(page, effect.Parameters["Lightmap"].GetValueTexture2D());
+        layer.SetLightmap(null);
+        Assert.Null(effect.Parameters["Lightmap"].GetValueTexture2D());
+    });
+
+    [GraphicsFact]
     public void ALayerDrawsItsTextureInItsTint() => Draw("WALL", (layers, batch) =>
     {
         Assert.Equal(new Color(200, 100, 0), Picture(layers, batch, Vector4.One));
