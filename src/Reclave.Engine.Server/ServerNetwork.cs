@@ -515,6 +515,22 @@ public sealed class ServerNetwork : IDisposable
         }
     }
 
+    // ReviewV9 muse-3: what a session's transport refuses keeps its events until SendStall closes it;
+    // a busy world piled them up for those ten seconds without a bound. Past the bound the newest go,
+    // as an update writes 65535 of a kind at most anyway.
+    internal const int MaxPendingEvents = 1 << 18;
+
+    // Console lines a session keeps for its next message at most.
+    internal const int MaxPendingConsole = 1024;
+
+    internal static void Append<T>(List<T> to, List<T> items, int limit)
+    {
+        var room = limit - to.Count;
+        if (room <= 0) { return; }
+        if (items.Count <= room) { to.AddRange(items); }
+        else { to.AddRange(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(items)[..room]); }
+    }
+
     /// <summary>Moves every session's loading along and sends updates that are due.</summary>
     public void SendUpdates()
     {
@@ -547,20 +563,20 @@ public sealed class ServerNetwork : IDisposable
         {
             if (session.State == SessionState.InGame)
             {
-                session.PendingSounds.AddRange(sounds);
+                Append(session.PendingSounds, sounds, MaxPendingEvents);
                 foreach (var message in messages)
                 {
-                    if (message.Client < 0 || message.Client == session.Id) { session.PendingMessages.Add(message); }
+                    if ((message.Client < 0 || message.Client == session.Id) && session.PendingMessages.Count < MaxPendingEvents) { session.PendingMessages.Add(message); }
                 }
 
-                session.PendingClassMessages.AddRange(classMessages);
+                Append(session.PendingClassMessages, classMessages, MaxPendingEvents);
             }
 
             if (session.Welcomed)
             {
                 foreach (var line in console)
                 {
-                    if (line.Client < 0 || line.Client == session.Id) { session.PendingConsole.Add(line.Text); }
+                    if ((line.Client < 0 || line.Client == session.Id) && session.PendingConsole.Count < MaxPendingConsole) { session.PendingConsole.Add(line.Text); }
                 }
             }
 

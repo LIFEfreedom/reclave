@@ -425,6 +425,21 @@ public sealed class ServerNetworkTests
         public bool TryAccept([NotNullWhen(true)] out IConnection? connection) => pending.TryDequeue(out connection);
     }
 
+    [Fact]
+    public void TheEventsASessionWaitsWithStopAtTheirBound()
+    {
+        // ReviewV9 muse-3: a session whose transport refuses kept every event until SendStall closed it.
+        var type = typeof(Engine.Server.ServerNetwork);
+        var append = type.GetMethod(PrivateMembers.ServerNetwork.Append, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.MakeGenericMethod(typeof(int));
+        var pending = new List<int>();
+        append.Invoke(null, [pending, new List<int> { 1, 2, 3 }, 5]);
+        append.Invoke(null, [pending, new List<int> { 4, 5, 6, 7 }, 5]);
+        append.Invoke(null, [pending, new List<int> { 8 }, 5]);
+
+        Assert.Equal([1, 2, 3, 4, 5], pending);
+        Assert.True((int)type.GetField(PrivateMembers.ServerNetwork.MaxPendingEvents, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null)! > ushort.MaxValue);
+    }
+
     private sealed class FakeConnection(IPEndPoint? remote) : IConnection
     {
         public int Id => 1;

@@ -40,12 +40,14 @@ internal static class PrivateMembers
         (typeof(global::Reclave.Game.Server.SoundObject), [SoundObject.Next]),
         (typeof(global::Reclave.Audio.SoundSystem), [SoundSystem.StartVoice, SoundSystem.MusicRetryAfter]),
         (typeof(global::Reclave.Game.Server.Rpg.RpgItem), [RpgItem.ItemType]),
-        (typeof(global::Reclave.Engine.Server.ServerNetwork), [ServerNetwork.OwnAddressesExpired]),
+        (typeof(global::Reclave.Engine.Server.ServerNetwork), [ServerNetwork.OwnAddressesExpired, ServerNetwork.Append, ServerNetwork.MaxPendingEvents]),
     ];
 
     internal static class ServerNetwork
     {
         internal const string OwnAddressesExpired = "OwnAddressesExpired";
+        internal const string Append = "Append";
+        internal const string MaxPendingEvents = "MaxPendingEvents";
     }
 
     internal static class ClientWorld
