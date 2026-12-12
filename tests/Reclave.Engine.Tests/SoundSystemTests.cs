@@ -591,5 +591,10 @@ public class SoundSystemTests
         Assert.True(device.NoteOutage());
         Assert.True(AudioDevice.RetryDue(100, 100));
         Assert.False(AudioDevice.RetryDue(99, 100));
+        // ReviewV9 I9-6: a healthy device is not reopened for the output it is first heard on.
+        Assert.False(AudioDevice.NeedsReopen(true, null, "Speakers"));
+        Assert.False(AudioDevice.NeedsReopen(true, "Speakers", "Speakers"));
+        Assert.True(AudioDevice.NeedsReopen(true, "Speakers", "Headphones"));
+        Assert.True(AudioDevice.NeedsReopen(false, "Speakers", "Speakers"));
     }
 }

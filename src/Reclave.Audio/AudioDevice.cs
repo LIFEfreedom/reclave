@@ -26,7 +26,8 @@ public sealed unsafe class AudioDevice : IDisposable
     private readonly Dictionary<SoundEffectInstance, (int State, int Offset)> _voices = [];
     private readonly List<SoundEffectInstance> _deadVoices = [];
     private long _retryAfter;
-    private string _default = "";
+    // The system's output when the device was last heard; null until then.
+    private string? _default;
     private bool _disposed;
     private bool _noDeviceLogged;
     private nint _knownContext;
@@ -99,7 +100,7 @@ public sealed unsafe class AudioDevice : IDisposable
             device = context == 0 ? 0 : _contextDevice(context);
             if (device != 0) { _getInteger(device, Connected, 1, &connected); }
         }
-        else if (connected == 0 || nextDefault != _default)
+        else if (NeedsReopen(connected != 0, _default, nextDefault))
         {
             Attempts++;
             if (!Reopen()) { return Available; }
@@ -132,6 +133,10 @@ public sealed unsafe class AudioDevice : IDisposable
             return false;
         }
     }
+
+    // ReviewV9 I9-6: the first second knew no output yet, took the system's for a new one and reopened a
+    // healthy device, with «output restored» in the log. An output known before and another now is a change.
+    internal static bool NeedsReopen(bool connected, string? known, string next) => !connected || (known is not null && next != known);
 
     // ReviewV6 #287 (#247 rest): the retry gate and the log-once outage latch as
     // decisions the tests can drive without an audio device in the machine.
