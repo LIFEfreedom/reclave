@@ -630,16 +630,28 @@ public sealed class LanDiscovery : IDisposable
     public LanDiscovery()
     {
         _manager = new LiteNetManager(_events, null) { UnconnectedMessagesEnabled = true, AutoRecycle = true };
-        _events.NetworkReceiveUnconnectedEvent += (from, reader, _) =>
-            Answers.Add((from, reader.RawData.AsSpan(reader.UserDataOffset, reader.UserDataSize).ToArray()));
+        _events.NetworkReceiveUnconnectedEvent += (from, reader, _) => Take(from, reader.RawData.AsSpan(reader.UserDataOffset, reader.UserDataSize));
         if (!_manager.Start())
         {
             throw new InvalidOperationException("Cannot open a UDP socket.");
         }
     }
 
-    /// <summary>The answers so far: who answered and what.</summary>
+    /// <summary>Addresses that answered, at most, until the caller clears <see cref="Answers"/>.</summary>
+    public const int MaxAnswers = 256;
+
+    /// <summary>The answers so far: who answered and what, the last answer of each address only.</summary>
     public List<(IPEndPoint From, byte[] Answer)> Answers { get; } = [];
+
+    // ReviewV9 muse-7, swe-3: one address that answers without end, or many forged ones, held the list
+    // without a bound for the whole search; now an address keeps its last answer and new addresses stop
+    // at MaxAnswers.
+    internal void Take(IPEndPoint from, ReadOnlySpan<byte> answer)
+    {
+        var index = Answers.FindIndex(item => item.From.Equals(from));
+        if (index >= 0) { Answers[index] = (from, answer.ToArray()); }
+        else if (Answers.Count < MaxAnswers) { Answers.Add((from, answer.ToArray())); }
+    }
 
     /// <summary>Asks every server of the local network on <paramref name="port"/>.</summary>
     public bool Broadcast(byte[] request, int port = LiteNetLibOptions.DefaultPort) => _manager.SendBroadcast(request, port);

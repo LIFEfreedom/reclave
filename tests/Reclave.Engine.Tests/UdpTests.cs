@@ -293,9 +293,28 @@ public class UdpTests
     }
 
     [Fact]
+    public void TheSearchKeepsOneAnswerAnAddressAndABoundedNumberOfAddresses()
+    {
+        // ReviewV9 muse-7, swe-3.
+        using var search = new LanDiscovery();
+        for (var i = 0; i < 3; i++) { search.Take(new IPEndPoint(IPAddress.Loopback, 5000), [(byte)i]); }
+        Assert.Equal([2], Assert.Single(search.Answers).Answer);
+
+        for (var port = 1; port <= LanDiscovery.MaxAnswers + 10; port++) { search.Take(new IPEndPoint(IPAddress.Parse("10.0.0.1"), port), [1]); }
+        Assert.Equal(LanDiscovery.MaxAnswers, search.Answers.Count);
+        search.Answers.Clear();
+        search.Take(new IPEndPoint(IPAddress.Loopback, 5000), [3]);
+        Assert.Single(search.Answers);
+    }
+
+    [Fact]
     public void AFloodingAskerGetsItsShareOfAnswersOnly()
     {
-        using var listener = new LiteNetLibListener(0, IPAddress.Loopback, new LiteNetLibOptions { AnswersPerSecond = 20, AnswersPerSource = 2 }) { Answer = _ => [42] };
+        var answered = 0;
+        using var listener = new LiteNetLibListener(0, IPAddress.Loopback, new LiteNetLibOptions { AnswersPerSecond = 20, AnswersPerSource = 2 })
+        {
+            Answer = _ => { Interlocked.Increment(ref answered); return [42]; },
+        };
         using var search = new LanDiscovery();
         var server = new IPEndPoint(IPAddress.Loopback, listener.Port);
         for (var i = 0; i < 30; i++)
@@ -311,8 +330,9 @@ public class UdpTests
             Thread.Sleep(1);
         }
 
-        // Two a second; the requests may straddle the start of a second.
-        Assert.InRange(search.Answers.Count, 1, 4);
+        // Two a second; the requests may straddle the start of a second. The search keeps the last of them.
+        Assert.InRange(Volatile.Read(ref answered), 1, 4);
+        Assert.Single(search.Answers);
     }
 
     [Fact]
