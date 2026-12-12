@@ -13,6 +13,24 @@ public sealed class LayerRendererTests
     private static readonly Color Background = new(0, 0, 100);
 
     [GraphicsFact]
+    public void TheWorldsThirtyTwoLightsReachTheShader() => GraphicsHost.Run((device, effect) =>
+    {
+        // ReviewV9 R9-6: only the budget's number had a test, not that the shader holds as many lights
+        // and the effect hands them over.
+        Assert.Equal(DynamicLights.Capacity, SceneRenderer.DynamicLightBudget(worldMesh: true));
+        Assert.Equal(DynamicLights.Capacity, effect.Parameters["LightPositions"].Elements.Count);
+        Assert.Equal(DynamicLights.Capacity, effect.Parameters["LightColors"].Elements.Count);
+        var lights = Enumerable.Range(0, DynamicLights.Capacity)
+            .Select(i => new FlickerLight(new System.Numerics.Vector3(i, 0, 0), new System.Numerics.Vector3(i / 64f), 4)).ToArray();
+        new LayerEffect(effect).SetLights(lights, Matrix.Identity);
+        Assert.Equal(DynamicLights.Capacity, effect.Parameters["LightCount"].GetValueSingle());
+        var positions = effect.Parameters["LightPositions"].GetValueVector4Array();
+        var colors = effect.Parameters["LightColors"].GetValueVector4Array();
+        Assert.Equal(new Vector4(31, 0, 0, 0.25f), positions[^1]);
+        Assert.Equal(new Vector4(31 / 64f, 31 / 64f, 31 / 64f, 0), colors[^1]);
+    });
+
+    [GraphicsFact]
     public void AnUnlitPassLetsGoOfTheLightmapBefore() => GraphicsHost.Run((device, effect) =>
     {
         // ReviewV9 R9-5: the page stayed in the effect's parameter after SetLightmap(null).
