@@ -46,6 +46,24 @@ public sealed class FogVolumeTests
     }
 
     [Fact]
+    public void EachFogPortalRangeIsChecked()
+    {
+        // ReviewV9 F9-11: of the checks of FOGPORTALS only the low end of a face's vertices had a test.
+        // Vertices past the world's 20, faces past the 3 there are, indices past the 22, a face of two
+        // vertices, and the high end of a face past its portal's vertices.
+        Rejected("Fog portal references out of range.", [0, 0, 0, 0, 12, 4, 0, 1, 16, 5, 1, 2], null);
+        Rejected("Fog portal references out of range.", [0, 0, 0, 0, 12, 4, 0, 1, 16, 4, 1, 3], null);
+        Rejected("Fog portal face references out of range.", null, [12, 4, 16, 3, 19, 4]);
+        Rejected("Fog portal face references out of range.", null, [12, 4, 16, 3, 19, 2]);
+        Rejected("Fog portal face vertex 19 outside its portal.", [0, 0, 0, 0, 12, 4, 0, 1, 16, 3, 1, 2], null);
+        // A face no portal names is not one the engine draws: it may be anything.
+        Assert.Equal(4, FogCorridor(fogFaceInts: [12, 4, 16, 3, 19, 3, 99, 0]).Models[0].Portals!.FogPortals.Faces.Count);
+
+        static void Rejected(string message, int[]? portals, int[]? faces) =>
+            Assert.Equal(message, Assert.Throws<InvalidDataException>(() => FogCorridor(fogPortalInts: portals, fogFaceInts: faces)).Message);
+    }
+
+    [Fact]
     public void AWorldWithoutFogPortalsHasNone()
     {
         var portals = TestBsp.Corridor().Models[0].Portals!;
@@ -367,7 +385,7 @@ public sealed class FogVolumeTests
     /// portal 1 (a quad of its own four vertices), B–C (x = 100) fog portal 2 (the quad cut into two triangles).
     /// </summary>
     private static World FogCorridor(bool clip = false, bool additive = false, bool fogInA = false, int badFaceVertex = -1, int portalFog = 2,
-        params float[] splineXs)
+        int[]? fogPortalInts = null, int[]? fogFaceInts = null, params float[] splineXs)
     {
         byte[] planes = Floats(0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 100, 1, 0, 0, -100);
         byte[] vertices = Floats(-300, -100, 0, 300, -100, 0, 300, 100, 0, -300, 100, 0,
@@ -407,8 +425,10 @@ public sealed class FogVolumeTests
             .. PortalLeaf(1, 1, 3, new Vector3(100, -100, 0), new Vector3(300, 100, 200), 0x8300, 0, 2, 4),
         ];
         byte[] portals = [.. Ints(4), 4, 0, .. Shorts(0, 2, 6, 4, 0, 1), .. Ints(8), 4, 0, .. Shorts(0, 3, 5, 6, 0, portalFog)];
-        byte[] fogPortals = Ints(0, 0, 0, 0, 12, 4, 0, 1, 16, 4, 1, 2);
-        byte[] fogFaces = Ints(12, 4, 16, 3, 19, 3);
+        fogPortalInts ??= [0, 0, 0, 0, 12, 4, 0, 1, 16, 4, 1, 2];
+        fogFaceInts ??= [12, 4, 16, 3, 19, 3];
+        byte[] fogPortals = Ints(fogPortalInts);
+        byte[] fogFaces = Ints(fogFaceInts);
         var model = TestNode.Dir(
             "BSPMODEL",
             0,
@@ -426,8 +446,8 @@ public sealed class FogVolumeTests
             TestNode.Leaf("PORTALS", portals, userData0: 2),
             TestNode.Leaf("PORTALINDICES", Shorts(0, 0, 1, 1), userData0: 4),
             TestNode.Leaf("PVS", pvs, userData0: pvs.Length),
-            TestNode.Leaf("FOGPORTALS", fogPortals, userData0: 3),
-            TestNode.Leaf("FOGPORTALFACES", fogFaces, userData0: 3),
+            TestNode.Leaf("FOGPORTALS", fogPortals, userData0: fogPortalInts.Length / 4),
+            TestNode.Leaf("FOGPORTALFACES", fogFaces, userData0: fogFaceInts.Length / 2),
             TestNode.Dir("SPLINEBRUSHES", 0, [.. splineXs.Select(FlatSpline)]));
         byte[] objects = [0x80, 0, 1, 0, .. SurfaceBuilder.String(""), .. SurfaceBuilder.String(""), .. Shorts(1),
             0x80, 0, 1, 0, .. SurfaceBuilder.String("CLASSNAME"), .. SurfaceBuilder.String("WORLDSPAWN"), .. Shorts(0)];
