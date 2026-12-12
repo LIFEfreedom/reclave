@@ -600,6 +600,12 @@ public partial class RuleTests
             var sub = Directory.CreateDirectory(Path.Combine(directory, "sub")).FullName;
             Assert.True(CheckTarget(directory, sub, "sub/owner.md", "..", offenders, tracked));
             Assert.Single(offenders);
+            // ReviewV9 I9-7: a link from the root of the repository, as GitHub reads it.
+            Assert.True(CheckTarget(directory, sub, "sub/owner.md", "/doc.md", offenders, tracked));
+            Assert.Single(offenders);
+            Assert.True(CheckTarget(directory, sub, "sub/owner.md", "/missing.md", offenders, tracked));
+            Assert.Equal(2, offenders.Count);
+            offenders.Remove("sub/owner.md: missing.md");
             // ReviewV6 I6-7 + ReviewV7 I7-7: the ignored dump extensions are scratch wherever they sit.
             Assert.True(IsIgnoredScratch("analysis/names/Enclave.exe.asm"));
             Assert.False(IsIgnoredScratch("analysis/" + "names/v6-missing" + ".idc"));
@@ -754,6 +760,14 @@ public partial class RuleTests
     // True when the target was actually verified (not skipped or exempt).
     internal static bool CheckTarget(string root, string baseDirectory, string owner, string target, HashSet<string> offenders, IReadOnlySet<string> tracked, bool link = false)
     {
+        // ReviewV9 I9-7: GitHub reads a target with one leading slash from the root of the
+        // repository; it was taken for a path of the disk and never checked.
+        if (target.Length > 1 && target[0] == '/' && target[1] != '/')
+        {
+            baseDirectory = root;
+            target = target[1..];
+        }
+
         if (target.Length == 0 || target.StartsWith('<') || Path.IsPathRooted(target)
             || target.StartsWith("http://", StringComparison.Ordinal) || target.StartsWith("https://", StringComparison.Ordinal)
             || target.StartsWith("mailto:", StringComparison.Ordinal)
@@ -1354,13 +1368,18 @@ public partial class RuleTests
     [Fact]
     public void TestAttributesStartOnTheirOwnLine()
     {
-        // ReviewV7 N7-5: a closing brace and an attribute on one line slipped in
+        // ReviewV7 N7-5: a closing brace and an attribute on one line slipped in; an
         // attribute starts its own line everywhere in the test sources.
+        Assert.Matches(ClosingBraceThenTest(), "    }" + "[Fact]");
+        Assert.Matches(ClosingBraceThenTest(), "    } " + "[Theory]");
+        Assert.Matches(ClosingBraceThenTest(), "    }  " + "[GraphicsFact]");
+        Assert.DoesNotMatch(ClosingBraceThenTest(), "    [Fact]");
+        Assert.DoesNotMatch(ClosingBraceThenTest(), "    }" + "[Factor]");
         var root = RepositoryRoot();
         var offenders = LiveTextFiles(root)
             .Where(file => file.EndsWith(".cs", StringComparison.Ordinal))
             .SelectMany(file => File.ReadLines(file).Select(line => (File: file, Line: line)))
-            .Where(item => Regex.IsMatch(item.Line, @"\}\s+\[(Fact|Theory)\]"))
+            .Where(item => ClosingBraceThenTest().IsMatch(item.Line))
             .Select(item => Path.GetRelativePath(root, item.File)).Distinct().ToList();
         Assert.Empty(offenders);
     }
@@ -1519,6 +1538,10 @@ public partial class RuleTests
         || text.Contains("[Fact(", StringComparison.Ordinal) || text.Contains("[Theory(", StringComparison.Ordinal);
 
     // `udp: true` without the space, or a forwarded flag under another name (`udp: useUdp`).
+    // ReviewV9 I9-7: a brace and the attribute with no space between them slipped past the old pattern.
+    [GeneratedRegex(@"\}\s*\[(?:Fact|Theory|GraphicsFact)\b")]
+    internal static partial Regex ClosingBraceThenTest();
+
     [GeneratedRegex(@"\budp\s*:\s*(true|useUdp|udp)\b")]
     private static partial Regex UdpEnabledValue();
     [GeneratedRegex(@"(?m)^\s*public\s+(?:(?:sealed|static|abstract|partial)\s+)*class\s+(\w+)")]
