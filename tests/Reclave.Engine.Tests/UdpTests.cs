@@ -241,7 +241,14 @@ public class UdpTests
     public void TheLanSearchIsAnsweredAFewTimesASecondAtMost()
     {
         // A forged request gets no flood back: past the second's answers the rest go unanswered.
-        using var listener = new LiteNetLibListener(0, IPAddress.Loopback, new LiteNetLibOptions { AnswersPerSecond = 5 }) { Answer = _ => [42] };
+        // ReviewV9: the asks all come from one address, so the default share of an address (4) was the
+        // limit the test held, and the search keeps one answer an address since muse-7. The share is
+        // past the second's answers now, and the answers are counted where they are made.
+        var answered = 0;
+        using var listener = new LiteNetLibListener(0, IPAddress.Loopback, new LiteNetLibOptions { AnswersPerSecond = 5, AnswersPerSource = 100 })
+        {
+            Answer = _ => { Interlocked.Increment(ref answered); return [42]; },
+        };
         using var search = new LanDiscovery();
         var server = new IPEndPoint(IPAddress.Loopback, listener.Port);
         for (var i = 0; i < 30; i++)
@@ -257,8 +264,10 @@ public class UdpTests
             Thread.Sleep(1);
         }
 
-        // At least one answer gets through; at most one window's worth per second elapsed, plus the burst in flight.
-        Assert.InRange(search.Answers.Count, 1, 10);
+        // Half a second is one window, five answers; a runner that stalls past it may see a second one.
+        // Without the limit of the second all thirty would be answered.
+        Assert.InRange(Volatile.Read(ref answered), 5, 10);
+        Assert.Single(search.Answers);
     }
 
     [Fact]
