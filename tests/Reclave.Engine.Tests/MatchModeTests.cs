@@ -736,6 +736,26 @@ public sealed class MatchModeTests
     }
 
     [Fact]
+    public void TheLivingAndTheEliminatedDoNotHearEachOther()
+    {
+        // ReviewV9 G9-5: of the rule "the living hear the living and the dead the dead" (slot 54) only
+        // the team half had a test.
+        var (harness, game) = Start(Mode("TeamDM"), [("Ann", "Light"), ("Bob", "Dark"), ("Cid", "Light")]);
+        using var __ = harness;
+        var heard = harness.Clients.Select(_ => new List<string>()).ToList();
+        for (var i = 0; i < heard.Count; i++) { var lines = heard[i]; harness.Clients[i].ConsoleOutput = lines.Add; }
+        game.Records[1].Flags |= MatchFlags.Eliminated;
+        harness.Clients[0].Say("from the living");
+        harness.Clients[1].Say("from the dead");
+        harness.Frame(2);
+        Assert.Contains("Ann: from the living", heard[2]);
+        Assert.DoesNotContain(heard[1], line => line.Contains("from the living", StringComparison.Ordinal));
+        Assert.All(new[] { heard[0], heard[2] }, lines => Assert.DoesNotContain(lines, line => line.Contains("from the dead", StringComparison.Ordinal)));
+        Assert.Contains("Nobody can hear you.", heard[1]);
+        Assert.DoesNotContain("Nobody can hear you.", heard[0]);
+    }
+
+    [Fact]
     public void TheClientShowsTheTimersTheVerdictAndTheScoreboard()
     {
         // A round limit given by the host: DM has none by default, the HUD still draws the second timer.
