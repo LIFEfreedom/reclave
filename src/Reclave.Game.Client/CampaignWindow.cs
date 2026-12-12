@@ -22,6 +22,10 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
     private int _scoreboardVersion = -1;
     private int _equipmentVersion = -1;
     private string _resultSequence = "";
+
+    // The server's reply to a scoreboard request, split again only when the reply changes (review V9, C9-6).
+    private string? _replyText;
+    private string[]? _reply;
     private int _scoreboardPage;
     public IReadOnlyList<RegistryNode> ScoreboardPages { get; private set; } = [];
     public int ScoreboardPage => _scoreboardPage;
@@ -84,7 +88,9 @@ public sealed partial class CampaignWindow(CampaignDefinition definition, Regist
             _scoreboardPage = Math.Clamp(_scoreboardPage, 0, Math.Max(0, ScoreboardPages.Count - 1));
         }
         if (Phase == 10 && previousPhase != 10) { ResetScoreboard(); }
-        var reply = registry.Get(ClientRegistry.Main, "CAMPAIGNACTIONREPLY")?.Split(' ');
+        var replyText = registry.Get(ClientRegistry.Main, "CAMPAIGNACTIONREPLY");
+        if (!ReferenceEquals(replyText, _replyText)) { _replyText = replyText; _reply = replyText?.Split(' '); }
+        var reply = _reply;
         if (reply is { Length: 4 } && reply[1] == _resultSequence
             && int.TryParse(reply[2], NumberStyles.None, CultureInfo.InvariantCulture, out var request))
         { _scoreboardRequest = Math.Max(_scoreboardRequest, request); }

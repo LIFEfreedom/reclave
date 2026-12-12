@@ -750,6 +750,10 @@ public sealed class MatchModeTests
         var score = Assert.Single(sink.Lines, line => line.Text == "SCORE_SCORE 0/1");
         Assert.Equal(15, score.At.Y);
         Assert.Equal(590 - 12 - 20 * 0.6f * score.Text.Length, score.At.X, 3);
+        // ReviewV9 C9-6: the HUD of a match draws its frame without allocating.
+        var quiet = new TextSink { Recording = false };
+        var (silent, report) = FrameAllocationTests.Measure(() => MatchPresentation.Render(harness.Clients[0].World, quiet));
+        Assert.True(silent, report);
 
         Kill(harness, game, 1, 0);
         harness.Frame(8);
@@ -772,12 +776,15 @@ public sealed class MatchModeTests
     private sealed class TextSink : IOverlaySink
     {
         public List<(string Text, Vector2 At)> Lines { get; } = [];
+        public bool Recording { get; init; } = true;
         public float HudScale => 1;
         public void Rectangle(Vector4 rectangle, uint color) { }
         public void Surface(string name, Vector4 rectangle, uint color, float time, float fill = 1) { }
         public void Model(string name, Vector4 rectangle, float time) { }
-        public void Text(string font, string text, Vector2 position, float size, uint color, float width = 600, bool centered = true, bool outline = true) =>
-            Lines.Add((text, position));
+        public void Text(string font, string text, Vector2 position, float size, uint color, float width = 600, bool centered = true, bool outline = true)
+        {
+            if (Recording) { Lines.Add((text, position)); }
+        }
     }
 
     [Fact]

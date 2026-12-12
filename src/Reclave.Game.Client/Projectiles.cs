@@ -224,13 +224,24 @@ public static class NodeAttachClient
             return false;
         }
 
-        var answer = new System.Runtime.CompilerServices.StrongBox<Matrix4x4>();
-        if (parent.Class.OnMessage(parent, world, new ObjectMessage(NodeAttachment.NodeMatrixMessage, node, Data: answer)) == 0)
+        // A box a depth of nesting, kept (review V9, C9-6): one a frame for every attached object was
+        // garbage; a parent hung on its own parent asks again from inside this call.
+        var boxes = t_boxes ??= new System.Runtime.CompilerServices.StrongBox<Matrix4x4>[8];
+        var answer = t_depth < boxes.Length ? boxes[t_depth] ??= new() : new();
+        t_depth++;
+        try
         {
-            return false;
-        }
+            if (parent.Class.OnMessage(parent, world, new ObjectMessage(NodeAttachment.NodeMatrixMessage, node, Data: answer)) == 0)
+            {
+                return false;
+            }
 
-        matrix = NodeAttachment.WorldMatrix(obj.Core, answer.Value);
-        return true;
+            matrix = NodeAttachment.WorldMatrix(obj.Core, answer.Value);
+            return true;
+        }
+        finally { t_depth--; }
     }
+
+    [ThreadStatic] private static System.Runtime.CompilerServices.StrongBox<Matrix4x4>[]? t_boxes;
+    [ThreadStatic] private static int t_depth;
 }
