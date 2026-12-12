@@ -5,6 +5,18 @@ namespace Reclave.Engine.Tests;
 
 public sealed class DesktopOptionsTests
 {
+    [Theory]
+    [InlineData("--find", "NaN")]
+    [InlineData("--find", "Infinity")]
+    [InlineData("--find", "0")]
+    [InlineData("--link", "NaN")]
+    [InlineData("--link", "0.1,Infinity")]
+    public void ANumberThatIsNoTimeIsRefused(string key, string value)
+    {
+        // ReviewV9 I9-8.
+        Assert.Throws<ArgumentException>(() => DesktopOptions.Parse(key == "--link" ? ["--world", "Csd01", key, value] : [key, value]));
+    }
+
     [Fact]
     public void MenuCanCarryTheCampaignRouteUsedAfterContinue()
     {

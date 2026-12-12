@@ -326,6 +326,8 @@ internal sealed class DesktopOptions
                     options.Find = 2;
                     if (i + 1 < args.Length && double.TryParse(args[i + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds))
                     {
+                        // ReviewV9 I9-8: NaN and Infinity were taken as seconds; Infinity searched for ever.
+                        if (!double.IsFinite(seconds) || seconds <= 0) { throw new ArgumentException(Usage); }
                         options.Find = seconds;
                         i++;
                     }
@@ -458,7 +460,7 @@ internal sealed class DesktopOptions
                     break;
                 case "--link":
                     var link = value.Split(',').Select(part => double.Parse(part, CultureInfo.InvariantCulture)).ToArray();
-                    if (link.Length > 4 || link.Any(number => number < 0))
+                    if (link.Length > 4 || link.Any(number => !double.IsFinite(number) || number < 0))
                     {
                         throw new ArgumentException(Usage);
                     }
