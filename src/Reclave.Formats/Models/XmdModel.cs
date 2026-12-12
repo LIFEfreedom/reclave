@@ -190,6 +190,9 @@ public sealed class XmdModel
             max = Vector3.Max(max, position);
         }
 
+        // A mesh without vertices is a point at its origin, not a box turned inside out (review V9, swe-5).
+        if (min.X > max.X) { min = max = Vector3.Zero; }
+
         var skeleton = directory.Find("SKELETON") is { IsDirectory: true } skeletonDirectory ? Skeleton.Read(file, skeletonDirectory) : null;
         var solids = directory.Find("SOLIDS") is { } solidsEntry ? ReadSolids(file.ReadData(solidsEntry), solidsEntry.UserData0) : [];
         return new XmdMesh(surfaces, [.. clusters], min, max) { Skeleton = skeleton, Solids = solids };

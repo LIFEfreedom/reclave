@@ -25,6 +25,17 @@ public sealed class XmdBoundsTests
         Assert.Equal(3, Assert.Single(Read(VertexFrame(0x200, 3), TextureFrame(0, 3), 0).Levels[0].Clusters).Positions.Length);
     }
 
+    [Fact]
+    public void Read_GivesAMeshWithoutVerticesThePointAtItsOrigin()
+    {
+        // ReviewV9 swe-5: float.MaxValue to float.MinValue was a box every test of overlap missed.
+        using var file = DataFile.Read(new MemoryStream(Image(VertexFrame(0x200, 0), TextureFrame(0x200, 0), 0x200, [], Misc(), triangleCount: 0)));
+        var mesh = XmdModel.Read(file).Levels[0];
+
+        Assert.Equal(System.Numerics.Vector3.Zero, mesh.BoundsMin);
+        Assert.Equal(System.Numerics.Vector3.Zero, mesh.BoundsMax);
+    }
+
     [Theory]
     [InlineData(0x202, int.MaxValue)]
     [InlineData(0x202, -1)]
@@ -118,7 +129,7 @@ public sealed class XmdBoundsTests
         return XmdModel.Read(file);
     }
 
-    private static byte[] Image(byte[] vertices, byte[] uv, int uvVersion, byte[] triangles, byte[] misc)
+    private static byte[] Image(byte[] vertices, byte[] uv, int uvVersion, byte[] triangles, byte[] misc, int triangleCount = 1)
     {
         var cluster = TestNode.Dir(
             "CLUSTER",
@@ -126,7 +137,7 @@ public sealed class XmdBoundsTests
             TestNode.Leaf("MISCELLANEOUS", misc),
             TestNode.Leaf("VERTEXFRAMES", vertices, userData0: 1),
             TestNode.Leaf("TVERTEXFRAMES", uv, userData0: 1, userData1: uvVersion),
-            TestNode.Leaf("TRIANGLES", triangles, userData0: 1));
+            TestNode.Leaf("TRIANGLES", triangles, userData0: triangleCount));
         return DataFileBuilder.Build(
             true,
             TestNode.Dir(
