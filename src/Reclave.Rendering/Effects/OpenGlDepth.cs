@@ -34,6 +34,7 @@ internal sealed unsafe class OpenGlDepth : IDisposable
     private uint _resolveFramebuffer;
     private uint _resolveDepth;
     private uint _resolveFormat;
+    private bool _depthNotRenderbufferLogged;
     private readonly GlErrorPolicy _errors;
 
     /// <summary>Куда уходят коды чужих ошибок GL и своя ошибка чтения глубины, по разу.</summary>
@@ -76,7 +77,8 @@ internal sealed unsafe class OpenGlDepth : IDisposable
             var readY = renderTarget ? top : targetHeight - bottom;
             if (multisample)
             {
-                Resolve(DepthFormat(draw));
+                if (DepthFormat(draw) is not { } format) { return 0; }
+                Resolve(format);
                 _framebuffer(0x8CA8, (uint)draw);
                 _framebuffer(0x8CA9, _resolveFramebuffer);
                 if (scissor) { _disable(0x0C11); }
@@ -108,7 +110,9 @@ internal sealed unsafe class OpenGlDepth : IDisposable
     }
 
     // MSAA ReadPixels запрещён; разрешается только малая сетка с тем же форматом глубины.
-    private uint DepthFormat(int framebuffer)
+    // ReviewV9 R9-7: a depth that is no renderbuffer has no format to copy into; it threw in the middle of
+    // the frame. Now the flare is not seen, as after an error of its own, and the log says why once.
+    private uint? DepthFormat(int framebuffer)
     {
         if (framebuffer == 0)
         {
@@ -118,7 +122,11 @@ internal sealed unsafe class OpenGlDepth : IDisposable
         }
         int type = 0, name = 0, format = 0;
         _attachment(0x8CA8, 0x8D00, 0x8CD0, &type);
-        if (type != 0x8D41) { throw new NotSupportedException("FLARE: MSAA depth must be a renderbuffer."); }
+        if (type != 0x8D41)
+        {
+            if (!_depthNotRenderbufferLogged) { _depthNotRenderbufferLogged = true; Log?.Invoke("FLARE: the depth of a multisampled target is no renderbuffer; flares are not drawn on it."); }
+            return null;
+        }
         _attachment(0x8CA8, 0x8D00, 0x8CD1, &name);
         _renderbuffer(0x8D41, (uint)name);
         _renderbufferParameter(0x8D41, 0x8D44, &format);
