@@ -175,6 +175,20 @@ internal sealed class DesktopOptions
 
     public bool SubtitlesOff { get; private set; }
     public string? SettingsPath { get; private set; }
+
+    /// <summary>
+    /// The key whose path lies in the install, or null (review V9, I9-9): the remake writes nothing into
+    /// the original's folder; the catalog refused its save folder only, settings went anywhere. Links are
+    /// followed as the catalog follows them.
+    /// </summary>
+    internal string? WritesIntoInstall(string gameDirectory)
+    {
+        var install = CampaignSaveCatalog.RealPath(gameDirectory) + Path.DirectorySeparatorChar;
+        bool Inside(string path) => (CampaignSaveCatalog.RealPath(path) + Path.DirectorySeparatorChar)
+            .StartsWith(install, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
+        return SettingsPath is { } settings && Inside(settings) ? "--settings"
+            : SaveRoot is { } saves && Inside(saves) ? "--save-root" : null;
+    }
     public string? Cutscene { get; private set; }
     public bool CutsceneSkip { get; private set; }
     public bool CutsceneScripted { get; private set; }

@@ -5,6 +5,21 @@ namespace Reclave.Engine.Tests;
 
 public sealed class DesktopOptionsTests
 {
+    [Fact]
+    public void NoKeyWritesIntoTheInstall()
+    {
+        // ReviewV9 I9-9: only the install's own save folder was refused.
+        var install = Directory.CreateTempSubdirectory("reclave-install-").FullName;
+        try
+        {
+            Assert.Null(DesktopOptions.Parse(["--settings", Path.Combine(install + "-other", "User.cfg")]).WritesIntoInstall(install));
+            Assert.Equal("--settings", DesktopOptions.Parse(["--settings", Path.Combine(install, "User.cfg")]).WritesIntoInstall(install));
+            Assert.Equal("--save-root", DesktopOptions.Parse(["--save-root", Path.Combine(install, "Sbz1", "Mine")]).WritesIntoInstall(install));
+            Assert.Equal("--save-root", DesktopOptions.Parse(["--save-root", install]).WritesIntoInstall(install));
+        }
+        finally { Directory.Delete(install, true); }
+    }
+
     [Theory]
     [InlineData("--find", "NaN")]
     [InlineData("--find", "Infinity")]

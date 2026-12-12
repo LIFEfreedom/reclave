@@ -40,6 +40,10 @@ if (!GameLocator.IsInstall(gameDirectory))
     return Fail($"No Enclave install at '{gameDirectory}' (expected Sbz1\\CompiledTextures.xtc, Sbz1\\Waves_*.xwc and Sbz1\\Worlds). Use --game.");
 }
 options.GameDirectory = gameDirectory;
+if (options.WritesIntoInstall(gameDirectory) is { } key)
+{
+    return Fail($"{key} points into the Enclave install '{gameDirectory}'; the remake writes nothing there. Choose a folder outside it.");
+}
 // IsInstall found both, in whatever case the install names them.
 var sbz1 = DataPath.Find(gameDirectory, "Sbz1")!;
 var worldsDirectory = DataPath.Find(sbz1, "Worlds")!;
