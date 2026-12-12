@@ -80,7 +80,11 @@ internal static class GameLocator
     internal static string? Normalize(string? path)
     {
         if (string.IsNullOrWhiteSpace(path)) { return null; }
-        path = path.Trim();
+        // ReviewV9 I9-11: Windows reads "C:\Games\Enclave\" as C:\Games\Enclave" - the backslash escapes the
+        // closing quote, which stays in the path. No folder name of Windows holds a quote; quotes around a
+        // path pasted from Explorer go too.
+        path = path.Trim().Trim('"').Trim();
+        if (path.Length == 0) { return null; }
         return path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? Path.GetDirectoryName(path) : path;
     }
 

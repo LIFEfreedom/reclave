@@ -177,6 +177,10 @@ public sealed class GameLocatorTests
         Assert.Equal(@"C:\Games\Enclave", GameLocator.Normalize(@"C:\Games\Enclave\Enclave.exe"));
         Assert.Equal(@"C:\Games\Enclave", GameLocator.Normalize(@"C:\Games\Enclave"));
         Assert.Null(GameLocator.Normalize("  "));
+        // ReviewV9 I9-11: the quote a closing backslash leaves, and quotes pasted around a path.
+        Assert.Equal(@"C:\Games\Enclave", GameLocator.Normalize("C:\\Games\\Enclave\""));
+        Assert.Equal(@"C:\Games\Enclave", GameLocator.Normalize("\"C:\\Games\\Enclave\""));
+        Assert.Null(GameLocator.Normalize("\"\""));
         Assert.Equal(@"C:\Games\Enclave", GameLocator.Find(@"C:\Games\Enclave\Enclave.exe", "", null));
     }
 
