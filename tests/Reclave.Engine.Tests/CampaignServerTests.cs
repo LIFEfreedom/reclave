@@ -1858,7 +1858,13 @@ public sealed class CampaignServerTests
         Assert.True(checkpoint.IsActive);
         Assert.All(game.Records.Values, record => Assert.Equal(checkpoint.Index, record.Checkpoint.Index));
         var rpg = actor.Rpg; var reference = harness.World.Reference(actor.Index);
+        // ReviewV9 G9-4: the revival drops what the hero was doing with the controls - the movement, the
+        // held buttons and the records still queued; nothing tested it.
+        actor.State.Move = System.Numerics.Vector3.UnitX; actor.State.Buttons = ControlButtons.Attack | ControlButtons.Run;
+        var queue = harness.World.PlayerOfObject(actor.Index)!.Queue;
+        Assert.True(queue.Add(new ControlRecord(ControlType.ActivateItem, "0x106"u8), out _));
         actor.Die(-1, DamageType.None);
+        Assert.Equal((System.Numerics.Vector3.Zero, ControlButtons.None, 0), (actor.State.Move, actor.State.Buttons, queue.Count));
         Assert.False(actor.IsDead); Assert.Same(actor, harness.World[reference.Index]); Assert.Same(rpg, actor.Rpg);
         Assert.Equal(10, actor.Coins); Assert.Equal(100, actor.Rpg.Attribute("health").Current);
         Assert.Equal(new System.Numerics.Vector3(40, 0, 1), actor.Core.Position);
