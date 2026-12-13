@@ -50,7 +50,8 @@ public sealed partial class PlayerPreferences
     /// <summary>
     /// GW1003EDA0:18 скалярных PC-опций. ID1/2 — команды,13/14 — каталог видеоустройства.
     /// ID30 — свой у ремейка: вспышки уровней на странице «Remake» (#37); ID31 — там же подсветка
-    /// союзников за стенами; ID32 — там же свечение магии посохов.
+    /// союзников за стенами; ID32 — там же свечение магии посохов; ID33–35 — там же скорость обзора,
+    /// инверсия и мёртвая зона геймпада (decisions.md 70).
     /// </summary>
     public int OptionValue(int id, int maxAnisotropy = 16) => id switch
     {
@@ -65,6 +66,7 @@ public sealed partial class PlayerPreferences
         22 => ComplexSurfaces ? 1 : 0, 23 => (int)MouseSensitivity, 25 => VSync ? 1 : 0,
         26 => (int)(Anisotropy * AnisotropyLimit(maxAnisotropy)), 27 => Sound3D ? 1 : 0,
         30 => Flares ? 1 : 0, 31 => AllyHighlight ? 1 : 0, 32 => MagicGlow ? 1 : 0,
+        33 or 34 or 35 => PadOptionValue(id),
         _ => throw new ArgumentOutOfRangeException(nameof(id)),
     };
 
@@ -103,6 +105,7 @@ public sealed partial class PlayerPreferences
             case 30: Flares = value > 0; break;
             case 31: AllyHighlight = value > 0; break;
             case 32: MagicGlow = value > 0; break;
+            case 33 or 34 or 35: SetPadOption(id, value); break;
             default: throw new ArgumentOutOfRangeException(nameof(id));
         }
     }

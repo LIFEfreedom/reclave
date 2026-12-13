@@ -62,7 +62,7 @@ public sealed class ScalarOptionsTests
         Assert.Throws<ArgumentOutOfRangeException>(() => defaults.TexturePicmip(8));
         WithSaved(defaults, path =>
         {
-            Assert.Equal(43, File.ReadAllLines(path).Length); // Включая REMAKE_FLARES, REMAKE_ALLYHIGHLIGHT, REMAKE_MAGICGLOW и разблокировку Dark.
+            Assert.Equal(56, File.ReadAllLines(path).Length); // Включая REMAKE_FLARES, REMAKE_ALLYHIGHLIGHT, REMAKE_MAGICGLOW, разблокировку Dark и 13 строк пада.
             Assert.Contains("REMAKE_FLARES=1", File.ReadAllLines(path));
             Assert.DoesNotContain(File.ReadAllLines(path), line => line.StartsWith("R_PICMIP5=", StringComparison.Ordinal));
         });
@@ -133,14 +133,14 @@ public sealed class ScalarOptionsTests
         var values = new Dictionary<int, int>
         { [4] = 3, [5] = 9, [6] = 1, [7] = 2, [8] = 0, [9] = 0, [10] = 0,
           [15] = 1, [16] = 3, [18] = 0, [19] = 2, [20] = 0, [21] = 8, [22] = 0,
-          [23] = 17, [25] = 0, [26] = 6, [27] = 1, [30] = 0, [31] = 0, [32] = 0 };
+          [23] = 17, [25] = 0, [26] = 6, [27] = 1, [30] = 0, [31] = 0, [32] = 0, [33] = 3, [34] = 1, [35] = 7 };
         foreach (var pair in values) { settings.SetOption(pair.Key, pair.Value, 8); }
         WithSaved(settings, path =>
         {
             var loaded = PlayerPreferences.Load(path);
             foreach (var pair in values) { Assert.Equal(pair.Value, loaded.OptionValue(pair.Key, 8)); }
             var lines = File.ReadAllLines(path);
-            Assert.Equal(44, lines.Length); // Включая REMAKE_FLARES, REMAKE_ALLYHIGHLIGHT, REMAKE_MAGICGLOW и разблокировку Dark.
+            Assert.Equal(57, lines.Length); // Включая REMAKE_FLARES, REMAKE_ALLYHIGHLIGHT, REMAKE_MAGICGLOW, разблокировку Dark и 13 строк пада.
             Assert.Equal(lines.Length, lines.Select(line => line.Split('=')[0]).Distinct(StringComparer.OrdinalIgnoreCase).Count());
             Assert.Contains("REMAKE_FLARES=0", lines);
             Assert.Contains("REMAKE_ALLYHIGHLIGHT=0", lines);

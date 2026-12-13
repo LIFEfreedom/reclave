@@ -265,20 +265,25 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         // Две локальные копии: клавиши действуют только в выбранном окне.
         var keys = _menuRoute is null && _guiRoute is null ? Keyboard.GetState() : default;
         var mouse = Mouse.GetState();
-        _pad = _menuRoute is null && _guiRoute is null ? GamePad.GetState(PlayerIndex.One, GamePadDeadZone.IndependentAxes) : default;
+        _pad = _menuRoute is null && _guiRoute is null
+            ? DesktopGamePad.ApplyDeadZone(GamePad.GetState(PlayerIndex.One, GamePadDeadZone.None), _preferences.PadDeadZoneFraction) : default;
         if (!_inputFocus.Allow(IsActive, keys, mouse, _pad))
         {
             keys = default; _pad = default;
             mouse = new MouseState(mouse.X, mouse.Y, mouse.ScrollWheelValue, ButtonState.Released, ButtonState.Released,
                 ButtonState.Released, ButtonState.Released, ButtonState.Released);
         }
+        // Подсказки и вид экрана BINDINGS следуют за устройством, которым играли последним.
+        _frontend!.GamePadActive = DesktopGamePad.ActiveDevice(_frontend.GamePadActive, _pad, _previousPad,
+            keys, _previousKeys, mouse, _previousMouse, pointerFree: IsMouseVisible);
         if (_pad.IsConnected)
         {
             var uiKeys = keys.GetPressedKeys().ToList();
             var padGui = DesktopGamePad.Menu(_frontend!, _campaignWindow, _arena) || CutscenePresentation.Cinematic(_client!);
+            var capture = _frontend.CapturesInput && _frontend.BindingCapture.Length > 0;
             foreach (var code in DesktopGamePad.GuiPresses(_pad, _previousPad))
             {
-                if (DesktopGamePad.GuiKey(code, padGui) is { } guiKey) { uiKeys.Add(guiKey); }
+                if (DesktopGamePad.GuiKey(code, padGui, capture) is { } guiKey) { uiKeys.Add(guiKey); }
             }
             keys = new KeyboardState(uiKeys.ToArray());
         }
@@ -848,7 +853,8 @@ internal sealed partial class DesktopGame : Microsoft.Xna.Framework.Game
         if (playPad.IsConnected)
         {
             var elapsed = _lastPadLook < 0 ? 0 : Math.Clamp(now - _lastPadLook, 0, 0.1);
-            input.Look(playPad.ThumbSticks.Right.X * (float)elapsed * 1500, -playPad.ThumbSticks.Right.Y * (float)elapsed * 1500);
+            var look = DesktopGamePad.Look(playPad, elapsed, _preferences.PadLookSpeed, _preferences.PadInvertY, input.MouseSpeedX, input.MouseSpeedY);
+            input.Look(look.X, look.Y);
         }
         _lastPadLook = now;
 

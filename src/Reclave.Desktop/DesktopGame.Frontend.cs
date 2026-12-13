@@ -83,7 +83,8 @@ internal sealed partial class DesktopGame
             var point = new System.Numerics.Vector2(mouse.X * 640f / GraphicsDevice.Viewport.Width, mouse.Y * 480f / GraphicsDevice.Viewport.Height);
             if (window.BindingCapture.Length > 0)
             {
-                if (IsActive && DesktopBindings.Capture(keys, _previousKeys, mouse, _previousMouse) is { } key && window.CaptureBinding(key) is { } binding)
+                if (IsActive && (DesktopBindings.Capture(keys, _previousKeys, mouse, _previousMouse) ?? DesktopGamePad.Capture(_pad, _previousPad)) is { } key
+                    && window.CaptureBinding(key) is { } binding)
                 { FrontendCommand(binding); }
             }
             else

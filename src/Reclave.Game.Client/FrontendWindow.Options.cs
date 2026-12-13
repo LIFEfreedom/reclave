@@ -22,7 +22,8 @@ public sealed partial class FrontendWindow
         new("§LMENU_TEXTURES", [new(15, "§LMENU_WORLDTEXTURERES", 3), new(16, "§LMENU_CHARTEXTURERES", 3), new(26, "§LMENU_ANISOTROPHIC", 0)]),
         new("§LMENU_SOUND", [new(4, "§LMENU_SOUNDVOLUME", 10), new(5, "§LMENU_MUSICVOLUME", 10), new(27, "§LMENU_3DSOUND", 1)]),
         new("§LMENU_GAME", [new(8, "§LMENU_BLOOD", 1), new(9, "§LOPTIONS_DAMAGE", 1), new(10, "§LOPTIONS_SUBTITLES", 1)]),
-        new("Remake", [new(30, "Level flares", 1), new(31, "Ally highlight", 1), new(32, "Magic glow", 1)]),
+        new("Remake", [new(30, "Level flares", 1), new(31, "Ally highlight", 1), new(32, "Magic glow", 1),
+            new(33, "Pad look speed", 20), new(35, "Pad dead zone", 10), new(34, "Pad invert Y", 1)]),
     ];
     private int _optionsGroup, _maxAnisotropy;
     private bool _editingOptions;
@@ -99,7 +100,7 @@ public sealed partial class FrontendWindow
     { 1 => "OPTION_BINDINGS", 2 => "OPTION_DEFAULTBINDING", _ => "OPTION_" + id.ToString(CultureInfo.InvariantCulture) };
 
     // GW10040320: COption kind0 рисуется маркером, kind1/2 — числом/строкой.
-    private static bool IsSlider(int id) => id is 23 or 7 or 20 or 21 or 15 or 16 or 4 or 5;
+    private static bool IsSlider(int id) => id is 23 or 7 or 20 or 21 or 15 or 16 or 4 or 5 or 33 or 35;
 
     private void FocusOptionValues()
     {
@@ -129,7 +130,7 @@ public sealed partial class FrontendWindow
         if (id == 14) { return _videoModes.Length == 0 ? "—" : SelectedVideoMode.RefreshRate.ToString(CultureInfo.InvariantCulture); }
         var value = _preferences.OptionValue(id, _maxAnisotropy);
         if (id == 19) { return value switch { 0 => "§LMENU_OFF", 1 => "§LMENU_PLAYER", _ => "§LMENU_ALL" }; }
-        if (id is 6 or 8 or 9) { return value == 0 ? "§LMENU_OFF_DESACTIVE" : "§LMENU_ON_ACTIVE"; }
+        if (id is 6 or 8 or 9 or 34) { return value == 0 ? "§LMENU_OFF_DESACTIVE" : "§LMENU_ON_ACTIVE"; }
         if (id is 10 or 18 or 22 or 25 or 27 or 30 or 31 or 32) { return value == 0 ? "§LMENU_OFF" : "§LMENU_ON"; }
         return value.ToString(CultureInfo.InvariantCulture);
     }
@@ -189,7 +190,8 @@ public sealed partial class FrontendWindow
         }
         var maximum = option.Id == 26 ? _maxAnisotropy : option.Maximum;
         var current = _preferences.OptionValue(option.Id, _maxAnisotropy);
-        var next = Math.Clamp(current + direction, 0, maximum);
+        // Скорость обзора пада (33) не опускается до нуля: вид перестал бы поворачиваться.
+        var next = Math.Clamp(current + direction, option.Id == 33 ? 1 : 0, maximum);
         if (next == current) { return null; }
         _preferences.SetOption(option.Id, next, _maxAnisotropy); RefreshOptions(); _sounds.Enqueue("menu_select");
         return new FrontendAction("option", option.Id.ToString(CultureInfo.InvariantCulture));

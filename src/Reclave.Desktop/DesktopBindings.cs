@@ -37,7 +37,7 @@ internal static class DesktopBindings
     {
         bool Held(string action, bool previous = false) => Down(preferences.Binding(action), previous ? previousKeys : keys,
             previous ? previousMouse : mouse, previous ? 0 : mouse.ScrollWheelValue - previousMouse.ScrollWheelValue)
-            || DesktopGamePad.Held(previous ? previousPad : pad, action);
+            || DesktopGamePad.Down(previous ? previousPad : pad, preferences.PadBinding(action));
         bool Pressed(string action) => Held(action) && !Held(action, previous: true);
         float Axis(string plus, string minus) => (Held(plus) ? 1 : 0) - (Held(minus) ? 1 : 0);
         input.SetMove(new System.Numerics.Vector3(Axis("KB_MOVE_FWD", "KB_MOVE_BWD") + (pad.IsConnected ? pad.ThumbSticks.Left.Y : 0),

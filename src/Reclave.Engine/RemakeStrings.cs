@@ -55,6 +55,7 @@ public static class RemakeStrings
             ["REMAKE_NOSAVES"] = ("No saved games available.", "Нет доступных сохранений.", "Keine Spielstände vorhanden."),
             ["REMAKE_NOCREDITS"] = ("Credits text unavailable. Enter: continue; Escape: exit.", "Текст титров недоступен. Enter: продолжить; Escape: выход.", "Abspanntext nicht verfügbar. Enter: weiter; Escape: beenden."),
             ["REMAKE_PRESSKEY"] = ("Press a key or mouse button. Escape: cancel.", "Нажмите клавишу или кнопку мыши. Escape — отмена.", "Taste oder Maustaste drücken. Escape: abbrechen."),
+            ["REMAKE_PRESSPADBUTTON"] = ("Press a gamepad button. Back: cancel.", "Нажмите кнопку геймпада. Back — отмена.", "Gamepad-Taste drücken. Back: abbrechen."),
             ["REMAKE_KEEPVIDEOMODE"] = ("Keep this video mode?", "Сохранить этот видеорежим?", "Diesen Videomodus beibehalten?"),
             ["REMAKE_KEEPVIDEOMODETIMER"] = ("Keep this video mode? Reverting in §p0 s.", "Сохранить этот видеорежим? Откат через §p0 с.", "Diesen Videomodus beibehalten? Zurücksetzen in §p0 s."),
             ["REMAKE_VIDEO"] = ("Video", "Видео", "Video"),

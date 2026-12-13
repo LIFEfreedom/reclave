@@ -42,6 +42,28 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
     private double _bindingWarningUntil = -1;
     public bool InfoScreenOpen => _bindingWarningUntil >= 0 || SavingOptions;
     public string BindingCapture { get; private set; } = "";
+
+    /// <summary>
+    /// Последним играли с геймпада (своё у ремейка, decisions.md 70): BINDINGS показывает его раскладку,
+    /// меню паузы — подсказки кнопок из <c>ABUTTONHELP</c>/<c>BBUTTONHELP</c>.
+    /// </summary>
+    public bool GamePadActive
+    {
+        get => _gamePadActive;
+        set
+        {
+            if (_gamePadActive == value) { return; }
+            _gamePadActive = value;
+            if (Name == "BINDINGS" && _data is not null && _gui is not null)
+            {
+                if (BindingCapture.Length > 0) { Status = text.Format(PressKeyStatus); }
+                RefreshBindings();
+            }
+        }
+    }
+    private bool _gamePadActive;
+    private string PressKeyStatus => _gamePadActive ? "§LREMAKE_PRESSPADBUTTON" : "§LREMAKE_PRESSKEY";
+
     public void SetPreferences(PlayerPreferences preferences)
     { _preferences = preferences; if (Name == "BINDINGS") { RefreshBindings(); } else if (Name == "OPTIONS") { RefreshOptions(); } }
     public string ActiveWindow => InfoScreenOpen ? "INFOSCREEN" : _dialog is null ? Name : "DIALOG";
@@ -496,7 +518,7 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         }
         if (Name == "BINDINGS" && _data?.FindAll("WINDOW").Any(w => w.GetValue("CLASSNAME") == "P3BindingEdit" && w.GetValue("ID") == id) == true)
         {
-            BindingCapture = id; Error = ""; Status = text.Format("§LREMAKE_PRESSKEY");
+            BindingCapture = id; Error = ""; Status = text.Format(PressKeyStatus);
             _gui?.SetFocus(id); RefreshBindings(); _sounds.Enqueue("menu_ok"); return null;
         }
         if (playOutro && MenuAnimation is { Ready: true } menu)
@@ -617,6 +639,7 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         else if (_data?.GetValue("CLASSNAME") == "P3GameMenu") { RenderPause(sink, time); }
         else if (Name != "INGAME_BRIEFING") { sink.Rectangle(new Vector4(0, 0, 640, 480), 0xFF10100D); }
         _gui.Render(sink, text, time);
+        RenderPadHints(sink);
         RenderDialog(sink, time);
         if (InfoScreenOpen)
         {
@@ -733,7 +756,10 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         if (InfoScreenOpen || BindingCapture.Length == 0 || key.Equals("ENTER", StringComparison.OrdinalIgnoreCase) || key.Equals("ESC", StringComparison.OrdinalIgnoreCase)) { return null; }
         var action = BindingCapture;
         BindingCapture = ""; Status = "";
-        try { _preferences.SetBinding(action, key); }
+        var pad = PlayerPreferences.PadButtons.Contains(key);
+        // Ходьба у пада — левый стик: кнопку пада на неё не назначить, как неназначаемую клавишу у 1002F5C0.
+        if (pad && !PlayerPreferences.PadBindable(action)) { RefreshBindings(); _sounds.Enqueue("gui_error"); return null; }
+        try { if (pad) { _preferences.SetPadBinding(action, key); } else { _preferences.SetBinding(action, key); } }
         catch (ArgumentException e) { Error = e.Message; RefreshBindings(); _sounds.Enqueue("gui_error"); return null; }
         RefreshBindings(); _sounds.Enqueue("menu_ok");
         return new FrontendAction("binding", action);
@@ -744,12 +770,20 @@ public sealed partial class FrontendWindow(RegistryNode windows, TextLocalizatio
         foreach (var field in _data!.FindAll("WINDOW").Where(w => w.GetValue("CLASSNAME") == "P3BindingEdit"))
         {
             var id = field.GetValue("ID") ?? "";
-            var key = _preferences.Binding(id);
             // 1002EA50 сокращает подпись колеса; полное имя сохраняется в назначении.
-            key = key switch { "MOUSEWHEELUP" => "WHEEL UP", "MOUSEWHEELDOWN" => "WHEEL DN", _ => key };
+            var key = _gamePadActive ? PadLabel(id) : _preferences.Binding(id) switch
+            { "MOUSEWHEELUP" => "WHEEL UP", "MOUSEWHEELDOWN" => "WHEEL DN", var other => other };
             field.SetValue("TEXT", "§Z20" + (id == BindingCapture ? "..." : key.Length == 0 ? "—" : key));
         }
     }
+
+    // Короткие подписи, чтобы уместиться в поле 137 точек, как WHEEL DN; ходьба — стик.
+    private string PadLabel(string action) => !PlayerPreferences.PadBindable(action) ? "STICK" : _preferences.PadBinding(action) switch
+    {
+        "" => "",
+        "PAD_DPADUP" => "D-UP", "PAD_DPADDOWN" => "D-DOWN", "PAD_DPADLEFT" => "D-LEFT", "PAD_DPADRIGHT" => "D-RIGHT",
+        var button => button["PAD_".Length..],
+    };
 
     private void DismissBindingWarning()
     { _bindingWarningUntil = -1; CancelPointer(); _sounds.Enqueue("menu_ok"); }

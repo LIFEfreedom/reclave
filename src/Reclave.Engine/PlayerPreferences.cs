@@ -164,6 +164,7 @@ public sealed partial class PlayerPreferences
     {
         var defaults = new PlayerPreferences();
         foreach (var pair in defaults._bindings) { _bindings[pair.Key] = pair.Value; }
+        ResetPadBindings();
     }
 
     public void Save(string path)
@@ -231,6 +232,7 @@ public sealed partial class PlayerPreferences
         if (Overbright != DefaultOverbright) { lines.Add("VID_OVERBRIGHT=" + Overbright.ToString("R", CultureInfo.InvariantCulture)); }
         lines.AddRange(OptionLines());
         lines.AddRange(_bindings.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => pair.Key + "=" + pair.Value));
+        lines.AddRange(PadLines());
         return lines.Select(line => line.Split('=', 2)).ToDictionary(pair => pair[0], pair => pair[1], StringComparer.OrdinalIgnoreCase);
     }
 
@@ -286,6 +288,7 @@ public sealed partial class PlayerPreferences
                 }
                 continue;
             }
+            if (ReadPad(name, contents)) { continue; }
             if (_bindings.ContainsKey(name)) { contents = NormalizeKey(contents); if (ValidKey(contents)) { SetBinding(name, contents); } continue; }
             if (name == "XR_SURFOPTIONS")
             { if (int.TryParse(contents, NumberStyles.Integer, CultureInfo.InvariantCulture, out var flags)) { _surfaceOptions = flags; } continue; }

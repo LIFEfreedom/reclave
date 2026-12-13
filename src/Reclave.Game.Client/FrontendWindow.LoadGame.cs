@@ -159,7 +159,8 @@ public sealed partial class FrontendWindow
         var glow = sink.SurfaceSize(LoadGameAnimation.GlowSurface);
         sink.AdditiveImage(LoadGameAnimation.GlowSurface, new Vector4(0, 0, 640, 480), alpha << 24 | 0xFFFFFF,
             new Vector4(0, 0, glow.X, Math.Min(480, glow.Y)));
-        RenderLoadButton(sink, "§LMENU_DELETEGAME", "GUI_Button_B_32", 15, 433, 50, right: false, _loadDelete);
+        // У пада удаляет X (GUI_BUTTON2 в GW:100361E0), а B — выход; значок следует за кнопкой.
+        RenderLoadButton(sink, "§LMENU_DELETEGAME", _gamePadActive ? "GUI_Button_X_32" : "GUI_Button_B_32", 15, 433, 50, right: false, _loadDelete);
         RenderLoadButton(sink, "§LMENU_LOADGAME", "GUI_Button_A_32", 592, 433, 590, right: true, !_loadDelete);
         RenderLoadList(sink, time);
     }

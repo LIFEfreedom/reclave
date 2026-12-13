@@ -67,6 +67,6 @@ public sealed class DesktopGamePadTests
         Assert.Equal(Keys.Escape, DesktopGamePad.GuiKey(232, false)); Assert.Equal(Keys.Escape, DesktopGamePad.GuiKey(233, false));
         Assert.Equal(Keys.Enter, DesktopGamePad.GuiKey(228, true)); Assert.Equal(Keys.Escape, DesktopGamePad.GuiKey(229, true));
         Assert.Equal(Keys.Enter, DesktopGamePad.GuiKey(232, true));
-        Assert.True(DesktopGamePad.Held(Pad(Buttons.B), "KB_CROUCH"));
+        Assert.True(DesktopGamePad.Down(Pad(Buttons.B), new PlayerPreferences().PadBinding("KB_CROUCH")));
     }
 }
