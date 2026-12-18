@@ -47,8 +47,8 @@ If something works differently than in the original, [open an issue](https://git
 The builds are in [Releases](https://github.com/LIFEfreedom/reclave/releases): an archive with the
 program, its libraries, FFmpeg and the licenses. Unpack it into any folder and run `reclave.exe` on
 Windows or `./reclave` in a terminal on Linux and macOS. The Linux (`linux-x64`) and macOS
-(`osx-arm64`) archives come with the first release after v0.9.6. Build the dedicated server from
-source using the instructions below.
+(`osx-arm64`) archives come with v0.9.7 and later; v0.9.6 is for Windows only. Build the
+dedicated server from source using the instructions below.
 
 ## Build and run
 
