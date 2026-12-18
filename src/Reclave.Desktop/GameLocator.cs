@@ -8,8 +8,8 @@ namespace Reclave.Desktop;
 /// Finds the original Enclave install the way OpenNox finds Nox (opennox/libs datapath):
 /// an explicit path first, then the environment, the path saved by the last find, the
 /// current and binary directories, the Steam and GOG registries with their library lists,
-/// the registry keys of the disc install, and static install guesses; Linux has no registry, so there
-/// it is Steam's usual folders and the guesses. A candidate counts only when it holds the game's data
+/// the registry keys of the disc install, and static install guesses. On Linux and macOS the usual
+/// Steam folders supply the library lists. A candidate counts only when it holds the game's data
 /// (see <see cref="IsInstall"/>); the first one that does wins, is logged and is saved
 /// for the next runs. Every rejected candidate is logged with what it misses, so a
 /// broken install can be told from a missing one in the log.
@@ -169,6 +169,10 @@ internal static class GameLocator
         {
             foreach (var root in LinuxSteamRoots(HomeDirectory())) { yield return root; }
         }
+        else if (OperatingSystem.IsMacOS() && HomeDirectory() is { Length: > 0 } home)
+        {
+            yield return Path.Combine(home, "Library", "Application Support", "Steam");
+        }
     }
 
     private static string HomeDirectory() => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -184,9 +188,9 @@ internal static class GameLocator
     }
 
     /// <summary>
-    /// The folders holding Sbz1 somewhere below a Steam game folder. Steam's Linux build of Enclave is
-    /// the Windows game inside a Wine wrapper, so its data may lie deeper than the folder itself. Links
-    /// are not followed: a Wine prefix links its drive Z to the whole disk.
+    /// The folders holding Sbz1 somewhere below a Steam game folder. Steam's Linux and macOS builds
+    /// package the Windows game inside a Wine wrapper. The search skips links because a Wine prefix
+    /// links its drive Z to the whole disk.
     /// </summary>
     internal static IReadOnlyList<string> NestedInstalls(string directory)
     {
