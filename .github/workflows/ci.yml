@@ -96,6 +96,40 @@ jobs:
           # Quoted: bare null is a YAML null, not the backend name.
           ALSOFT_DRIVERS: "null"
 
+  macos:
+    name: Tests and NativeAOT publish on macOS (Apple Silicon)
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # RuleTests run git show on the commit named in .git-blame-ignore-revs.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Test without building the shader
+        run: dotnet test Reclave.slnx -c Release -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool=false
+        env:
+          # AppKit requires the main thread, and GraphicsHost opens SDL on a worker thread.
+          SDL_VIDEODRIVER: dummy
+          ALSOFT_DRIVERS: "null"
+
+      - name: Publish Desktop
+        shell: pwsh
+        run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish -Rid osx-arm64 -NoContent
+
+      - name: Start the published program
+        env:
+          RECLAVE_NO_MESSAGEBOX: '1'
+        run: |
+          publish/reclave --help > "$RUNNER_TEMP/reclave-help.txt"
+          head -n 1 "$RUNNER_TEMP/reclave-help.txt"
+
   publish:
     name: NativeAOT publish
     runs-on: windows-latest

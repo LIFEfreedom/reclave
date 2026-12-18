@@ -261,11 +261,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/coverage.ps1 -NoBuild
 2. Поставьте на этот коммит тег `v<версия>` (например, `v0.9.5`) и отправьте его: `git push origin v0.9.5`.
 3. Workflow [Release](../.github/workflows/release.yml) проверит, что тег совпадает с `<Version>`,
    соберёт решение, прогонит тесты, опубликует `Reclave.Desktop` через NativeAOT и
-   создаст черновик релиза с двумя архивами. В `reclave-v<версия>-win-x64.zip` лежат `reclave.exe`,
-   `openal.dll`, `SDL2.dll`, `ffmpeg.exe`, `Content`, `LICENSE`, `README.md` и уведомления о сторонних
-   лицензиях; в `reclave-v<версия>-linux-x64.tar.gz` — то же для Linux (`reclave`, `libopenal.so`,
-   `libSDL2-2.0.so.0`, `ffmpeg`). Выделенный сервер `reclave-server` в архивы не входит; CI по-прежнему
-   собирает и проверяет его.
+   создаст черновик релиза с архивами `reclave-v<версия>-win-x64.zip`,
+   `reclave-v<версия>-linux-x64.tar.gz` и `reclave-v<версия>-osx-arm64.zip`. В каждом архиве лежат
+   клиент NativeAOT, библиотеки SDL2 и OpenAL, минимальный FFmpeg, `Content/Layer.xnb`, README и
+   лицензии. Выделенный сервер `reclave-server` собирается из исходников, а CI проверяет его отдельно.
 4. Проверьте черновик на GitHub и опубликуйте его.
 
 Тот же workflow можно запустить вручную (Actions → Release → Run workflow): архивы тогда остаются
@@ -291,8 +290,8 @@ dotnet build src/Reclave.Desktop -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool
 ```
 
 `Layer.xnb` для неё берут из `Content` любого архива выпуска той же версии или из сборки Windows.
-Выделенному серверу и тестам он не нужен: [CI](../.github/workflows/ci.yml) гоняет тесты в Linux с
-этими же ключами при каждой отправке.
+Выделенному серверу и тестам шейдер не нужен. [CI](../.github/workflows/ci.yml) гоняет тесты в Linux
+и macOS с этими же ключами при каждой отправке.
 
 Чем Linux отличается для кода:
 
@@ -302,3 +301,18 @@ dotnet build src/Reclave.Desktop -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool
   функции OpenGL берутся через `SdlLibrary.GetProcAddress`;
 - настройки, сохранения и журналы лежат в `~/.local/share/Reclave` (`UserDirectory`);
 - окна с текстом ошибки нет: он остаётся в терминале и в журнале.
+
+### Сборка под macOS
+
+CI и выпуск используют Apple Silicon на раннере `macos-15`. Для локальной публикации нужны .NET SDK
+и Xcode. Готовый `Layer.xnb` выпуск берёт из задания Windows и кладёт в `Content` рядом с программой.
+
+```bash
+dotnet publish src/Reclave.Desktop -c Release -r osx-arm64 -p:EnableMGCBItems=false -p:AutoRestoreMGCBTool=false
+```
+
+Минимальный FFmpeg собирается командой `bash tools/ffmpeg/build-minimal.sh ffmpeg-out osx-arm64`
+с минимальной версией системы macOS 15. Упаковка проверяет архитектуру и минимальную версию macOS
+у программы, FFmpeg и библиотек в распакованном ZIP. Клиент запускается из терминала командой
+`./reclave`. Для тестов CI задаёт `SDL_VIDEODRIVER=dummy` и `ALSOFT_DRIVERS=null`, чтобы SDL не
+открывал окна AppKit из фонового потока, а OpenAL обходился без звукового устройства.
