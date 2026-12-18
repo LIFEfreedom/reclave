@@ -66,9 +66,11 @@ neither.
 
 The original install is found automatically: the `RECLAVE_GAME` variable, the folder found by an
 earlier run, the current folder and the program's own, the Steam and GOG registries and the registry
-keys of the disc install; on Linux, the Steam libraries and the usual GOG and Heroic folders. If it is
-not found, pass `--game <Enclave folder>`, the one with `Sbz1` in it. Without flags the main menu
-opens; `--help` lists all options.
+keys of the disc install. On Linux and macOS, Reclave checks Steam's libraries and the usual GOG and
+Heroic folders. On macOS this includes Steam's library under `~/Library/Application Support/Steam`
+and installations inside `Enclave.app`. If the original install is not found, pass
+`--game <Enclave folder>`, the one with `Sbz1` in it. Without flags the main menu opens;
+`--help` lists all options.
 
 Network play: the host starts a game, the others connect by address. Everyone needs the same build of
 the remake and the same files of the original; the host listens on UDP port 28000. Network play is
