@@ -1,8 +1,8 @@
 name: Release
 
-# A tag v<Version> builds, tests and packages the Windows and Linux builds and opens a DRAFT release
-# with them; the owner reviews the draft and publishes it. A manual run does the same up to the
-# archives and keeps them as workflow artifacts, without a release.
+# A tag v<Version> builds, tests and packages the Windows, Linux and macOS builds and opens a DRAFT
+# release with them; the owner reviews the draft and publishes it. A manual run keeps the archives
+# as workflow artifacts.
 on:
   push:
     tags: ['v*']
@@ -31,16 +31,23 @@ jobs:
           - target: linux-x64
             runner: ubuntu-22.04
             packages: ''
+          - target: osx-arm64
+            runner: macos-15
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build
+      - name: Install the build tools on Linux
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc nasm make xz-utils curl ca-certificates ${{ matrix.packages }}
-          bash tools/ffmpeg/build-minimal.sh ffmpeg-out ${{ matrix.target }}
+
+      - name: Build
+        env:
+          TARGET: ${{ matrix.target }}
+        run: bash tools/ffmpeg/build-minimal.sh ffmpeg-out "$TARGET"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -143,8 +150,8 @@ jobs:
           path: ${{ steps.name.outputs.name }}.zip
           retention-days: 7
 
-      # The effect is compiled with DirectX's compiler, here natively; the Linux job takes the result.
-      - name: Keep the content for the Linux build
+      # Linux and macOS use the effect compiled here with DirectX's compiler.
+      - name: Keep the content for Linux and macOS
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: content
@@ -201,10 +208,51 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  macos:
+    name: macOS Apple Silicon
+    needs: [ffmpeg, windows]
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Publish Desktop
+        shell: pwsh
+        run: ./.github/publish-checked.ps1 src/Reclave.Desktop publish -Rid osx-arm64 -NoContent
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: content
+          path: content
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ffmpeg-osx-arm64
+          path: ffmpeg-out
+
+      - name: Package and test the ZIP
+        env:
+          NAME: reclave-${{ needs.windows.outputs.label }}-osx-arm64
+        run: bash .github/package-macos.sh "$NAME.zip" publish content ffmpeg-out
+
+      - name: Keep the archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reclave-${{ needs.windows.outputs.label }}-osx-arm64
+          path: reclave-${{ needs.windows.outputs.label }}-osx-arm64.zip
+          if-no-files-found: error
+          retention-days: 7
+
   draft:
     name: Draft the release
     if: github.ref_type == 'tag'
-    needs: [windows, linux]
+    needs: [windows, linux, macos]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -228,5 +276,7 @@ jobs:
         # LGPL: the FFmpeg source the bundled programs were built from is published with them.
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            "out/reclave-$GITHUB_REF_NAME-win-x64.zip" "out/reclave-$GITHUB_REF_NAME-linux-x64.tar.gz" ffmpeg-out/ffmpeg-*.tar.xz \
+            "out/reclave-$GITHUB_REF_NAME-win-x64.zip" \
+            "out/reclave-$GITHUB_REF_NAME-linux-x64.tar.gz" \
+            "out/reclave-$GITHUB_REF_NAME-osx-arm64.zip" ffmpeg-out/ffmpeg-*.tar.xz \
             --draft --verify-tag --title "Reclave $GITHUB_REF_NAME" --generate-notes

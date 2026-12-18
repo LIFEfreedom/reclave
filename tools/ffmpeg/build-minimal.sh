@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Минимальный FFmpeg для роликов Bink (win-x64 или linux-x64, LGPL 2.1+).
+# Минимальный FFmpeg для роликов Bink (win-x64, linux-x64, osx-arm64, LGPL 2.1+).
 #
 # Собирает ffmpeg, который умеет ровно то, что просит Reclave.Media.BinkDecoder:
 # читает .bik из файла, декодирует видео Bink 1 и звук Bink (DCT и RDFT), переводит кадры
@@ -7,10 +7,11 @@
 # Никаких --enable-gpl / --enable-version3 / --enable-nonfree и никаких внешних библиотек
 # (--disable-autodetect), поэтому сборка остаётся под LGPL 2.1 или новее.
 #
-# Запуск: Ubuntu (локально в Docker или в CI) с пакетами
+# Для win-x64 и linux-x64 нужна Ubuntu (локально в Docker или в CI) с пакетами
 #   gcc nasm make xz-utils curl ca-certificates, для win-x64 ещё mingw-w64
 # (gcc — компилятор хоста: configure собирает им свои вспомогательные программы).
-#   bash tools/ffmpeg/build-minimal.sh <каталог результата> [win-x64|linux-x64]
+# Для osx-arm64 нужны Mac с Apple Silicon и инструменты командной строки Xcode.
+#   bash tools/ffmpeg/build-minimal.sh <каталог результата> [win-x64|linux-x64|osx-arm64]
 # FFMPEG_TARBALL=<путь> берёт уже скачанный архив исходников вместо загрузки.
 # linux-x64 собирайте на Ubuntu 22.04: программа требует glibc не старше той, с которой собрана.
 #
@@ -41,8 +42,16 @@ case "$TARGET" in
     COMPILER=gcc
     TARGET_FLAGS=(--target-os=linux --arch=x86_64)
     ;;
+  osx-arm64)
+    EXE=ffmpeg
+    COMPILER=clang
+    TARGET_FLAGS=(
+      --target-os=darwin --arch=aarch64 --cc=clang
+      --extra-cflags=-mmacosx-version-min=15.0 --extra-ldflags=-mmacosx-version-min=15.0
+    )
+    ;;
   *)
-    echo "Неизвестная цель '$TARGET': win-x64 или linux-x64" >&2
+    echo "Неизвестная цель '$TARGET': win-x64, linux-x64 или osx-arm64" >&2
     exit 1
     ;;
 esac
@@ -57,7 +66,13 @@ if [[ -n "${FFMPEG_TARBALL:-}" ]]; then
 else
   curl -fsSL --retry 3 -o "$TARBALL" "$URL"
 fi
-echo "$SHA256  $TARBALL" | sha256sum -c -
+if [[ "$TARGET" == osx-arm64 ]]; then
+  echo "$SHA256  $TARBALL" | shasum -a 256 -c -
+  JOBS="$(sysctl -n hw.logicalcpu)"
+else
+  echo "$SHA256  $TARBALL" | sha256sum -c -
+  JOBS="$(nproc)"
+fi
 tar -xJf "$TARBALL" -C "$WORK"
 cd "$WORK/ffmpeg-$VERSION"
 
@@ -80,7 +95,7 @@ FLAGS=(
   --enable-filter=scale,aresample,format,aformat,null,anull,trim,atrim
 )
 ./configure "${FLAGS[@]}"
-make -j"$(nproc)" "$EXE"
+make -j"$JOBS" "$EXE"
 
 # Сборка не должна тихо стать GPL: configure пишет лицензию в config.h.
 grep -q '#define FFMPEG_LICENSE "LGPL version 2.1 or later"' config.h

@@ -33,9 +33,9 @@ If something works differently than in the original, [open an issue](https://git
 
 - A purchased PC copy of Enclave. The remake is checked against the Steam version; the GOG and disc
   versions have not been checked yet.
-- Windows x64, or Linux x64 with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, SteamOS 3). The Linux
-  build is new and has been tried only without a real graphics card and sound so far. macOS has not
-  been tested yet.
+- Windows x64, Linux x64 with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, SteamOS 3), or macOS 15
+  or newer on Apple Silicon. The Linux build is new and has been tried only without a real graphics
+  card and sound so far.
 - FFmpeg for the videos (Bink). The release archive already has it next to the program: a minimal
   build for Bink only. When built from source, the remake looks for it next to the program, in `PATH`
   or, on Windows, in Program Files; otherwise `--ffmpeg` sets the path. The minimal build is made by
@@ -46,9 +46,9 @@ If something works differently than in the original, [open an issue](https://git
 
 The builds are in [Releases](https://github.com/LIFEfreedom/reclave/releases): an archive with the
 program, its libraries, FFmpeg and the licenses. Unpack it into any folder and run `reclave.exe` on
-Windows or `./reclave` on Linux. The Linux (x64) archive comes with the first release after v0.9.6;
-v0.9.6 itself is for Windows only. The dedicated server is not in the archives: build it from source
-(below).
+Windows or `./reclave` in a terminal on Linux and macOS. The Linux (`linux-x64`) and macOS
+(`osx-arm64`) archives come with the first release after v0.9.6. Build the dedicated server from
+source using the instructions below.
 
 ## Build and run
 
@@ -59,7 +59,7 @@ dotnet build Reclave.slnx
 dotnet run --project src/Reclave.Desktop
 ```
 
-That is all on Windows. On Linux, MonoGame's effect compiler needs Wine; without it, build with
+That is all on Windows. On Linux and macOS, MonoGame's effect compiler needs Wine; without it, build with
 `-p:EnableMGCBItems=false` and put the compiled `Layer.xnb` into `Content` next to the program
 ([details](docs/development.md#сборка-под-linux), in Russian). The dedicated server and the tests need
 neither.
