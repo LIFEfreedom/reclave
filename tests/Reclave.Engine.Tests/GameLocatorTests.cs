@@ -123,6 +123,16 @@ public sealed class GameLocatorTests
     }
 
     [Fact]
+    public void MacSteamLibraryIsIncludedInDiscovery()
+    {
+        if (!OperatingSystem.IsMacOS()) { return; }
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var steamLibrary = Path.Combine(home, "Library", "Application Support", "Steam");
+        var install = Path.Combine(steamLibrary, "steamapps", "common", "Enclave");
+        Assert.Contains(install, GameLocator.Candidates(null, null));
+    }
+
+    [Fact]
     public void AnInstallInsideAWinePrefixIsFound()
     {
         var root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "reclave-wine-" + Guid.NewGuid().ToString("N")));

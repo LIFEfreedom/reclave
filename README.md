@@ -34,8 +34,8 @@ If something works differently than in the original, [open an issue](https://git
 - A purchased PC copy of Enclave. The remake is checked against the Steam version; the GOG and disc
   versions have not been checked yet.
 - Windows x64, or Linux x64 with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, SteamOS 3). The Linux
-  build is new and has been tried only without a real graphics card and sound so far. macOS has not
-  been tested yet.
+  build is new and has been tried only without a real graphics card and sound so far. The macOS
+  source build has been tested on Apple Silicon.
 - FFmpeg for the videos (Bink). The release archive already has it next to the program: a minimal
   build for Bink only. When built from source, the remake looks for it next to the program, in `PATH`
   or, on Windows, in Program Files; otherwise `--ffmpeg` sets the path. The minimal build is made by
@@ -59,16 +59,18 @@ dotnet build Reclave.slnx
 dotnet run --project src/Reclave.Desktop
 ```
 
-That is all on Windows. On Linux, MonoGame's effect compiler needs Wine; without it, build with
+That is all on Windows. On Linux and macOS, MonoGame's effect compiler needs Wine; without it, build with
 `-p:EnableMGCBItems=false` and put the compiled `Layer.xnb` into `Content` next to the program
 ([details](docs/development.md#сборка-под-linux), in Russian). The dedicated server and the tests need
 neither.
 
 The original install is found automatically: the `RECLAVE_GAME` variable, the folder found by an
 earlier run, the current folder and the program's own, the Steam and GOG registries and the registry
-keys of the disc install; on Linux, the Steam libraries and the usual GOG and Heroic folders. If it is
-not found, pass `--game <Enclave folder>`, the one with `Sbz1` in it. Without flags the main menu
-opens; `--help` lists all options.
+keys of the disc install. On Linux and macOS, Reclave checks Steam's libraries and the usual GOG and
+Heroic folders. On macOS this includes Steam's library under `~/Library/Application Support/Steam`
+and installations inside `Enclave.app`. If the original install is not found, pass
+`--game <Enclave folder>`, the one with `Sbz1` in it. Without flags the main menu opens;
+`--help` lists all options.
 
 Network play: the host starts a game, the others connect by address. Everyone needs the same build of
 the remake and the same files of the original; the host listens on UDP port 28000. Network play is
