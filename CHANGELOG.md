@@ -2,7 +2,7 @@
 
 User-visible changes of Reclave by release. The full history is in the commit log.
 
-## 0.9.7 (not released yet)
+## 0.9.7 (2026-12-18)
 
 ### Platforms
 
